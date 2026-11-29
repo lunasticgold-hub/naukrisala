@@ -72,10 +72,12 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-b);line-hei
 .nav-links{display:flex;gap:32px}
 .nav-links a{color:#111827;text-decoration:none;font-size:15px;font-weight:600;transition:color .2s}
 .nav-links a:hover{color:var(--navy)}
-.nav-links a:first-child::after{content:"▾";font-size:11px;margin-left:5px;color:#6b7280}
 .nav-cta{display:flex;align-items:center;gap:12px}
 .nav-cta .btn{border-radius:999px;background:#3252A4;box-shadow:0 10px 24px rgba(50,82,164,.35);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
 .nav-cta .btn:hover{background:#27407F}
+.nav-cta .btn-outline{background:transparent;color:var(--navy);border-color:var(--navy);box-shadow:none}
+.nav-cta .btn-outline:hover{background:#eef2ff;color:var(--navy)}
+@media(max-width:1020px){.nav-contact{display:none}}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--navy);border-radius:8px;font-size:19px;padding:6px 12px;cursor:pointer}
 
 /* ============ buttons ============ */
