@@ -100,43 +100,102 @@
 
 <main>
 
-<section class="section tools-band" id="tools">
+<style>
+.tools-h1{font-family:var(--font-d);font-size:clamp(34px,4.8vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.08;max-width:18ch;margin:0 0 16px;color:var(--ink)}
+.tools-lede{font-size:17px;line-height:1.65;color:var(--ink2);max-width:62ch;margin:0 0 44px}
+.td-list{border-top:1px solid var(--line)}
+.td-row{display:grid;grid-template-columns:48px minmax(0,1.15fr) minmax(0,1fr) 150px;gap:28px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.td-row:hover .td-name,.td-row:hover .td-go{color:var(--navy)}
+.td-num{font-family:var(--font-d);font-size:15px;font-weight:800;color:var(--muted);padding-top:5px}
+.td-body{display:block;min-width:0}
+.td-name{display:block;font-family:var(--font-d);font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin-bottom:8px}
+.td-desc{display:block;font-size:15.5px;line-height:1.65;color:var(--ink2)}
+.td-prev{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.td-match{font-size:14px;color:var(--ink2)}
+.td-match b{font-family:var(--font-d);font-size:20px;font-weight:800;color:var(--navy)}
+.td-chips{display:flex;flex-wrap:wrap;gap:6px}
+.td-chips i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+.td-chips i.add{color:var(--navy);border-color:var(--navy);background:#eef2ff}
+.td-verdict{font-size:14px;font-weight:700;color:var(--ink)}
+.td-fix{font-size:13.5px;color:var(--muted);line-height:1.5}
+.td-qmeta{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.td-q{font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.td-count{font-size:13.5px;color:var(--muted)}
+.td-act{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:5px}
+.td-go{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.td-free{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.td-note{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:1020px){
+  .td-row{grid-template-columns:44px 1fr;gap:8px 20px}
+  .td-prev{grid-column:2}
+  .td-act{grid-column:2;flex-direction:row;align-items:center;gap:14px;padding-top:0}
+}
+@media(max-width:680px){
+  .td-row{padding:24px 0;gap:6px 14px}
+  .td-num{font-size:13px}
+  .td-name{font-size:19px}
+  .tools-lede{margin-bottom:32px}
+}
+</style>
+
+<section class="section tools-hero" id="tools">
     <div class="wrap">
-      <div class="sec-head-c">
-        <p class="eyebrow"><span class="dot"></span>Free AI tools</p>
-        <h1 class="page-headline">Four tools. <em>Zero sign-up.</em></h1>
-        <p class="lede-sm">The same tools our students train with — free for anyone, right now. All four run entirely in your browser: nothing you type is uploaded anywhere.</p>
+      <p class="eyebrow"><span class="dot"></span>Free tools · No sign-up</p>
+      <h1 class="tools-h1">Tools that make your next job move <em>easier.</em></h1>
+      <p class="tools-lede">Prepare your application, evaluate your resume, practise interviews and identify your skill gaps. Four practical tools, free to use and entirely in your browser.</p>
+      <div class="td-list">
+        <a class="td-row reveal" href="apply">
+          <span class="td-num" aria-hidden="true">01</span>
+          <span class="td-body">
+            <span class="td-name">Apply Assistant</span>
+            <span class="td-desc">Tailors a resume to a live job opening&rsquo;s exact keywords, reorders experience around the match, and drafts cover letters and screening answers.</span>
+          </span>
+          <span class="td-prev">
+            <span class="td-match"><b>50%</b> match</span>
+            <span class="td-chips"><i>KYC ✓</i><i>AML ✓</i><i>CDD ✓</i><i class="add">+ EDD added</i></span>
+          </span>
+          <span class="td-act"><span class="td-go">Open tool →</span><span class="td-free">Free · in your browser</span></span>
+        </a>
+        <a class="td-row reveal" href="resume-evaluator">
+          <span class="td-num" aria-hidden="true">02</span>
+          <span class="td-body">
+            <span class="td-name">Resume Evaluator</span>
+            <span class="td-desc">Scores a resume out of 100 against a target role, checking keyword basics, structure and skill keywords — with a fix list in priority order.</span>
+          </span>
+          <span class="td-prev">
+            <span class="td-match"><b>72</b>/100</span>
+            <span class="td-verdict">A solid base</span>
+            <span class="td-fix">First fix: close the skill-keyword gap.</span>
+          </span>
+          <span class="td-act"><span class="td-go">Open tool →</span><span class="td-free">Free · in your browser</span></span>
+        </a>
+        <a class="td-row reveal" href="socrates">
+          <span class="td-num" aria-hidden="true">03</span>
+          <span class="td-body">
+            <span class="td-name">Socrates · Interview Coach</span>
+            <span class="td-desc">A 20-question timed mock interview covering fundamentals, scenarios and judgement calls, with a full scorecard and explanations.</span>
+          </span>
+          <span class="td-prev">
+            <span class="td-qmeta">Q7 of 20 · 24:16 left</span>
+            <span class="td-q">What are the three stages of money laundering, in order?</span>
+          </span>
+          <span class="td-act"><span class="td-go">Open tool →</span><span class="td-free">Free · in your browser</span></span>
+        </a>
+        <a class="td-row reveal" href="skill-gap">
+          <span class="td-num" aria-hidden="true">04</span>
+          <span class="td-body">
+            <span class="td-name">Skill Gap Planner</span>
+            <span class="td-desc">Shows the skills you already have, the ones left to learn, and your readiness for live job openings.</span>
+          </span>
+          <span class="td-prev">
+            <span class="td-match"><b>70%</b> ready</span>
+            <span class="td-count">7 of 10 skills ticked · 3 to go</span>
+            <span class="td-chips"><i>EDD</i><i>Sanctions Screening</i><i>Transaction Monitoring</i></span>
+          </span>
+          <span class="td-act"><span class="td-go">Open tool →</span><span class="td-free">Free · in your browser</span></span>
+        </a>
       </div>
-      <div class="ait-grid">
-        <a class="ait-card reveal" href="apply">
-          <span class="ait-float"><b>50%</b>&nbsp;match</span>
-          <span class="ait-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg></span>
-          <h2>Apply Assistant</h2>
-          <p>Tailors your resume to a live opening's exact keywords, reorders your experience around the match, and drafts your screening answers.</p>
-          <span class="ait-foot"><span class="ait-tag">Free · in your browser</span><span class="ait-go">Open tool →</span></span>
-        </a>
-        <a class="ait-card reveal" href="resume-evaluator">
-          <span class="ait-float"><b>72</b>/100&nbsp;score</span>
-          <span class="ait-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4" fill="currentColor"/><path d="M2.5 18.5h19"/></svg></span>
-          <h2>Resume Evaluator</h2>
-          <p>Scores your resume out of 100 against your target track — contact basics, structure, skill keywords, numbers — with a fix list in priority order.</p>
-          <span class="ait-foot"><span class="ait-tag">Free · in your browser</span><span class="ait-go">Open tool →</span></span>
-        </a>
-        <a class="ait-card reveal" href="socrates">
-          <span class="ait-float"><b>Q7</b>&nbsp;of 20</span>
-          <span class="ait-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M9.2 9.3A2.9 2.9 0 1 1 12 12.5c-.8 0-1 .5-1 1.2"/><path d="M11 17h.01"/></svg></span>
-          <h2>Socrates · Interview Coach</h2>
-          <p>A 20-question timed mock round for your track — fundamentals, scenarios and judgement calls — ending in a full scorecard with explanations.</p>
-          <span class="ait-foot"><span class="ait-tag">Free · in your browser</span><span class="ait-go">Open tool →</span></span>
-        </a>
-        <a class="ait-card reveal" href="skill-gap">
-          <span class="ait-float"><b>70%</b>&nbsp;ready</span>
-          <span class="ait-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
-          <h2>Skill Gap Planner</h2>
-          <p>Tick the skills you already have and get your readiness percentage, the exact skills left to learn, and the live openings waiting at the end.</p>
-          <span class="ait-foot"><span class="ait-tag">Free · in your browser</span><span class="ait-go">Open tool →</span></span>
-        </a>
-      </div>
+      <p class="td-note">Previews show sample outputs from each live tool.</p>
     </div>
   </section>
 
