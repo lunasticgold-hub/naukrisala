@@ -45,6 +45,7 @@
     // of each copy. This is what the loop wraps on, so the seam is invisible.
     var setWidth = cards[halfCount].offsetLeft - cards[0].offsetLeft;
     var step = cards[0].getBoundingClientRect().width + 16; // card + gap
+    var speed = parseFloat(section.getAttribute('data-speed')) || 20; // px/s; homepage strip sets data-speed="10"
 
     var paused = reduceMotion;
     var resumeTimer = null;
@@ -57,7 +58,7 @@
       if (!last) last = ts;
       var dt = ts - last; last = ts;
       if (dt > 250) dt = 250; // tab was hidden/throttled — no big jump
-      track.scrollLeft += (dt / 1000) * 20; // ~20px/s — slow drift, right to left
+      track.scrollLeft += (dt / 1000) * speed; // slow drift, right to left
       if (track.scrollLeft >= setWidth) track.scrollLeft -= setWidth;
       raf = requestAnimationFrame(loop);
     }
