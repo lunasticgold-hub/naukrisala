@@ -204,7 +204,14 @@ def is_internship(j):
 
 
 def clean_snippet(s):
-    s = htmlmod.unescape(s or "")
+    # Unescape until stable: some feeds double-encode (&amp;nbsp; -> &nbsp;),
+    # and a single unescape leaves a visible entity in the snippet.
+    s = s or ""
+    for _ in range(3):
+        u = htmlmod.unescape(s)
+        if u == s:
+            break
+        s = u
     s = re.sub(r"<[^>]+>", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s[:280]

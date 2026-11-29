@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""One source of truth for live job counts on naukrisala.in.
+
+Reads jobs.json and rewrites every static count fallback in the HTML/JS so
+no page can show a different number from the board. The live JS fetch
+scripts (index.html, jobs.html, courses.html, how-it-works.html) overwrite
+these fallbacks from jobs.json on every load; the fallbacks are what
+crawlers and no-JS readers see, so they must match too.
+
+Usage:
+  python3 tools/sync_job_counts.py [--check] [--dry-run]
+  --check   : exit 1 and list every mismatch (no files changed).
+              This is what tools/check_counts.py runs.
+  --dry-run : print the changes without writing files.
+
+Run by daily_refresh.sh after retag_board.py, before the commit, so the
+fallbacks refresh with every daily board refresh. Fails loudly (non-zero)
+if any expected pattern is missing — a markup change must never silently
+skip an update.
+"""
+import json
+import math
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DRY = "--dry-run" in sys.argv
+CHECK = "--check" in sys.argv
+
+FAILURES = []
+CHANGES = []
+
+
+def fail(msg):
+    FAILURES.append(msg)
+
+
+def fmt(n):
+    """en-IN grouping, matching JS Number.toLocaleString('en-IN')."""
+    s = str(int(n))
+    if len(s) <= 3:
+        return s
+    head, tail = s[:-3], s[-3:]
+    parts = []
+    while len(head) > 2:
+        parts.append(head[-2:])
+        head = head[:-2]
+    if head:
+        parts.append(head)
+    parts.reverse()
+    return ",".join(parts + [tail])
+
+
+def fmt_date(iso):
+    """'2026-11-29' -> '29 November 2026'."""
+    y, m, d = iso.split("-")
+    months = ["January", "February", "March", "April", "May", "June",
+              "July", "August", "September", "October", "November", "December"]
+    return f"{int(d)} {months[int(m) - 1]} {y}"
+
+
+def load():
+    with open(os.path.join(ROOT, "jobs.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    jobs = d["jobs"]
+    total = d.get("total") or len(jobs)
+    if total != len(jobs):
+        fail(f"jobs.json total field {total} != len(jobs) {len(jobs)}")
+    fetched = d.get("fetched_at", "")[:10]
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", fetched):
+        fail(f"jobs.json fetched_at is not a date: {fetched!r}")
+    by_course = {}
+    for j in jobs:
+        by_course[j.get("course") or "general"] = by_course.get(j.get("course") or "general", 0) + 1
+    cities = {}
+    for j in jobs:
+        c = (j.get("city") or "").strip()
+        if c:
+            cities[c] = cities.get(c, 0) + 1
+    sources = {}
+    for j in jobs:
+        s = j.get("source") or ""
+        sources[s] = sources.get(s, 0) + 1
+    companies = { (j.get("company") or "").strip() for j in jobs }
+    companies.discard("")
+    return {
+        "total": total,
+        "fetched": fetched,
+        "date": fmt_date(fetched),
+        "aml": by_course.get("aml-kyc", 0),
+        "by_course": by_course,
+        "cities": cities,
+        "sources": sources,
+        "companies": len(companies),
+        "general": by_course.get("general", 0),
+        "android": by_course.get("android", 0),
+    }
+
+
+# --- source groups: the documented mapping (see index.html comment) ---
+SOURCE_GROUPS = [
+    ("Employer ATS boards", ["ats", "ats2", "enterprise"]),
+    ("Jooble", ["jooble"]),
+    ("JSearch", ["jsearch"]),
+    ("Employer career pages", ["browser-boards", "aml-boards", "career-pages"]),
+    ("Adzuna", ["adzuna"]),
+    ("SerpApi · Google Jobs", ["serpapi"]),
+    ("WhatJobs", ["whatjobs"]),
+    ("RemoteOK", ["remoteok"]),
+    ("Muse", ["muse"]),
+]
+
+TRACK_LABELS = {
+    "aml-kyc": "AML &amp; KYC Analyst",
+    "java-fullstack": "Full Stack Java",
+    "data-science-ai": "Data Science &amp; AI",
+    "qa-testing": "Software Testing (QA)",
+    "python-fullstack": "Full Stack Python",
+    "dbi": "Database &amp; BI",
+    "data-analyst": "Data Analyst",
+    "servicenow": "ServiceNow",
+    "dotnet": ".NET",
+    "web-dev": "Web Development",
+    "workday": "Workday",
+    "ib-operations": "IB Operations",
+    "power-bi": "Power BI",
+    "sap-fico": "SAP FICO",
+    "stom": "STOM",
+}
+
+COURSE_OPENINGS_ORDER = [
+    "aml-kyc", "servicenow", "data-science-ai", "stom", "power-bi",
+    "data-analyst", "workday", "python-fullstack", "java-fullstack",
+    "qa-testing", "ib-operations", "sap-fico", "web-dev", "dotnet", "dbi",
+]
+
+
+def read(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def write(rel, text):
+    if DRY or CHECK:
+        return
+    with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def replace(rel, text, pattern, new, what, count=1):
+    """Replace pattern in text; record the change; fail if not found."""
+    new_text, n = re.subn(pattern, new, text, count=count)
+    if n == 0:
+        fail(f"{rel}: pattern not found for {what}: {str(pattern)[:100]}")
+        return text
+    if new_text != text:
+        CHANGES.append(f"{rel}: {what}")
+    return new_text
+
+
+def set_span_text(text, rel, attr, value, what, required=True):
+    """Set the inner text of every <tag attr>...</tag> to value."""
+    pat = re.compile(
+        r"(<(span|strong) " + re.escape(attr) + r">)([^<]*)(</\2>)")
+    def _sub(m):
+        return m.group(1) + value + m.group(4)
+    new_text, n = pat.subn(_sub, text)
+    if n == 0:
+        if required:
+            fail(f"{rel}: no <{attr}> span found for {what}")
+    elif new_text != text:
+        CHANGES.append(f"{rel}: {what} -> {value} ({n} spans)")
+    return new_text
+
+
+def set_data_openings(text, rel, by_course, required=True):
+    pat = re.compile(r'(<span data-openings="([^"]+)">)(.*?)(</span>)')
+
+    def _sub(m):
+        slug = m.group(2)
+        n = by_course.get(slug)
+        if n is None:
+            fail(f"{rel}: data-openings slug {slug!r} has no jobs.json count")
+            return m.group(0)
+        return m.group(1) + f"<b>{fmt(n)}</b> live openings" + m.group(4)
+
+    new_text, n = pat.subn(_sub, text)
+    if n == 0:
+        if required:
+            fail(f"{rel}: no data-openings spans found")
+    elif new_text != text:
+        CHANGES.append(f"{rel}: data-openings fallbacks refreshed ({n} spans)")
+    return new_text
+
+
+def set_counted_date(text, rel, date, required=True):
+    pat = re.compile(r'(<span data-counted-date>)([^<]*)(</span>)')
+
+    def _sub(m):
+        return m.group(1) + date + m.group(3)
+
+    new_text, n = pat.subn(_sub, text)
+    if n == 0:
+        if required:
+            fail(f"{rel}: no data-counted-date spans found")
+    elif new_text != text:
+        CHANGES.append(f"{rel}: counted-date -> {date} ({n} spans)")
+    return new_text
+
+
+def bar_row(name, value, pct, cls="bar-fill"):
+    return (f'<div class="bar-row"><span class="bar-name">{name}</span>'
+            f'<span class="bar-track"><span class="{cls}" style="--w:{pct:.1f}%">'
+            f'</span></span><span class="bar-val">{fmt(value)}</span></div>')
+
+
+def sync_index(c, text):
+    rel = "index.html"
+    total, aml, by_course = c["total"], c["aml"], c["by_course"]
+    # 1. live-total / live-aml / openings fallbacks
+    text = set_span_text(text, rel, "data-live-total", fmt(total), "data-live-total")
+    text = set_span_text(text, rel, "data-live-aml", fmt(aml), "data-live-aml")
+    text = set_data_openings(text, rel, by_course)
+    text = set_counted_date(text, rel, c["date"])
+    # 2. distinct-companies figure (persona + edge copy)
+    pat = re.compile(r"1,918")
+    new_text, n = pat.subn(fmt(c["companies"]), text)
+    if n == 0:
+        fail(f"{rel}: no 1,918 companies figure found to refresh")
+    elif new_text != text:
+        CHANGES.append(f"{rel}: companies figure -> {fmt(c['companies'])} ({n} spots)")
+        text = new_text
+    # 3. track bars (top 8 tracks by count, excluding general/android)
+    tracks = [(s, n) for s, n in by_course.items()
+              if s not in ("general", "android") and s in TRACK_LABELS]
+    tracks.sort(key=lambda kv: -kv[1])
+    top8, rest = tracks[:8], tracks[8:]
+    rest_sum = sum(n for _, n in rest)
+    rest_names = ", ".join(TRACK_LABELS[s] for s, _ in rest[:-1])
+    rest_names += f" and {TRACK_LABELS[rest[-1][0]]}" if rest else ""
+    top_max = top8[0][1]
+    bars = "\n".join(bar_row(TRACK_LABELS[s], n, n / top_max * 100,
+                             "bar-fill amber" if s == "aml-kyc" else "bar-fill")
+                    for s, n in top8)
+    pat = re.compile(r'(<div class="bars">\n).*?(\n          </div>)', re.S)
+
+    def _track(m):
+        return m.group(1) + bars + m.group(2)
+
+    # the track card is the FIRST .bars block; the city card is the second
+    new_text, n = pat.subn(_track, text, count=1)
+    if n == 0:
+        fail(f"{rel}: track bars block not found")
+    elif new_text != text:
+        CHANGES.append(f"{rel}: track bars rebuilt ({len(top8)} rows)")
+        text = new_text
+    # track note
+    pat = re.compile(r'<p class="chart-note">Plus 7 more tracks[^<]*</p>')
+    note = (f'<p class="chart-note">Plus 7 more tracks — {rest_names} — with '
+            f'{fmt(rest_sum)} openings between them. A further '
+            f'{fmt(c["general"])} openings aren\'t mapped to one track, and '
+            f'{fmt(c["android"])} are Android roles.</p>')
+    text = replace(rel, text, pat, lambda m: note, "track note")
+    # 4. donut: AML share
+    pct = aml / total * 100
+    circ = 2 * math.pi * 62
+    dash = round(circ * aml / total, 1)
+    pat = re.compile(r'stroke-dasharray="[\d.]+ 389\.6"')
+    text = replace(rel, text, pat,
+                   lambda m: f'stroke-dasharray="{dash:.1f} 389.6"',
+                   "donut dasharray")
+    pat = re.compile(r'(<div class="donut-c"><strong>)[\d.]+%(</strong>)')
+    text = replace(rel, text, pat,
+                   lambda m: m.group(1) + f"{pct:.1f}%" + m.group(2),
+                   "donut centre %")
+    pat = re.compile(r'(<li><span class="sw" style="background:#0052ff"></span><span><b>)[\d,]+ openings(</b> — AML &amp; KYC Analyst roles</span></li>)')
+    text = replace(rel, text, pat,
+                   lambda m: m.group(1) + f"{fmt(aml)} openings" + m.group(2),
+                   "donut legend AML")
+    pat = re.compile(r'(<li><span class="sw" style="background:#011845"></span><span><b>)[\d,]+ openings(</b> — everything else on the board</span></li>)')
+    text = replace(rel, text, pat,
+                   lambda m: m.group(1) + f"{fmt(total - aml)} openings" + m.group(2),
+                   "donut legend rest")
+    pat = re.compile(r'(<li><span class="sw" style="background:#fff;border:1px solid var\(--line\)"></span><span><b>)[\d,]+ total(</b> — )[^<]*(</span></li>)')
+    text = replace(rel, text, pat,
+                   lambda m: m.group(1) + f"{fmt(total)} total" + m.group(2)
+                   + f"counted {c['date']}" + m.group(3),
+                   "donut legend total")
+    # 5. city bars (top 7 named cities)
+    cities = sorted(c["cities"].items(), key=lambda kv: -kv[1])
+    top7, rest_cities = cities[:7], cities[7:]
+    residual = total - sum(n for _, n in top7)
+    top_max = top7[0][1]
+    bars = "\n".join(bar_row(name, n, n / top_max * 100) for name, n in top7)
+    # the city card is the SECOND .bars block
+    matches = list(re.finditer(r'(<div class="bars">\n).*?(\n          </div>)', text, re.S))
+    if len(matches) < 2:
+        fail(f"{rel}: city bars block not found (only {len(matches)} .bars blocks)")
+    else:
+        m = matches[1]
+        new_block = m.group(1) + bars + m.group(2)
+        if new_block != m.group(0):
+            text = text[:m.start()] + new_block + text[m.end():]
+            CHANGES.append(f"{rel}: city bars rebuilt ({len(top7)} rows)")
+    pat = re.compile(r'<p class="chart-note">[\d,]+ further openings are[^<]*</p>')
+    note = (f'<p class="chart-note">{fmt(residual)} further openings are in other '
+            f'cities, are remote, or don\'t name a single city. Training is 100% '
+            f'online — the jobs go where you are.</p>')
+    text = replace(rel, text, pat, lambda m: note, "city note")
+    # 6. source rows (all groups, by count desc)
+    groups = []
+    for label, slugs in SOURCE_GROUPS:
+        n = sum(c["sources"].get(s, 0) for s in slugs)
+        groups.append((label, n))
+    if sum(n for _, n in groups) != total:
+        fail(f"{rel}: source groups sum {sum(n for _, n in groups)} != total {total}; "
+             "the SOURCE_GROUPS mapping is missing a jobs.json source")
+    groups.sort(key=lambda kv: -kv[1])
+    top_max = groups[0][1]
+    rows = "\n".join(
+        f'<div class="src-row"><span class="sname">{label}</span>'
+        f'<span class="sval">{fmt(n)}</span><span class="strack">'
+        f'<span class="sfill" style="--w:{n / top_max * 100:.1f}%"></span></span></div>'
+        for label, n in groups)
+    pat = re.compile(r'(<div class="src-list">\n<!--[^>]*-->\n)(.*?)(\n          </div>)', re.S)
+    text = replace(rel, text, pat,
+                   lambda m: m.group(1) + rows + m.group(3),
+                   "source rows")
+    pat = re.compile(r'\w+ source groups, merged and cleaned daily\.')
+    text = replace(rel, text, pat,
+                   lambda m: f"{len(groups)} source groups, merged and cleaned daily.",
+                   "source subhead")
+    pat = re.compile(r'<!-- sources mapping \(live jobs\.json, \d{4}-\d{2}-\d{2}\):[^>]*-->')
+    text = replace(rel, text, pat,
+                   lambda m: (f"<!-- sources mapping (live jobs.json, {c['fetched']}): "
+                              "ATS boards = ats+ats2+enterprise; career pages = "
+                              "browser-boards+aml-boards+career-pages; API boards exact; "
+                              "RemoteOK and Muse are own groups -->"),
+                   "source mapping comment")
+    # 7. board lede: "today's board" -> dated
+    pat = re.compile(r"every number below is counted from (today'?s board|the board on <span data-counted-date>[^<]*</span>)\.")
+    text = replace(rel, text, pat,
+                   lambda m: ("every number below is counted from the board on "
+                              f"<span data-counted-date>{c['date']}</span>."),
+                   "board lede date")
+    return text
+
+
+def sync_jobs(c, text):
+    rel = "jobs.html"
+    text = set_span_text(text, rel, "data-hero-total", fmt(c["total"]), "data-hero-total")
+    text = set_span_text(text, rel, "data-hero-aml", fmt(c["aml"]), "data-hero-aml")
+    text = set_span_text(text, rel, "data-live-total", fmt(c["total"]), "data-live-total")
+    text = set_span_text(text, rel, "data-live-aml", fmt(c["aml"]), "data-live-aml")
+    text = set_counted_date(text, rel, c["date"])
+    # snapshot bars: rebuild from jobs.json, sorted by count desc, so the
+    # static order matches the live JS order (width = n / AML * 100, as in JS)
+    pat = re.compile(r'(<div class="snap-bars">\n)(.*?)(\n          </div>)', re.S)
+    row_pat = re.compile(
+        r'<div class="snap-row" data-snap="([^"]+)"><span class="sn">(.*?)</span>'
+        r'<span class="st"><span class="sf( amber)?" style="width:[\d.]+%"></span></span>'
+        r'<span class="sv">[\d,]+</span></div>')
+
+    def _bars(m):
+        rows = []
+        for rm in row_pat.finditer(m.group(2)):
+            slug, label, amber = rm.group(1), rm.group(2), rm.group(3)
+            n = c["by_course"].get(slug)
+            if n is None:
+                fail(f"{rel}: data-snap slug {slug!r} has no jobs.json count")
+                return m.group(0)
+            rows.append((slug, label, amber, n))
+        if not rows:
+            fail(f"{rel}: no data-snap rows found")
+            return m.group(0)
+        rows.sort(key=lambda r: -r[3])
+        out = []
+        for slug, label, amber, n in rows:
+            w = round(n / c["aml"] * 100) if c["aml"] else 0
+            out.append(
+                f'            <div class="snap-row" data-snap="{slug}"><span class="sn">{label}</span>'
+                f'<span class="st"><span class="sf{amber or ""}" style="width:{w}%"></span></span>'
+                f'<span class="sv">{fmt(n)}</span></div>')
+        return m.group(1) + "\n".join(out) + m.group(3)
+
+    new_text, n = pat.subn(_bars, text, count=1)
+    if n == 0:
+        fail(f"{rel}: snap-bars block not found")
+    elif new_text != text:
+        CHANGES.append(f"{rel}: snapshot bars rebuilt + sorted ({len(row_pat.findall(text))} rows)")
+        text = new_text
+    return text
+
+
+def sync_simple(c, rel):
+    text = read(rel)
+    text = set_span_text(text, rel, "data-live-total", fmt(c["total"]), "data-live-total", required=False)
+    text = set_span_text(text, rel, "data-live-aml", fmt(c["aml"]), "data-live-aml", required=False)
+    text = set_data_openings(text, rel, c["by_course"], required=False)
+    text = set_counted_date(text, rel, c["date"], required=False)
+    return text
+
+
+def sync_js_map(c, rel, var):
+    text = read(rel)
+    lines = [f'"{s}": {c["by_course"].get(s, 0)}' for s in COURSE_OPENINGS_ORDER]
+    if var == "COURSE_OPENINGS":
+        # keep the file's 4-line layout (4, 4, 3, 4 entries)
+        new = ("{\n  " + ", ".join(lines[:4]) + ",\n  " + ", ".join(lines[4:8])
+               + ",\n  " + ", ".join(lines[8:11]) + ",\n  " + ", ".join(lines[11:])
+               + "\n}")
+        pat = re.compile(r'const COURSE_OPENINGS = \{[^}]*\};', re.S)
+        text = replace(rel, text, pat,
+                       lambda m: "const COURSE_OPENINGS = " + new + ";",
+                       "COURSE_OPENINGS map")
+        pat = re.compile(r"counted from jobs\.json on \d{4}-\d{2}-\d{2}")
+        text = replace(rel, text, pat,
+                       lambda m: f"counted from jobs.json on {c['fetched']}",
+                       "COURSE_OPENINGS date comment")
+    else:
+        pat = re.compile(r"(const OPENINGS = \{ )[^}]*(\};)")
+        new = "{ " + ", ".join(
+            f"'{s}': {c['by_course'].get(s, 0)}" for s in COURSE_OPENINGS_ORDER) + " }"
+        text = replace(rel, text, pat,
+                       lambda m: m.group(1) + new[2:-2] + " " + m.group(2),
+                       "skill-gap OPENINGS map")
+    return text
+
+
+def main():
+    c = load()
+    print(f"jobs.json: total {fmt(c['total'])}, AML {fmt(c['aml'])}, "
+          f"companies {fmt(c['companies'])}, counted {c['date']}")
+    files = {}
+    files["index.html"] = sync_index(c, read("index.html"))
+    files["jobs.html"] = sync_jobs(c, read("jobs.html"))
+    for rel in ("courses.html", "how-it-works.html", "course-aml-kyc.html"):
+        try:
+            files[rel] = sync_simple(c, rel)
+        except FileNotFoundError:
+            fail(f"{rel}: file not found")
+    files["script.js"] = sync_js_map(c, "script.js", "COURSE_OPENINGS")
+    files["skill-gap.html"] = sync_js_map(c, "skill-gap.html", "OPENINGS")
+    # comparison page: the companies figure in the hiring-network row
+    text = read("naukrisala-vs-career-cracker.html")
+    pat = re.compile(r"1,918")
+    new_text, n = pat.subn(fmt(c["companies"]), text)
+    if n == 0:
+        fail("naukrisala-vs-career-cracker.html: no 1,918 companies figure found")
+    elif new_text != text:
+        CHANGES.append(f"naukrisala-vs-career-cracker.html: companies figure -> {fmt(c['companies'])}")
+        text = new_text
+    files["naukrisala-vs-career-cracker.html"] = text
+
+    if FAILURES:
+        print("FAILED — no files written:")
+        for f in FAILURES:
+            print("  -", f)
+        sys.exit(1)
+    if CHECK:
+        if CHANGES:
+            print("MISMATCH — files differ from jobs.json:")
+            for ch in CHANGES:
+                print("  -", ch)
+            sys.exit(1)
+        print("OK — all static counts match jobs.json")
+        sys.exit(0)
+    for rel, text in files.items():
+        old = read(rel)
+        if old != text:
+            write(rel, text)
+            print("updated", rel)
+    if DRY:
+        print("dry run — nothing written; changes that would be made:")
+        for ch in CHANGES:
+            print("  -", ch)
+    else:
+        print(f"done ({len(CHANGES)} change groups)")
+
+
+if __name__ == "__main__":
+    main()

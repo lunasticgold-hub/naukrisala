@@ -273,6 +273,9 @@ h2{font-size:clamp(1.95rem,4vw,3.1rem);margin-bottom:14px}
 .foot-resources a:hover{color:var(--amber);text-decoration:underline}
 .foot-resources span{color:var(--line);margin:0 10px}
 .foot-mark{font-family:var(--font-d);font-weight:800;font-size:clamp(72px,17vw,210px);line-height:.9;letter-spacing:-.03em;text-align:center;color:#EDEDEA;user-select:none;padding:26px 0 0;-webkit-mask-image:linear-gradient(#000 55%,transparent 96%);mask-image:linear-gradient(#000 55%,transparent 96%)}
+/* skip link — keyboard users jump straight to the content */
+.skip-link{position:absolute;left:16px;top:-60px;z-index:200;background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px;color:#fff}
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:110;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 20px;box-shadow:0 -6px 24px rgba(1,24,69,.25)}
 .sticky-cta[hidden]{display:none}
 .sticky-cta p{font-size:15px;line-height:1.4;text-align:center}
@@ -280,11 +283,15 @@ h2{font-size:clamp(1.95rem,4vw,3.1rem);margin-bottom:14px}
 .sticky-cta-btn{display:inline-block;background:#fff;color:var(--navy) !important;font-weight:700;text-decoration:none !important;padding:8px 16px;border-radius:999px;margin-left:10px;white-space:nowrap}
 .sticky-cta-close{flex:none;background:none;border:0;color:#C9D5EA;font-size:22px;line-height:1;cursor:pointer;padding:6px}
 body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:78px}
+/* the fixed bottom bar covers the footer's last ~50px; reserve the space so
+   footer links stay visible and clickable (padding lifts when the bar is closed) */
+body:has(.sticky-cta:not([hidden])){padding-bottom:64px}
 @media (max-width:680px){
   .sticky-cta{padding:12px 14px;gap:10px}
   .sticky-cta p{font-size:13.5px}
   .sticky-cta-btn{margin-left:0}
   body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:106px}
+  body:has(.sticky-cta:not([hidden])){padding-bottom:110px}
 }
 
 .foot-seo-row a:hover{color:var(--amber)}

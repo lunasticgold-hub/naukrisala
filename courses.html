@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130c">
+<link rel="stylesheet" href="styles.css?v=20261130d">
 <link rel="stylesheet" href="contact-float.css?v=20261123c">
 <link rel="stylesheet" href="home.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
@@ -73,6 +73,7 @@
 <!-- NS-JSONLD-END -->
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="topbar"><b>AML &amp; KYC Batch 9 begins 10 Jan 2027</b> &nbsp;·&nbsp; Free Demo Classes from 2–7 Jan &nbsp;·&nbsp; Enrolments Open</div>
 
@@ -99,7 +100,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <!-- FIND YOUR PATH (Scaler-missing section, added 2026-10-25) -->
   <section class="section" id="finder">
@@ -137,7 +138,7 @@
               <span class="fchip">100% online</span>
             </div>
             <h3>AML &amp; KYC Analyst — <em>the flagship.</em></h3>
-            <p class="flag-tag">Financial crime compliance, built for <strong>any graduate</strong>. Learn how banks verify customers, spot laundering and file the reports regulators demand — then apply to the <strong><span data-live-aml>567</span> live AML &amp; KYC openings</strong> already on the board.</p>
+            <p class="flag-tag">Financial crime compliance, built for <strong>any graduate</strong>. Learn how banks verify customers, spot laundering and file the reports regulators demand — then apply to the <strong><span data-live-aml>1,215</span> live AML &amp; KYC openings</strong> already on the board.</p>
             <p class="topics-label">What you'll master</p>
             <div class="topics">
               <span class="tchip">KYC &amp; Customer Onboarding</span><span class="tchip">CDD — Customer Due Diligence</span><span class="tchip">EDD — Enhanced Due Diligence</span><span class="tchip">Transaction Monitoring</span><span class="tchip">Sanctions &amp; Name Screening</span><span class="tchip">PEP Screening</span><span class="tchip">Adverse Media Checks</span><span class="tchip">SAR / STR Reporting</span><span class="tchip">Beneficial Ownership (UBO)</span><span class="tchip">Case Management</span><span class="tchip">World-Check · Actimize</span>
@@ -154,8 +155,8 @@
           </div>
           <aside class="flag-side">
             <h4>The flagship, by the numbers</h4>
-            <p class="fs-sub">Counted from the live board and the Batch 9 calendar — nothing projected, nothing padded.</p>
-            <div class="fact-row"><span>Live AML &amp; KYC openings today</span><strong data-live-aml>567</strong></div>
+            <p class="fs-sub">Counted from the live board on <span data-counted-date>29 November 2026</span> and the Batch 9 calendar — nothing projected, nothing padded.</p>
+            <div class="fact-row"><span>Live AML &amp; KYC openings today</span><strong data-live-aml>1,215</strong></div>
             <div class="fact-row"><span>Batch 9 begins</span><strong>10 Jan 2027</strong></div>
             <div class="fact-row"><span>Free demo classes</span><strong>2–7 Jan 2027</strong></div>
             <div class="fact-row"><span>Programme length</span><strong>45 days</strong></div>
@@ -378,6 +379,8 @@
     document.querySelectorAll('[data-live-aml]').forEach(function (el) {
       el.setAttribute('data-target', aml); el.textContent = fmt(aml);
     });
+    var dFmt = d.fetched_at ? new Date(d.fetched_at + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+    if (dFmt) document.querySelectorAll('[data-counted-date]').forEach(function (el) { el.textContent = dFmt; });
     var byCourse = {};
     jobs.forEach(function (j) { byCourse[j.course] = (byCourse[j.course] || 0) + 1; });
     document.querySelectorAll('[data-openings]').forEach(function (el) {

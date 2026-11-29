@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130c">
+<link rel="stylesheet" href="styles.css?v=20261130d">
 <link rel="stylesheet" href="contact-float.css?v=20261123c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <style>
@@ -212,6 +212,7 @@ main{background:var(--bg2);padding-bottom:70px}
 <!-- NS-JSONLD-END -->
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="topbar"><b>AML &amp; KYC Batch 9 begins 10 Jan 2027</b> &nbsp;·&nbsp; Free Demo Classes from 2–7 Jan &nbsp;·&nbsp; Enrolments Open</div>
 
@@ -239,7 +240,7 @@ main{background:var(--bg2);padding-bottom:70px}
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="aa-hero">
     <div class="wrap aa-hero-grid">
       <div>
@@ -435,8 +436,13 @@ main{background:var(--bg2);padding-bottom:70px}
 
 <script>
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function decodeEnt(s){
+  var t = document.createElement('textarea');
+  t.innerHTML = s;
+  return t.value;
+}
 function cleanSnip(s){
-  s = String(s || '').replace(/\s+/g, ' ').trim();
+  s = decodeEnt(decodeEnt(String(s || ''))).replace(/\s+/g, ' ').trim();
   if(!s) return s;
   if(/[.!?\u2026:][)"']?$/.test(s)) return s;
   var i = s.lastIndexOf(' ');

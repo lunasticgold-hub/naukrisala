@@ -273,13 +273,14 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}styles.css?v=20261130c">
+<link rel="stylesheet" href="{prefix}styles.css?v=20261130d">
 <link rel="stylesheet" href="{prefix}home.css?v=20261130a">
 <link rel="stylesheet" href="{prefix}blog.css?v=20261130b">
 <link rel="stylesheet" href="{prefix}contact-float.css?v=20261123c">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 """
 
 def slugify(text):
@@ -353,7 +354,7 @@ cards = '\n'.join(
       </article>'''
     for p in POSTS)
 blog_html = head('Blog', 'Practical guides for the careers NaukriSala trains for — compliance, ServiceNow, data, cloud, and the job hunt itself.', 'blog', '') + nav + f"""
-<main>
+<main id="main">
   <section class="section">
     <div class="wrap">
       <div class="blog-head">
@@ -402,7 +403,7 @@ for p in POSTS:
     page = head(p['title'], p['excerpt'], f"blog/{p['slug']}", '../',
                 og_type='article',
                 og_image=f"{BASE_URL}/{img}") + nav2 + f"""
-<main>
+<main id="main">
   <section class="section">
     <div class="wrap post-wrap">
       <nav class="crumbs" aria-label="Breadcrumb">

@@ -60,16 +60,24 @@ python3 normalize_jobs.py 2>&1 | tail -2 || echo "[warn] normalize failed"
 # re-tag everything with the strict classifier (title-first; unmatched -> General)
 python3 retag_board.py 2>&1 | tail -3 || echo "[warn] retag failed"
 
+# refresh every static count fallback from the new jobs.json (homepage bars,
+# donut, proof strip, jobs/courses/how-it-works fallbacks, COURSE_OPENINGS).
+# The live JS overwrites these on every load; the fallbacks are what crawlers
+# and no-JS readers see, so they must match too. Warn-only: a sync failure
+# must never block the board itself from updating.
+python3 tools/sync_job_counts.py 2>&1 | tail -5 || echo "[warn] count sync failed (static fallbacks may be stale; live JS still updates them)"
+python3 tools/check_counts.py 2>&1 | tail -5 || echo "[warn] count-consistency check failed — see above"
+
 # bump cache-buster so browsers pick up the fresh jobs.json
 V=$(date +%Y%m%d%H%M)
 sed -i "s|jobs.json?v=[0-9]*[a-z]*|jobs.json?v=${V}|" jobs.html
 
-if git diff --quiet jobs.json jobs.html; then
+if git diff --quiet jobs.json jobs.html index.html courses.html how-it-works.html course-aml-kyc.html script.js skill-gap.html naukrisala-vs-career-cracker.html; then
   echo "no changes to push"
   exit 0
 fi
 
-git add jobs.json jobs.html ats_boards.json ats_boards2.json enterprise_boards.json aml_boards.json browser_boards.json career_pages.json fetch_remoteok.py fetch_muse.py \
+git add jobs.json jobs.html index.html courses.html how-it-works.html course-aml-kyc.html script.js skill-gap.html naukrisala-vs-career-cracker.html ats_boards.json ats_boards2.json enterprise_boards.json aml_boards.json browser_boards.json career_pages.json fetch_remoteok.py fetch_muse.py \
         jsearch_usage.json serpapi_usage.json 2>/dev/null
 N=$(python3 -c "import json; print(json.load(open('jobs.json'))['total'])")
 AML=$(python3 -c "
