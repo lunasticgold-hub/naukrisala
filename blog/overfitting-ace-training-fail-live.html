@@ -16,19 +16,20 @@
 <link rel="canonical" href="https://naukrisala.in/blog/overfitting-ace-training-fail-live">
 <meta property="og:title" content="Overfitting: acing training, failing live | NaukriSala">
 <meta property="og:description" content="A model that memorises training data fails on new data, and simpler models often survive contact with reality better.">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://naukrisala.in/blog/overfitting-ace-training-fail-live">
-<meta property="og:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
+<meta property="og:image" content="https://naukrisala.in/assets/courses/data-science-ai.jpg">
 <meta property="og:site_name" content="NaukriSala">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Overfitting: acing training, failing live | NaukriSala">
 <meta name="twitter:description" content="A model that memorises training data fails on new data, and simpler models often survive contact with reality better.">
-<meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
+<meta name="twitter:image" content="https://naukrisala.in/assets/courses/data-science-ai.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=20261130c">
 <link rel="stylesheet" href="../home.css?v=20261130a">
+<link rel="stylesheet" href="../blog.css?v=20261130a">
 <link rel="stylesheet" href="../contact-float.css?v=20261123c">
 <link rel="icon" type="image/png" href="../assets/brand/ns-logo-blue.png">
 
@@ -67,7 +68,38 @@
       },
       "publisher": {
         "@id": "https://naukrisala.in/#organization"
-      }
+      },
+      "image": "https://naukrisala.in/assets/courses/data-science-ai.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://naukrisala.in/blog/overfitting-ace-training-fail-live#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://naukrisala.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://naukrisala.in/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Science & AI",
+          "item": "https://naukrisala.in/blog#data-science-ai"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Overfitting: acing training, failing live",
+          "item": "https://naukrisala.in/blog/overfitting-ace-training-fail-live"
+        }
+      ]
     }
   ]
 }
@@ -102,28 +134,48 @@
 <main>
   <section class="section">
     <div class="wrap post-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a><span aria-hidden="true">&rsaquo;</span>
+        <a href="../blog">Blog</a><span aria-hidden="true">&rsaquo;</span>
+        <a href="../blog#data-science-ai">Data Science &amp; AI</a><span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Overfitting: acing training, failing live</span>
+      </nav>
       <p class="eyebrow"><span class="dot"></span>Data Science &amp; AI</p>
       <h1>Overfitting: acing training, failing live</h1>
-      <p class="blog-read">1 min read</p>
-      <div class="post-body"><p>Overfitting happens when a model learns the noise in its training data along with the signal. It scores brilliantly on data it has seen and poorly on data it has not. The classic sign is a wide gap between training and test scores. Beginners often respond by adding complexity, which usually makes the problem worse.</p><h2>Ways to fight overfitting</h2><ul><li>Collect more training data when possible, since memorisation is harder with more examples.</li><li>Prefer simpler models first, and add complexity only when the simpler model clearly underfits.</li><li>Use cross-validation to judge the model on several held-out folds instead of one lucky split.</li><li>Apply regularisation, which penalises large coefficients and keeps the model from bending to every data point.</li></ul><p>A model that is slightly worse in training but stable in testing is the better model. Judge by the test score, and be suspicious of perfection.</p></div>
+      <div class="post-meta"><span class="blog-read">1 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/overfitting-ace-training-fail-live">Copy link</button><a class="share-btn" href="https://wa.me/?text=Overfitting%3A+acing+training%2C+failing+live%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Foverfitting-ace-training-fail-live" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Overfitting%3A+acing+training%2C+failing+live&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Foverfitting-ace-training-fail-live" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Foverfitting-ace-training-fail-live" target="_blank" rel="noopener">LinkedIn</a></div></div>
+      <figure class="post-hero"><img src="../assets/courses/data-science-ai.jpg" alt="Overfitting: acing training, failing live"></figure>
+      <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>A model that memorises training data fails on new data, and simpler models often survive contact with reality better.</p><p class="summary-covers">In this article:</p><ul><li><a href="#ways-to-fight-overfitting">Ways to fight overfitting</a></li></ul></aside>
+      
+      <div class="post-body"><p>Overfitting happens when a model learns the noise in its training data along with the signal. It scores brilliantly on data it has seen and poorly on data it has not. The classic sign is a wide gap between training and test scores. Beginners often respond by adding complexity, which usually makes the problem worse.</p><h2 id="ways-to-fight-overfitting">Ways to fight overfitting</h2><ul><li>Collect more training data when possible, since memorisation is harder with more examples.</li><li>Prefer simpler models first, and add complexity only when the simpler model clearly underfits.</li><li>Use cross-validation to judge the model on several held-out folds instead of one lucky split.</li><li>Apply regularisation, which penalises large coefficients and keeps the model from bending to every data point.</li></ul><p>A model that is slightly worse in training but stable in testing is the better model. Judge by the test score, and be suspicious of perfection.</p></div>
       <section class="related" aria-label="Related pages">
-            <h2 class="related-label">Keep exploring</h2>
-            <div class="related-group">
-            <h3 class="related-group-label">More Data Science &amp; AI guides</h3>
-            <ul class="related-list">
-            <li><a href="../blog/cleaning-messy-data-pandas"><span>Cleaning messy data with pandas before any model</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-            <li><a href="../blog/train-test-split-false-confidence"><span>Train-test split: the habit that prevents false confidence</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-            <li><a href="../blog/regression-vs-classification-model-type"><span>Regression vs classification: choosing the right model type</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-            </ul>
-            </div>
-            <div class="related-group">
-            <h3 class="related-group-label">Courses &amp; jobs</h3>
-            <ul class="related-list">
-            <li><a href="../course-data-science-ai"><span>Data Science &amp; AI course</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-            <li><a href="../jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-            </ul>
-            </div>
-            </section>
+      <h2 class="related-label">Keep exploring</h2>
+      <div class="related-group">
+      <h3 class="related-group-label">More Data Science &amp; AI guides</h3>
+      <ul class="related-list">
+      <li><a href="../blog/cleaning-messy-data-pandas"><span>Cleaning messy data with pandas</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="../blog/train-test-split-false-confidence"><span>Train-test split: avoiding false confidence</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="../blog/regression-vs-classification-model-type"><span>Regression vs classification: picking the type</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+      </div>
+      <div class="related-group">
+      <h3 class="related-group-label">Courses &amp; jobs</h3>
+      <ul class="related-list">
+      <li><a href="../course-data-science-ai"><span>Data Science &amp; AI course</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="../jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+      </div>
+      </section>
+      <div class="post-byline">
+        <img src="../assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
+        <div>
+          <p class="byline-name">NaukriSala</p>
+          <p class="byline-text">NaukriSala is a placement-first training academy — 100% online. Our guides explain the roles we train for, in plain language.</p>
+        </div>
+      </div>
+      <div class="post-cta">
+        <p><strong>Your next step.</strong> Want to learn Data Science &amp; AI properly? The Data Science &amp; AI programme covers this in live classes, with interview prep and placement support.</p>
+        <a class="btn btn-primary" href="../course-data-science-ai">Data Science &amp; AI course <span class="arr">&rarr;</span></a>
+      </div>
       <div class="post-foot">
         <a class="link-arrow" href="../blog">&larr; Back to the blog</a>
         <a class="btn btn-primary" href="../#demo">Book a free demo <span class="arr">→</span></a>
@@ -175,6 +227,7 @@
       <a href="../blog">Blog</a>
       <a href="../terms">Terms</a>
       <a href="../privacy">Privacy</a>
+      <a href="../refund-policy">Refund Policy</a>
     </nav>
     <div class="foot-col">
       <h2>Contact</h2>
@@ -188,12 +241,34 @@
   </div>
 </footer>
 
-<script src="../script.js?v=20261130a"></script>
+<script src="../script.js"></script>
 <script src="../contact-float.js?v=20261123c"></script>
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
   <p>Ready to get placed? Talk to us at <a href="tel:+918120694235">81206 94235</a> or <a class="sticky-cta-btn" href="../#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>
   <button type="button" class="sticky-cta-close" aria-label="Dismiss">&times;</button>
 </div>
 <script>(function(){var b=document.getElementById('stickyCta');if(!b)return;try{if(localStorage.getItem('ns-sticky-cta')==='0'){b.hidden=true;return;}}catch(e){}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('ns-sticky-cta','0');}catch(e){}});})();</script>
+<script>
+(function(){
+  var b=document.querySelector('[data-share-url]');
+  if(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-share-url');
+      function done(){b.textContent='Link copied';b.classList.add('copied');setTimeout(function(){b.textContent='Copy link';b.classList.remove('copied');},2000);}
+      function fallback(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fallback();});}else{fallback();}
+    });
+  }
+  var links=document.querySelectorAll('.toc a');
+  if(!links.length) return;
+  var heads=Array.prototype.slice.call(links).map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function onScroll(){
+    var pos=window.scrollY+120, cur=heads[0];
+    heads.forEach(function(hh){if(hh.offsetTop<=pos)cur=hh;});
+    links.forEach(function(a){a.classList.toggle('active', cur && a.getAttribute('href')==='#'+cur.id);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
 </body>
 </html>

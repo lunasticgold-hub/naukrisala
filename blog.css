@@ -1,0 +1,103 @@
+/* ============ NAUKRISALA BLOG — editorial system (2026-11-30) ============
+   Listing + article styles. Loaded after styles.css / home.css; all tokens
+   come from styles.css :root. Restrained editorial: no gradients, no glass,
+   no heavy shadows, 12px radii max. The old .blog-* rules in styles.css
+   still apply where reused; this file overrides and extends them. */
+
+/* --- listing header --- */
+.blog-head{max-width:760px}
+.blog-head h1{font-size:44px;line-height:1.12}
+.blog-lede{font-size:18px;line-height:1.65;color:var(--muted);margin-top:14px}
+.blog-count{font:600 13px var(--font-b);color:var(--muted);margin:28px 0 0}
+.blog-filters{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 30px}
+.blog-filter .count{color:var(--muted);font-weight:600;margin-left:2px}
+.blog-filter.active .count{color:rgba(255,255,255,.85)}
+
+/* --- cards with images --- */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.blog-card{background:#fff;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s ease}
+.blog-card:hover{border-color:var(--amber)}
+.blog-card-img{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--paper-2)}
+.blog-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.blog-card-body{padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.blog-card h2{font-size:19px;line-height:1.35;margin:0}
+.blog-card h2 a{color:var(--ink);text-decoration:none}
+.blog-card h2 a:hover{color:var(--amber)}
+.blog-card p{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+.blog-card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.blog-more{font:700 14px var(--font-b);color:var(--amber);white-space:nowrap}
+.blog-card.is-hidden{display:none}
+.show-more-wrap{text-align:center;margin-top:36px}
+.show-more-btn{font:700 15px var(--font-b);color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:12px 28px;cursor:pointer}
+.show-more-btn:hover{border-color:var(--amber);color:var(--amber)}
+
+/* --- article: breadcrumb + meta --- */
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--amber)}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 26px}
+.post-meta .blog-read{margin:0}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-btn{font:600 13px var(--font-b);color:var(--navy);background:#fff;border:1px solid var(--line-soft);border-radius:999px;padding:7px 14px;cursor:pointer;text-decoration:none}
+.share-btn:hover{border-color:var(--amber);color:var(--amber)}
+.share-btn.copied{border-color:var(--good);color:var(--good)}
+
+/* --- article: hero image --- */
+.post-hero{margin:0 0 30px;border-radius:12px;overflow:hidden}
+.post-hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+
+/* --- article: quick summary + table of contents --- */
+.summary-box{background:var(--paper-2);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;padding:20px 22px;margin:0 0 30px}
+.summary-label{font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);margin:0 0 8px}
+.summary-box p{font-size:16px;line-height:1.7;margin:0 0 10px}
+.summary-box p:last-child{margin-bottom:0}
+.summary-covers{font-weight:700;font-size:14px;margin:14px 0 6px}
+.summary-box ul{margin:0;padding-left:20px}
+.summary-box li{font-size:15px;line-height:1.65;margin-bottom:4px}
+.summary-box li a{color:var(--ink);text-decoration:none}
+.summary-box li a:hover{color:var(--amber)}
+.toc{border:1px solid var(--line-soft);border-radius:12px;padding:18px 22px;margin:0 0 30px;background:#fff}
+.toc-label{font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.toc ol{margin:0;padding-left:20px}
+.toc li{font-size:15px;line-height:1.7;margin-bottom:4px}
+.toc li a{color:var(--ink);text-decoration:none}
+.toc li a:hover,.toc li a.active{color:var(--amber);font-weight:700}
+.toc li.toc-h3{margin-left:16px;font-size:14px}
+
+/* --- article: body extras (tables, code, takeaways) --- */
+.post-body h3{font-size:19px;margin:26px 0 10px}
+.post-body table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 18px}
+.post-body th,.post-body td{border:1px solid var(--line-soft);padding:10px 12px;text-align:left;vertical-align:top}
+.post-body th{background:var(--paper-2);font-weight:700}
+.table-wrap{overflow-x:auto;margin:0 0 18px}
+.table-wrap table{margin:0}
+.post-body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:6px;padding:1px 6px}
+.post-body pre{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 18px}
+.post-body pre code{background:none;border:0;padding:0;color:inherit}
+.key-takeaway{background:var(--amber-tint);border-radius:12px;padding:18px 20px;margin:0 0 18px}
+.key-takeaway p{margin:0}
+
+/* --- article: byline + track CTA --- */
+.post-byline{display:flex;gap:16px;align-items:flex-start;border-top:1px solid var(--line-soft);padding:26px 0 0;margin:34px 0 0}
+.post-byline img{width:44px;height:44px;flex:none}
+.byline-name{font:700 16px var(--font-b);margin:0 0 4px}
+.byline-text{font-size:15px;line-height:1.65;color:var(--muted);margin:0}
+.post-cta{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:12px;padding:22px 24px;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.post-cta p{margin:0;font-size:16px;line-height:1.6;max-width:520px}
+.post-cta .btn{flex:none}
+
+/* --- responsive --- */
+@media(max-width:900px){
+  .blog-grid{grid-template-columns:1fr 1fr}
+  .blog-head h1{font-size:34px}
+  .post-wrap h1{font-size:32px}
+}
+@media(max-width:600px){
+  .blog-grid{grid-template-columns:1fr}
+  .blog-head h1{font-size:30px}
+  .blog-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+  .blog-filter{flex:none}
+  .post-hero img{aspect-ratio:16/10}
+  .post-cta{flex-direction:column;align-items:flex-start}
+}

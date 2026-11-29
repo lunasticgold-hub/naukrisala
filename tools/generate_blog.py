@@ -2,10 +2,36 @@
 Source of truth: posts.js (NS_POSTS). Re-run after any template change.
 Usage: python3 tools/generate_blog.py  (run from the repo root)
 
+Editorial system (2026-11-30, upGrad-inspired, NaukriSala's own design):
+- Listing: editorial header, category pills with real counts, image cards
+  (track photo from the site's own real photos — never stock/AI), read
+  time, progressive "Show more" (12 at a time; filters show all matches).
+- Articles: breadcrumb, category + title + read time + share row, hero
+  image, Quick Summary (excerpt + "In this article" from the real H2s),
+  Table of Contents (only when 2+ headings — built from the article's
+  actual H2/H3s with injected anchor IDs), long-form body, byline,
+  track-relevant CTA, "Keep exploring" (tools/related.py), post footer.
+- No author names, dates or view counts anywhere: posts.js carries none,
+  and inventing them would be wrong. Author/publisher is the NaukriSala
+  organisation (matches the Article JSON-LD jsonld_gen.py injects).
+- The generator writes the extensionless blog/<slug> file only. The .html
+  twin is produced by tools/sync_blog_twins.py (copy + preserve the twin's
+  JSON-LD block), then jsonld_gen.py re-injects Article + BreadcrumbList
+  schema. Pipeline order: generate_blog.py -> sync_blog_twins.py ->
+  apply_related.py -> jsonld_gen.py. The old surgical twin-patching is
+  gone: it asserted the old template's markup and would break on any
+  template change.
+
 The "Keep exploring" section at the end of each post comes from
 tools/related.py (related_for_post + render_related) — the single source of
 truth for related links across the whole site."""
-import json, subprocess, html, os, re, sys
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+from urllib.parse import quote_plus
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from related import related_for_post, render_related
@@ -22,6 +48,105 @@ TRACKS = ["AML & KYC","ServiceNow","STOM","Data Science & AI","Full Stack Python
           "Cloud & DevOps","Testing","Finance Operations","Career Change",
           "Interviews & Resume","Jobs & Placement"]
 assert sorted({p['track'] for p in POSTS}) == sorted(TRACKS)
+
+# Track -> real site photo (assets/courses are the 15 real Pexels photos;
+# assets/*.jpg are the site's own real photos). No stock, no AI images.
+TRACK_IMAGES = {
+    "AML & KYC": "assets/courses/aml-kyc.jpg",
+    "ServiceNow": "assets/courses/servicenow.jpg",
+    "STOM": "assets/courses/stom.jpg",
+    "Data Science & AI": "assets/courses/data-science-ai.jpg",
+    "Full Stack Python": "assets/courses/python-fullstack.jpg",
+    "Cloud & DevOps": "assets/courses/web-dev.jpg",
+    "Testing": "assets/courses/qa-testing.jpg",
+    "Finance Operations": "assets/courses/sap-fico.jpg",
+    "Career Change": "assets/students-group.jpg",
+    "Interviews & Resume": "assets/professional-docs.jpg",
+    "Jobs & Placement": "assets/hero-students.jpg",
+}
+# Track -> (CTA label, root-relative href) for the article footer CTA.
+TRACK_COURSE = {
+    "AML & KYC": ("AML & KYC course", "course-aml-kyc"),
+    "ServiceNow": ("ServiceNow course", "course-servicenow"),
+    "STOM": ("STOM course", "course-stom"),
+    "Data Science & AI": ("Data Science & AI course", "course-data-science-ai"),
+    "Full Stack Python": ("Full Stack Python course", "course-full-stack-python"),
+    "Cloud & DevOps": ("All courses", "courses"),
+    "Testing": ("All courses", "courses"),
+    "Finance Operations": ("All courses", "courses"),
+    "Career Change": ("All courses", "courses"),
+    "Interviews & Resume": ("All courses", "courses"),
+    "Jobs & Placement": ("Jobs board", "jobs"),
+}
+TRACK_HASH = {"AML & KYC": "aml-kyc", "ServiceNow": "servicenow",
+              "STOM": "stom", "Data Science & AI": "data-science-ai",
+              "Full Stack Python": "full-stack-python",
+              "Cloud & DevOps": "cloud-devops", "Testing": "testing",
+              "Finance Operations": "finance-operations",
+              "Career Change": "career-change",
+              "Interviews & Resume": "interviews-resume",
+              "Jobs & Placement": "jobs-placement"}
+BASE_URL = "https://naukrisala.in"
+
+LISTING_JS = """
+var TRACK_BY_HASH = {"aml-kyc":"AML & KYC","servicenow":"ServiceNow","stom":"STOM","data-science-ai":"Data Science & AI","full-stack-python":"Full Stack Python","cloud-devops":"Cloud & DevOps","testing":"Testing","finance-operations":"Finance Operations","career-change":"Career Change","interviews-resume":"Interviews & Resume","jobs-placement":"Jobs & Placement"};
+var CARDS_PER_PAGE = 12;
+var currentFilter = 'all';
+var shown = CARDS_PER_PAGE;
+function renderBlog(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-card'));
+  var matching = cards.filter(function(c){return currentFilter === 'all' || c.getAttribute('data-track') === currentFilter;});
+  cards.forEach(function(c){c.classList.add('is-hidden');});
+  var limit = currentFilter === 'all' ? shown : matching.length;
+  matching.forEach(function(c, i){if(i < limit) c.classList.remove('is-hidden');});
+  var count = document.getElementById('blogCount');
+  if(count){
+    if(currentFilter === 'all'){
+      count.textContent = 'Showing ' + Math.min(limit, matching.length) + ' of ' + matching.length + ' articles';
+    } else {
+      count.textContent = matching.length + (matching.length === 1 ? ' article' : ' articles') + ' in ' + currentFilter;
+    }
+  }
+  var btn = document.getElementById('blogShowMore');
+  if(btn){btn.style.display = (currentFilter === 'all' && matching.length > shown) ? '' : 'none';}
+}
+function applyFilter(t){
+  currentFilter = t;
+  shown = CARDS_PER_PAGE;
+  document.querySelectorAll('.blog-filter').forEach(function(b){b.classList.toggle('active', b.getAttribute('data-track') === t);});
+  renderBlog();
+}
+document.querySelectorAll('.blog-filter').forEach(function(btn){
+  btn.addEventListener('click', function(){ applyFilter(btn.getAttribute('data-track')); });
+});
+var showMore = document.getElementById('blogShowMore');
+if(showMore){showMore.addEventListener('click', function(){shown += CARDS_PER_PAGE; renderBlog();});}
+var h = window.location.hash.replace('#','');
+if(TRACK_BY_HASH[h]){applyFilter(TRACK_BY_HASH[h]);} else {renderBlog();}
+"""
+
+ARTICLE_JS = """
+(function(){
+  var b=document.querySelector('[data-share-url]');
+  if(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-share-url');
+      function done(){b.textContent='Link copied';b.classList.add('copied');setTimeout(function(){b.textContent='Copy link';b.classList.remove('copied');},2000);}
+      function fallback(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fallback();});}else{fallback();}
+    });
+  }
+  var links=document.querySelectorAll('.toc a');
+  if(!links.length) return;
+  var heads=Array.prototype.slice.call(links).map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function onScroll(){
+    var pos=window.scrollY+120, cur=heads[0];
+    heads.forEach(function(hh){if(hh.offsetTop<=pos)cur=hh;});
+    links.forEach(function(a){a.classList.toggle('active', cur && a.getAttribute('href')==='#'+cur.id);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+"""
 
 def chrome(prefix):
     """Site chrome (topbar/nav/footer) with path prefix '' (root) or '../' (blog/)."""
@@ -117,7 +242,8 @@ def chrome(prefix):
 <script>(function(){{var b=document.getElementById('stickyCta');if(!b)return;try{{if(localStorage.getItem('ns-sticky-cta')==='0'){{b.hidden=true;return;}}}}catch(e){{}}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){{b.hidden=true;try{{localStorage.setItem('ns-sticky-cta','0');}}catch(e){{}}}});}})();</script>"""
     return nav, foot
 
-def head(title, desc, canon, prefix):
+def head(title, desc, canon, prefix, og_type="website", og_image=None):
+    img = og_image or f"{BASE_URL}/assets/brand/ns-logo-blue.png"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -136,64 +262,117 @@ def head(title, desc, canon, prefix):
 <link rel="canonical" href="https://naukrisala.in/{canon}">
 <meta property="og:title" content="{html.escape(title)} | NaukriSala">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:url" content="https://naukrisala.in/{canon}">
-<meta property="og:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
+<meta property="og:image" content="{img}">
 <meta property="og:site_name" content="NaukriSala">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(title)} | NaukriSala">
 <meta name="twitter:description" content="{html.escape(desc)}">
-<meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
+<meta name="twitter:image" content="{img}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}styles.css?v=20261130c">
 <link rel="stylesheet" href="{prefix}home.css?v=20261130a">
+<link rel="stylesheet" href="{prefix}blog.css?v=20261130a">
 <link rel="stylesheet" href="{prefix}contact-float.css?v=20261123c">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
 <body>
 """
 
+def slugify(text):
+    s = re.sub(r'<[^>]+>', '', text)
+    s = html.unescape(s).lower()
+    s = re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+    return s or 'section'
+
+def add_heading_ids(body):
+    """Inject unique anchor IDs into H2/H3s; return (new body, headings)."""
+    seen = {}
+    headings = []
+    def repl(m):
+        level, text = m.group(1), m.group(2)
+        base = slugify(text)
+        n = seen.get(base, 0) + 1
+        seen[base] = n
+        hid = base if n == 1 else f"{base}-{n}"
+        headings.append((level, text, hid))
+        return f'<h{level} id="{hid}">{text}</h{level}>'
+    return re.sub(r'<h([23])>([^<]+)</h\1>', repl, body), headings
+
+def summary_html(post, headings):
+    """Quick Summary: the excerpt plus 'In this article' from the real H2s."""
+    h2s = [(t, i) for lvl, t, i in headings if lvl == '2']
+    items = ''.join(
+        f'<li><a href="#{i}">{html.escape(t)}</a></li>' for t, i in h2s)
+    covers = (f'<p class="summary-covers">In this article:</p><ul>{items}</ul>'
+              if items else '')
+    return (f'<aside class="summary-box" aria-label="Quick summary">'
+            f'<p class="summary-label">Quick summary</p>'
+            f'<p>{html.escape(post["excerpt"])}</p>{covers}</aside>')
+
+def toc_html(headings):
+    """Table of Contents from the real headings. None when under 2 — a
+    one-item TOC helps nobody; it appears once the article has sections."""
+    if len(headings) < 2:
+        return ''
+    items = ''.join(
+        f'<li class="{"toc-h3" if lvl == "3" else "toc-h2"}">'
+        f'<a href="#{hid}">{html.escape(text)}</a></li>'
+        for lvl, text, hid in headings)
+    return (f'<nav class="toc" aria-label="On this page">'
+            f'<p class="toc-label">On this page</p><ol>{items}</ol></nav>')
+
+def share_html(post):
+    url = f"{BASE_URL}/blog/{post['slug']}"
+    text = quote_plus(post['title'])
+    u = quote_plus(url)
+    return (f'<div class="share-row" role="group" aria-label="Share this article">'
+            f'<button type="button" class="share-btn" data-share-url="{url}">Copy link</button>'
+            f'<a class="share-btn" href="https://wa.me/?text={text}%20{u}" target="_blank" rel="noopener">WhatsApp</a>'
+            f'<a class="share-btn" href="https://twitter.com/intent/tweet?text={text}&amp;url={u}" target="_blank" rel="noopener">X</a>'
+            f'<a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener">LinkedIn</a>'
+            f'</div>')
+
 # ---------- blog.html ----------
 nav, foot = chrome('')
-filters = '<button type="button" class="blog-filter active" data-track="all">All topics</button>' + ''.join(
-    f'<button type="button" class="blog-filter" data-track="{html.escape(t)}">{html.escape(t)}</button>' for t in TRACKS)
+counts = {t: sum(1 for p in POSTS if p['track'] == t) for t in TRACKS}
+filters = (f'<button type="button" class="blog-filter active" data-track="all">All topics <span class="count">({len(POSTS)})</span></button>' + ''.join(
+    f'<button type="button" class="blog-filter" data-track="{html.escape(t)}">{html.escape(t)} <span class="count">({counts[t]})</span></button>' for t in TRACKS))
 cards = '\n'.join(
-    f'      <article class="blog-card" data-track="{html.escape(p["track"])}"><span class="blog-tag">{html.escape(p["track"])}</span><h2><a href="blog/{p["slug"]}">{html.escape(p["title"])}</a></h2><p>{html.escape(p["excerpt"])}</p><span class="blog-read">{p["read"]} min read</span></article>'
+    f'''      <article class="blog-card" data-track="{html.escape(p["track"])}">
+        <a class="blog-card-img" href="blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{TRACK_IMAGES[p["track"]]}" alt="{html.escape(p["title"])}" loading="lazy"></a>
+        <div class="blog-card-body">
+          <span class="blog-tag">{html.escape(p["track"])}</span>
+          <h2><a href="blog/{p["slug"]}">{html.escape(p["title"])}</a></h2>
+          <p>{html.escape(p["excerpt"])}</p>
+          <div class="blog-card-meta"><span class="blog-read">{p["read"]} min read</span><a class="blog-more" href="blog/{p["slug"]}">Read article &rarr;</a></div>
+        </div>
+      </article>'''
     for p in POSTS)
 blog_html = head('Blog', 'Practical guides for the careers NaukriSala trains for — compliance, ServiceNow, data, cloud, and the job hunt itself.', 'blog', '') + nav + f"""
 <main>
   <section class="section">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="blog-head">
         <p class="eyebrow"><span class="dot"></span>Blog</p>
-        <h1 class="page-headline">The NaukriSala blog.</h1>
-        <p class="lede-sm">Practical guides for the careers we train for — compliance, ServiceNow, data, cloud, and the job hunt itself. No fluff, no fake promises.</p>
+        <h1>Insights for your next career move.</h1>
+        <p class="blog-lede">Practical knowledge, industry insights and career guidance to help you understand the roles you're working towards.</p>
       </div>
+      <p class="blog-count" id="blogCount"></p>
       <div class="blog-filters">{filters}</div>
       <div class="blog-grid">
 {cards}
       </div>
+      <div class="show-more-wrap"><button type="button" class="show-more-btn" id="blogShowMore">Show more articles</button></div>
     </div>
   </section>
 </main>
 
-""" + foot + """
-<script>
-var TRACK_BY_HASH = {"aml-kyc":"AML & KYC","servicenow":"ServiceNow","stom":"STOM","data-science-ai":"Data Science & AI","full-stack-python":"Full Stack Python","cloud-devops":"Cloud & DevOps","testing":"Testing","finance-operations":"Finance Operations","career-change":"Career Change","interviews-resume":"Interviews & Resume","jobs-placement":"Jobs & Placement"};
-function applyFilter(t){
-  document.querySelectorAll('.blog-filter').forEach(function(b){b.classList.toggle('active', b.getAttribute('data-track') === t)});
-  document.querySelectorAll('.blog-card').forEach(function(c){
-    c.style.display = (t === 'all' || c.getAttribute('data-track') === t) ? '' : 'none';
-  });
-}
-document.querySelectorAll('.blog-filter').forEach(function(btn){
-  btn.addEventListener('click', function(){ applyFilter(btn.getAttribute('data-track')); });
-});
-var h = window.location.hash.replace('#','');
-if (TRACK_BY_HASH[h]) applyFilter(TRACK_BY_HASH[h]);
-</script>
+""" + foot + f"""
+<script>{LISTING_JS}</script>
 </body>
 </html>
 """
@@ -207,15 +386,50 @@ os.makedirs('blog', exist_ok=True)
 for p in POSTS:
     related_html = render_related(related_for_post(p, POSTS), prefix='../',
                                   current='blog/' + p['slug'], indent='      ')
-    page = head(p['title'], p['excerpt'], f"blog/{p['slug']}", '../') + nav2 + f"""
+    body, headings = add_heading_ids(p['body'])
+    img = TRACK_IMAGES[p['track']]
+    cta_label, cta_href = TRACK_COURSE[p['track']]
+    if cta_href.startswith('course-'):
+        cta_line = (f"Want to learn {html.escape(p['track'])} properly? The "
+                    f"{html.escape(p['track'])} programme covers this in live "
+                    f"classes, with interview prep and placement support.")
+    elif cta_href == 'jobs':
+        cta_line = ("Looking for your next role? See live openings matched "
+                    "to these guides on the jobs board.")
+    else:
+        cta_line = ("Want structured training for your next move? Browse all "
+                    "15 NaukriSala programmes and pick the track that fits.")
+    page = head(p['title'], p['excerpt'], f"blog/{p['slug']}", '../',
+                og_type='article',
+                og_image=f"{BASE_URL}/{img}") + nav2 + f"""
 <main>
   <section class="section">
     <div class="wrap post-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a><span aria-hidden="true">&rsaquo;</span>
+        <a href="../blog">Blog</a><span aria-hidden="true">&rsaquo;</span>
+        <a href="../blog#{TRACK_HASH[p['track']]}">{html.escape(p['track'])}</a><span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">{html.escape(p['title'])}</span>
+      </nav>
       <p class="eyebrow"><span class="dot"></span>{html.escape(p['track'])}</p>
       <h1>{html.escape(p['title'])}</h1>
-      <p class="blog-read">{p['read']} min read</p>
-      <div class="post-body">{p['body']}</div>
+      <div class="post-meta"><span class="blog-read">{p['read']} min read</span>{share_html(p)}</div>
+      <figure class="post-hero"><img src="../{img}" alt="{html.escape(p['title'])}"></figure>
+      {summary_html(p, headings)}
+      {toc_html(headings)}
+      <div class="post-body">{body}</div>
 {related_html}
+      <div class="post-byline">
+        <img src="../assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
+        <div>
+          <p class="byline-name">NaukriSala</p>
+          <p class="byline-text">NaukriSala is a placement-first training academy — 100% online. Our guides explain the roles we train for, in plain language.</p>
+        </div>
+      </div>
+      <div class="post-cta">
+        <p><strong>Your next step.</strong> {cta_line}</p>
+        <a class="btn btn-primary" href="../{cta_href}">{html.escape(cta_label)} <span class="arr">&rarr;</span></a>
+      </div>
       <div class="post-foot">
         <a class="link-arrow" href="../blog">&larr; Back to the blog</a>
         <a class="btn btn-primary" href="../#demo">Book a free demo <span class="arr">→</span></a>
@@ -224,9 +438,14 @@ for p in POSTS:
   </section>
 </main>
 
-""" + foot2 + """
+""" + foot2 + f"""
+<script>{ARTICLE_JS}</script>
 </body>
 </html>
 """
+    # The generator writes the extensionless file only. The .html twin is
+    # produced by tools/sync_blog_twins.py (copy + preserve the twin's
+    # JSON-LD block), then jsonld_gen.py refreshes the schema. Pipeline:
+    # generate_blog.py -> sync_blog_twins.py -> apply_related.py -> jsonld_gen.py
     open(f"blog/{p['slug']}", 'w', encoding='utf-8').write(page)
-print('generated blog.html +', len(POSTS), 'post pages')
+print('generated blog.html +', len(POSTS), 'post pages (extensionless; twins via sync_blog_twins.py)')

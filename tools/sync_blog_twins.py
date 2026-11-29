@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Sync the live .html blog twins with posts.js after a title/body change.
+"""Copy the generator's fresh blog output over the .html twins.
 
-The generator (tools/generate_blog.py) writes EXTENSIONLESS post files, but
-the live pages are the .html twins, which carry their own JSON-LD and current
-CSS versions and must never be overwritten from the extensionless byproducts.
-So this script applies the same surgical replacements to each twin:
-  - <title>, og:title, twitter:title: old title -> new title (88 renamed)
-  - <h1>: old title -> new title
-  - the post body's single <h3> -> <h2> (all 100 posts)
-  - footer h4s were already fixed by tools/fix_seo_sheet.py; assert none left
+The generator (tools/generate_blog.py) writes the extensionless blog/<slug>
+files only. The live pages are the .html twins, which also carry a JSON-LD
+block injected by jsonld_gen.py (the generator does not emit JSON-LD). This
+script copies each extensionless file over its twin, PRESERVING the twin's
+existing NS-JSONLD block (re-inserted before </head>). Run after
+generate_blog.py, before apply_related.py and jsonld_gen.py — jsonld_gen.py
+refreshes the block afterwards anyway, so a missing block is not fatal,
+but preserving it keeps a partial pipeline run from stripping schema.
 
-Old titles come from git HEAD's posts.js; new titles and body h2 text from
-the working tree's posts.js. Run after generate_blog.py, before
-apply_related.py (which refreshes the Related section labels) and
-jsonld_gen.py (which refreshes Article headlines from <title>).
+The old surgical version of this script asserted the previous template's
+markup (e.g. a <h3> holding the body's H2 text) and would fail on any
+template change. It is replaced by this plain copy.
 
 Usage: python3 tools/sync_blog_twins.py   (from the repo root)
 """
@@ -23,59 +22,39 @@ import re
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+START = "<!-- NS-JSONLD-START -->"
+END = "<!-- NS-JSONLD-END -->"
+BLOCK_RE = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 
 
-def load_posts(source):
-    """slug -> (title, body) from a posts.js text."""
-    code = source.replace("const NS_POSTS", "NS_POSTS")
+def load_slugs():
     out = subprocess.run(
         ["node", "-e",
-         "let src=require('fs').readFileSync(0,'utf8');"
-         "eval(src);"
-         "console.log(JSON.stringify(NS_POSTS.map(p=>({slug:p.slug,title:p.title,body:p.body}))))"],
-        input=code, capture_output=True, text=True, check=True)
-    return {p["slug"]: (p["title"], p["body"]) for p in json.loads(out.stdout)}
+         "const fs=require('fs');let src=fs.readFileSync('posts.js','utf8')"
+         ".replace('const NS_POSTS','NS_POSTS');eval(src);"
+         "console.log(JSON.stringify(NS_POSTS.map(p=>p.slug)))"],
+        capture_output=True, text=True, check=True, cwd=ROOT)
+    return json.loads(out.stdout)
 
 
 def main():
-    old = load_posts(subprocess.run(
-        ["git", "show", "HEAD:posts.js"], cwd=ROOT,
-        capture_output=True, text=True, check=True).stdout)
-    new = load_posts(open(os.path.join(ROOT, "posts.js"), encoding="utf-8").read())
-    assert set(old) == set(new), "slug sets differ between HEAD and worktree"
-    renamed = {s for s in old if old[s][0] != new[s][0]}
-    print(f"{len(old)} posts; {len(renamed)} renamed")
-
-    fixed = 0
-    for slug in sorted(old):
-        twin = os.path.join(ROOT, "blog", slug + ".html")
-        s = open(twin, encoding="utf-8").read()
-        old_title, new_title = old[slug][0], new[slug][0]
-        # body h2 text (new posts.js) -> the twin's h3 with the same text
-        m = re.search(r"<h2>([^<]+)</h2>", new[slug][1])
-        assert m, f"no body h2 in {slug}"
-        body_h = m.group(1)
-        subs = []
-        if slug in renamed:
-            pat = f"<title>{old_title} | NaukriSala</title>"
-            assert s.count(pat) == 1, (slug, pat[:60], s.count(pat))
-            subs.append((pat, pat.replace(old_title, new_title)))
-            # og:title + twitter:title share this content string (2x)
-            pat = f'content="{old_title} | NaukriSala"'
-            assert s.count(pat) == 2, (slug, pat[:60], s.count(pat))
-            subs.append((pat, pat.replace(old_title, new_title)))
-            old_h1 = f"<h1>{old_title}</h1>"
-            assert s.count(old_h1) == 1, (slug, "h1")
-            subs.append((old_h1, f"<h1>{new_title}</h1>"))
-        old_body = f"<h3>{body_h}</h3>"
-        assert s.count(old_body) == 1, (slug, "body h3", s.count(old_body))
-        subs.append((old_body, f"<h2>{body_h}</h2>"))
-        assert "<h4>Top courses</h4>" not in s, f"footer h4 left in {slug}"
-        for a, b in subs:
-            s = s.replace(a, b)
-        open(twin, "w", encoding="utf-8").write(s)
-        fixed += 1
-    print(f"twins synced: {fixed}/100")
+    slugs = load_slugs()
+    changed = 0
+    for slug in sorted(slugs):
+        gen = os.path.join(ROOT, "blog", slug)
+        twin = gen + ".html"
+        assert os.path.exists(gen), f"generated file missing: blog/{slug}"
+        assert os.path.exists(twin), f"twin missing: blog/{slug}.html"
+        g = open(gen, encoding="utf-8").read()
+        t = open(twin, encoding="utf-8").read()
+        m = BLOCK_RE.search(t)
+        if m:
+            assert "</head>" in g, f"no </head> in generated blog/{slug}"
+            g = g.replace("</head>", m.group(0) + "\n</head>", 1)
+        if g != t:
+            open(twin, "w", encoding="utf-8").write(g)
+            changed += 1
+    print(f"twins synced: {changed} changed, {len(slugs) - changed} already in sync")
 
 
 if __name__ == "__main__":

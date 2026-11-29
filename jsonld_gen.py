@@ -9,6 +9,8 @@ and canonical — nothing invented):
 - WebPage on main pages, Article on blog posts (no datePublished: posts
   carry no publish date in their files, and the "10 Jan 2027" string in them
   is the Batch 9 date, not a publish date — inventing one would be wrong).
+  Blog Articles also get a BreadcrumbList (parsed from the page's own
+  breadcrumb nav) and an image (the page's own og:image).
 - Course on the 5 course pages (name/duration/fees parsed from the page
   itself; no duration when the page states none) and FAQPage on faq.html
   (all 15 Q&As parsed from the page — never hand-typed).
@@ -43,6 +45,40 @@ END = "<!-- NS-JSONLD-END -->"
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 DESC_RE = re.compile(r'<meta name="description" content="(.*?)">', re.S)
 CANON_RE = re.compile(r'<link rel="canonical" href="(.*?)">', re.S)
+OG_IMAGE_RE = re.compile(r'<meta property="og:image" content="([^"]+)">', re.S)
+CRUMBS_RE = re.compile(r'<nav class="crumbs"[^>]*>(.*?)</nav>', re.S)
+CRUMB_LINK_RE = re.compile(r'<a href="([^"]+)">([^<]+)</a>')
+CRUMB_CUR_RE = re.compile(r'<span aria-current="page">([^<]+)</span>')
+
+
+def _breadcrumb_list(canonical, html):
+    """BreadcrumbList from the page's own breadcrumb nav. None when the
+    page has no crumbs nav or fewer than 2 items — never invented."""
+    m = CRUMBS_RE.search(html or "")
+    if not m:
+        return None
+    inner = m.group(1)
+    items = []
+    for href, text in CRUMB_LINK_RE.findall(inner):
+        if href.startswith("../"):
+            url = BASE + "/" + href[3:]
+        elif href.startswith("./"):
+            url = BASE + "/" + href[2:]
+        elif href.startswith("http"):
+            url = href
+        else:
+            url = BASE + "/" + href.lstrip("/")
+        items.append({"@type": "ListItem", "position": len(items) + 1,
+                      "name": htmlmod.unescape(text.strip()), "item": url})
+    cur = CRUMB_CUR_RE.search(inner)
+    if cur:
+        items.append({"@type": "ListItem", "position": len(items) + 1,
+                      "name": htmlmod.unescape(cur.group(1).strip()),
+                      "item": canonical})
+    if len(items) < 2:
+        return None
+    return {"@type": "BreadcrumbList", "@id": canonical + "#breadcrumb",
+            "itemListElement": items}
 
 
 def page_url(rel):
@@ -136,6 +172,13 @@ def build_graph(rel, title, desc, canonical, html=""):
                 "isPartOf": {"@id": BASE + "/#website"},
                 "about": {"@id": BASE + "/#organization"}}
     graph = [org, site, page]
+    if rel.startswith("blog/"):
+        og = OG_IMAGE_RE.search(html or "")
+        if og:
+            page["image"] = og.group(1)
+        crumbs = _breadcrumb_list(canonical, html)
+        if crumbs:
+            graph.append(crumbs)
     if rel in COURSE_PAGES:
         course = build_course(rel, canonical, desc, html)
         if course:
