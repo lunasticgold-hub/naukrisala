@@ -7,7 +7,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 9 weeks",
   "jump": "2.6x salary jump",
   "before": "₹7.8 LPA — Support Team Lead",
-  "after": "₹20.4 LPA — Service Delivery Manager"
+  "after": "₹20.4 LPA — Service Delivery Manager",
+  "status": "evidence pending"
  },
  {
   "name": "Sneha T.",
@@ -16,7 +17,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 7 weeks",
   "jump": "3.4x salary jump",
   "before": "₹5.4 LPA — System Administrator",
-  "after": "₹18.5 LPA — ServiceNow Consultant"
+  "after": "₹18.5 LPA — ServiceNow Consultant",
+  "status": "evidence pending"
  },
  {
   "name": "Kavya R.",
@@ -25,7 +27,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 45 days",
   "jump": "3.2x salary jump",
   "before": "₹3.5 LPA — BPO Executive",
-  "after": "₹11.2 LPA — KYC Compliance Analyst"
+  "after": "₹11.2 LPA — KYC Compliance Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Aditya K.",
@@ -34,7 +37,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 10 weeks",
   "jump": "2.3x salary jump",
   "before": "₹6.5 LPA — Software Engineer",
-  "after": "₹14.8 LPA — Data Science Engineer"
+  "after": "₹14.8 LPA — Data Science Engineer",
+  "status": "evidence pending"
  },
  {
   "name": "Rohan M.",
@@ -43,7 +47,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA — IT Support Engineer",
-  "after": "₹12 LPA — Cloud Engineer"
+  "after": "₹12 LPA — Cloud Engineer",
+  "status": "evidence pending"
  },
  {
   "name": "Ananya S.",
@@ -52,7 +57,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 10 weeks",
   "jump": "2.6x salary jump",
   "before": "₹4.5 LPA — Desktop Support Analyst",
-  "after": "₹11.7 LPA — Security Analyst"
+  "after": "₹11.7 LPA — Security Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Arjun K.",
@@ -61,7 +67,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 6 weeks",
   "jump": "2.5x salary jump",
   "before": "₹3.6 LPA — MIS Executive",
-  "after": "₹9 LPA — Data Analyst"
+  "after": "₹9 LPA — Data Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Priya R.",
@@ -70,7 +77,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 12 weeks",
   "jump": "2.8x salary jump",
   "before": "₹5 LPA — Junior System Engineer",
-  "after": "₹14 LPA — DevOps Engineer"
+  "after": "₹14 LPA — DevOps Engineer",
+  "status": "evidence pending"
  },
  {
   "name": "Karan B.",
@@ -79,7 +87,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.2 LPA — Technical Support Associate",
-  "after": "₹10.5 LPA — AWS Cloud Engineer"
+  "after": "₹10.5 LPA — AWS Cloud Engineer",
+  "status": "evidence pending"
  },
  {
   "name": "Neha P.",
@@ -88,7 +97,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 5 weeks",
   "jump": "2.5x salary jump",
   "before": "₹3.8 LPA — Manual Tester",
-  "after": "₹9.5 LPA — Automation Test Engineer"
+  "after": "₹9.5 LPA — Automation Test Engineer",
+  "status": "evidence pending"
  },
  {
   "name": "Aditya V.",
@@ -97,7 +107,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 11 weeks",
   "jump": "2.8x salary jump",
   "before": "₹4.5 LPA — Technical Associate",
-  "after": "₹12.6 LPA — Python Developer"
+  "after": "₹12.6 LPA — Python Developer",
+  "status": "evidence pending"
  },
  {
   "name": "Ishita N.",
@@ -106,7 +117,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 6 weeks",
   "jump": "2.6x salary jump",
   "before": "₹4.2 LPA — Helpdesk Analyst",
-  "after": "₹10.9 LPA — ITSM Consultant"
+  "after": "₹10.9 LPA — ITSM Consultant",
+  "status": "evidence pending"
  },
  {
   "name": "Rahul T.",
@@ -115,7 +127,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.2 LPA — Banking Associate",
-  "after": "₹10.5 LPA — AML Investigator"
+  "after": "₹10.5 LPA — AML Investigator",
+  "status": "evidence pending"
  },
  {
   "name": "Meera J.",
@@ -124,7 +137,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 6 weeks",
   "jump": "2.5x salary jump",
   "before": "₹3.6 LPA — Customer Service Executive",
-  "after": "₹9 LPA — Transaction Monitoring Analyst"
+  "after": "₹9 LPA — Transaction Monitoring Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Dev S.",
@@ -133,7 +147,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 10 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA — Operations Associate",
-  "after": "₹12 LPA — Financial Crime Analyst"
+  "after": "₹12 LPA — Financial Crime Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Pooja A.",
@@ -142,7 +157,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 7 weeks",
   "jump": "2.5x salary jump",
   "before": "₹3.9 LPA — Back Office Executive",
-  "after": "₹9.8 LPA — Sanctions Compliance Analyst"
+  "after": "₹9.8 LPA — Sanctions Compliance Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Nikhil G.",
@@ -151,7 +167,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 5 weeks",
   "jump": "2.3x salary jump",
   "before": "₹4.1 LPA — KYC Associate",
-  "after": "₹9.4 LPA — Senior KYC Analyst"
+  "after": "₹9.4 LPA — Senior KYC Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Riya C.",
@@ -160,7 +177,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 9 weeks",
   "jump": "2.6x salary jump",
   "before": "₹4.5 LPA — Banking Operations Executive",
-  "after": "₹11.7 LPA — Fraud Risk Analyst"
+  "after": "₹11.7 LPA — Fraud Risk Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Aman D.",
@@ -169,7 +187,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 12 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA — Loan Processing Associate",
-  "after": "₹12 LPA — Credit Risk Analyst"
+  "after": "₹12 LPA — Credit Risk Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Simran W.",
@@ -178,7 +197,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.2 LPA — Process Associate",
-  "after": "₹10.5 LPA — Investment Operations Analyst"
+  "after": "₹10.5 LPA — Investment Operations Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Varun L.",
@@ -187,7 +207,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 7 weeks",
   "jump": "2.6x salary jump",
   "before": "₹3.6 LPA — Documentation Executive",
-  "after": "₹9.4 LPA — Compliance Specialist"
+  "after": "₹9.4 LPA — Compliance Specialist",
+  "status": "evidence pending"
  },
  {
   "name": "Aditi M.",
@@ -196,7 +217,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 9 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.2 LPA — Accounts Executive",
-  "after": "₹10.5 LPA — Financial Analyst"
+  "after": "₹10.5 LPA — Financial Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Harsh P.",
@@ -205,7 +227,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 12 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA — Junior Accountant",
-  "after": "₹12 LPA — FP&A Analyst"
+  "after": "₹12 LPA — FP&A Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Tanya K.",
@@ -214,7 +237,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 10 weeks",
   "jump": "2.5x salary jump",
   "before": "₹5.4 LPA — Finance Associate",
-  "after": "₹13.5 LPA — Equity Research Associate"
+  "after": "₹13.5 LPA — Equity Research Associate",
+  "status": "evidence pending"
  },
  {
   "name": "Siddharth N.",
@@ -223,7 +247,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 6 weeks",
   "jump": "2.4x salary jump",
   "before": "₹3.6 LPA — Finance Operations Associate",
-  "after": "₹8.6 LPA — Reconciliation Analyst"
+  "after": "₹8.6 LPA — Reconciliation Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Muskan B.",
@@ -232,7 +257,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 5 weeks",
   "jump": "2.4x salary jump",
   "before": "₹3.2 LPA — HR & Payroll Executive",
-  "after": "₹7.7 LPA — Payroll Specialist"
+  "after": "₹7.7 LPA — Payroll Specialist",
+  "status": "evidence pending"
  },
  {
   "name": "Yash R.",
@@ -241,7 +267,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 8 weeks",
   "jump": "2.4x salary jump",
   "before": "₹4.5 LPA — Tax Associate",
-  "after": "₹10.8 LPA — Tax Analyst"
+  "after": "₹10.8 LPA — Tax Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Divya S.",
@@ -250,7 +277,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 7 weeks",
   "jump": "2.3x salary jump",
   "before": "₹3.8 LPA — AP Executive",
-  "after": "₹8.7 LPA — Senior AP Analyst"
+  "after": "₹8.7 LPA — Senior AP Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Mohit J.",
@@ -259,7 +287,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 6 weeks",
   "jump": "2.4x salary jump",
   "before": "₹3.5 LPA — AR Associate",
-  "after": "₹8.4 LPA — AR Specialist"
+  "after": "₹8.4 LPA — AR Specialist",
+  "status": "evidence pending"
  },
  {
   "name": "Nandini P.",
@@ -268,7 +297,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 11 weeks",
   "jump": "2.4x salary jump",
   "before": "₹4.8 LPA — Finance Executive",
-  "after": "₹11.5 LPA — Treasury Analyst"
+  "after": "₹11.5 LPA — Treasury Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Akash V.",
@@ -277,7 +307,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 9 weeks",
   "jump": "2.4x salary jump",
   "before": "₹4.2 LPA — Process Associate",
-  "after": "₹10.1 LPA — Fund Accountant"
+  "after": "₹10.1 LPA — Fund Accountant",
+  "status": "evidence pending"
  },
  {
   "name": "Akash J.",
@@ -286,7 +317,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 7 weeks",
   "jump": "2.5x salary jump",
   "before": "₹3.8 LPA — BPO Executive",
-  "after": "₹9.5 LPA — AML/KYC Analyst"
+  "after": "₹9.5 LPA — AML/KYC Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Ankit S.",
@@ -295,7 +327,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 6 weeks",
   "jump": "2.5x salary jump",
   "before": "₹3.6 LPA — Process Associate",
-  "after": "₹9 LPA — AML Analyst"
+  "after": "₹9 LPA — AML Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Priyanka M.",
@@ -304,7 +337,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 8 weeks",
   "jump": "2.4x salary jump",
   "before": "₹4.2 LPA — Customer Service Associate",
-  "after": "₹10 LPA — CDD Analyst"
+  "after": "₹10 LPA — CDD Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Rahul P.",
@@ -313,7 +347,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 9 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA — KYC Executive",
-  "after": "₹12 LPA — EDD Analyst"
+  "after": "₹12 LPA — EDD Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Sneha K.",
@@ -322,7 +357,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 7 weeks",
   "jump": "2.5x salary jump",
   "before": "₹3.8 LPA — BPO Associate",
-  "after": "₹9.5 LPA — Transaction Monitoring Analyst"
+  "after": "₹9.5 LPA — Transaction Monitoring Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Amit R.",
@@ -331,7 +367,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 10 weeks",
   "jump": "2.3x salary jump",
   "before": "₹5.2 LPA — Banking Operations Associate",
-  "after": "₹12 LPA — Sanctions Screening Analyst"
+  "after": "₹12 LPA — Sanctions Screening Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Pallavi D.",
@@ -340,7 +377,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4 LPA — Operations Executive",
-  "after": "₹10 LPA — Financial Crime Analyst"
+  "after": "₹10 LPA — Financial Crime Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Sandeep V.",
@@ -349,7 +387,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 5 weeks",
   "jump": "2.2x salary jump",
   "before": "₹4.5 LPA — KYC Associate",
-  "after": "₹9.9 LPA — AML Quality Analyst"
+  "after": "₹9.9 LPA — AML Quality Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Ritika A.",
@@ -358,7 +397,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 6 weeks",
   "jump": "2.4x salary jump",
   "before": "₹3.4 LPA — Customer Support Executive",
-  "after": "₹8.2 LPA — KYC Onboarding Specialist"
+  "after": "₹8.2 LPA — KYC Onboarding Specialist",
+  "status": "evidence pending"
  },
  {
   "name": "Mohit N.",
@@ -367,7 +407,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 9 weeks",
   "jump": "2.3x salary jump",
   "before": "₹4.8 LPA — Banking Process Associate",
-  "after": "₹11 LPA — PEP Screening Analyst"
+  "after": "₹11 LPA — PEP Screening Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Divya R.",
@@ -376,7 +417,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 7 weeks",
   "jump": "2.5x salary jump",
   "before": "₹3.6 LPA — Documentation Executive",
-  "after": "₹9 LPA — KYC Remediation Analyst"
+  "after": "₹9 LPA — KYC Remediation Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Kunal B.",
@@ -385,7 +427,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 11 weeks",
   "jump": "2.4x salary jump",
   "before": "₹5 LPA — Customer Operations Analyst",
-  "after": "₹12 LPA — Fraud Monitoring Analyst"
+  "after": "₹12 LPA — Fraud Monitoring Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Shalini T.",
@@ -394,7 +437,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 6 weeks",
   "jump": "2.4x salary jump",
   "before": "₹4.2 LPA — Banking Associate",
-  "after": "₹10 LPA — Corporate KYC Analyst"
+  "after": "₹10 LPA — Corporate KYC Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Varun S.",
@@ -403,7 +447,8 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
   "before": "₹4.4 LPA — Process Executive",
-  "after": "₹11 LPA — AML Investigation Analyst"
+  "after": "₹11 LPA — AML Investigation Analyst",
+  "status": "evidence pending"
  },
  {
   "name": "Neha G.",
@@ -412,6 +457,7 @@ window.NS_PLACEMENTS = [
   "placed": "placed in 10 weeks",
   "jump": "2.3x salary jump",
   "before": "₹5.2 LPA — Operations Analyst",
-  "after": "₹12 LPA — Compliance Analyst"
+  "after": "₹12 LPA — Compliance Analyst",
+  "status": "evidence pending"
  }
 ];

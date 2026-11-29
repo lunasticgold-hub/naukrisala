@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Negative test for the publication gate (remediation, 30 Nov 2026).
+
+Proves that an inconsistent generated static page CANNOT be published:
+it copies the gate's inputs to a temp dir and runs tools/check_counts.py
+there (the checker itself runs tools/sync_job_counts.py --check).
+
+  1. Control: the clean copy must PASS.
+  2. Stale hard-coded count: a 7,293 fallback injected into the temp
+     index.html must FAIL, and the failure must name the stale figure.
+  3. Tampered companies figure: 1,918 -> 1,900 in the temp index.html
+     must FAIL via the companies assertion.
+
+Exit 0 = the gate behaves as specified. Exit 1 = the gate is broken.
+Nothing is written to the repo; all work happens in a temp dir.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FILES = [
+    "jobs.json", "index.html", "track-record.html", "placements.js",
+    "jobs.html", "courses.html", "how-it-works.html", "course-aml-kyc.html",
+    "course-data-science-ai.html", "course-full-stack-python.html",
+    "course-servicenow.html", "course-stom.html",
+    "skill-gap.html", "naukrisala-vs-career-cracker.html", "script.js",
+]
+TOOLS = ["tools/check_counts.py", "tools/sync_job_counts.py"]
+
+
+def build_copy(tmp):
+    for rel in FILES:
+        shutil.copy(os.path.join(ROOT, rel), os.path.join(tmp, rel))
+    os.makedirs(os.path.join(tmp, "tools"), exist_ok=True)
+    for rel in TOOLS:
+        shutil.copy(os.path.join(ROOT, rel), os.path.join(tmp, rel))
+
+
+def run_gate(tmp):
+    r = subprocess.run([sys.executable, "tools/check_counts.py"],
+                       cwd=tmp, capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def main():
+    failures = []
+    with tempfile.TemporaryDirectory(prefix="ns-gate-test-") as tmp:
+        # 1. control: clean copy passes
+        build_copy(tmp)
+        rc, out = run_gate(tmp)
+        if rc != 0:
+            failures.append(f"control copy FAILED the gate (expected pass):\n{out}")
+        else:
+            print("control: clean copy passes the gate")
+
+        # 2. stale hard-coded count must fail
+        build_copy(tmp)
+        p = os.path.join(tmp, "index.html")
+        text = open(p, encoding="utf-8").read()
+        assert '<span data-live-total>7,816</span>' in text
+        open(p, "w", encoding="utf-8").write(
+            text.replace('<span data-live-total>7,816</span>',
+                         '<span data-live-total>7,293</span>', 1))
+        rc, out = run_gate(tmp)
+        if rc == 0:
+            failures.append("STALE COUNT NOT CAUGHT: gate passed with a 7,293 fallback")
+        elif "7,293" not in out:
+            failures.append(f"stale-count failure does not name the figure:\n{out}")
+        else:
+            print("stale count: gate fails and names 7,293")
+
+        # 3. tampered companies figure must fail
+        build_copy(tmp)
+        p = os.path.join(tmp, "index.html")
+        text = open(p, encoding="utf-8").read()
+        assert "<h3>1,918 companies represented</h3>" in text
+        open(p, "w", encoding="utf-8").write(
+            text.replace("<h3>1,918 companies represented</h3>",
+                         "<h3>1,900 companies represented</h3>", 1))
+        rc, out = run_gate(tmp)
+        if rc == 0:
+            failures.append("TAMPERED COMPANIES FIGURE NOT CAUGHT: gate passed with 1,900")
+        elif "1,900" not in out and "1,918" not in out:
+            failures.append(f"companies failure does not name the figure:\n{out}")
+        else:
+            print("companies figure: gate fails on a tampered 1,900")
+
+    if failures:
+        print("FAILED:")
+        for f in failures:
+            print(" -", f)
+        return 1
+    print("OK — publication gate blocks stale/tampered counts (negative test passed)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

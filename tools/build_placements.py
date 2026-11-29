@@ -6,6 +6,12 @@ learner is added there, re-run this script and commit the regenerated
 placements.js — every course page's "Placements & internships" strip
 updates from the same data. No placement data is typed by hand here.
 
+Evidence status: every story card on track-record.html carries a
+data-status attribute ("verified", "evidence pending" or "unsupported").
+The generator carries it into placements.js as the "status" field, so the
+checker can prove no unverified story is displayed. A card with no
+data-status defaults to "evidence pending" — never to "verified".
+
 Usage: python3 tools/build_placements.py
 """
 import json
@@ -18,9 +24,12 @@ SRC = ROOT / "track-record.html"
 OUT = ROOT / "placements.js"
 
 h = SRC.read_text(encoding="utf-8")
-parts = re.split(r'<div class="persona">', h)[1:]
+# Split on the persona opening tag, keeping the tag itself so the
+# data-status attribute on each card survives into the output.
+tokens = re.split(r'(<div class="persona"[^>]*>)', h)[1:]
 out = []
-for p in parts:
+for i in range(0, len(tokens), 2):
+    tag, p = tokens[i], tokens[i + 1]
     img = re.search(r'src="([^"]+)"', p)
     before = re.search(r'<b>Before:</b>(.*?)<br>', p)
     after = re.search(r'<b>After:</b>(.*?)</p>', p)
@@ -30,6 +39,10 @@ for p in parts:
     fine = re.search(r'<p class="fine"[^>]*>(.*?)</p>', p, re.S).group(1)
     fine = html_lib.unescape(re.sub(r'<[^>]+>', '', fine)).strip()
     segs = [s.strip() for s in fine.split('\u00b7')]
+    status = re.search(r'data-status="([^"]+)"', tag)
+    status = status.group(1) if status else "evidence pending"
+    assert status in ("verified", "evidence pending", "unsupported"), \
+        f"unknown story status {status!r} on {name}"
     out.append({
         'name': html_lib.unescape(name),
         'photo': img.group(1).split('?')[0],
@@ -38,6 +51,7 @@ for p in parts:
         'jump': segs[2] if len(segs) > 2 else '',
         'before': html_lib.unescape(re.sub(r'<[^>]+>', '', before.group(1))).strip(),
         'after': html_lib.unescape(re.sub(r'<[^>]+>', '', after.group(1))).strip(),
+        'status': status,
     })
 
 OUT.write_text(

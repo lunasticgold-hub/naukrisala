@@ -213,6 +213,17 @@ def clean_snippet(s):
             break
         s = u
     s = re.sub(r"<[^>]+>", " ", s)
+    # Unterminated tag fragment at the end (a feed description cut mid-tag
+    # inside the 280-char window, e.g. "...shipping AI agents<" or a
+    # truncated "<a href=..."): the tag-strip above cannot match it because
+    # there is no closing ">". Cut it — it is feed markup, not job text.
+    # The pattern requires a tag-like start (< + letter or /), so a literal
+    # "<" followed by a space (e.g. "< Back") is left alone.
+    s = re.sub(r"<[a-zA-Z/][^>]*$", "", s)
+    s = re.sub(r"<$", "", s)
+    # Leading "< Back" is feed UI chrome (a back-button label), not job text
+    # and not a tag — drop it so no snippet starts with a stray "<".
+    s = re.sub(r"^<\s*Back\s+", "", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s[:280]
 

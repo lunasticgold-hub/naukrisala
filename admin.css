@@ -93,3 +93,8 @@ ul.plain li{margin-bottom:8px}
   .grid2{grid-template-columns:1fr 1fr}
   .login-wrap{padding-top:80px}
 }
+
+/* Skip link (same rules as styles.css) — the admin page loads only this
+   stylesheet, so the link needs its own copy to stay hidden until focus. */
+.skip-link{position:absolute;left:16px;top:-60px;z-index:200;background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px;color:#fff}

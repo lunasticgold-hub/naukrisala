@@ -6,6 +6,18 @@
 set -u
 cd "$(dirname "$0")"
 
+# --- publication gate (remediation, 30 Nov 2026) ---
+# LAST_GOOD is the last known-good jobs.json, kept OUTSIDE the repo so it
+# is never committed. It is the snapshot the live board keeps serving if a
+# refresh fails validation: the run restores it and aborts instead of
+# publishing bad data. ALERT_FILE is the visible operational alert: the
+# morning jobs report surfaces it, and the file persists until a later
+# refresh passes.
+LAST_GOOD="$HOME/workspace/goals/placement-academy-launch/hidden_files/jobs-last-good.json"
+ALERT_FILE="$HOME/workspace/goals/placement-academy-launch/hidden_files/jobs-refresh-ALERT"
+alert() { echo "ALERT: $1"; echo "ALERT $(date -u +%FT%TZ): $1" >> "$ALERT_FILE"; }
+cp jobs.json "$LAST_GOOD"
+
 # API keys for the daily run (Jooble; Adzuna held, see below): stored in a
 # locked file OUTSIDE this repo (0600, this account only) — never committed.
 if [ -f "$HOME/.config/naukrisala/secrets.env" ]; then
@@ -60,13 +72,36 @@ python3 normalize_jobs.py 2>&1 | tail -2 || echo "[warn] normalize failed"
 # re-tag everything with the strict classifier (title-first; unmatched -> General)
 python3 retag_board.py 2>&1 | tail -3 || echo "[warn] retag failed"
 
-# refresh every static count fallback from the new jobs.json (homepage bars,
-# donut, proof strip, jobs/courses/how-it-works fallbacks, COURSE_OPENINGS).
-# The live JS overwrites these on every load; the fallbacks are what crawlers
-# and no-JS readers see, so they must match too. Warn-only: a sync failure
-# must never block the board itself from updating.
-python3 tools/sync_job_counts.py 2>&1 | tail -5 || echo "[warn] count sync failed (static fallbacks may be stale; live JS still updates them)"
-python3 tools/check_counts.py 2>&1 | tail -5 || echo "[warn] count-consistency check failed — see above"
+# --- publication gate (remediation, 30 Nov 2026) ---
+# 1. Validate the refreshed jobs data. On failure the last known-good
+#    snapshot is restored and the run aborts — the live board keeps serving
+#    the previous deploy; nothing inconsistent is committed or pushed.
+#    (Output goes to a temp log first: a pipe to tail would mask the exit
+#    code, so the gate reads it from the file instead.)
+if ! python3 tools/validate_jobs.py jobs.json > /tmp/ns-validate.log 2>&1; then
+  tail -5 /tmp/ns-validate.log
+  alert "jobs.json validation failed — restored last known-good snapshot, aborting refresh"
+  cp "$LAST_GOOD" jobs.json
+  exit 1
+fi
+tail -3 /tmp/ns-validate.log
+# 2. Regenerate every static count fallback from the validated snapshot.
+#    Strict: a sync failure aborts the run, it never publishes stale fallbacks.
+if ! python3 tools/sync_job_counts.py > /tmp/ns-sync.log 2>&1; then
+  tail -5 /tmp/ns-sync.log
+  alert "count sync failed — aborting refresh, nothing published"
+  exit 1
+fi
+tail -3 /tmp/ns-sync.log
+# 3. Consistency check is a hard gate, not a warning: if the rendered pages
+#    disagree with the snapshot, nothing is committed or pushed.
+if ! python3 tools/check_counts.py > /tmp/ns-check.log 2>&1; then
+  tail -5 /tmp/ns-check.log
+  alert "count-consistency check failed — aborting refresh, nothing published"
+  exit 1
+fi
+tail -3 /tmp/ns-check.log
+rm -f "$ALERT_FILE"
 
 # bump cache-buster so browsers pick up the fresh jobs.json
 V=$(date +%Y%m%d%H%M)
