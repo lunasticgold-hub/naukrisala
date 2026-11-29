@@ -51,6 +51,12 @@
     var resumeTimer = null;
     var timer = null;
     var last = 0;
+    // Authoritative scroll position (fractional). scrollLeft alone cannot
+    // hold sub-pixel steps: adding 0.25px to it rounds back to where it
+    // started, so the drift never accumulates. pos keeps the true total
+    // and scrollLeft is set from it each tick.
+    var pos = 0;
+    var fromTick = false;
 
     // Timer-driven, not rAF: rAF never fires while the tab is hidden or
     // throttled, which left the strip frozen. A 25ms interval keeps the
@@ -62,12 +68,15 @@
       if (!last) last = now;
       var dt = now - last; last = now;
       if (dt > 250) dt = 250; // tab was hidden/throttled — no big jump
-      track.scrollLeft += (dt / 1000) * speed; // slow drift, right to left
-      if (track.scrollLeft >= setWidth) track.scrollLeft -= setWidth;
+      pos += (dt / 1000) * speed; // slow drift, right to left
+      if (pos >= setWidth) pos -= setWidth;
+      fromTick = true;
+      track.scrollLeft = pos;
     }
     function start() {
       if (reduceMotion || timer) return;
       last = 0;
+      pos = track.scrollLeft;
       timer = setInterval(tick, 25);
     }
     function pause(ms) {
@@ -81,9 +90,14 @@
       }
     }
     // Keep the loop seamless if the user scrolls manually to an edge.
+    // A scroll fired by our own tick is ignored (pos is authoritative);
+    // a manual scroll re-syncs pos so the drift resumes from where the
+    // user left it.
     track.addEventListener('scroll', function () {
+      if (fromTick) { fromTick = false; return; }
       if (track.scrollLeft >= setWidth) track.scrollLeft -= setWidth;
       else if (track.scrollLeft < 0) track.scrollLeft += setWidth;
+      pos = track.scrollLeft;
     }, { passive: true });
 
     // Drag to scroll (mouse). Touch scrolls natively; pause auto-scroll
