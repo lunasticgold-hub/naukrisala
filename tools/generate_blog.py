@@ -87,6 +87,7 @@ def chrome(prefix):
       <a href="{prefix}fees">Fees</a>
       <a href="{prefix}jobs">Jobs</a>
       <a href="{prefix}faq">FAQ</a>
+      <a href="{prefix}contact">Contact</a>
       <a href="{prefix}track-record">Track record</a>
       <a href="{prefix}blog">Blog</a>
       <a href="{prefix}terms">Terms</a>

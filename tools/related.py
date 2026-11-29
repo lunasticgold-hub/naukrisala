@@ -151,6 +151,10 @@ PAGE_RELATED = {
         (None, [("Fees", "fees"), ("How it works", "how-it-works"),
                 ("Blog", "blog")]),
     ],
+    "contact.html": [
+        (None, [("All courses", "courses"), ("Fees", "fees"),
+                ("FAQ", "faq")]),
+    ],
     "how-it-works.html": [
         (None, [("Fees", "fees"), ("Courses", "courses"),
                 ("Blog", "blog")]),
