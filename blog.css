@@ -20,6 +20,7 @@
 .blog-card-img{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--paper-2)}
 .blog-card-img img{width:100%;height:100%;object-fit:cover;display:block}
 .blog-card-body{padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.blog-card-body .blog-tag{align-self:flex-start}
 .blog-card h2{font-size:19px;line-height:1.35;margin:0}
 .blog-card h2 a{color:var(--ink);text-decoration:none}
 .blog-card h2 a:hover{color:var(--amber)}
@@ -55,8 +56,8 @@
 .summary-covers{font-weight:700;font-size:14px;margin:14px 0 6px}
 .summary-box ul{margin:0;padding-left:20px}
 .summary-box li{font-size:15px;line-height:1.65;margin-bottom:4px}
-.summary-box li a{color:var(--ink);text-decoration:none}
-.summary-box li a:hover{color:var(--amber)}
+.summary-box li a{color:var(--amber);text-decoration:none}
+.summary-box li a:hover{text-decoration:underline}
 .toc{border:1px solid var(--line-soft);border-radius:12px;padding:18px 22px;margin:0 0 30px;background:#fff}
 .toc-label{font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .toc ol{margin:0;padding-left:20px}
