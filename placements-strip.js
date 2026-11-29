@@ -2,7 +2,7 @@
    tools/build_placements.py from track-record.html) into every
    .pl-strip section on course pages.
    Behaviour: auto-scrolls left on its own AND stays manually scrollable
-   (drag / swipe / arrows / keyboard). Auto-scroll pauses only while the
+   (drag / swipe / keyboard). Auto-scroll pauses only while the
    user is actively dragging or right after an arrow tap, then resumes —
    merely hovering the strip does NOT stop it. */
 (function () {
@@ -30,8 +30,6 @@
 
   sections.forEach(function (section) {
     var track = section.querySelector('.pl-track');
-    var prev = section.querySelector('.pl-prev');
-    var next = section.querySelector('.pl-next');
     if (!track) return;
     var countEl = section.querySelector('[data-pl-count]');
     if (countEl) countEl.textContent = data.length;
@@ -44,8 +42,7 @@
     // Exact width of one set (incl. gaps): distance between the first card
     // of each copy. This is what the loop wraps on, so the seam is invisible.
     var setWidth = cards[halfCount].offsetLeft - cards[0].offsetLeft;
-    var step = cards[0].getBoundingClientRect().width + 16; // card + gap
-    var speed = parseFloat(section.getAttribute('data-speed')) || 20; // px/s; homepage strip sets data-speed="10"
+    var speed = parseFloat(section.getAttribute('data-speed')) || 40; // px/s; homepage strip sets data-speed="30"
 
     var paused = reduceMotion;
     var resumeTimer = null;
@@ -127,16 +124,6 @@
     track.addEventListener('click', function (e) {
       if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; }
     }, true);
-    // Arrows scroll by one card, then auto-scroll resumes.
-    function jump(dir) {
-      pause(4000);
-      var target = track.scrollLeft + dir * step;
-      if (target >= setWidth) target -= setWidth;
-      if (target < 0) target += setWidth;
-      track.scrollTo({ left: target, behavior: 'smooth' });
-    }
-    if (prev) prev.addEventListener('click', function () { jump(-1); });
-    if (next) next.addEventListener('click', function () { jump(1); });
     // Stop entirely when the tab is hidden; resume shortly after it returns.
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) pause(0); else pause(1500);
