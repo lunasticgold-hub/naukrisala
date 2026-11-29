@@ -50,7 +50,7 @@ def chrome(prefix):
   </div>
 </header>"""
     foot = f"""<footer class="footer">
-  <div class="wrap footer-grid">
+  <div class="wrap foot-resources">\n    <h2>Career resources</h2>\n    <p><a href="{prefix}course-aml-kyc">AML &amp; KYC</a><span aria-hidden="true">|</span><a href="{prefix}course-data-science-ai">Data Science &amp; AI</a><span aria-hidden="true">|</span><a href="{prefix}course-servicenow">ServiceNow</a><span aria-hidden="true">|</span><a href="{prefix}course-stom">STOM</a><span aria-hidden="true">|</span><a href="{prefix}course-full-stack-python">Full Stack Python</a><span aria-hidden="true">|</span><a href="{prefix}jobs">Jobs board</a><span aria-hidden="true">|</span><a href="{prefix}skill-gap">Skill Gap Planner</a><span aria-hidden="true">|</span><a href="{prefix}resume-evaluator">Resume Evaluator</a><span aria-hidden="true">|</span><a href="{prefix}socrates">Interview Coach</a><span aria-hidden="true">|</span><a href="{prefix}apply">Apply Assistant</a><span aria-hidden="true">|</span><a href="{prefix}blog">Blog</a></p>\n  </div>\n  <div class="wrap footer-grid">
     <div class="foot-brand">
       <a class="brand" href="{home}">
         <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
@@ -99,6 +99,7 @@ def chrome(prefix):
       <a href="https://wa.me/918120694235">Chat on WhatsApp</a>
     </div>
   </div>
+  <div class="foot-mark" aria-hidden="true">#GetPlaced</div>
   <div class="wrap foot-bar">
     <p>© 2026 NaukriSala. All rights reserved.</p>
   </div>
@@ -106,7 +107,12 @@ def chrome(prefix):
 
 
 <script src="{prefix}script.js"></script>
-<script src="{prefix}contact-float.js?v=20261123c"></script>"""
+<script src="{prefix}contact-float.js?v=20261123c"></script>
+<div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
+  <p>Ready to get placed? Talk to us at <a href="tel:+918120694235">81206 94235</a> or <a class="sticky-cta-btn" href="{home}#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>
+  <button type="button" class="sticky-cta-close" aria-label="Dismiss">&times;</button>
+</div>
+<script>(function(){{var b=document.getElementById('stickyCta');if(!b)return;try{{if(localStorage.getItem('ns-sticky-cta')==='0'){{b.hidden=true;return;}}}}catch(e){{}}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){{b.hidden=true;try{{localStorage.setItem('ns-sticky-cta','0');}}catch(e){{}}}});}})();</script>"""
     return nav, foot
 
 def head(title, desc, canon, prefix):
@@ -139,7 +145,7 @@ def head(title, desc, canon, prefix):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}styles.css?v=20261123d">
+<link rel="stylesheet" href="{prefix}styles.css?v=20261130a">
 <link rel="stylesheet" href="{prefix}home.css?v=20261130a">
 <link rel="stylesheet" href="{prefix}contact-float.css?v=20261123c">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">

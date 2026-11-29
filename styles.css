@@ -262,6 +262,29 @@ h2{font-size:clamp(1.95rem,4vw,3.1rem);margin-bottom:14px}
 .foot-seo-row:last-child{margin-bottom:0}
 .foot-seo-row h4{display:inline;font:700 14px var(--font-b);color:var(--amber);margin-right:8px}
 .foot-seo-row a{color:var(--ink2);text-decoration:none}
+
+/* footer resources + watermark + sticky CTA bar */
+.foot-resources{padding:34px 0 8px}
+.foot-resources h2{font:700 15px var(--font-b);color:var(--amber);margin-bottom:12px}
+.foot-resources p{font-size:14px;line-height:2;color:var(--ink2)}
+.foot-resources a{color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+.foot-resources a:hover{color:var(--amber);text-decoration:underline}
+.foot-resources span{color:var(--line);margin:0 10px}
+.foot-mark{font-family:var(--font-d);font-weight:800;font-size:clamp(72px,17vw,210px);line-height:.9;letter-spacing:-.03em;text-align:center;color:#EDEDEA;user-select:none;padding:26px 0 0;-webkit-mask-image:linear-gradient(#000 55%,transparent 96%);mask-image:linear-gradient(#000 55%,transparent 96%)}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:110;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 20px;box-shadow:0 -6px 24px rgba(1,24,69,.25)}
+.sticky-cta[hidden]{display:none}
+.sticky-cta p{font-size:15px;line-height:1.4;text-align:center}
+.sticky-cta p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.sticky-cta-btn{display:inline-block;background:#fff;color:var(--navy) !important;font-weight:700;text-decoration:none !important;padding:8px 16px;border-radius:999px;margin-left:10px;white-space:nowrap}
+.sticky-cta-close{flex:none;background:none;border:0;color:#C9D5EA;font-size:22px;line-height:1;cursor:pointer;padding:6px}
+body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:78px}
+@media (max-width:680px){
+  .sticky-cta{padding:12px 14px;gap:10px}
+  .sticky-cta p{font-size:13.5px}
+  .sticky-cta-btn{margin-left:0}
+  body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:106px}
+}
+
 .foot-seo-row a:hover{color:var(--amber)}
 .foot-bar{border-top:1px solid var(--line-soft);text-align:center;padding:18px 0 22px;font-size:13px;color:var(--muted)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}.foot-brand{margin-right:0}}
