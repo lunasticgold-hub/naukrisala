@@ -125,15 +125,26 @@ const COURSE_DOMAINS = [
   { name: "Enterprise Apps & Ops", courses: ["ServiceNow Developer", "STOM — Service Transition & Ops", "Workday Consultant"] },
 ];
 
+// One-line facts about a course for the dropdown: duration (only when
+// confirmed), batch status, and live openings from the jobs board.
+// A missing fact is omitted — never rendered as a dash or placeholder.
 function courseMeta(name) {
   const c = COURSES.find(x => x.name === name);
   if (!c) return "";
   const bits = [];
   if (c.dur && c.dur !== "TBA") bits.push(c.dur);
-  if (c.pay && c.pay !== "TBA") bits.push(c.pay + " placement range");
-  if (bits.length) return bits.join(" · ");
-  return c.status || ""; // e.g. "Upcoming batch" for tracks with no published duration/pay yet
+  if (c.status) bits.push(c.status);
+  const slug = COURSE_SLUGS[name];
+  const n = slug ? COURSE_OPENINGS[slug] : 0;
+  if (n) bits.push(n.toLocaleString("en-IN") + " live openings");
+  return bits.join(" · ");
 }
+const DOMAIN_BLURB = {
+  "Finance & Compliance": "Banking operations, compliance and finance.",
+  "Data & AI": "Analytics, data science and business intelligence.",
+  "Software Development": "Full-stack development, testing and the web.",
+  "Enterprise Apps & Ops": "ServiceNow, operations and enterprise platforms."
+};
 function coursePageFor(name) {
   const slug = COURSE_SLUGS[name] || "";
   return COURSE_PAGE[slug] || "courses";
@@ -159,30 +170,34 @@ function initCoursesDropdown() {
   const panel = document.createElement("div");
   panel.className = "courses-panel";
   panel.innerHTML =
-    '<div class="cd-domains">' +
+    '<div class="cd-domains"><p class="cd-label">Browse by domain</p>' +
       COURSE_DOMAINS.map((d, i) =>
-        '<button type="button" class="cd-domain' + (i === 0 ? " active" : "") + '" data-i="' + i + '">' + d.name + "</button>"
+        '<button type="button" class="cd-domain' + (i === 0 ? " active" : "") + '" data-i="' + i + '"><span>' + d.name + '</span><span class="cd-count">' + d.courses.length + '</span></button>'
       ).join("") +
     "</div>" +
-    '<div class="cd-main"><h4 class="cd-title"></h4><div class="cd-list"></div>' +
+    '<div class="cd-main"><h4 class="cd-title"></h4><p class="cd-blurb"></p><div class="cd-list"></div>' +
     '<div class="cd-foot"><a href="courses">View all 15 courses →</a><a href="/#demo">Book a free demo →</a></div></div>';
   drop.appendChild(toggle);
   drop.appendChild(panel);
   coursesLink.replaceWith(drop);
 
   const title = panel.querySelector(".cd-title");
+  const blurb = panel.querySelector(".cd-blurb");
   const list = panel.querySelector(".cd-list");
   function renderDomain(i) {
     const d = COURSE_DOMAINS[i];
     panel.querySelectorAll(".cd-domain").forEach(b =>
       b.classList.toggle("active", Number(b.dataset.i) === i));
     title.textContent = d.name;
+    blurb.textContent = DOMAIN_BLURB[d.name] || "";
     list.innerHTML = d.courses.map(name => {
       const meta = courseMeta(name);
+      const isAml = name === "AML & KYC Analyst";
       return '<div class="cd-course">' +
-        '<a class="cd-name" href="' + coursePageFor(name) + '">' + name +
-        (meta ? "<span>" + meta + "</span>" : "") + "</a>" +
-        (name === "AML & KYC Analyst" ? '<a class="btn btn-outline btn-sm cd-pay" href="' + checkoutLink(name) + '" data-course="' + name + '">Pay fees</a>' : '') +
+        '<span class="cd-course-main"><a class="cd-name" href="' + coursePageFor(name) + '">' + name + "</a>" +
+        (meta ? '<span class="cd-meta">' + meta + "</span>" : "") + "</span>" +
+        (isAml ? '<a class="btn btn-outline btn-sm cd-pay" href="' + checkoutLink(name) + '" data-course="' + name + '">Pay fees</a>'
+               : '<span class="cd-chev" aria-hidden="true">›</span>') +
         "</div>";
     }).join("");
   }
