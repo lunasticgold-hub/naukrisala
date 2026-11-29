@@ -50,7 +50,7 @@ def chrome(prefix):
   </div>
 </header>"""
     foot = f"""<footer class="footer">
-  <div class="wrap foot-resources">\n    <h2>Career resources</h2>\n    <p><a href="{prefix}course-aml-kyc">AML &amp; KYC</a><span aria-hidden="true">|</span><a href="{prefix}course-data-science-ai">Data Science &amp; AI</a><span aria-hidden="true">|</span><a href="{prefix}course-servicenow">ServiceNow</a><span aria-hidden="true">|</span><a href="{prefix}course-stom">STOM</a><span aria-hidden="true">|</span><a href="{prefix}course-full-stack-python">Full Stack Python</a><span aria-hidden="true">|</span><a href="{prefix}jobs">Jobs board</a><span aria-hidden="true">|</span><a href="{prefix}skill-gap">Skill Gap Planner</a><span aria-hidden="true">|</span><a href="{prefix}resume-evaluator">Resume Evaluator</a><span aria-hidden="true">|</span><a href="{prefix}socrates">Interview Coach</a><span aria-hidden="true">|</span><a href="{prefix}apply">Apply Assistant</a><span aria-hidden="true">|</span><a href="{prefix}blog">Blog</a></p>\n  </div>\n  <div class="wrap footer-grid">
+  <div class="wrap footer-grid">
     <div class="foot-brand">
       <a class="brand" href="{home}">
         <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
