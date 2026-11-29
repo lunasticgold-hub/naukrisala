@@ -49,30 +49,35 @@
 
     var paused = reduceMotion;
     var resumeTimer = null;
-    var raf = null;
+    var timer = null;
     var last = 0;
 
-    function loop(ts) {
-      raf = null;
+    // Timer-driven, not rAF: rAF never fires while the tab is hidden or
+    // throttled, which left the strip frozen. A 25ms interval keeps the
+    // drift alive everywhere; movement is time-based, so a throttled
+    // interval just takes bigger steps instead of stalling.
+    function tick() {
       if (paused || reduceMotion) return;
-      if (!last) last = ts;
-      var dt = ts - last; last = ts;
+      var now = performance.now();
+      if (!last) last = now;
+      var dt = now - last; last = now;
       if (dt > 250) dt = 250; // tab was hidden/throttled — no big jump
       track.scrollLeft += (dt / 1000) * speed; // slow drift, right to left
       if (track.scrollLeft >= setWidth) track.scrollLeft -= setWidth;
-      raf = requestAnimationFrame(loop);
     }
     function start() {
-      if (reduceMotion || raf) return;
+      if (reduceMotion || timer) return;
       last = 0;
-      raf = requestAnimationFrame(loop);
+      timer = setInterval(tick, 25);
     }
     function pause(ms) {
       paused = true;
-      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      if (timer) { clearInterval(timer); timer = null; }
       if (resumeTimer) clearTimeout(resumeTimer);
-      if (!reduceMotion && ms) {
-        resumeTimer = setTimeout(function () { paused = false; start(); }, ms);
+      if (!reduceMotion) {
+        // Self-healing: even a pause with no resume (lost pointerup,
+        // touchstart without touchend, tab hidden) restarts on its own.
+        resumeTimer = setTimeout(function () { paused = false; start(); }, ms || 8000);
       }
     }
     // Keep the loop seamless if the user scrolls manually to an edge.
