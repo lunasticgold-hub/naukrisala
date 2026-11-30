@@ -80,7 +80,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-b);line-hei
 .nav-cta .btn:hover{background:var(--brand-blue-hover)}
 .nav-cta .btn-outline{background:transparent;color:var(--navy);border-color:var(--navy);box-shadow:none}
 .nav-cta .btn-outline:hover{background:var(--brand-blue-light);color:var(--navy)}
-@media(max-width:1020px){.nav-contact{display:none}}
+@media(max-width:1020px){.nav .nav-cta .nav-contact{display:none}}
+@media(max-width:360px){.nav-inner{padding-left:12px;padding-right:12px}.nav-cta{gap:8px}}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--navy);border-radius:8px;font-size:19px;padding:6px 12px;cursor:pointer}
 
 /* ============ buttons ============ */
