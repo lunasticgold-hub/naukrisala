@@ -3,7 +3,7 @@ Source of truth: posts.js (NS_POSTS). Re-run after any template change.
 Usage: python3 tools/generate_blog.py  (run from the repo root)
 
 Editorial system (2026-11-30, upGrad-inspired, NaukriSala's own design):
-- Listing: editorial header, category pills with real counts, image cards
+- Listing: editorial header, category pills (no counts), image cards
   (track photo from the site's own real photos — never stock/AI), read
   time, progressive "Show more" (12 at a time; filters show all matches).
 - Articles: breadcrumb, category + title + read time + share row, hero
@@ -339,9 +339,8 @@ def share_html(post):
 
 # ---------- blog.html ----------
 nav, foot = chrome('')
-counts = {t: sum(1 for p in POSTS if p['track'] == t) for t in TRACKS}
-filters = (f'<button type="button" class="blog-filter active" data-track="all">All topics <span class="count">({len(POSTS)})</span></button>' + ''.join(
-    f'<button type="button" class="blog-filter" data-track="{html.escape(t)}">{html.escape(t)} <span class="count">({counts[t]})</span></button>' for t in TRACKS))
+filters = (f'<button type="button" class="blog-filter active" data-track="all">All topics</button>' + ''.join(
+    f'<button type="button" class="blog-filter" data-track="{html.escape(t)}">{html.escape(t)}</button>' for t in TRACKS))
 cards = '\n'.join(
     f'''      <article class="blog-card" data-track="{html.escape(p["track"])}">
         <a class="blog-card-img" href="blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{TRACK_IMAGES[p["track"]]}" alt="{html.escape(p["title"])}" loading="lazy"></a>
