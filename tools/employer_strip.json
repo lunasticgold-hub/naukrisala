@@ -1,0 +1,2406 @@
+[
+ {
+  "name": "EXL",
+  "logo": "exl.png"
+ },
+ {
+  "name": "Genpact",
+  "logo": "genpact.png"
+ },
+ {
+  "name": "J.P. Morgan",
+  "logo": "jpmorgan.svg"
+ },
+ {
+  "name": "Mastercard",
+  "logo": "mastercard.png"
+ },
+ {
+  "name": "Capgemini",
+  "logo": "capgemini.png"
+ },
+ {
+  "name": "Paytm",
+  "logo": "paytm.svg"
+ },
+ {
+  "name": "KPMG India",
+  "logo": null
+ },
+ {
+  "name": "Deutsche Bank",
+  "logo": "deutschebank.svg"
+ },
+ {
+  "name": "MUFG",
+  "logo": null
+ },
+ {
+  "name": "Databricks",
+  "logo": "databricks.png"
+ },
+ {
+  "name": "State Street",
+  "logo": null
+ },
+ {
+  "name": "DBS",
+  "logo": null
+ },
+ {
+  "name": "Cisco",
+  "logo": "cisco.ico"
+ },
+ {
+  "name": "Accenture",
+  "logo": "accenture.svg"
+ },
+ {
+  "name": "InMobi",
+  "logo": "inmobi.png"
+ },
+ {
+  "name": "Okta",
+  "logo": "okta.png"
+ },
+ {
+  "name": "Visa",
+  "logo": "visa.ico"
+ },
+ {
+  "name": "HSBC",
+  "logo": "hsbc.svg"
+ },
+ {
+  "name": "GitLab",
+  "logo": "gitlab.png"
+ },
+ {
+  "name": "Razorpay",
+  "logo": "razorpay.svg"
+ },
+ {
+  "name": "HighRadius",
+  "logo": "highradius.png"
+ },
+ {
+  "name": "Meesho",
+  "logo": "meesho.ico"
+ },
+ {
+  "name": "Stripe",
+  "logo": "stripe.svg"
+ },
+ {
+  "name": "Zenoti",
+  "logo": "zenoti.png"
+ },
+ {
+  "name": "Wells Fargo",
+  "logo": "wellsfargo.svg"
+ },
+ {
+  "name": "Zeta",
+  "logo": "zeta.png"
+ },
+ {
+  "name": "GoHighLevel",
+  "logo": "gohighlevel.png"
+ },
+ {
+  "name": "PricewaterhouseCoopers",
+  "logo": null
+ },
+ {
+  "name": "Bureau",
+  "logo": "bureau.png"
+ },
+ {
+  "name": "Apex Group",
+  "logo": "apex-group.png"
+ },
+ {
+  "name": "Jobgether",
+  "logo": "jobgether.png"
+ },
+ {
+  "name": "NVIDIA",
+  "logo": "nvidia.png"
+ },
+ {
+  "name": "Trigent Software",
+  "logo": null
+ },
+ {
+  "name": "Kyndryl",
+  "logo": "kyndryl.png"
+ },
+ {
+  "name": "Emerson",
+  "logo": "emerson.png"
+ },
+ {
+  "name": "EY",
+  "logo": "ey.ico"
+ },
+ {
+  "name": "Guidehouse",
+  "logo": "guidehouse.ico"
+ },
+ {
+  "name": "BNY",
+  "logo": "bny.png"
+ },
+ {
+  "name": "Druva",
+  "logo": "druva.png"
+ },
+ {
+  "name": "Glomo",
+  "logo": "glomo.ico"
+ },
+ {
+  "name": "Weekday AI",
+  "logo": null
+ },
+ {
+  "name": "AML RightSource",
+  "logo": "aml-rightsource.png"
+ },
+ {
+  "name": "Citigroup",
+  "logo": "citigroup.png"
+ },
+ {
+  "name": "IBM",
+  "logo": "ibm.png"
+ },
+ {
+  "name": "Smartstream",
+  "logo": null
+ },
+ {
+  "name": "Tata Consultancy Services",
+  "logo": null
+ },
+ {
+  "name": "Vrinda International",
+  "logo": "vrinda-international.png"
+ },
+ {
+  "name": "Adyen",
+  "logo": "adyen.png"
+ },
+ {
+  "name": "Amazon",
+  "logo": "amazon.png"
+ },
+ {
+  "name": "American Express",
+  "logo": "american-express.png"
+ },
+ {
+  "name": "Coinbase",
+  "logo": "coinbase.png"
+ },
+ {
+  "name": "Golden Opportunities",
+  "logo": "golden-opportunities.png"
+ },
+ {
+  "name": "PwC Acceleration Center India",
+  "logo": null
+ },
+ {
+  "name": "vacancy global pro",
+  "logo": null
+ },
+ {
+  "name": "Vinyl Equity",
+  "logo": null
+ },
+ {
+  "name": "VY SYSTEMS",
+  "logo": null
+ },
+ {
+  "name": "Bayer",
+  "logo": "bayer.png"
+ },
+ {
+  "name": "BSR & Co",
+  "logo": "bsr-co.png"
+ },
+ {
+  "name": "Elevation Capital",
+  "logo": "elevation-capital.png"
+ },
+ {
+  "name": "Expedia Group",
+  "logo": "expedia-group.png"
+ },
+ {
+  "name": "Magna International",
+  "logo": null
+ },
+ {
+  "name": "Northern Trust",
+  "logo": "northern-trust.png"
+ },
+ {
+  "name": "Ping Identity",
+  "logo": "ping-identity.png"
+ },
+ {
+  "name": "Salesforce",
+  "logo": "salesforce.png"
+ },
+ {
+  "name": "Snowflake",
+  "logo": "snowflake.png"
+ },
+ {
+  "name": "Adobe",
+  "logo": "adobe.png"
+ },
+ {
+  "name": "Amadeus",
+  "logo": "amadeus.png"
+ },
+ {
+  "name": "Amgen",
+  "logo": null
+ },
+ {
+  "name": "AtkinsRéalis",
+  "logo": "atkinsr-alis.png"
+ },
+ {
+  "name": "Barclays",
+  "logo": "barclays.png"
+ },
+ {
+  "name": "Deloitte",
+  "logo": "deloitte.png"
+ },
+ {
+  "name": "DWS",
+  "logo": null
+ },
+ {
+  "name": "Elastic",
+  "logo": "elastic.png"
+ },
+ {
+  "name": "Ford Motor",
+  "logo": "ford-motor.jpg"
+ },
+ {
+  "name": "GE Vernova",
+  "logo": "ge-vernova.png"
+ },
+ {
+  "name": "Kotak Mahindra Bank",
+  "logo": "kotak-mahindra-bank.png"
+ },
+ {
+  "name": "Mitsubishi UFJ Financial Group",
+  "logo": null
+ },
+ {
+  "name": "Mizuho",
+  "logo": "mizuho.png"
+ },
+ {
+  "name": "NTT America",
+  "logo": null
+ },
+ {
+  "name": "PayPal",
+  "logo": "paypal.png"
+ },
+ {
+  "name": "PwC India",
+  "logo": "pwc-india.png"
+ },
+ {
+  "name": "Rivera Manpower Services",
+  "logo": "rivera-manpower-services.png"
+ },
+ {
+  "name": "Wise",
+  "logo": "wise.png"
+ },
+ {
+  "name": "Airbus",
+  "logo": "airbus.png"
+ },
+ {
+  "name": "Ameriprise",
+  "logo": "ameriprise.png"
+ },
+ {
+  "name": "Anthropic",
+  "logo": "anthropic.png"
+ },
+ {
+  "name": "atkinsrealis",
+  "logo": "atkinsrealis.png"
+ },
+ {
+  "name": "Bank Of America",
+  "logo": "bank-of-america.png"
+ },
+ {
+  "name": "Be Consultancy Group BV",
+  "logo": null
+ },
+ {
+  "name": "Bosch Group",
+  "logo": "bosch-group.png"
+ },
+ {
+  "name": "Capco",
+  "logo": "capco.ico"
+ },
+ {
+  "name": "Circle",
+  "logo": "circle.jpg"
+ },
+ {
+  "name": "Cognizant",
+  "logo": "cognizant.png"
+ },
+ {
+  "name": "Corpay",
+  "logo": "corpay.png"
+ },
+ {
+  "name": "EJOBS",
+  "logo": "ejobs.png"
+ },
+ {
+  "name": "Falconx",
+  "logo": "falconx.png"
+ },
+ {
+  "name": "Fujitsu",
+  "logo": "fujitsu.png"
+ },
+ {
+  "name": "Goldman Sachs",
+  "logo": "goldman-sachs.png"
+ },
+ {
+  "name": "HTC Global Services",
+  "logo": null
+ },
+ {
+  "name": "IDFC",
+  "logo": "idfc.png"
+ },
+ {
+  "name": "Labcorp",
+  "logo": null
+ },
+ {
+  "name": "Mindtickle",
+  "logo": "mindtickle.png"
+ },
+ {
+  "name": "Morgan Stanley",
+  "logo": "morganstanley.svg"
+ },
+ {
+  "name": "NTT DATA",
+  "logo": null
+ },
+ {
+  "name": "Perficient",
+  "logo": "perficient.jpg"
+ },
+ {
+  "name": "Team Geek Solutions",
+  "logo": null
+ },
+ {
+  "name": "Teamware Solutions",
+  "logo": "teamware-solutions.png"
+ },
+ {
+  "name": "Twilio",
+  "logo": "twilio.png"
+ },
+ {
+  "name": "Ubique Systems",
+  "logo": "ubique-systems.png"
+ },
+ {
+  "name": "2coms",
+  "logo": "2coms.png"
+ },
+ {
+  "name": "ABB",
+  "logo": "abb.png"
+ },
+ {
+  "name": "Accenture in India",
+  "logo": null
+ },
+ {
+  "name": "AIknow srl",
+  "logo": null
+ },
+ {
+  "name": "Alignerr",
+  "logo": null
+ },
+ {
+  "name": "Altisource",
+  "logo": "altisource.ico"
+ },
+ {
+  "name": "Amazon Music",
+  "logo": null
+ },
+ {
+  "name": "Artech Infosystems",
+  "logo": null
+ },
+ {
+  "name": "ascendion",
+  "logo": "ascendion.jpg"
+ },
+ {
+  "name": "Astreya",
+  "logo": "astreya.png"
+ },
+ {
+  "name": "AT&T",
+  "logo": "at-t.png"
+ },
+ {
+  "name": "Autodesk",
+  "logo": "autodesk.ico"
+ },
+ {
+  "name": "Bank of America",
+  "logo": "bank-of-america-2.png"
+ },
+ {
+  "name": "Baxter",
+  "logo": "baxter.ico"
+ },
+ {
+  "name": "Birlasoft",
+  "logo": "birlasoft.png"
+ },
+ {
+  "name": "BNP Paribas",
+  "logo": "bnp-paribas.png"
+ },
+ {
+  "name": "Bright Money",
+  "logo": "bright-money.png"
+ },
+ {
+  "name": "Caterpillar",
+  "logo": "caterpillar.png"
+ },
+ {
+  "name": "CGI",
+  "logo": "cgi.jpg"
+ },
+ {
+  "name": "Citigroup (Citi)",
+  "logo": "citi.png"
+ },
+ {
+  "name": "Commonwealth Bank of Australia",
+  "logo": "commonwealth-bank-of-australia.png"
+ },
+ {
+  "name": "CONVERSE PLACEMENT SERVICES INDIA",
+  "logo": null
+ },
+ {
+  "name": "CRED",
+  "logo": "cred.png"
+ },
+ {
+  "name": "Crescendo Global",
+  "logo": "crescendo-global.png"
+ },
+ {
+  "name": "Delphi Consulting",
+  "logo": null
+ },
+ {
+  "name": "EatClub Brands",
+  "logo": null
+ },
+ {
+  "name": "eClerx",
+  "logo": "eclerx.png"
+ },
+ {
+  "name": "Equitas Small Finance Bank",
+  "logo": null
+ },
+ {
+  "name": "Figma",
+  "logo": "figma.png"
+ },
+ {
+  "name": "FIS Capital Markets",
+  "logo": null
+ },
+ {
+  "name": "Foundit",
+  "logo": null
+ },
+ {
+  "name": "Galaxy",
+  "logo": "galaxy.png"
+ },
+ {
+  "name": "GLG",
+  "logo": null
+ },
+ {
+  "name": "Groww",
+  "logo": "groww.png"
+ },
+ {
+  "name": "HARJAI COMPUTERS",
+  "logo": null
+ },
+ {
+  "name": "Hewlett Packard Enterprise",
+  "logo": "hewlett-packard-enterprise.png"
+ },
+ {
+  "name": "Honeywell Technologies",
+  "logo": null
+ },
+ {
+  "name": "HP",
+  "logo": "hp.png"
+ },
+ {
+  "name": "HR India Solutions",
+  "logo": "hr-india-solutions.jpg"
+ },
+ {
+  "name": "IDFC FIRST Bank",
+  "logo": "idfc-first-bank.png"
+ },
+ {
+  "name": "Imaginators Try Going Beyond",
+  "logo": null
+ },
+ {
+  "name": "Intel",
+  "logo": "intel.png"
+ },
+ {
+  "name": "IQVIA",
+  "logo": "iqvia.png"
+ },
+ {
+  "name": "JLL",
+  "logo": "jll.png"
+ },
+ {
+  "name": "Kaleidofin",
+  "logo": "kaleidofin.png"
+ },
+ {
+  "name": "Kaleris",
+  "logo": "kaleris.png"
+ },
+ {
+  "name": "Konecranes",
+  "logo": "konecranes.png"
+ },
+ {
+  "name": "Kpmg India Services Llp",
+  "logo": null
+ },
+ {
+  "name": "Laundryheap",
+  "logo": "laundryheap.png"
+ },
+ {
+  "name": "Linde Engineering",
+  "logo": "linde-engineering.png"
+ },
+ {
+  "name": "LTM",
+  "logo": "ltm.png"
+ },
+ {
+  "name": "Lumen",
+  "logo": null
+ },
+ {
+  "name": "Luxoft",
+  "logo": "luxoft.png"
+ },
+ {
+  "name": "Marketnode",
+  "logo": "marketnode.png"
+ },
+ {
+  "name": "Medpace",
+  "logo": "medpace.png"
+ },
+ {
+  "name": "Mercor",
+  "logo": "mercor.png"
+ },
+ {
+  "name": "Microsoft",
+  "logo": "microsoft.png"
+ },
+ {
+  "name": "MSD",
+  "logo": "msd.png"
+ },
+ {
+  "name": "NAB",
+  "logo": "nab.jpg"
+ },
+ {
+  "name": "NCR Atleos",
+  "logo": null
+ },
+ {
+  "name": "NTT DATA  Services",
+  "logo": null
+ },
+ {
+  "name": "NTT DATA Global Delivery Services",
+  "logo": null
+ },
+ {
+  "name": "Oaktree Capital Management",
+  "logo": "oaktree-capital-management.png"
+ },
+ {
+  "name": "Orbion Infotech",
+  "logo": "orbion-infotech.jpg"
+ },
+ {
+  "name": "Parexel",
+  "logo": "parexel.png"
+ },
+ {
+  "name": "Procore Technologies Construction",
+  "logo": null
+ },
+ {
+  "name": "Right Step Consulting",
+  "logo": "right-step-consulting.png"
+ },
+ {
+  "name": "Roche",
+  "logo": "roche.png"
+ },
+ {
+  "name": "Rolling Arrays - Consulting",
+  "logo": null
+ },
+ {
+  "name": "RSM",
+  "logo": "rsm.ico"
+ },
+ {
+  "name": "Sagility",
+  "logo": "sagility.png"
+ },
+ {
+  "name": "Sandoz",
+  "logo": "sandoz.png"
+ },
+ {
+  "name": "Siemens Healthineers",
+  "logo": "siemens-healthineers.png"
+ },
+ {
+  "name": "State Street Corporation",
+  "logo": null
+ },
+ {
+  "name": "Stefanini Group",
+  "logo": null
+ },
+ {
+  "name": "Sumo Logic",
+  "logo": "sumo-logic.png"
+ },
+ {
+  "name": "Syneos Health",
+  "logo": "syneos-health.png"
+ },
+ {
+  "name": "The Hackett Group",
+  "logo": "the-hackett-group.png"
+ },
+ {
+  "name": "The Wells Fargo Foundation",
+  "logo": null
+ },
+ {
+  "name": "Thermo Fisher Scientific",
+  "logo": "thermo-fisher-scientific.ico"
+ },
+ {
+  "name": "TIAA",
+  "logo": "tiaa.ico"
+ },
+ {
+  "name": "Trigger Education Services",
+  "logo": null
+ },
+ {
+  "name": "Vercel",
+  "logo": "vercel.png"
+ },
+ {
+  "name": "Virtusa",
+  "logo": "virtusa.png"
+ },
+ {
+  "name": "Warner Bros. Discovery",
+  "logo": "warner-bros-discovery.jpg"
+ },
+ {
+  "name": "Weir",
+  "logo": "weir.png"
+ },
+ {
+  "name": "Workday",
+  "logo": "workday.png"
+ },
+ {
+  "name": "xponentiate",
+  "logo": null
+ },
+ {
+  "name": "085 Northern Operating Srvs",
+  "logo": null
+ },
+ {
+  "name": "1401 Genpact India",
+  "logo": null
+ },
+ {
+  "name": "1840 Micron Tech. OP India LLP",
+  "logo": null
+ },
+ {
+  "name": "440y Varian Medical Systems International (India)",
+  "logo": null
+ },
+ {
+  "name": "5054 MARKIT INDIA SERVICES",
+  "logo": null
+ },
+ {
+  "name": "Accendra Health",
+  "logo": null
+ },
+ {
+  "name": "ACL Digital",
+  "logo": "acl-digital.png"
+ },
+ {
+  "name": "ACURA SOLUTIONS",
+  "logo": null
+ },
+ {
+  "name": "ADCI - Karnataka",
+  "logo": null
+ },
+ {
+  "name": "ADCI HYD 13 SEZ - H84",
+  "logo": null
+ },
+ {
+  "name": "Adroit Synergies",
+  "logo": "adroit-synergies.png"
+ },
+ {
+  "name": "Advance Career Solutions",
+  "logo": null
+ },
+ {
+  "name": "Agilent Technologies",
+  "logo": "agilent-technologies.png"
+ },
+ {
+  "name": "Agoda",
+  "logo": "agoda.png"
+ },
+ {
+  "name": "Ahead",
+  "logo": "ahead.png"
+ },
+ {
+  "name": "AKMV Consultants",
+  "logo": null
+ },
+ {
+  "name": "Aliqan Technologies",
+  "logo": "aliqan-technologies.png"
+ },
+ {
+  "name": "AllianceBernstein",
+  "logo": "alliancebernstein.png"
+ },
+ {
+  "name": "Allstate",
+  "logo": "allstate.png"
+ },
+ {
+  "name": "AlphaNext",
+  "logo": "alphanext.png"
+ },
+ {
+  "name": "Altos Technologies",
+  "logo": "altos-technologies.png"
+ },
+ {
+  "name": "Ameriprise Financial Services",
+  "logo": null
+ },
+ {
+  "name": "Ameriprise India",
+  "logo": null
+ },
+ {
+  "name": "Amex",
+  "logo": "amex.png"
+ },
+ {
+  "name": "Anblicks",
+  "logo": null
+ },
+ {
+  "name": "Annapurna Finance",
+  "logo": "annapurna-finance.png"
+ },
+ {
+  "name": "Anvvayya services",
+  "logo": null
+ },
+ {
+  "name": "AppsTechy",
+  "logo": null
+ },
+ {
+  "name": "Aptiv",
+  "logo": "aptiv.png"
+ },
+ {
+  "name": "Argano",
+  "logo": "argano.png"
+ },
+ {
+  "name": "Arminus",
+  "logo": "arminus.png"
+ },
+ {
+  "name": "Assembly Industries",
+  "logo": null
+ },
+ {
+  "name": "ASSPL - Karnataka",
+  "logo": null
+ },
+ {
+  "name": "Atul Auto",
+  "logo": "atul-auto.png"
+ },
+ {
+  "name": "Avalara",
+  "logo": "avalara.png"
+ },
+ {
+  "name": "aviva india",
+  "logo": null
+ },
+ {
+  "name": "BairesDev",
+  "logo": "bairesdev.png"
+ },
+ {
+  "name": "Baker Hughes",
+  "logo": "baker-hughes.png"
+ },
+ {
+  "name": "Batanaful",
+  "logo": null
+ },
+ {
+  "name": "BDx Data Center",
+  "logo": "bdx-data-center.png"
+ },
+ {
+  "name": "Beam Innovate",
+  "logo": null
+ },
+ {
+  "name": "Bean HR Consulting",
+  "logo": "bean-hr-consulting.png"
+ },
+ {
+  "name": "BigTapp Analytics",
+  "logo": null
+ },
+ {
+  "name": "BigThinkCode Technologies",
+  "logo": null
+ },
+ {
+  "name": "Binance",
+  "logo": "binance.png"
+ },
+ {
+  "name": "Bitfinex",
+  "logo": "bitfinex.png"
+ },
+ {
+  "name": "bluCognition",
+  "logo": "blucognition.png"
+ },
+ {
+  "name": "Blue Cloud Softech Solutions",
+  "logo": null
+ },
+ {
+  "name": "Blue Hex Software",
+  "logo": null
+ },
+ {
+  "name": "Blue Yonder",
+  "logo": "blue-yonder.png"
+ },
+ {
+  "name": "BlueEra Softech",
+  "logo": "blueera-softech.png"
+ },
+ {
+  "name": "BMW TechWorks",
+  "logo": null
+ },
+ {
+  "name": "Boeing",
+  "logo": "boeing.ico"
+ },
+ {
+  "name": "BP",
+  "logo": null
+ },
+ {
+  "name": "bswift India",
+  "logo": null
+ },
+ {
+  "name": "Burns & McDonnell",
+  "logo": "burns-mcdonnell.png"
+ },
+ {
+  "name": "ByteDance India",
+  "logo": null
+ },
+ {
+  "name": "Candescent",
+  "logo": null
+ },
+ {
+  "name": "Careator Technologies",
+  "logo": null
+ },
+ {
+  "name": "Career Guidance Technologies",
+  "logo": null
+ },
+ {
+  "name": "career mentra",
+  "logo": null
+ },
+ {
+  "name": "Cargill",
+  "logo": "cargill.png"
+ },
+ {
+  "name": "Carrier",
+  "logo": "carrier.png"
+ },
+ {
+  "name": "CatchRecruit",
+  "logo": null
+ },
+ {
+  "name": "CBA Services",
+  "logo": null
+ },
+ {
+  "name": "Cephas Consultancy Services",
+  "logo": null
+ },
+ {
+  "name": "CG-VAK Software & Exports",
+  "logo": null
+ },
+ {
+  "name": "Chart Industries",
+  "logo": "chart-industries.png"
+ },
+ {
+  "name": "Chase- Candidate Experience page",
+  "logo": null
+ },
+ {
+  "name": "Chevron",
+  "logo": "chevron.png"
+ },
+ {
+  "name": "Cigna Group",
+  "logo": null
+ },
+ {
+  "name": "Ciklum India",
+  "logo": null
+ },
+ {
+  "name": "CIRCOR International",
+  "logo": null
+ },
+ {
+  "name": "Clearwater Analytics",
+  "logo": "clearwater-analytics.png"
+ },
+ {
+  "name": "Cloud Sara Technologies",
+  "logo": null
+ },
+ {
+  "name": "CloudHouse Technologies",
+  "logo": null
+ },
+ {
+  "name": "Coast Systems",
+  "logo": null
+ },
+ {
+  "name": "Cognex Technology",
+  "logo": "cognex-technology.png"
+ },
+ {
+  "name": "Commonwealth Bank",
+  "logo": "commonwealth-bank.png"
+ },
+ {
+  "name": "Connor, Clark & Lunn Financial Group",
+  "logo": null
+ },
+ {
+  "name": "Control F5",
+  "logo": null
+ },
+ {
+  "name": "Copains Technologies",
+  "logo": null
+ },
+ {
+  "name": "Copeland",
+  "logo": "copeland.png"
+ },
+ {
+  "name": "Corteva Agriscience",
+  "logo": "corteva-agriscience.png"
+ },
+ {
+  "name": "Covaicareers.com",
+  "logo": "covaicareers-com.jpg"
+ },
+ {
+  "name": "Crescendo Global Leadership Hiring India",
+  "logo": null
+ },
+ {
+  "name": "Crédit Agricole",
+  "logo": "cr-dit-agricole.png"
+ },
+ {
+  "name": "Crédit Agricole CIB",
+  "logo": "cr-dit-agricole-cib.png"
+ },
+ {
+  "name": "CSC",
+  "logo": "csc.png"
+ },
+ {
+  "name": "Cummins",
+  "logo": null
+ },
+ {
+  "name": "Cushman & Wakefield",
+  "logo": "cushman-wakefield.png"
+ },
+ {
+  "name": "D. E. Shaw India",
+  "logo": null
+ },
+ {
+  "name": "Datadog",
+  "logo": "datadog.png"
+ },
+ {
+  "name": "DataToBiz",
+  "logo": "datatobiz.png"
+ },
+ {
+  "name": "Davies",
+  "logo": "davies.png"
+ },
+ {
+  "name": "DevCare solutions",
+  "logo": null
+ },
+ {
+  "name": "DexCom",
+  "logo": "dexcom.png"
+ },
+ {
+  "name": "Dexcom",
+  "logo": "dexcom-2.png"
+ },
+ {
+  "name": "Digitals AI",
+  "logo": null
+ },
+ {
+  "name": "DiracAI Services",
+  "logo": null
+ },
+ {
+  "name": "DMT Empire India",
+  "logo": null
+ },
+ {
+  "name": "dotSolved System",
+  "logo": null
+ },
+ {
+  "name": "DXC Technology",
+  "logo": "dxc-technology.png"
+ },
+ {
+  "name": "E902 DWS India Private Limited, Maharashtra Branch",
+  "logo": null
+ },
+ {
+  "name": "Eclerx Services",
+  "logo": "eclerx-services.png"
+ },
+ {
+  "name": "Ecolab",
+  "logo": "ecolab.png"
+ },
+ {
+  "name": "embIND Embitel Technologies",
+  "logo": null
+ },
+ {
+  "name": "Empower",
+  "logo": "empower.png"
+ },
+ {
+  "name": "EPAM Systems",
+  "logo": "epam-systems.jpg"
+ },
+ {
+  "name": "Equiniti",
+  "logo": "equiniti.png"
+ },
+ {
+  "name": "ERM Placement Services",
+  "logo": "erm-placement-services.jpg"
+ },
+ {
+  "name": "Ernst & Young LLP ( EY India )",
+  "logo": null
+ },
+ {
+  "name": "ERP Analysts",
+  "logo": "erp-analysts.png"
+ },
+ {
+  "name": "ETG Digital",
+  "logo": "etg-digital.png"
+ },
+ {
+  "name": "ETS GCC",
+  "logo": null
+ },
+ {
+  "name": "Euromonitor",
+  "logo": "euromonitor.png"
+ },
+ {
+  "name": "Everise",
+  "logo": "everise.png"
+ },
+ {
+  "name": "Evnek Technologies",
+  "logo": null
+ },
+ {
+  "name": "Exavalu",
+  "logo": "exavalu.png"
+ },
+ {
+  "name": "Exillar",
+  "logo": null
+ },
+ {
+  "name": "ExxonMobil",
+  "logo": null
+ },
+ {
+  "name": "EZE Cloud Consulting",
+  "logo": "eze-cloud-consulting.png"
+ },
+ {
+  "name": "F336 Deutsche India Private Limited, Jaipur Branch",
+  "logo": null
+ },
+ {
+  "name": "FAZO ACADEMY",
+  "logo": "fazo-academy.png"
+ },
+ {
+  "name": "Financial Hospital",
+  "logo": null
+ },
+ {
+  "name": "First Meridian Business Services",
+  "logo": null
+ },
+ {
+  "name": "FIS Solutions (India) Private Limited - Pune",
+  "logo": null
+ },
+ {
+  "name": "Fiserv India",
+  "logo": null
+ },
+ {
+  "name": "Flex",
+  "logo": "flex.png"
+ },
+ {
+  "name": "Flytbase",
+  "logo": "flytbase.jpg"
+ },
+ {
+  "name": "Foresiet",
+  "logo": "foresiet.png"
+ },
+ {
+  "name": "Franklin Templeton Investments",
+  "logo": null
+ },
+ {
+  "name": "Frugal Testing",
+  "logo": "frugal-testing.png"
+ },
+ {
+  "name": "Gale Creative Agency",
+  "logo": null
+ },
+ {
+  "name": "GE HEALTHCARE",
+  "logo": "ge-healthcare.png"
+ },
+ {
+  "name": "Genl Mills India Priv",
+  "logo": null
+ },
+ {
+  "name": "Glean",
+  "logo": "glean.png"
+ },
+ {
+  "name": "Global Business Ser. 4u",
+  "logo": "global-business-ser-4u.png"
+ },
+ {
+  "name": "GLOBALFOUNDRIES",
+  "logo": "globalfoundries.png"
+ },
+ {
+  "name": "GlobalFoundries Engineering",
+  "logo": null
+ },
+ {
+  "name": "GlobalLogic",
+  "logo": "globallogic.png"
+ },
+ {
+  "name": "Goldman Sachs Services",
+  "logo": null
+ },
+ {
+  "name": "Google",
+  "logo": "google.png"
+ },
+ {
+  "name": "Google India",
+  "logo": null
+ },
+ {
+  "name": "Grant Thornton INDUS",
+  "logo": "grant-thornton-indus.png"
+ },
+ {
+  "name": "Gratitude India",
+  "logo": "gratitude-india.png"
+ },
+ {
+  "name": "Greywiz",
+  "logo": "greywiz.png"
+ },
+ {
+  "name": "Growatt New Energy",
+  "logo": null
+ },
+ {
+  "name": "GSK",
+  "logo": "gsk.png"
+ },
+ {
+  "name": "GSPANN Technologies",
+  "logo": "gspann-technologies.png"
+ },
+ {
+  "name": "Halma",
+  "logo": "halma.png"
+ },
+ {
+  "name": "Happiest Minds Technologies",
+  "logo": "happiest-minds-technologies.png"
+ },
+ {
+  "name": "Harman Becker Automotive Systems Manufacturing Kft",
+  "logo": null
+ },
+ {
+  "name": "Hashone Careers",
+  "logo": null
+ },
+ {
+  "name": "HDFC Bank",
+  "logo": "hdfc-bank.png"
+ },
+ {
+  "name": "Helical IT Solutions",
+  "logo": "helical-it-solutions.png"
+ },
+ {
+  "name": "Helmerich & Payne",
+  "logo": null
+ },
+ {
+  "name": "HERE",
+  "logo": "here.png"
+ },
+ {
+  "name": "Hey Recruiting Agency",
+  "logo": null
+ },
+ {
+  "name": "Higher Wages, Lower Rent Alliance",
+  "logo": null
+ },
+ {
+  "name": "HighLevel",
+  "logo": "highlevel.png"
+ },
+ {
+  "name": "Hilti",
+  "logo": "hilti.ico"
+ },
+ {
+  "name": "Hilti Technology Solutions India",
+  "logo": null
+ },
+ {
+  "name": "Hitachi",
+  "logo": "hitachi.png"
+ },
+ {
+  "name": "Hitachi Global",
+  "logo": null
+ },
+ {
+  "name": "Hollister Medical India",
+  "logo": null
+ },
+ {
+  "name": "Hotel New Narmada",
+  "logo": null
+ },
+ {
+  "name": "HR Global Services India",
+  "logo": null
+ },
+ {
+  "name": "HuntingCube",
+  "logo": "huntingcube.png"
+ },
+ {
+  "name": "Huron Consulting Group",
+  "logo": "huron-consulting-group.png"
+ },
+ {
+  "name": "Huron Consulting Services",
+  "logo": null
+ },
+ {
+  "name": "IBS Software",
+  "logo": "ibs-software.png"
+ },
+ {
+  "name": "ICE",
+  "logo": "ice.png"
+ },
+ {
+  "name": "Icresset",
+  "logo": "icresset.png"
+ },
+ {
+  "name": "Illumina",
+  "logo": "illumina.png"
+ },
+ {
+  "name": "Imarticus Learning",
+  "logo": null
+ },
+ {
+  "name": "Immidart Technologies LLP",
+  "logo": null
+ },
+ {
+  "name": "Improving",
+  "logo": "improving.png"
+ },
+ {
+  "name": "IncubXperts TechnoConsulting",
+  "logo": null
+ },
+ {
+  "name": "Info Origin",
+  "logo": null
+ },
+ {
+  "name": "Infosys",
+  "logo": "infosys.png"
+ },
+ {
+  "name": "inMorphis",
+  "logo": "inmorphis.png"
+ },
+ {
+  "name": "Innov Ultra Business Services",
+  "logo": null
+ },
+ {
+  "name": "Innova ESI",
+  "logo": null
+ },
+ {
+  "name": "Integrate",
+  "logo": "integrate.png"
+ },
+ {
+  "name": "Interactive Brokers",
+  "logo": "interactive-brokers.png"
+ },
+ {
+  "name": "Intercontinental Exchange",
+  "logo": null
+ },
+ {
+  "name": "Interpret Media",
+  "logo": "interpret-media.png"
+ },
+ {
+  "name": "Inventing for life",
+  "logo": null
+ },
+ {
+  "name": "IRE",
+  "logo": "ire.png"
+ },
+ {
+  "name": "IRIS Centre of Excellence - India",
+  "logo": null
+ },
+ {
+  "name": "iROW9",
+  "logo": null
+ },
+ {
+  "name": "ITC Worldwide",
+  "logo": "itc-worldwide.png"
+ },
+ {
+  "name": "J&J Family of Companies",
+  "logo": null
+ },
+ {
+  "name": "Job Junction",
+  "logo": "job-junction.png"
+ },
+ {
+  "name": "Johnson and Johnson",
+  "logo": null
+ },
+ {
+  "name": "Kaliper Technologies",
+  "logo": null
+ },
+ {
+  "name": "Karat",
+  "logo": "karat.png"
+ },
+ {
+  "name": "Kaseya",
+  "logo": "kaseya.png"
+ },
+ {
+  "name": "KBR",
+  "logo": "kbr.png"
+ },
+ {
+  "name": "Kimberly-Clark",
+  "logo": "kimberly-clark.png"
+ },
+ {
+  "name": "Kompella Technologies",
+  "logo": null
+ },
+ {
+  "name": "KPMG Delivery Network India 1",
+  "logo": null
+ },
+ {
+  "name": "Kran Consulting",
+  "logo": null
+ },
+ {
+  "name": "Kumaran Systems",
+  "logo": "kumaran-systems.png"
+ },
+ {
+  "name": "L.E.K. Consulting",
+  "logo": "l-e-k-consulting.png"
+ },
+ {
+  "name": "lacento technologies",
+  "logo": null
+ },
+ {
+  "name": "LatentBridge",
+  "logo": "latentbridge.png"
+ },
+ {
+  "name": "LeadSquared",
+  "logo": "leadsquared.png"
+ },
+ {
+  "name": "Legrand",
+  "logo": "legrand.png"
+ },
+ {
+  "name": "Lenskart",
+  "logo": "lenskart.png"
+ },
+ {
+  "name": "Linedata",
+  "logo": "linedata.png"
+ },
+ {
+  "name": "Live Connections",
+  "logo": null
+ },
+ {
+  "name": "London Stock Exchange Group",
+  "logo": "london-stock-exchange-group.png"
+ },
+ {
+  "name": "Lonza",
+  "logo": "lonza.ico"
+ },
+ {
+  "name": "Lowe's Home Centers",
+  "logo": null
+ },
+ {
+  "name": "Makerobos Innovation Labs",
+  "logo": null
+ },
+ {
+  "name": "Mako IT Lab",
+  "logo": "mako-it-lab.png"
+ },
+ {
+  "name": "Makse Group",
+  "logo": "makse-group.png"
+ },
+ {
+  "name": "Maneva Consulting",
+  "logo": null
+ },
+ {
+  "name": "ManipalCigna Health Insurance Company",
+  "logo": null
+ },
+ {
+  "name": "Mantras2success Consultants",
+  "logo": null
+ },
+ {
+  "name": "Mastercard India Services",
+  "logo": null
+ },
+ {
+  "name": "Matrix HR Technologies",
+  "logo": "matrix-hr-technologies.png"
+ },
+ {
+  "name": "Mattel",
+  "logo": null
+ },
+ {
+  "name": "Millennium",
+  "logo": "millennium.png"
+ },
+ {
+  "name": "Mindreams Infotech",
+  "logo": null
+ },
+ {
+  "name": "MiniMed",
+  "logo": null
+ },
+ {
+  "name": "Mizuho Global Services",
+  "logo": null
+ },
+ {
+  "name": "Morningstar",
+  "logo": "morningstar.png"
+ },
+ {
+  "name": "Mouser",
+  "logo": "mouser.png"
+ },
+ {
+  "name": "MSD Animal Health Technology Labs",
+  "logo": null
+ },
+ {
+  "name": "Multiplier Technologies",
+  "logo": null
+ },
+ {
+  "name": "Munim - Billing | Accounting | GST Software",
+  "logo": null
+ },
+ {
+  "name": "Nachway Consulting",
+  "logo": null
+ },
+ {
+  "name": "Nagarro",
+  "logo": "nagarro.png"
+ },
+ {
+  "name": "NAM Info",
+  "logo": null
+ },
+ {
+  "name": "Nameless",
+  "logo": "nameless.ico"
+ },
+ {
+  "name": "National e-Governance Division",
+  "logo": "national-e-governance-division.png"
+ },
+ {
+  "name": "NatWest Group",
+  "logo": "natwest-group.png"
+ },
+ {
+  "name": "Neev",
+  "logo": null
+ },
+ {
+  "name": "NetApp",
+  "logo": "netapp.ico"
+ },
+ {
+  "name": "New Relic",
+  "logo": "new-relic.png"
+ },
+ {
+  "name": "NICE",
+  "logo": "nice.png"
+ },
+ {
+  "name": "Nippon Data Systems",
+  "logo": null
+ },
+ {
+  "name": "NIT DATA",
+  "logo": "nit-data.png"
+ },
+ {
+  "name": "Norstella",
+  "logo": "norstella.png"
+ },
+ {
+  "name": "Northern Trust Corp.",
+  "logo": null
+ },
+ {
+  "name": "Notion",
+  "logo": "notion.png"
+ },
+ {
+  "name": "Novo",
+  "logo": "novo.png"
+ },
+ {
+  "name": "Novo Nordisk",
+  "logo": "novo-nordisk.png"
+ },
+ {
+  "name": "NTT DATA Business Solutions",
+  "logo": "ntt-data-business-solutions.png"
+ },
+ {
+  "name": "NTT DATA North America",
+  "logo": null
+ },
+ {
+  "name": "Oaktree",
+  "logo": "oaktree.png"
+ },
+ {
+  "name": "Ohio Education Association",
+  "logo": null
+ },
+ {
+  "name": "OnePay",
+  "logo": "onepay.png"
+ },
+ {
+  "name": "OpenAI",
+  "logo": "openai.png"
+ },
+ {
+  "name": "OSTTRA",
+  "logo": "osttra.png"
+ },
+ {
+  "name": "Outpace Consulting Services",
+  "logo": null
+ },
+ {
+  "name": "P&G",
+  "logo": "p-g.png"
+ },
+ {
+  "name": "parable associates",
+  "logo": "parable-associates.png"
+ },
+ {
+  "name": "Pelatro",
+  "logo": "pelatro.png"
+ },
+ {
+  "name": "Pentair",
+  "logo": "pentair.png"
+ },
+ {
+  "name": "People Prime Worldwide",
+  "logo": "people-prime-worldwide.png"
+ },
+ {
+  "name": "PeopleTree Knowledge Services",
+  "logo": null
+ },
+ {
+  "name": "PepsiCo",
+  "logo": "pepsico.png"
+ },
+ {
+  "name": "Pharmanovia",
+  "logo": "pharmanovia.jpg"
+ },
+ {
+  "name": "Photon Group",
+  "logo": "photon-group.jpg"
+ },
+ {
+  "name": "Pikme",
+  "logo": "pikme.png"
+ },
+ {
+  "name": "Piramal Pharma",
+  "logo": "piramal-pharma.jpg"
+ },
+ {
+  "name": "Plante & Moran",
+  "logo": "plante-moran.png"
+ },
+ {
+  "name": "Pluxee",
+  "logo": "pluxee.png"
+ },
+ {
+  "name": "Premier Research",
+  "logo": "premier-research.jpg"
+ },
+ {
+  "name": "Prevalent Ai India",
+  "logo": null
+ },
+ {
+  "name": "Primis",
+  "logo": "primis.png"
+ },
+ {
+  "name": "Product Engineering",
+  "logo": "product-engineering.png"
+ },
+ {
+  "name": "Providence Global Center",
+  "logo": null
+ },
+ {
+  "name": "Pure Storage",
+  "logo": "pure-storage.png"
+ },
+ {
+  "name": "Qatar Airways",
+  "logo": "qatar-airways.png"
+ },
+ {
+  "name": "Qloron Technology",
+  "logo": null
+ },
+ {
+  "name": "R1 RCM",
+  "logo": "r1-rcm.png"
+ },
+ {
+  "name": "Rackspace Technology",
+  "logo": "rackspace-technology.png"
+ },
+ {
+  "name": "Raise Financial Services",
+  "logo": "raise-financial-services.png"
+ },
+ {
+  "name": "Rampwin Technologies",
+  "logo": null
+ },
+ {
+  "name": "Razorpay Software",
+  "logo": null
+ },
+ {
+  "name": "Reckitt",
+  "logo": "reckitt.png"
+ },
+ {
+  "name": "Reckitt Benckiser India",
+  "logo": null
+ },
+ {
+  "name": "Regeneron Pharmaceuticals",
+  "logo": null
+ },
+ {
+  "name": "RELQ TECHNOLOGIES",
+  "logo": null
+ },
+ {
+  "name": "RELX",
+  "logo": "relx.png"
+ },
+ {
+  "name": "Reveation Labs",
+  "logo": null
+ },
+ {
+  "name": "Revolut",
+  "logo": "revolut.png"
+ },
+ {
+  "name": "Ripple",
+  "logo": "ripple.png"
+ },
+ {
+  "name": "Rocket Software Development India",
+  "logo": null
+ },
+ {
+  "name": "Rockwell Automation",
+  "logo": "rockwell-automation.png"
+ },
+ {
+  "name": "Rohde & Schwarz India",
+  "logo": null
+ },
+ {
+  "name": "RSA Career",
+  "logo": null
+ },
+ {
+  "name": "Rtx India",
+  "logo": null
+ },
+ {
+  "name": "Rumor Avenue",
+  "logo": "rumor-avenue.png"
+ },
+ {
+  "name": "RX from AI",
+  "logo": null
+ },
+ {
+  "name": "S&P Global",
+  "logo": "s-p-global.png"
+ },
+ {
+  "name": "Sabre Corporation",
+  "logo": null
+ },
+ {
+  "name": "SAMLICON",
+  "logo": "samlicon.jpg"
+ },
+ {
+  "name": "Sandisk",
+  "logo": "sandisk.png"
+ },
+ {
+  "name": "Sandvik",
+  "logo": "sandvik.png"
+ },
+ {
+  "name": "Sanofi India",
+  "logo": "sanofi-india.png"
+ },
+ {
+  "name": "saveinpe24 innovation",
+  "logo": null
+ },
+ {
+  "name": "SBI Card",
+  "logo": "sbi-card.png"
+ },
+ {
+  "name": "Scale AI",
+  "logo": "scale-ai.png"
+ },
+ {
+  "name": "Schneider Electric",
+  "logo": "schneider-electric.png"
+ },
+ {
+  "name": "Seneca Global IT Services",
+  "logo": null
+ },
+ {
+  "name": "ServiceNow",
+  "logo": "servicenow.png"
+ },
+ {
+  "name": "Shashwath Solution",
+  "logo": "shashwath-solution.png"
+ },
+ {
+  "name": "Siera IT services",
+  "logo": null
+ },
+ {
+  "name": "Signify",
+  "logo": "signify.jpg"
+ },
+ {
+  "name": "Signzy",
+  "logo": "signzy.png"
+ },
+ {
+  "name": "SimCorp",
+  "logo": "simcorp.png"
+ },
+ {
+  "name": "Simform",
+  "logo": "simform.png"
+ },
+ {
+  "name": "SkillTurk Automation",
+  "logo": null
+ },
+ {
+  "name": "Skywings Advisors",
+  "logo": null
+ },
+ {
+  "name": "Skyworks Solutions",
+  "logo": null
+ },
+ {
+  "name": "slice",
+  "logo": "slice.png"
+ },
+ {
+  "name": "Smart Working",
+  "logo": null
+ },
+ {
+  "name": "Smart Working Solutions",
+  "logo": null
+ },
+ {
+  "name": "Smith & Nephew",
+  "logo": "smith-nephew.png"
+ },
+ {
+  "name": "Societe Generale",
+  "logo": null
+ },
+ {
+  "name": "Software Engineering Firm",
+  "logo": null
+ },
+ {
+  "name": "Solera",
+  "logo": "solera.png"
+ },
+ {
+  "name": "Solutionec",
+  "logo": null
+ },
+ {
+  "name": "SonicWall",
+  "logo": "sonicwall.png"
+ },
+ {
+  "name": "SourcingXPress",
+  "logo": "sourcingxpress.png"
+ },
+ {
+  "name": "Spherex",
+  "logo": "spherex.png"
+ },
+ {
+  "name": "SSterling Workforce Enterprises",
+  "logo": null
+ },
+ {
+  "name": "Staffnixcom",
+  "logo": "staffnixcom.jpg"
+ },
+ {
+  "name": "Strada",
+  "logo": "strada.ico"
+ },
+ {
+  "name": "Stryker",
+  "logo": "stryker.png"
+ },
+ {
+  "name": "Swiss Re",
+  "logo": "swiss-re.png"
+ },
+ {
+  "name": "SyncWorks Technologies",
+  "logo": null
+ },
+ {
+  "name": "Synechron Technologies Pvt. Ltd._INDIA Company",
+  "logo": null
+ },
+ {
+  "name": "Talent Destination",
+  "logo": null
+ },
+ {
+  "name": "Talentbrew",
+  "logo": null
+ },
+ {
+  "name": "TalentOla",
+  "logo": "talentola.png"
+ },
+ {
+  "name": "TalentOne HR Consulting LLP",
+  "logo": null
+ },
+ {
+  "name": "TaskUs",
+  "logo": "taskus.png"
+ },
+ {
+  "name": "TD Synnex",
+  "logo": "td-synnex.png"
+ },
+ {
+  "name": "Tech Data Advanced",
+  "logo": null
+ },
+ {
+  "name": "TechBiz Global GmbH",
+  "logo": null
+ },
+ {
+  "name": "Techno tackle software solution",
+  "logo": "techno-tackle-software-solution.jpg"
+ },
+ {
+  "name": "TEKNIKOZ",
+  "logo": null
+ },
+ {
+  "name": "Tekskills",
+  "logo": "tekskills.jpg"
+ },
+ {
+  "name": "Telco Communication India",
+  "logo": null
+ },
+ {
+  "name": "Thales",
+  "logo": "thales.png"
+ },
+ {
+  "name": "The Citco Group",
+  "logo": null
+ },
+ {
+  "name": "The Search House",
+  "logo": "the-search-house.png"
+ },
+ {
+  "name": "The Vanguard Group",
+  "logo": null
+ },
+ {
+  "name": "Thebridgecode",
+  "logo": "thebridgecode.png"
+ },
+ {
+  "name": "Tide",
+  "logo": "tide.png"
+ },
+ {
+  "name": "TJX",
+  "logo": "tjx.ico"
+ },
+ {
+  "name": "Toast",
+  "logo": "toast.png"
+ },
+ {
+  "name": "Training Basket",
+  "logo": "training-basket.png"
+ },
+ {
+  "name": "TransUnion",
+  "logo": "transunion.png"
+ },
+ {
+  "name": "TriNet",
+  "logo": "trinet.png"
+ },
+ {
+  "name": "TRUGlobal",
+  "logo": "truglobal.jpg"
+ },
+ {
+  "name": "Tundra Technical Solutions",
+  "logo": "tundra-technical-solutions.png"
+ },
+ {
+  "name": "Turtix Digital Solutions",
+  "logo": null
+ },
+ {
+  "name": "TVS Credit Services",
+  "logo": null
+ },
+ {
+  "name": "UnitedHealth Group",
+  "logo": "unitedhealth-group.png"
+ },
+ {
+  "name": "Upspire",
+  "logo": "upspire.png"
+ },
+ {
+  "name": "uSiS Technologies",
+  "logo": "usis-technologies.png"
+ },
+ {
+  "name": "UST",
+  "logo": "ust.png"
+ },
+ {
+  "name": "Valtech",
+  "logo": "valtech.png"
+ },
+ {
+  "name": "Vanderlande",
+  "logo": "vanderlande.png"
+ },
+ {
+  "name": "Vanderlande Industries",
+  "logo": null
+ },
+ {
+  "name": "Vertafore",
+  "logo": "vertafore.png"
+ },
+ {
+  "name": "Vertis Digital",
+  "logo": "vertis-digital.png"
+ },
+ {
+  "name": "Vikash Technologies",
+  "logo": "vikash-technologies.png"
+ },
+ {
+  "name": "Virtues",
+  "logo": "virtues.png"
+ },
+ {
+  "name": "Vision Maritime Technologies",
+  "logo": null
+ },
+ {
+  "name": "Vodafone",
+  "logo": "vodafone.png"
+ },
+ {
+  "name": "VOY",
+  "logo": "voy.jpg"
+ },
+ {
+  "name": "Wavereco Consulting LLP",
+  "logo": null
+ },
+ {
+  "name": "Welocalize",
+  "logo": "welocalize.png"
+ },
+ {
+  "name": "Wesco",
+  "logo": "wesco.png"
+ },
+ {
+  "name": "Western Digital",
+  "logo": "western-digital.png"
+ },
+ {
+  "name": "Wibmo",
+  "logo": "wibmo.png"
+ },
+ {
+  "name": "wipro",
+  "logo": "wipro.png"
+ },
+ {
+  "name": "WiseTech Global",
+  "logo": "wisetech-global.png"
+ },
+ {
+  "name": "Wissen Technology",
+  "logo": "wissen-technology.png"
+ },
+ {
+  "name": "Witbloom Training & Placement",
+  "logo": null
+ },
+ {
+  "name": "Witbloom Training Placement",
+  "logo": null
+ },
+ {
+  "name": "Wolters Kluwer",
+  "logo": "wolters-kluwer.png"
+ },
+ {
+  "name": "Worley India",
+  "logo": null
+ },
+ {
+  "name": "WSA APAC",
+  "logo": null
+ },
+ {
+  "name": "WSP in India",
+  "logo": null
+ },
+ {
+  "name": "WTW",
+  "logo": "wtw.png"
+ },
+ {
+  "name": "Yamaha Motor Solutions India",
+  "logo": "yamaha-motor-solutions-india.png"
+ },
+ {
+  "name": "YES BANK",
+  "logo": null
+ },
+ {
+  "name": "YouGov",
+  "logo": "yougov.png"
+ },
+ {
+  "name": "Zamil Industrial",
+  "logo": "zamil-industrial.ico"
+ },
+ {
+  "name": "Zecdata technology",
+  "logo": null
+ },
+ {
+  "name": "ZEISS",
+  "logo": "zeiss.png"
+ },
+ {
+  "name": "Zelis",
+  "logo": "zelis.png"
+ },
+ {
+  "name": "ZettaMine Labs",
+  "logo": null
+ },
+ {
+  "name": "Zorba Consulting India",
+  "logo": null
+ }
+]

@@ -14,11 +14,18 @@ Verifies, against jobs.json as the single source of truth:
   5. The published companies figure matches the computed distinct count,
      and no banned relationship wording ("companies hiring",
      "Hiring partners", ...) survives in public copy.
+  6. The homepage employer strip (M2 fix, 1 Dec 2026): every displayed
+     per-employer count matches the snapshot under the shared
+     normalisation; no zero-job employer is shown; no employer is
+     counted twice; the two marquee groups are identical; the label
+     carries the snapshot date; the scroll duration scales with the
+     item count.
 
 Usage: python3 tools/check_counts.py
 Exit 0 = all pass. Exit 1 = list every failure. Run after any edit that
 touches a count, and in the daily refresh before the commit.
 """
+import html
 import json
 import os
 import re
@@ -26,6 +33,8 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import sync_job_counts as sjc  # noqa: E402
 FAILURES = []
 
 
@@ -167,6 +176,7 @@ def main():
     #    and no banned relationship wording survives in public copy
     companies = {(j.get("company") or "").strip() for j in jobs}
     companies.discard("")
+    companies.discard("Company not listed")
     for rel, pat in (("index.html", r'<h3>([\d,]+) companies represented</h3>'),
                      ("naukrisala-vs-career-cracker.html",
                       r'([\d,]+) companies represented in current job listings')):
@@ -185,6 +195,64 @@ def main():
             if phrase in text:
                 fail(f"{rel}: banned relationship/stale wording still present: {phrase!r}")
 
+    # 6. employer strip (M2 fix, 1 Dec 2026)
+    counts = sjc.employer_counts(jobs)
+    n_emp = 0
+    groups = re.findall(r'<div class="emp-group">\n(.*?)\n        </div>', idx, re.S)
+    if len(groups) != 2:
+        fail(f"index.html: expected 2 emp-groups, found {len(groups)}")
+    else:
+        if groups[0] != groups[1]:
+            fail("index.html: the two emp-groups differ")
+        items = re.findall(
+            r'<span class="emp-item" data-emp="([^"]*)">.*?<small>([\d,]+) openings</small></span>',
+            groups[0], re.S)
+        if not items:
+            fail("index.html: no emp-items found in the employer strip")
+        n_emp = len(items)
+        seen_keys = set()
+        strip_sum = 0
+        for raw_name, shown in items:
+            name = html.unescape(raw_name)
+            if not name.strip() or name == "Company not listed":
+                fail(f"index.html: employer strip shows invalid employer {name!r}")
+                continue
+            k = sjc.emp_key(name)
+            if k in seen_keys:
+                fail(f"index.html: employer strip counts {name!r} twice (key {k!r})")
+            seen_keys.add(k)
+            want = counts.get(k, 0)
+            if want == 0:
+                fail(f"index.html: employer strip shows zero-job employer {name!r} with {shown} openings")
+            elif num(shown) != want:
+                fail(f"index.html: employer strip {name!r} shows {shown}, snapshot says {want}")
+            strip_sum += num(shown)
+        strip_def = sjc.load_employer_strip()
+        if sjc.FAILURES:
+            for f in sjc.FAILURES:
+                fail("sync_job_counts: " + f)
+        else:
+            want_keys = {sjc.emp_key(e["name"]) for e in strip_def
+                         if counts.get(sjc.emp_key(e["name"]), 0) > 0}
+            if seen_keys != want_keys:
+                fail("index.html: employer strip employers "
+                     f"{sorted(seen_keys ^ want_keys)} differ from the snapshot-kept set")
+            if strip_sum != sum(counts[k] for k in want_keys):
+                fail(f"index.html: employer strip total {strip_sum} != "
+                     f"snapshot-kept total {sum(counts[k] for k in want_keys)}")
+        m = re.search(r'<div class="emp-track" style="animation-duration:(\d+)s">', idx)
+        want_dur = round(sjc.EMP_STRIP_SECONDS_PER_ITEM * n_emp)
+        if not m:
+            fail("index.html: emp-track duration not found")
+        elif int(m.group(1)) != want_dur:
+            fail(f"index.html: emp-track duration {m.group(1)}s != {want_dur}s for {n_emp} items")
+        m = re.search(r'<p class="emp-label">.*?counted <span data-counted-date>([^<]*)</span>', idx)
+        fetched = d.get("fetched_at", "")[:10]
+        if not m:
+            fail("index.html: emp-label carries no counted date")
+        elif m.group(1) != sjc.fmt_date(fetched):
+            fail(f"index.html: emp-label counted date {m.group(1)!r} != snapshot {sjc.fmt_date(fetched)!r}")
+
     if FAILURES:
         print(f"FAILED ({len(FAILURES)}):")
         for f in FAILURES:
@@ -193,7 +261,8 @@ def main():
     print(f"OK — all count-consistency tests pass (board {total:,}, AML {aml:,}, "
           f"{stories} stories hidden pending Q14 "
           f"({n_verified} verified, {n_pending} evidence pending, {n_unsupported} unsupported), "
-          f"{len(companies):,} companies, {len(banned)} stale figures absent)")
+          f"{len(companies):,} companies, {len(banned)} stale figures absent, "
+          f"{n_emp} employers in the strip)")
 
 
 if __name__ == "__main__":

@@ -86,6 +86,7 @@ def load():
         sources[s] = sources.get(s, 0) + 1
     companies = { (j.get("company") or "").strip() for j in jobs }
     companies.discard("")
+    companies.discard("Company not listed")
     return {
         "total": total,
         "fetched": fetched,
@@ -368,6 +369,188 @@ def sync_index(c, text):
     return text
 
 
+# --- employer strip (M2 fix, 1 Dec 2026) ----------------------------------
+# The homepage `.emp-marquee` shows one `.emp-item[data-emp]` per employer
+# with a static "<small>N openings</small>" count. Until this fix those
+# counts were hand-written leftovers from 21 Oct / 11 Nov that no tool ever
+# regenerated: 314 of 1,202 disagreed with the 30 Nov snapshot and 100
+# employers with zero jobs displayed "N openings" (crawlers / no-JS readers
+# saw the wrong numbers; the live JS overwrote them only for JS browsers,
+# and it used RAW company names, so it hid real employers such as Luxoft
+# whose jobs are filed under "Luxoft (DXC Luxoft)").
+# The strip is now generated from the validated snapshot with the SAME
+# normalisation the live JS uses, so static and rendered counts cannot
+# disagree. The canonical employer list lives in tools/employer_strip.json
+# (extracted verbatim from the live HTML — the logo manifest cannot
+# reproduce the strip's logo/fallback choices) so an employer that drops
+# to zero is hidden this refresh and returns automatically if it regains
+# openings.
+EMP_STRIP_SECONDS_PER_ITEM = 3.8  # the strip was built at 2284s / 601 items
+
+EMP_ALIASES = {
+    # Amex is American Express's own short form; the strip carries both
+    # names — they must count once (kept entry: American Express).
+    "amex": "americanexpress",
+    # EY is Ernst & Young's brand; the board carries both spellings.
+    "ernstyoung": "ey",
+    "ernstyoungllp": "ey",
+    # Deloitte's India firms are Deloitte.
+    "deloitteusi": "deloitte",
+    "deloitteindia": "deloitte",
+    # PwC service entities are PwC.
+    "pricewaterhousecoopersservices": "pricewaterhousecoopers",
+    "pricewaterhousecoopersservicedeliverycenter": "pricewaterhousecoopers",
+    # 'NIT DATA' is a one-letter typo of NTT DATA in a board feed; no such
+    # company exists.
+    "nitdata": "nttdata",
+    # Jones Lang LaSalle's building-operations arm is JLL.
+    "joneslanglasallebuildingoperations": "jll",
+}
+
+
+def emp_key(name):
+    """Canonical employer key: HTML-unescape, strip parentheticals,
+    lowercase, alnum-only, then the alias map. Mirrors normEmp/empKey in
+    index.html — keep the two in sync (tools/test_employer_counts.py
+    proves they agree on a corpus of tricky names)."""
+    s = html.unescape(str(name or "")).strip()
+    s = re.sub(r"\([^)]*\)", "", s)
+    key = re.sub(r"[^a-z0-9]", "", s.lower())
+    return EMP_ALIASES.get(key, key)
+
+
+def employer_counts(jobs):
+    """Canonical employer key -> live opening count, from the validated
+    snapshot. Empty / missing company names and the 'Company not listed'
+    sentinel are never employers."""
+    counts = {}
+    for j in jobs:
+        c = (j.get("company") or "").strip()
+        if not c or c == "Company not listed":
+            continue
+        k = emp_key(c)
+        counts[k] = counts.get(k, 0) + 1
+    return counts
+
+
+def load_employer_strip():
+    """The canonical strip definition: [{"name": ..., "logo": ...|None}]
+    in display order. Fails loudly on missing / malformed data — a broken
+    definition must never publish a half-built strip."""
+    path = os.path.join(ROOT, "tools", "employer_strip.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            strip = json.load(f)
+    except (OSError, ValueError) as e:
+        fail(f"employer_strip.json: cannot load: {e}")
+        return []
+    if not isinstance(strip, list) or not strip:
+        fail("employer_strip.json: expected a non-empty list of employers")
+        return []
+    seen = set()
+    for e in strip:
+        if not isinstance(e, dict) or not isinstance(e.get("name"), str) \
+                or not e["name"].strip() \
+                or ("logo" in e and e["logo"] is not None
+                    and not isinstance(e["logo"], str)):
+            fail(f"employer_strip.json: malformed entry: {e!r}")
+            return []
+        if e["name"] in seen:
+            fail(f"employer_strip.json: duplicate employer {e['name']!r}")
+            return []
+        seen.add(e["name"])
+    return strip
+
+
+def emp_item_html(name, logo, n):
+    """One static .emp-item, in the exact shape the strip has carried
+    (logo img + hidden text fallback, or text fallback only)."""
+    en = html.escape(str(name), quote=True)
+    if logo:
+        inner = (f'<img loading="lazy" class="emp-logo" src="assets/logos/{logo}" '
+                 f'alt="{en} logo" decoding="async" '
+                 f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">'
+                 f'<span class="emp-fallback" style="display:none">{en}</span>')
+    else:
+        inner = f'<span class="emp-fallback" style="display:inline">{en}</span>'
+    return (f'<span class="emp-item" data-emp="{en}">{inner}'
+            f'<small>{fmt(n)} openings</small></span>')
+
+
+def sync_employer_strip(c, text):
+    """Rebuild the homepage employer strip from the validated snapshot:
+    every kept employer shows its snapshot count; zero-job employers are
+    dropped (never "N openings" for zero jobs); duplicate names for one
+    employer are merged into the first entry; the two marquee groups stay
+    identical and the scroll duration scales with the item count so the
+    scroll speed stays constant."""
+    rel = "index.html"
+    strip = load_employer_strip()
+    if not strip:
+        return text
+    counts = employer_counts(c["jobs"])
+    kept, seen_keys = [], set()
+    dropped_zero, dropped_dup = [], []
+    for e in strip:
+        k = emp_key(e["name"])
+        n = counts.get(k, 0)
+        if n == 0:
+            dropped_zero.append(e["name"])
+            continue
+        if k in seen_keys:
+            dropped_dup.append(e["name"])
+            continue
+        seen_keys.add(k)
+        kept.append((e["name"], e.get("logo"), n))
+    if not kept:
+        fail(f"{rel}: employer strip is empty after filtering — refusing "
+             "to publish an empty strip")
+        return text
+    group = "\n".join("          " + emp_item_html(name, logo, n)
+                       for name, logo, n in kept)
+    duration = round(EMP_STRIP_SECONDS_PER_ITEM * len(kept))
+    pat = re.compile(
+        r'(<div class="emp-track" style="animation-duration:)\d+'
+        r'(s">\n        <div class="emp-group">\n)(.*?)'
+        r'(\n        </div>\n        <div class="emp-group">\n)(.*?)'
+        r'(\n        </div>)', re.S)
+    m = pat.search(text)
+    if not m:
+        fail(f"{rel}: employer strip (.emp-track/.emp-group) not found")
+        return text
+    if m.group(3) != m.group(5):
+        fail(f"{rel}: the two emp-groups differ — hand-edited drift; "
+             "refusing to regenerate")
+        return text
+    new = (m.group(1) + str(duration) + m.group(2) + group + m.group(4)
+           + group + m.group(6))
+    new_text = text[:m.start()] + new + text[m.end():]
+    if new_text != text:
+        CHANGES.append(
+            f"{rel}: employer strip rebuilt from snapshot ({len(kept)} "
+            f"employers, {len(dropped_zero)} zero-job dropped, "
+            f"{len(dropped_dup)} duplicates merged)")
+    return new_text
+
+
+def sync_emp_js(c, text):
+    """Keep the live JS alias map identical to EMP_ALIASES (single source
+    of truth). The inline script in index.html must carry a line
+    `var EMP_ALIASES = {...};` — the sync rewrites it from this dict."""
+    rel = "index.html"
+    aliases = json.dumps(EMP_ALIASES, sort_keys=True, separators=(",", ":"))
+    want = f"    var EMP_ALIASES = {aliases};"
+    pat = re.compile(r"    var EMP_ALIASES = \{[^}]*\};")
+    new_text, n = pat.subn(lambda m: want, text, count=1)
+    if n == 0:
+        fail(f"{rel}: EMP_ALIASES line not found in the inline script")
+        return text
+    if new_text != text:
+        CHANGES.append(f"{rel}: EMP_ALIASES regenerated "
+                       f"({len(EMP_ALIASES)} aliases)")
+    return new_text
+
+
 # --- board card (M1 fix, 30 Nov 2026) -------------------------------------
 # The four static .bc-job cards in jobs.html (#bcJobs) are the no-JS
 # fallback AND the first paint before the live fetch replaces them. Until
@@ -576,6 +759,8 @@ def main():
           f"companies {fmt(c['companies'])}, counted {c['date']}")
     files = {}
     files["index.html"] = sync_index(c, read("index.html"))
+    files["index.html"] = sync_employer_strip(c, files["index.html"])
+    files["index.html"] = sync_emp_js(c, files["index.html"])
     files["jobs.html"] = sync_jobs(c, read("jobs.html"))
     # courses + how-it-works + all 5 course pages (their <p data-openings>
     # count sentences are covered by set_data_openings since 30 Nov 2026;

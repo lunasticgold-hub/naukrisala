@@ -10,6 +10,9 @@ there (the checker itself runs tools/sync_job_counts.py --check).
      index.html must FAIL, and the failure must name the stale figure.
   3. Tampered companies figure: 1,918 -> 1,900 in the temp index.html
      must FAIL via the companies assertion.
+  4. Tampered employer-strip count (M2 fix, 1 Dec 2026): one strip
+     "<small>N openings</small>" changed in both marquee groups must FAIL
+     via the strip assertion, naming the employer.
 
 Exit 0 = the gate behaves as specified. Exit 1 = the gate is broken.
 Nothing is written to the repo; all work happens in a temp dir.
@@ -30,7 +33,8 @@ FILES = [
     "skill-gap.html", "naukrisala-vs-career-cracker.html", "script.js",
     "assets/logos/manifest.json",  # board-card generator input (M1 fix)
 ]
-TOOLS = ["tools/check_counts.py", "tools/sync_job_counts.py"]
+TOOLS = ["tools/check_counts.py", "tools/sync_job_counts.py",
+         "tools/employer_strip.json"]  # strip definition (M2 fix)
 
 
 def build_copy(tmp):
@@ -98,6 +102,28 @@ def main():
             failures.append(f"companies failure does not name the figure:\n{out}")
         else:
             print(f"companies figure: gate fails on a tampered {tampered:,}")
+
+        # 4. tampered employer-strip count must fail (M2). Tamper Genpact's
+        #    count in BOTH marquee groups, the way a stale sync would leave
+        #    it; the gate must name the employer.
+        build_copy(tmp)
+        p = os.path.join(tmp, "index.html")
+        text = open(p, encoding="utf-8").read()
+        m = re.search(r'data-emp="Genpact".*?<small>([\d,]+) openings</small>',
+                      text, re.S)
+        assert m, "no Genpact strip item in index.html"
+        tampered_n = int(m.group(1).replace(",", "")) - 1
+        open(p, "w", encoding="utf-8").write(
+            text.replace(f"<small>{m.group(1)} openings</small>",
+                         f"<small>{tampered_n} openings</small>"))
+        rc, out = run_gate(tmp)
+        if rc == 0:
+            failures.append("TAMPERED STRIP COUNT NOT CAUGHT: gate passed "
+                            f"with Genpact at {tampered_n}")
+        elif "Genpact" not in out:
+            failures.append(f"strip failure does not name the employer:\n{out}")
+        else:
+            print(f"strip count: gate fails on a tampered Genpact {tampered_n}")
 
     if failures:
         print("FAILED:")
