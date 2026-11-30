@@ -18,6 +18,8 @@ fallbacks refresh with every daily board refresh. Fails loudly (non-zero)
 if any expected pattern is missing — a markup change must never silently
 skip an update.
 """
+import datetime
+import html
 import json
 import math
 import os
@@ -95,6 +97,7 @@ def load():
         "companies": len(companies),
         "general": by_course.get("general", 0),
         "android": by_course.get("android", 0),
+        "jobs": jobs,
     }
 
 
@@ -365,6 +368,126 @@ def sync_index(c, text):
     return text
 
 
+# --- board card (M1 fix, 30 Nov 2026) -------------------------------------
+# The four static .bc-job cards in jobs.html (#bcJobs) are the no-JS
+# fallback AND the first paint before the live fetch replaces them. Until
+# this fix they were hand-written leftovers from 11 Nov that no tool ever
+# regenerated, while the live script that should have replaced them never
+# ran (jobsPromise was scoped inside loadJobs()). The generator below
+# rebuilds them from the validated snapshot with the SAME selection the
+# live script makes, so the fallback and the live board can never disagree
+# about which jobs are freshest.
+BOARD_CARD_KEYWORD = re.compile(
+    r"(aml|kyc|sanction|transaction monitoring|financial crime|compliance|due diligence)",
+    re.I)
+BOARD_CARD_COUNT = 4
+NEW_DAYS = 2
+
+
+def _parse_ts(value):
+    """Parse an ISO timestamp to an aware datetime, or None."""
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        return datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def _posted_ts(job):
+    dt = _parse_ts(job.get("posted_at"))
+    return dt.timestamp() if dt is not None else float("-inf")
+
+
+def _discovered_ts(job):
+    dt = _parse_ts(job.get("discovered_at"))
+    return dt.timestamp() if dt is not None else float("-inf")
+
+
+def board_fresh_jobs(jobs):
+    """The jobs the board card shows: AML & KYC, not stale, keyword-matching
+    title, newest-first by the canonical comparator (posted_at desc,
+    discovered_at desc, id asc). Mirrors compareJobsNewestFirst in
+    jobs.html; keep the two in sync."""
+    fresh = [j for j in jobs
+             if j.get("course") == "aml-kyc" and not j.get("stale")
+             and BOARD_CARD_KEYWORD.search(j.get("title") or "")]
+    fresh.sort(key=lambda j: (-_posted_ts(j), -_discovered_ts(j),
+                              str(j.get("id") or "")))
+    return fresh[:BOARD_CARD_COUNT]
+
+
+def is_new_static(posted_at, fetched_date):
+    """Static-fallback 'New': posted within NEW_DAYS calendar days of the
+    snapshot's fetched_at date, never in the future, never without a
+    parseable date. Calendar days (not wall-clock) so generation and
+    --check agree no matter when in the day they run; the live script
+    (isNewPosting in jobs.html) uses wall-clock <= 48h from the reader's
+    now, which agrees with this rule for every job posted today or
+    yesterday and can only differ on the 2-day boundary."""
+    posted = _parse_ts(posted_at)
+    if posted is None:
+        return False
+    days = (fetched_date - posted.date()).days
+    return 0 <= days <= NEW_DAYS
+
+
+def _logo_key(name):
+    """Mirror jobs.html logoKey(): strip parentheticals, lowercase, alnum."""
+    return re.sub(r"[^a-z0-9]", "",
+                  re.sub(r"\([^)]*\)", "", str(name or "")).lower())
+
+
+def board_card_html(job, manifest, fetched_date):
+    """One static .bc-job card, in the exact shape jobs.html has carried
+    (logo span when a local logo exists, h3 title, company · city)."""
+    title = html.escape(str(job.get("title") or ""), quote=True)
+    company = html.escape(str(job.get("company") or "").strip(), quote=True)
+    city = html.escape(str(job.get("city") or "").strip(), quote=True)
+    url = html.escape(str(job.get("url") or "jobs"), quote=True)
+    new = ('<span class="bc-new">New</span>'
+           if is_new_static(job.get("posted_at"), fetched_date) else "")
+    logo = ""
+    fname = manifest.get(_logo_key(job.get("company") or ""))
+    if fname:
+        logo = (f'<span class="bc-logo"><img src="assets/logos/'
+                f'{html.escape(fname, quote=True)}" alt="" loading="lazy" '
+                f'decoding="async"></span>')
+    meta = f"<b>{company}</b>" + (f" · {city}" if city else "")
+    return (f'<a class="bc-job" href="{url}" target="_blank" rel="noopener">'
+            f'{logo}<span class="bc-job-text"><h3>{title}{new}</h3>'
+            f'<p>{meta}</p></span></a>')
+
+
+def sync_board_cards(c, text):
+    """Rebuild the static #bcJobs cards in jobs.html from the snapshot."""
+    rel = "jobs.html"
+    manifest = {}
+    man_path = os.path.join(ROOT, "assets", "logos", "manifest.json")
+    if os.path.exists(man_path):
+        try:
+            with open(man_path, encoding="utf-8") as f:
+                manifest = json.load(f)
+        except (ValueError, OSError):
+            manifest = {}
+    fetched = datetime.date.fromisoformat(c["fetched"])
+    fresh = board_fresh_jobs(c["jobs"])
+    if not fresh:
+        fail(f"{rel}: no fresh AML & KYC jobs to build the board card from")
+        return text
+    cards = "\n".join("          " + board_card_html(j, manifest, fetched)
+                       for j in fresh)
+    pat = re.compile(r'(<div class="bc-jobs" id="bcJobs">\n)(.*?)(\n        </div>)', re.S)
+    new_text, n = pat.subn(lambda m: m.group(1) + "\n" + cards + m.group(3),
+                           text, count=1)
+    if n == 0:
+        fail(f"{rel}: #bcJobs block not found")
+        return text
+    if new_text != text:
+        CHANGES.append(f"{rel}: board cards rebuilt from snapshot ({len(fresh)} jobs)")
+    return new_text
+
+
 def sync_jobs(c, text):
     rel = "jobs.html"
     text = set_span_text(text, rel, "data-hero-total", fmt(c["total"]), "data-hero-total")
@@ -408,6 +531,7 @@ def sync_jobs(c, text):
     elif new_text != text:
         CHANGES.append(f"{rel}: snapshot bars rebuilt + sorted ({len(row_pat.findall(text))} rows)")
         text = new_text
+    text = sync_board_cards(c, text)
     return text
 
 

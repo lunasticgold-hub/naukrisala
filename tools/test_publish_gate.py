@@ -28,13 +28,16 @@ FILES = [
     "course-data-science-ai.html", "course-full-stack-python.html",
     "course-servicenow.html", "course-stom.html",
     "skill-gap.html", "naukrisala-vs-career-cracker.html", "script.js",
+    "assets/logos/manifest.json",  # board-card generator input (M1 fix)
 ]
 TOOLS = ["tools/check_counts.py", "tools/sync_job_counts.py"]
 
 
 def build_copy(tmp):
     for rel in FILES:
-        shutil.copy(os.path.join(ROOT, rel), os.path.join(tmp, rel))
+        dest = os.path.join(tmp, rel)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copy(os.path.join(ROOT, rel), dest)
     os.makedirs(os.path.join(tmp, "tools"), exist_ok=True)
     for rel in TOOLS:
         shutil.copy(os.path.join(ROOT, rel), os.path.join(tmp, rel))

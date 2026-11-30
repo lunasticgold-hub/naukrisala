@@ -267,10 +267,10 @@
         <p class="bc-sub"><strong data-live-aml>1,221</strong> of them are AML &amp; KYC roles — our flagship track.</p>
         <div class="bc-jobs" id="bcJobs">
 
-          <a class="bc-job" href="https://in.jooble.org/jdp/6639484730127549461" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/standardchartered.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Sr Manager, Financial Crime (FCSO) Control Testing<span class="bc-new">New</span></h3><p><b>Standard Chartered</b> · Bengaluru</p></span></a>
-          <a class="bc-job" href="https://in.jooble.org/jdp/-7239721042776929243" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/mufg.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Global Financial Crimes, AVP - Internal Audit<span class="bc-new">New</span></h3><p><b>MUFG</b> · Bengaluru</p></span></a>
-          <a class="bc-job" href="https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210811140" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/jpmorgan.svg" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>GFCC Detect/Report Specialist - IV (Transaction Monitoring)</h3><p><b>J.P. Morgan</b> · Hyderabad</p></span></a>
+          <a class="bc-job" href="https://in.jooble.org/jdp/-5789340115456745796" target="_blank" rel="noopener"><span class="bc-job-text"><h3>AML Analyst| Thrissur</h3><p><b>CSB</b></p></span></a>
+          <a class="bc-job" href="https://yesforyou.talentrecruit.com/career-page/apply/U2FsdGVkX18ypk0WLMUa79a0E4%252BQvExnt2entRXw7fk%253D?viewJD=true" target="_blank" rel="noopener"><span class="bc-job-text"><h3>Compliance Officer Governance</h3><p><b>YES BANK</b> · Mumbai</p></span></a>
           <a class="bc-job" href="https://hcbt.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/277355" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/kotakmahindrabank.ico" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Onboarding Officer - Video KYC_Digital Banking Kotak 811-VKYC_Noida</h3><p><b>Kotak Mahindra Bank</b> · Noida</p></span></a>
+          <a class="bc-job" href="https://in.jooble.org/jdp/-8073915463765016093" target="_blank" rel="noopener"><span class="bc-job-text"><h3>Financial Crime Specialist</h3><p><b>ANZ</b> · Bengaluru</p></span></a>
         </div>
         <div class="bc-foot">
           <a href="#listings">See all openings →</a>
@@ -397,6 +397,16 @@
 
 <script>
 const board = document.getElementById('board');
+/* Shared loading promises (M1 fix, 30 Nov 2026): jobsPromise used to be
+   declared inside loadJobs(), so the board-card script below saw it as
+   undefined and returned early on every load — the four static jobs in
+   #bcJobs stayed frozen. Hoisted to top level so both scripts share ONE
+   jobs.json fetch; nothing here issues a second request. */
+let LOGO_LOCAL = {};
+const logoManifestPromise = fetch('assets/logos/manifest.json?v=20261119a').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const jobsPromise = fetch('jobs.json?v=202611300643').then(r => { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); });
+/* First render waits for the logo manifest too, so cards use local logos from the start. */
+const boardReady = Promise.all([jobsPromise, logoManifestPromise]).then(([d, man]) => { LOGO_LOCAL = man || {}; return d; });
 function openBoard() {
   board.classList.add('open');
   loadJobs();
@@ -452,6 +462,18 @@ function compareJobsCompany(a, b) {
   const c = String(a.company || '').localeCompare(String(b.company || ''));
   if (c !== 0) return c;
   return compareJobsNewestFirst(a, b);
+}
+
+/* "New" means posted within the last 2 days — the canonical posting date,
+   never the refresh date. Exactly 2 days old still counts; anything older,
+   undated, unparseable, or dated in the future does not. Keep in sync with
+   the static fallback generator (tools/sync_job_counts.py) and
+   tools/test_board_cards.py. */
+function isNewPosting(postedAt) {
+  const posted = Date.parse(postedAt || '');
+  if (!Number.isFinite(posted)) return false;
+  const now = Date.now();
+  return posted <= now && (now - posted) <= 2 * 864e5;
 }
 
 function loadJobs() {
@@ -640,12 +662,6 @@ function chipRow(el, options, get, set, parse) {
   });
 }
 
-let LOGO_LOCAL = {};
-const logoManifestPromise = fetch('assets/logos/manifest.json?v=20261119a').then(r => r.ok ? r.json() : {}).catch(() => ({}));
-const jobsPromise = fetch('jobs.json?v=202611300643').then(r => { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); });
-/* First render waits for the logo manifest too, so cards use local logos from the start. */
-const boardReady = Promise.all([jobsPromise, logoManifestPromise]).then(([d, man]) => { LOGO_LOCAL = man || {}; return d; });
-
 boardReady.then(d => {
   JOBS = d.jobs;
   updated.textContent = 'Updated ' + d.fetched_at;
@@ -735,12 +751,10 @@ document.getElementById('navToggle').addEventListener('click', () =>
     }).sort(compareJobsNewestFirst).slice(0, 4);
     var box = document.getElementById('bcJobs');
     if (!box || !fresh.length) return;
-    var now = Date.now();
     box.innerHTML = fresh.map(function (j) {
-      /* "New" means posted within the last 2 days — the canonical
-         posting date, never the refresh date. */
-      var posted = Date.parse(j.posted_at || '');
-      var isNew = Number.isFinite(posted) && (now - posted) < 2 * 864e5;
+      /* "New" from the canonical posting date (isNewPosting, script above):
+         within the last 2 days, never the refresh date. */
+      var isNew = isNewPosting(j.posted_at);
       return '<a class="bc-job" href="' + esc(j.url || 'jobs') + '" target="_blank" rel="noopener"><h4>' +
         esc(j.title) + (isNew ? '<span class="bc-new">New</span>' : '') +
         '</h4><p><b>' + esc(j.company || '') + '</b>' + (j.city ? ' · ' + esc(j.city) : '') + '</p></a>';
