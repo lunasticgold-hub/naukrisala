@@ -127,6 +127,66 @@
 .td-go{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
 .td-free{font-size:12.5px;color:var(--muted);white-space:nowrap}
 .td-note{font-size:13px;color:var(--muted);margin-top:18px}
+/* Pre-existing mobile overflow fix: the long unbreakable resume filename in the Apply Assistant mock forced the page 31px wider than a 390px viewport */
+.aa-jobline p{overflow-wrap:anywhere}
+/* ---- Tool-row motion (ai-tools-motion.js) — logo blue #3252A4 verified from the official logo asset ---- */
+.tools-hero{--td-blue:#3252A4;--td-ease:cubic-bezier(.22,.61,.36,1);--td-dur:.5s}
+.td-row{transition:opacity var(--td-dur) var(--td-ease),transform var(--td-dur) var(--td-ease),background-color .18s ease,border-color .18s ease}
+.td-row:hover,.td-row:focus-within{background-color:rgba(50,82,164,.045);border-bottom-color:var(--td-blue)}
+.td-row:hover .td-go,.td-row:focus-within .td-go{transform:translateX(4px);text-decoration:underline}
+.td-go{transition:transform .18s ease,color .18s ease}
+.td-row:focus-visible{outline:2px solid var(--td-blue);outline-offset:2px}
+/* Entrance: rows are hidden only after JS adds .td-prepped (no-JS = fully visible) */
+.td-prepped .td-row{opacity:0;transform:translateY(14px)}
+.td-prepped .td-row.td-in{opacity:1;transform:none}
+.td-prepped .td-row:nth-child(1){--td-delay:0ms}
+.td-prepped .td-row:nth-child(2){--td-delay:100ms}
+.td-prepped .td-row:nth-child(3){--td-delay:200ms}
+.td-prepped .td-row:nth-child(4){--td-delay:300ms}
+.td-prepped .td-row{transition-delay:var(--td-delay,0ms),var(--td-delay,0ms),0ms,0ms}
+/* Counters: fixed width so counting never shifts layout */
+.td-num-val{display:inline-block;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+/* Demo elements: hidden only while their row is playing, shown via .td-on */
+[data-chip],[data-word],[data-reveal],[data-fade],[data-qg],.td-ticks i.on{transition:opacity .25s ease}
+.td-playing [data-chip]:not(.td-on),.td-playing [data-word]:not(.td-on),.td-playing [data-reveal]:not(.td-on),.td-playing [data-fade]:not(.td-on),.td-playing [data-qg]:not(.td-on),.td-playing .td-ticks i.on:not(.td-on){opacity:0}
+/* Reset state (JS applies briefly while preparing a demo): no transitions */
+.td-reset [data-chip],.td-reset [data-word],.td-reset [data-reveal],.td-reset [data-fade],.td-reset [data-qg],.td-reset .td-ticks i,.td-reset .td-bar i,.td-reset .td-em{transition:none!important}
+/* Thin progress indicator (rows 2 + 4): final state is the CSS default, JS animates from 0 */
+.td-bar{display:block;height:3px;background:#e9e9e9;border-radius:999px;overflow:hidden}
+.td-bar i{display:block;height:100%;width:100%;background:var(--td-blue);border-radius:inherit;transform:scaleX(var(--fill,1));transform-origin:left;transition:transform .7s var(--td-ease)}
+.td-bar i.td-bar-zero{transform:scaleX(0)}
+.td-row[data-demo="evaluator"]{--fill:.72}
+.td-row[data-demo="skillgap"]{--fill:.70}
+/* Completion ticks (row 4): 7 filled of 10 */
+.td-ticks{display:flex;gap:4px}
+.td-ticks i{width:14px;height:4px;border-radius:999px;background:#e3e3e3}
+.td-ticks i.on{background:var(--td-blue)}
+/* Chip-group emphasis (row 4, completed state): outline + tint, no layout shift */
+.td-chips[data-chipgroup]{border-radius:10px;transition:background-color .3s ease,box-shadow .3s ease}
+.td-chips[data-chipgroup].td-group-em{background:rgba(50,82,164,.05);box-shadow:0 0 0 1px rgba(50,82,164,.35)}
+/* Emphasis on "skill-keyword gap" (row 2): brief highlight, padding balanced by negative margin so text never shifts */
+.td-em{border-radius:4px;padding:0 2px;margin:0 -2px;transition:background-color .3s ease}
+.td-em.td-em-on{background:rgba(50,82,164,.14)}
+/* Confirmation pulse around the newly added chip (row 1, once) */
+@keyframes tdPulse{0%{box-shadow:0 0 0 0 rgba(50,82,164,.45)}100%{box-shadow:0 0 0 8px rgba(50,82,164,0)}}
+.td-pulse{animation:tdPulse .45s ease-out}
+/* Interview caret (row 3): blinks only while the question is appearing */
+.td-caret{display:inline-block;width:2px;height:1em;background:var(--td-blue);vertical-align:-.12em;margin-left:2px;animation:tdBlink .8s steps(1) infinite}
+@keyframes tdBlink{50%{opacity:0}}
+@media(max-width:680px){
+  .td-prepped .td-row{transform:translateY(8px)}
+  .td-prepped .td-row:nth-child(2){--td-delay:60ms}
+  .td-prepped .td-row:nth-child(3){--td-delay:120ms}
+  .td-prepped .td-row:nth-child(4){--td-delay:180ms}
+}
+@media (prefers-reduced-motion:reduce){
+  .td-prepped .td-row{opacity:1;transform:none;transition:background-color .18s ease,border-color .18s ease}
+  .td-row{transition:background-color .18s ease,border-color .18s ease}
+  .td-row:hover .td-go,.td-row:focus-within .td-go{transform:none}
+  .td-bar i{transition:none}
+  .td-pulse{animation:none}
+  .td-caret{animation:none}
+}
 @media(max-width:1020px){
   .td-row{grid-template-columns:44px 1fr;gap:8px 20px}
   .td-prev{grid-column:2}
@@ -146,53 +206,56 @@
       <h1 class="tools-h1">Tools that make your next job move <em>easier.</em></h1>
       <p class="tools-lede">Prepare your application, evaluate your resume, practise interviews and identify your skill gaps. Four practical tools, free to use and entirely in your browser.</p>
       <div class="td-list">
-        <a class="td-row reveal" href="apply">
+        <a class="td-row" href="apply" data-demo="apply">
           <span class="td-num" aria-hidden="true">01</span>
           <span class="td-body">
             <span class="td-name">Apply Assistant</span>
             <span class="td-desc">Tailors a resume to a live job opening&rsquo;s exact keywords, reorders experience around the match, and drafts cover letters and screening answers.</span>
           </span>
           <span class="td-prev">
-            <span class="td-match"><b>50%</b> match</span>
-            <span class="td-chips"><i>KYC ✓</i><i>AML ✓</i><i>CDD ✓</i><i class="add">+ EDD added</i></span>
+            <span class="td-match"><b><span class="td-num-val" data-count="50" aria-live="off">50</span>%</b> <span class="td-word" data-word>match</span></span>
+            <span class="td-chips"><i data-chip>KYC ✓</i><i data-chip>AML ✓</i><i data-chip>CDD ✓</i><i class="add" data-chip data-edd>+ EDD added</i></span>
           </span>
           <span class="td-act"><span class="td-go">Open tool →</span><span class="td-free">Free · in your browser</span></span>
         </a>
-        <a class="td-row reveal" href="resume-evaluator">
+        <a class="td-row" href="resume-evaluator" data-demo="evaluator">
           <span class="td-num" aria-hidden="true">02</span>
           <span class="td-body">
             <span class="td-name">Resume Evaluator</span>
             <span class="td-desc">Scores a resume out of 100 against a target role, checking keyword basics, structure and skill keywords — with a fix list in priority order.</span>
           </span>
           <span class="td-prev">
-            <span class="td-match"><b>72</b>/100</span>
-            <span class="td-verdict">A solid base</span>
-            <span class="td-fix">First fix: close the skill-keyword gap.</span>
+            <span class="td-match"><b><span class="td-num-val" data-count="72" aria-live="off">72</span></b>/100</span>
+            <span class="td-bar" aria-hidden="true"><i data-bar="72"></i></span>
+            <span class="td-verdict" data-reveal>A solid base</span>
+            <span class="td-fix" data-reveal>First fix: close the <span class="td-em" data-em>skill-keyword gap</span>.</span>
           </span>
           <span class="td-act"><span class="td-go">Open tool →</span><span class="td-free">Free · in your browser</span></span>
         </a>
-        <a class="td-row reveal" href="socrates">
+        <a class="td-row" href="socrates" data-demo="socrates">
           <span class="td-num" aria-hidden="true">03</span>
           <span class="td-body">
             <span class="td-name">Socrates · Interview Coach</span>
             <span class="td-desc">A 20-question timed mock interview covering fundamentals, scenarios and judgement calls, with a full scorecard and explanations.</span>
           </span>
           <span class="td-prev">
-            <span class="td-qmeta">Q7 of 20 · 24:16 left</span>
-            <span class="td-q">What are the three stages of money laundering, in order?</span>
+            <span class="td-qmeta"><span data-fade>Q7 of 20</span> · <span data-timer aria-live="off">24:16</span> left</span>
+            <span class="td-q" data-q>What are the three stages of money laundering, in order?</span>
           </span>
           <span class="td-act"><span class="td-go">Open tool →</span><span class="td-free">Free · in your browser</span></span>
         </a>
-        <a class="td-row reveal" href="skill-gap">
+        <a class="td-row" href="skill-gap" data-demo="skillgap">
           <span class="td-num" aria-hidden="true">04</span>
           <span class="td-body">
             <span class="td-name">Skill Gap Planner</span>
             <span class="td-desc">Shows the skills you already have, the ones left to learn, and your readiness for live job openings.</span>
           </span>
           <span class="td-prev">
-            <span class="td-match"><b>70%</b> ready</span>
-            <span class="td-count">7 of 10 skills ticked · 3 to go</span>
-            <span class="td-chips"><i>EDD</i><i>Sanctions Screening</i><i>Transaction Monitoring</i></span>
+            <span class="td-match"><b><span class="td-num-val" data-count="70" aria-live="off">70</span>%</b> ready</span>
+            <span class="td-bar" aria-hidden="true"><i data-bar="70"></i></span>
+            <span class="td-count" data-reveal>7 of 10 skills ticked · 3 to go</span>
+            <span class="td-ticks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+            <span class="td-chips" data-chipgroup><i data-chip>EDD</i><i data-chip>Sanctions Screening</i><i data-chip>Transaction Monitoring</i></span>
           </span>
           <span class="td-act"><span class="td-go">Open tool →</span><span class="td-free">Free · in your browser</span></span>
         </a>
@@ -446,6 +509,7 @@
 </footer>
 
 <script src="script.js?v=20261130a"></script>
+<script src="ai-tools-motion.js?v=20261130a" defer></script>
 <script src="contact-float.js?v=20261123c"></script>
 
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
