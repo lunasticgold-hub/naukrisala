@@ -27,10 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130d">
-<link rel="stylesheet" href="contact-float.css?v=20261123c">
+<link rel="stylesheet" href="styles.css?v=20261130f">
+<link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
-<link rel="stylesheet" href="tools.css?v=20261025n4">
+<link rel="stylesheet" href="tools.css?v=20261130a">
 
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
@@ -88,7 +88,7 @@
       <a href="how-it-works">How it works</a>
       <a href="fees">Fees</a>
       <a href="jobs">Jobs</a>
-      <a href="ai-tools" style="color:var(--amber-ink);font-weight:700">AI Tools</a>
+      <a href="ai-tools" style="color:var(--brand-blue-text);font-weight:700">AI Tools</a>
       <a href="faq">FAQ</a>
       <a href="blog">Blog</a>
     </nav>
@@ -346,7 +346,7 @@ function finishRound(timeUp) {
   const general = bankKeyFor(currentTrack.slug) === 'general';
   $('cardRecap').textContent = trackLabel + ' · ' + DIFF_LABEL[diff] + (general ? ' · general bank' : '') + (timeUp ? ' · time expired — unanswered questions count as missed' : ' · round complete');
   $('cardScore').textContent = score + '/' + round.length;
-  $('cardRing').style.background = 'conic-gradient(var(--amber) 0 ' + pct + '%, rgba(33,33,33,.08) ' + pct + '% 100%)';
+  $('cardRing').style.background = 'conic-gradient(var(--brand-blue) 0 ' + pct + '%, rgba(33,33,33,.08) ' + pct + '% 100%)';
   const v = pct >= 80 ? ['Interview-ready form', 'Strong round. Keep the rhythm with another difficulty level, and make sure the resume behind it is just as sharp.']
     : pct >= 55 ? ['A promising base', 'Your fundamentals are landing. The explanations below are your study list — they are exactly where the marks went.']
     : pct >= 35 ? ['Gaps found — that is the point', 'Every miss below comes with the why. Work through them, then retake: these concepts are the interview syllabus.']

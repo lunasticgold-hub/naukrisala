@@ -27,10 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130d">
-<link rel="stylesheet" href="contact-float.css?v=20261123c">
+<link rel="stylesheet" href="styles.css?v=20261130f">
+<link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
-<link rel="stylesheet" href="tools.css?v=20261025n4">
+<link rel="stylesheet" href="tools.css?v=20261130a">
 
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
@@ -88,7 +88,7 @@
       <a href="how-it-works">How it works</a>
       <a href="fees">Fees</a>
       <a href="jobs">Jobs</a>
-      <a href="ai-tools" style="color:var(--amber-ink);font-weight:700">AI Tools</a>
+      <a href="ai-tools" style="color:var(--brand-blue-text);font-weight:700">AI Tools</a>
       <a href="faq">FAQ</a>
       <a href="blog">Blog</a>
     </nav>
@@ -261,7 +261,7 @@ function updateResult() {
   const toLearn = all.filter(s => !known.includes(s));
   const pct = all.length ? Math.round(known.length / all.length * 100) : 0;
   $('sgPct').textContent = pct + '%';
-  $('sgRing').style.background = 'conic-gradient(var(--amber) 0 ' + pct + '%, rgba(33,33,33,.08) ' + pct + '% 100%)';
+  $('sgRing').style.background = 'conic-gradient(var(--brand-blue) 0 ' + pct + '%, rgba(33,33,33,.08) ' + pct + '% 100%)';
   $('sgSummary').textContent = 'You have ' + known.length + ' of ' + all.length + ' ' + track.label + ' skills ticked. ' +
     (toLearn.length ? toLearn.length + ' to go — that is a finishable list, not a mountain.' : 'Nothing left on this checklist.');
   const v = pct >= 80 ? ['Nearly job-ready', 'Your remaining list is short. Polish interview answers for the ticked skills and start applying — the board has live roles for this track today.']

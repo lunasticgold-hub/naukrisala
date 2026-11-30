@@ -27,18 +27,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130d">
-<link rel="stylesheet" href="contact-float.css?v=20261123c">
+<link rel="stylesheet" href="styles.css?v=20261130f">
+<link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <style>
-.jobs-hero{background:radial-gradient(680px 380px at 90% -10%,rgba(0,82,255,.12),rgba(0,82,255,0) 62%),var(--paper-2);color:var(--ink);padding:62px 0 56px}
+.jobs-hero{background:radial-gradient(680px 380px at 90% -10%,rgba(50,82,164,.12),rgba(50,82,164,0) 62%),var(--paper-2);color:var(--ink);padding:62px 0 56px}
 .jobs-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
 .jobs-hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(38px,5.2vw,62px);line-height:1.04;letter-spacing:-.03em;margin:16px 0 14px;color:var(--navy)}
-.jobs-hero h1 em{font-style:normal;color:var(--amber)}
+.jobs-hero h1 em{font-style:normal;color:var(--brand-blue)}
 .jobs-hero .lede{color:var(--ink2)}
 .jobs-hero .lede strong{color:var(--ink)}
 .snap-card{background:#fff;color:var(--ink);border:1px solid var(--line-soft);border-radius:12px;box-shadow:var(--shadow-md);padding:24px 24px 18px;overflow:hidden;position:relative}
-.snap-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--amber)}
+.snap-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--brand-blue)}
 .snap-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
 .snap-head h2{font:800 15.5px var(--font-d);letter-spacing:-.01em;color:var(--navy)}
 .snap-head span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--good)}
@@ -47,7 +47,7 @@
 .snap-row .sn{font-size:13px;font-weight:600;color:var(--ink2);line-height:1.25}
 .snap-row .st{height:9px;border-radius:99px;background:rgba(33,33,33,.07);overflow:hidden}
 .snap-row .sf{display:block;height:100%;border-radius:99px;background:var(--navy)}
-.snap-row .sf.amber{background:var(--amber)}
+.snap-row .sf.amber{background:var(--brand-blue)}
 .snap-row .sv{font:800 13.5px var(--font-d);color:var(--navy);text-align:right}
 .snap-note{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line-soft);padding-top:12px}
 .jobs-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
@@ -62,7 +62,7 @@
 .filter-toggle:hover{border-color:var(--navy);color:var(--navy)}
 .controls.collapsed #filterBody{display:none}
 .search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
-.search:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px rgba(0,82,255,.2);background:#fff}
+.search:focus-within{border-color:var(--brand-blue);outline:2px solid var(--focus-color);outline-offset:2px;background:#fff}
 .search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font:500 16px var(--font-b)}
 .search input::placeholder{color:var(--muted)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -88,7 +88,7 @@
 .pager span{font:600 13.5px var(--font-b);color:var(--ink2)}
 .job-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .22s ease,box-shadow .22s ease}
 .job-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-.job-tag{align-self:flex-start;font:700 10.5px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);background:rgba(0,82,255,.14);border:1px solid rgba(0,82,255,.35);border-radius:999px;padding:5px 11px}
+.job-tag{align-self:flex-start;font:700 10.5px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-blue-text);background:rgba(50,82,164,.14);border:1px solid rgba(50,82,164,.35);border-radius:999px;padding:5px 11px}
 .job-card h3{font:700 19.5px/1.28 var(--font-d);letter-spacing:-.015em;overflow-wrap:break-word}
 .job-co{flex:1;min-width:0;font:500 13.5px var(--font-b);color:var(--ink2);overflow-wrap:break-word}
 .job-co-row{display:flex;align-items:center;gap:12px;min-width:0}
@@ -98,26 +98,26 @@
 .job-snip{font:400 13.5px/1.6 var(--font-b);color:var(--muted);flex:1;overflow-wrap:break-word;min-width:0}
 .job-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line-soft)}
 .job-date{font:500 12px var(--font-b);color:var(--muted)}
-.job-sal{font:800 14.5px var(--font-d);color:var(--amber-ink);overflow-wrap:break-word}
-.job-apply{display:inline-block;font:700 13.5px var(--font-b);color:#fff;background:var(--amber);text-decoration:none;white-space:nowrap;padding:9px 16px;border-radius:8px;box-shadow:0 6px 16px rgba(0,82,255,.25);transition:background .18s ease}
-.job-apply:hover{background:var(--amber-strong)}
+.job-sal{font:800 14.5px var(--font-d);color:var(--brand-blue-text);overflow-wrap:break-word}
+.job-apply{display:inline-block;font:700 13.5px var(--font-b);color:#fff;background:var(--brand-blue);text-decoration:none;white-space:nowrap;padding:9px 16px;border-radius:8px;box-shadow:0 6px 16px rgba(50,82,164,.25);transition:background .18s ease}
+.job-apply:hover{background:var(--brand-blue-hover)}
 .job-tailor{display:block;text-align:center;font:700 13px var(--font-b);color:var(--navy);border:1.5px solid var(--navy);background:transparent;border-radius:8px;padding:10px 12px;text-decoration:none;transition:.2s}
 .job-tailor:hover{background:var(--navy);color:#fff}
 .job-site{font:600 12.5px var(--font-b);color:var(--ink2);text-decoration:none;margin-right:12px;white-space:nowrap}
-.job-site:hover{color:var(--amber-ink);text-decoration:underline}
+.job-site:hover{color:var(--brand-blue-text);text-decoration:underline}
 .foot-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
 .stale{display:inline-block;color:#B3261E;background:#FDECEA;font-weight:700;font-size:10px;letter-spacing:.07em;text-transform:uppercase;border:1px solid rgba(176,38,30,.35);border-radius:999px;padding:2px 8px}
 .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)}
 .src-note{margin:34px 0 70px;padding:20px 22px;border:1px dashed var(--line);border-radius:14px;background:var(--bg2)}
 .lock{min-height:70vh;display:flex;align-items:center;justify-content:center;padding:110px 0 60px;background:var(--bg2)}
 .lock-card{max-width:460px;width:100%;background:#fff;border:1px solid var(--line-soft);border-radius:12px;box-shadow:var(--shadow-md);padding:44px 38px;text-align:center}
-.lock-card .kicker{font:700 11px var(--font-b);letter-spacing:.14em;color:var(--amber-ink);text-transform:uppercase}
+.lock-card .kicker{font:700 11px var(--font-b);letter-spacing:.14em;color:var(--brand-blue-text);text-transform:uppercase}
 .lock-card h2{font:800 30px/1.15 var(--font-d);letter-spacing:-.02em;margin:14px 0 10px}
-.lock-card h2 em{font-style:normal;color:var(--amber-strong)}
+.lock-card h2 em{font-style:normal;color:var(--brand-blue-text)}
 .lock-card p{font:400 14.5px/1.65 var(--font-b);color:var(--ink2);margin-bottom:22px}
 .code-row{display:flex;gap:10px;flex-wrap:wrap}
 .code-row input{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px;color:var(--ink);font:600 16px var(--font-b);letter-spacing:.08em;text-transform:uppercase;outline:none;text-align:center}
-.code-row input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(0,82,255,.2)}
+.code-row input:focus{border-color:var(--brand-blue);outline:2px solid var(--focus-color);outline-offset:2px}
 .code-err{font:500 13px var(--font-b);color:var(--bad);min-height:20px;margin-top:12px}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
@@ -182,7 +182,7 @@
       <a href="courses">Courses</a>
       <a href="how-it-works">How it works</a>
       <a href="fees">Fees</a>
-      <a href="jobs" style="color:var(--amber-ink);font-weight:700">Jobs</a>
+      <a href="jobs" style="color:var(--brand-blue-text);font-weight:700">Jobs</a>
       <a href="ai-tools">AI Tools</a>
       <a href="faq">FAQ</a>
       <a href="blog">Blog</a>
@@ -231,7 +231,7 @@
 <style>
 .board-strip{margin:6px 0 30px}
 .board-card{--green:#178A4C;--green-bg:rgba(23,138,76,.10);position:relative;background:#fff;color:var(--ink);border:1px solid var(--line-soft);border-radius:12px;box-shadow:var(--shadow-md);padding:24px 28px 20px;overflow:hidden;display:grid;grid-template-columns:290px 1fr;grid-template-areas:"head head" "count jobs" "sub jobs" "foot jobs";column-gap:34px}
-.board-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--amber)}
+.board-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--brand-blue)}
 .bc-head{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
 .bc-title{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;font-size:15.5px;letter-spacing:-.01em;color:var(--navy)}
 .bc-live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--green)}
@@ -241,7 +241,7 @@
 .bc-count strong{font-family:var(--font-d);font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--navy)}
 .bc-count span{font-size:13.5px;font-weight:600;color:var(--muted)}
 .bc-sub{grid-area:sub;font-size:13px;color:var(--muted);padding-bottom:14px}
-.bc-sub strong{color:var(--amber-ink)}
+.bc-sub strong{color:var(--brand-blue-text)}
 .bc-jobs{grid-area:jobs;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start}
 .bc-job{display:block;text-decoration:none;padding:13px 2px;border-top:1px solid var(--line-soft);transition:background .15s ease;min-width:0}
 .bc-job:hover{background:var(--paper-2)}
@@ -250,7 +250,7 @@
 .bc-job p b{color:var(--ink2);font-weight:600}
 .bc-new{float:right;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--green);background:var(--green-bg);border-radius:6px;padding:3px 8px;margin-left:10px}
 .bc-foot{grid-area:foot;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:14px;border-top:1px solid var(--line-soft);align-self:end}
-.bc-foot a{font-weight:700;font-size:14.5px;color:var(--amber-ink);text-decoration:none;white-space:nowrap}
+.bc-foot a{font-weight:700;font-size:14.5px;color:var(--brand-blue-text);text-decoration:none;white-space:nowrap}
 .bc-foot a:hover{text-decoration:underline;text-underline-offset:3px}
 .bc-foot span{font-size:12px;color:var(--muted);font-weight:500;text-align:left}
 @media(max-width:900px){.board-card{grid-template-columns:1fr;grid-template-areas:"head" "count" "sub" "jobs" "foot"}.bc-jobs{grid-template-columns:1fr}}
@@ -544,7 +544,7 @@ function logoInitials(name) {
   return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[1][0]).toUpperCase();
 }
 function logoColor(name) {
-  const pal = ['#0052ff', '#011845', '#0E7C5B', '#7C3AED', '#B3261E', '#8A5A00', '#0B5FFF', '#5B21B6'];
+  const pal = ['#3252A4', '#011845', '#0E7C5B', '#7C3AED', '#B3261E', '#8A5A00', '#0B5FFF', '#5B21B6'];
   let h = 0; const s = String(name || '');
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return pal[h % pal.length];
