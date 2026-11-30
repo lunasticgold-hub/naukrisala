@@ -14,8 +14,9 @@ The old surgical version of this script asserted the previous template's
 markup (e.g. a <h3> holding the body's H2 text) and would fail on any
 template change. It is replaced by this plain copy.
 
-Usage: python3 tools/sync_blog_twins.py   (from the repo root)
+Usage: python3 tools/sync_blog_twins.py [--only slug1,slug2]   (from the repo root)
 """
+import argparse
 import json
 import os
 import re
@@ -38,7 +39,16 @@ def load_slugs():
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--only", default="",
+                    help="comma-separated slugs to sync (default: all)")
+    args = ap.parse_args()
+    only = {s.strip() for s in args.only.split(",") if s.strip()}
     slugs = load_slugs()
+    if only:
+        missing = only - set(slugs)
+        assert not missing, f"--only slug(s) not in posts.js: {missing}"
+        slugs = [s for s in slugs if s in only]
     changed = 0
     for slug in sorted(slugs):
         gen = os.path.join(ROOT, "blog", slug)

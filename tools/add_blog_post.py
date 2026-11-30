@@ -24,6 +24,12 @@ Rules enforced (the generator asserts these too):
   - slug must be unique and lowercase letters/numbers/hyphens only
   - track must be one of the 11 existing tracks (no new tracks)
   - title and excerpt must be non-empty
+  - the post MUST carry a unique featured image: topic family, visual
+    concept, alt text, Canva media + design IDs, source and licence are
+    all required, and the four WebP variants must already exist under
+    assets/blog/<slug>/ (the publishing workflow creates them first —
+    see files/naukrisala-blog-publishing-workflow.md). A post without an
+    image fails generation; there is no fallback.
 
 The script only writes local files. It does NOT commit or push — review the
 new page (blog/<slug>.html) first, then commit and push as usual.
@@ -69,7 +75,8 @@ def body_from_plain_text(text):
 
 def build_js_object(post):
     """Render one post as a JS object literal (JSON strings are valid JS)."""
-    fields = ["slug", "title", "track", "read", "excerpt", "body"]
+    fields = ["slug", "title", "track", "read", "excerpt", "body",
+              "topic_family", "visual_concept", "featured_image"]
     parts = []
     for f in fields:
         v = post[f]
@@ -89,6 +96,32 @@ def main():
     group.add_argument("--body", help="HTML fragment, inline")
     group.add_argument("--plain-text-file",
                        help="plain-text file; blank line = new paragraph")
+    ap.add_argument("--topic-family", required=True,
+                    help="e.g. sanctions-screening")
+    ap.add_argument("--visual-concept", required=True,
+                    help="one-line visual brief for the featured image")
+    ap.add_argument("--image-alt", required=True,
+                    help="descriptive alt text (not the title, >= 4 words)")
+    ap.add_argument("--canva-media-id", required=True)
+    ap.add_argument("--canva-design-id", required=True)
+    ap.add_argument("--image-hook", required=True,
+                    help="editorial hook printed on the image (3-7 words, "
+                    "<48 chars, article-specific)")
+    ap.add_argument("--image-supporting-text", default="",
+                    help="optional supporting line (<55 chars)")
+    ap.add_argument("--image-template", required=True,
+                    help="one of the six approved families: "
+                    "editorial-photograph, conceptual-illustration, "
+                    "process-workflow, object-led, interface-inspired, "
+                    "comparison-decision")
+    ap.add_argument("--image-topic-label", required=True,
+                    help="topic label on the image — must equal the track")
+    ap.add_argument("--image-logo-placement", default="top-left",
+                    choices=["top-left", "bottom-left"])
+    ap.add_argument("--image-source", default="Canva",
+                    help="asset source, e.g. Canva")
+    ap.add_argument("--image-licence", required=True,
+                    help="e.g. Canva Pro licence — AI-generated illustration")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--root", default=str(REPO))
     args = ap.parse_args()
@@ -108,6 +141,36 @@ def main():
                          f"{', '.join(tracks)}")
     if not args.title.strip() or not args.excerpt.strip():
         raise SystemExit("title and excerpt must be non-empty")
+    if len(args.image_alt.split()) < 4:
+        raise SystemExit("--image-alt must describe the image in >= 4 words")
+    if args.image_alt.strip().lower() == args.title.strip().lower():
+        raise SystemExit("--image-alt must not repeat the article title")
+    if args.image_alt.strip().lower() == args.image_hook.strip().lower():
+        raise SystemExit("--image-alt must not repeat the image hook")
+    hook_words = args.image_hook.split()
+    if not 3 <= len(hook_words) <= 7:
+        raise SystemExit("--image-hook must be 3-7 words")
+    if len(args.image_hook) > 48:
+        raise SystemExit("--image-hook must be under 48 chars")
+    if args.image_topic_label != args.track:
+        raise SystemExit("--image-topic-label must equal the track")
+    if len(args.image_supporting_text) > 55:
+        raise SystemExit("--image-supporting-text must be under 55 chars")
+    if args.image_template not in (
+            "editorial-photograph", "conceptual-illustration",
+            "process-workflow", "object-led", "interface-inspired",
+            "comparison-decision"):
+        raise SystemExit("--image-template must be one of the six approved "
+                         "families")
+
+    # The four WebP variants must already exist (created by the publishing
+    # workflow before this script runs) — a post is never added imageless.
+    for fname in ("featured-1600.webp", "featured-1200.webp",
+                  "featured-800.webp", "featured-480.webp"):
+        if not (root / "assets" / "blog" / args.slug / fname).exists():
+            raise SystemExit(
+                f"missing image assets/blog/{args.slug}/{fname} — create "
+                "the featured image first (publishing workflow step 5-9)")
 
     if args.body_file:
         body = Path(args.body_file).read_text(encoding="utf-8").strip()
@@ -128,7 +191,27 @@ def main():
 
     post = {"slug": args.slug, "title": args.title.strip(),
             "track": args.track, "read": read,
-            "excerpt": args.excerpt.strip(), "body": body}
+            "excerpt": args.excerpt.strip(), "body": body,
+            "topic_family": args.topic_family.strip(),
+            "visual_concept": args.visual_concept.strip(),
+            "image_topic_label": args.image_topic_label,
+            "image_hook": args.image_hook.strip(),
+            "image_supporting_text":
+                args.image_supporting_text.strip() or None,
+            "image_template": args.image_template,
+            "image_logo_placement": args.image_logo_placement,
+            "canva_design_id": args.canva_design_id,
+            "featured_image_alt": args.image_alt.strip(),
+            "featured_image": {
+                "master": f"assets/blog/{args.slug}/featured-1600.webp",
+                "large": f"assets/blog/{args.slug}/featured-1200.webp",
+                "medium": f"assets/blog/{args.slug}/featured-800.webp",
+                "small": f"assets/blog/{args.slug}/featured-480.webp",
+                "width": 1600, "height": 900,
+                "canva_media_id": args.canva_media_id,
+                "source": args.image_source,
+                "licence": args.image_licence,
+                "credit": None}}
 
     print(f"post: {post['slug']} | {post['title']} | {post['track']} | "
           f"{post['read']} min read")

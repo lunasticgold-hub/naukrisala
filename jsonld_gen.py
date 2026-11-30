@@ -30,8 +30,16 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else \
-    "https://naukrisala.in"
+ONLY = set()
+for _a in sys.argv[1:]:
+    if _a.startswith("--only="):
+        ONLY = {s.strip() for s in _a[len("--only="):].split(",") if s.strip()}
+BASE = next((a.rstrip("/") for a in sys.argv[1:]
+             if not a.startswith("--only=")),
+            "https://naukrisala.in")
+# --only=slug1,slug2 restricts injection to those blog twins (batch mode).
+# Without it, every page is (re)injected — idempotent, but wider than a
+# batch deploy needs.
 
 ORG_DESC = ("NaukriSala is a placement-first training academy — 100% online.")
 # NOTE: no fee figure here. The ₹15,000 onboarding is confirmed for AML & KYC
@@ -199,6 +207,10 @@ def main():
                     and os.path.isfile(os.path.join(ROOT, f)))
     files += sorted("blog/" + f for f in os.listdir(os.path.join(ROOT, "blog"))
                     if f.endswith(".html"))
+    if ONLY:
+        files = [f for f in files
+                 if f.startswith("blog/") and f[5:-5] in ONLY]
+        assert files, f"--only slug(s) not found among blog twins: {ONLY}"
     changed, skipped = 0, []
     for rel in files:
         path = os.path.join(ROOT, rel)

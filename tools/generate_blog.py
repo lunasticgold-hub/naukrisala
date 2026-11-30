@@ -1,11 +1,18 @@
 """Generate NaukriSala blog: blog.html index + blog/<slug>.html x100 from posts.js.
 Source of truth: posts.js (NS_POSTS). Re-run after any template change.
-Usage: python3 tools/generate_blog.py  (run from the repo root)
+Usage: python3 tools/generate_blog.py [--only slug1,slug2]  (from the repo root)
+
+--only regenerates just those article pages and splices only their cards
+into the existing blog.html — the batch-deploy mode. The fail-closed gates
+still apply to every rendered article: missing featured image, missing alt
+and hook errors all stop the build (see featured_image_for and the hook
+gate below). Full builds still regenerate everything.
 
 Editorial system (2026-11-30, upGrad-inspired, NaukriSala's own design):
 - Listing: editorial header, category pills (no counts), image cards
-  (track photo from the site's own real photos — never stock/AI), read
-  time, progressive "Show more" (12 at a time; filters show all matches).
+  (one unique Canva illustration per article — never a shared track
+  photo), read time, progressive "Show more" (12 at a time; filters show
+  all matches).
 - Articles: breadcrumb, category + title + read time + share row, hero
   image, Quick Summary (excerpt + "In this article" from the real H2s),
   Table of Contents (only when 2+ headings — built from the article's
@@ -35,6 +42,7 @@ from urllib.parse import quote_plus
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from related import related_for_post, render_related
+from validate_blog_hooks import validate as validate_hooks
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -49,21 +57,70 @@ TRACKS = ["AML & KYC","ServiceNow","STOM","Data Science & AI","Full Stack Python
           "Interviews & Resume","Jobs & Placement"]
 assert sorted({p['track'] for p in POSTS}) == sorted(TRACKS)
 
-# Track -> real site photo (assets/courses are the 15 real Pexels photos;
-# assets/*.jpg are the site's own real photos). No stock, no AI images.
-TRACK_IMAGES = {
-    "AML & KYC": "assets/courses/aml-kyc.jpg",
-    "ServiceNow": "assets/courses/servicenow.jpg",
-    "STOM": "assets/courses/stom.jpg",
-    "Data Science & AI": "assets/courses/data-science-ai.jpg",
-    "Full Stack Python": "assets/courses/python-fullstack.jpg",
-    "Cloud & DevOps": "assets/courses/web-dev.jpg",
-    "Testing": "assets/courses/qa-testing.jpg",
-    "Finance Operations": "assets/courses/sap-fico.jpg",
-    "Career Change": "assets/students-group.jpg",
-    "Interviews & Resume": "assets/professional-docs.jpg",
-    "Jobs & Placement": "assets/hero-students.jpg",
-}
+class BuildError(Exception):
+    """A missing/incomplete per-article image stops the build instead of
+    silently reusing a shared photo."""
+
+
+# --only slug1,slug2: targeted rebuild for a batch deploy. Only those
+# article pages are rendered and only their listing cards are replaced in
+# the existing blog.html — everything else is left byte-for-byte alone.
+# The fail-closed gates still apply to every rendered article (missing
+# image, missing alt, bad hook all stop the build); the full validators
+# (tools/validate_blog_images.py + tools/validate_blog_hooks.py) run the
+# complete gate, including cross-article duplicate checks, before deploy.
+import argparse as _argparse
+_ap = _argparse.ArgumentParser(description=__doc__)
+_ap.add_argument("--only", default="",
+                help="comma-separated slugs to regenerate (default: all)")
+ONLY = {s.strip() for s in _ap.parse_args().only.split(",") if s.strip()}
+_missing = ONLY - {p["slug"] for p in POSTS}
+if _missing:
+    raise BuildError(f"--only slug(s) not found in posts.js: "
+                     f"{', '.join(sorted(_missing))}")
+TARGETS = [p for p in POSTS if p["slug"] in ONLY] if ONLY else POSTS
+
+# Hook gate, wired into the build: an article cannot be generated with a
+# missing, duplicated or blocked hook. (Full builds check every post;
+# --only checks the batch — the full hook validator runs separately and
+# catches cross-batch duplicates before deploy.)
+_hook_errors, _hook_warnings = validate_hooks(TARGETS)
+for _w in _hook_warnings:
+    print(f"WARNING (hook): {_w}")
+if _hook_errors:
+    raise BuildError("hook validation failed:\n" + "\n".join(_hook_errors))
+
+
+def featured_image_for(post):
+    """Per-article featured image. Fail-closed: a post without one stops
+    the build (see tools/validate_blog_images.py for the full gate).
+
+    v2 (30 Nov 2026): the alt text lives top-level as featured_image_alt
+    (the brief's data model) and is injected here as img["alt"] so the
+    card/hero code below is unchanged."""
+    img = post.get("featured_image")
+    if not isinstance(img, dict):
+        raise BuildError(
+            f"Article {post['slug']} has no unique featured image")
+    for field in ("master", "large", "medium", "small"):
+        if not img.get(field):
+            raise BuildError(
+                f"Article {post['slug']} featured_image missing {field!r}")
+    alt = (post.get("featured_image_alt") or "").strip()
+    if len(alt.split()) < 4:
+        raise BuildError(
+            f"Article {post['slug']} has no usable featured_image_alt "
+            "(describe the image in >= 4 words)")
+    img = dict(img)
+    img["alt"] = alt
+    return img
+
+
+# NOTE (2026-11-30): TRACK_IMAGES is retired. The blog used one photo per
+# track (11 files for 100 articles); every article now carries its own
+# featured_image in posts.js. There is no track-level fallback anywhere —
+# a post without one fails the build above. Course-card photos live in
+# script.js (COURSES) and are not blog images.
 # Track -> (CTA label, root-relative href) for the article footer CTA.
 TRACK_COURSE = {
     "AML & KYC": ("AML & KYC course", "course-aml-kyc"),
@@ -242,8 +299,13 @@ def chrome(prefix):
 <script>(function(){{var b=document.getElementById('stickyCta');if(!b)return;try{{if(localStorage.getItem('ns-sticky-cta')==='0'){{b.hidden=true;return;}}}}catch(e){{}}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){{b.hidden=true;try{{localStorage.setItem('ns-sticky-cta','0');}}catch(e){{}}}});}})();</script>"""
     return nav, foot
 
-def head(title, desc, canon, prefix, og_type="website", og_image=None):
+def head(title, desc, canon, prefix, og_type="website", og_image=None,
+         og_width=None, og_height=None):
     img = og_image or f"{BASE_URL}/assets/brand/ns-logo-blue.png"
+    og_dims = ""
+    if og_width and og_height:
+        og_dims = (f'\n<meta property="og:image:width" content="{og_width}">'
+                   f'\n<meta property="og:image:height" content="{og_height}">')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -264,7 +326,7 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="https://naukrisala.in/{canon}">
-<meta property="og:image" content="{img}">
+<meta property="og:image" content="{img}">{og_dims}
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(title)} | NaukriSala">
@@ -341,9 +403,15 @@ def share_html(post):
 nav, foot = chrome('')
 filters = (f'<button type="button" class="blog-filter active" data-track="all">All topics</button>' + ''.join(
     f'<button type="button" class="blog-filter" data-track="{html.escape(t)}">{html.escape(t)}</button>' for t in TRACKS))
-cards = '\n'.join(
-    f'''      <article class="blog-card" data-track="{html.escape(p["track"])}">
-        <a class="blog-card-img" href="blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{TRACK_IMAGES[p["track"]]}" alt="{html.escape(p["title"])}" loading="lazy"></a>
+def card_html(p):
+    """One listing card. The image is the article's own featured image:
+    responsive WebP (480w small / 800w medium), explicit dimensions so the
+    card never shifts, descriptive alt (never the title)."""
+    img = featured_image_for(p)
+    alt = html.escape(img["alt"])
+    small, medium = img["small"], img["medium"]
+    return f'''      <article class="blog-card" data-track="{html.escape(p["track"])}">
+        <a class="blog-card-img" href="blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="{small} 480w, {medium} 800w" sizes="(max-width: 600px) 100vw, 33vw"><img src="{medium}" srcset="{small} 480w, {medium} 800w" sizes="(max-width: 600px) 100vw, 33vw" width="800" height="450" alt="{alt}" loading="lazy" decoding="async"></picture></a>
         <div class="blog-card-body">
           <span class="blog-tag">{html.escape(p["track"])}</span>
           <h2><a href="blog/{p["slug"]}">{html.escape(p["title"])}</a></h2>
@@ -351,8 +419,44 @@ cards = '\n'.join(
           <div class="blog-card-meta"><span class="blog-read">{p["read"]} min read</span><a class="blog-more" href="blog/{p["slug"]}">Read article &rarr;</a></div>
         </div>
       </article>'''
-    for p in POSTS)
-blog_html = head('Blog', 'Practical guides for the careers NaukriSala trains for — compliance, ServiceNow, data, cloud, and the job hunt itself.', 'blog', '') + nav + f"""
+
+
+CARD_RE = re.compile(r'<article class="blog-card"[^>]*>.*?</article>', re.S)
+
+
+def replace_card(listing, p):
+    """Splice a freshly rendered card into the existing blog.html listing,
+    replacing only the <article> block for this slug. The other 99 cards
+    are left byte-for-byte alone. Fails if the card is not found (the
+    listing is out of sync — regenerate it fully). The match starts at
+    `<article`, so the rendered card's leading indent is stripped to keep
+    the listing's indentation intact."""
+    new = card_html(p).lstrip()
+    found = []
+
+    def repl(m):
+        if f'href="blog/{p["slug"]}"' in m.group(0):
+            found.append(True)
+            return new
+        return m.group(0)
+
+    out = CARD_RE.sub(repl, listing)
+    if not found:
+        raise BuildError(
+            f"listing card for {p['slug']} not found in blog.html — "
+            "regenerate the full listing")
+    return out
+
+
+if ONLY:
+    # Targeted rebuild: only these cards change in the existing listing.
+    _listing = open('blog.html', encoding='utf-8').read()
+    for _p in TARGETS:
+        _listing = replace_card(_listing, _p)
+    open('blog.html', 'w', encoding='utf-8').write(_listing)
+else:
+    cards = '\n'.join(card_html(p) for p in POSTS)
+    blog_html = (head('Blog', 'Practical guides for the careers NaukriSala trains for — compliance, ServiceNow, data, cloud, and the job hunt itself.', 'blog', '') + nav + f"""
 <main id="main">
   <section class="section">
     <div class="wrap">
@@ -375,8 +479,8 @@ blog_html = head('Blog', 'Practical guides for the careers NaukriSala trains for
 <script>{LISTING_JS}</script>
 </body>
 </html>
-"""
-open('blog.html', 'w', encoding='utf-8').write(blog_html)
+""")
+    open('blog.html', 'w', encoding='utf-8').write(blog_html)
 
 # ---------- post pages ----------
 nav2, foot2 = chrome('../')
@@ -384,10 +488,13 @@ os.makedirs('blog', exist_ok=True)
 # "Keep exploring": same-track guides first, then the track's
 # course/jobs pages — see tools/related.py.
 for p in POSTS:
+    if ONLY and p["slug"] not in ONLY:
+        continue
     related_html = render_related(related_for_post(p, POSTS), prefix='../',
                                   current='blog/' + p['slug'], indent='      ')
     body, headings = add_heading_ids(p['body'])
-    img = TRACK_IMAGES[p['track']]
+    img = featured_image_for(p)
+    hero_alt = html.escape(img["alt"])
     cta_label, cta_href = TRACK_COURSE[p['track']]
     if cta_href.startswith('course-'):
         cta_line = (f"Want to learn {html.escape(p['track'])} properly? The "
@@ -401,7 +508,8 @@ for p in POSTS:
                     "15 NaukriSala programmes and pick the track that fits.")
     page = head(p['title'], p['excerpt'], f"blog/{p['slug']}", '../',
                 og_type='article',
-                og_image=f"{BASE_URL}/{img}") + nav2 + f"""
+                og_image=f"{BASE_URL}/{img['large']}",
+                og_width=1200, og_height=675) + nav2 + f"""
 <main id="main">
   <section class="section">
     <div class="wrap post-wrap">
@@ -414,7 +522,7 @@ for p in POSTS:
       <p class="eyebrow"><span class="dot"></span>{html.escape(p['track'])}</p>
       <h1>{html.escape(p['title'])}</h1>
       <div class="post-meta"><span class="blog-read">{p['read']} min read</span>{share_html(p)}</div>
-      <figure class="post-hero"><img src="../{img}" alt="{html.escape(p['title'])}"></figure>
+      <figure class="post-hero"><picture><source type="image/webp" srcset="../{img['large']} 1200w, ../{img['master']} 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../{img['large']}" srcset="../{img['large']} 1200w, ../{img['master']} 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="{hero_alt}" decoding="async"></picture></figure>
       {summary_html(p, headings)}
       {toc_html(headings)}
       <div class="post-body">{body}</div>
@@ -448,4 +556,6 @@ for p in POSTS:
     # JSON-LD block), then jsonld_gen.py refreshes the schema. Pipeline:
     # generate_blog.py -> sync_blog_twins.py -> apply_related.py -> jsonld_gen.py
     open(f"blog/{p['slug']}", 'w', encoding='utf-8').write(page)
-print('generated blog.html +', len(POSTS), 'post pages (extensionless; twins via sync_blog_twins.py)')
+print('generated blog.html +', len(TARGETS) if ONLY else len(POSTS),
+      'post pages (extensionless; twins via sync_blog_twins.py)'
+      + (' — --only: ' + ', '.join(sorted(ONLY)) if ONLY else ''))

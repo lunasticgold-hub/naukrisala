@@ -1,7 +1,11 @@
 """Apply the redesigned "Keep exploring" section to the hand-written pages
 (the ones generate_blog.py does not own).
 
-Usage: python3 tools/apply_related.py   (run from the repo root)
+Usage: python3 tools/apply_related.py [--only slug1,slug2]   (run from the repo root)
+
+--only restricts the run to those blog twins (and skips the hand-written
+pages + CSS cleanups) — the batch-deploy mode. Without it, the full run
+applies the section to every hand-written page and every blog twin.
 
 What it does, per page in tools/related.py PAGE_RELATED:
 - Replaces the old `<div class="related-links">...</div>` pill strip with the
@@ -62,48 +66,59 @@ def replace_section(text, new_html):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--only", default="",
+                    help="comma-separated blog slugs (default: all pages)")
+    args = ap.parse_args()
+    only = {s.strip() for s in args.only.split(",") if s.strip()}
     failures = []
-    for fname, groups in sorted(PAGE_RELATED.items()):
-        path = os.path.join(ROOT, fname)
-        if not os.path.exists(path):
-            print(f"SKIP {fname}: file missing")
-            failures.append(fname)
-            continue
-        s = open(path, encoding="utf-8").read()
-        current = fname[:-5] if fname.endswith(".html") else fname
-        new_html = render_related(groups, prefix="", current=current)
-        if not new_html:
-            print(f"SKIP {fname}: nothing renders (check the config)")
-            failures.append(fname)
-            continue
-        s2, replaced = replace_section(s, new_html)
-        if not replaced:
-            print(f"FAIL {fname}: no related block found to replace")
-            failures.append(fname)
-            continue
-        open(path, "w", encoding="utf-8").write(s2)
-        n_links = new_html.count("<li><a href=")
-        print(f"OK   {fname}: {n_links} links")
+    if only:
+        print("--only mode: hand-written pages skipped, blog twins "
+              "restricted to " + ", ".join(sorted(only)))
+    else:
+        for fname, groups in sorted(PAGE_RELATED.items()):
+            path = os.path.join(ROOT, fname)
+            if not os.path.exists(path):
+                print(f"SKIP {fname}: file missing")
+                failures.append(fname)
+                continue
+            s = open(path, encoding="utf-8").read()
+            current = fname[:-5] if fname.endswith(".html") else fname
+            new_html = render_related(groups, prefix="", current=current)
+            if not new_html:
+                print(f"SKIP {fname}: nothing renders (check the config)")
+                failures.append(fname)
+                continue
+            s2, replaced = replace_section(s, new_html)
+            if not replaced:
+                print(f"FAIL {fname}: no related block found to replace")
+                failures.append(fname)
+                continue
+            open(path, "w", encoding="utf-8").write(s2)
+            n_links = new_html.count("<li><a href=")
+            print(f"OK   {fname}: {n_links} links")
 
+    if not only:
     # Dead CSS cleanups that belong to the old component.
-    jobs = os.path.join(ROOT, "jobs.html")
-    s = open(jobs, encoding="utf-8").read()
-    dead = (".related-links{gap:6px}.related-links span{display:none}"
-            ".related-links a{font-size:11px;padding:5px 10px;border-width:1px}")
-    if dead in s:
-        open(jobs, "w", encoding="utf-8").write(s.replace(dead, ""))
-        print("OK   jobs.html: removed dead .related-links mobile override")
-    else:
-        print("note jobs.html: mobile override already gone")
+        jobs = os.path.join(ROOT, "jobs.html")
+        s = open(jobs, encoding="utf-8").read()
+        dead = (".related-links{gap:6px}.related-links span{display:none}"
+                ".related-links a{font-size:11px;padding:5px 10px;border-width:1px}")
+        if dead in s:
+            open(jobs, "w", encoding="utf-8").write(s.replace(dead, ""))
+            print("OK   jobs.html: removed dead .related-links mobile override")
+        else:
+            print("note jobs.html: mobile override already gone")
 
-    apply_p = os.path.join(ROOT, "apply.html")
-    s = open(apply_p, encoding="utf-8").read()
-    if ".related-links,.cf-cluster" in s:
-        open(apply_p, "w", encoding="utf-8").write(
-            s.replace(".related-links,.cf-cluster", ".related,.cf-cluster"))
-        print("OK   apply.html: print CSS now hides .related")
-    else:
-        print("note apply.html: print selector already updated")
+        apply_p = os.path.join(ROOT, "apply.html")
+        s = open(apply_p, encoding="utf-8").read()
+        if ".related-links,.cf-cluster" in s:
+            open(apply_p, "w", encoding="utf-8").write(
+                s.replace(".related-links,.cf-cluster", ".related,.cf-cluster"))
+            print("OK   apply.html: print CSS now hides .related")
+        else:
+            print("note apply.html: print selector already updated")
 
     # --- blog post .html twins -------------------------------------------
     # The live post pages are the .html twins (they also carry JSON-LD and
@@ -124,6 +139,8 @@ def main():
         re.DOTALL)
     blog_fail = 0
     for post in posts:
+        if only and post["slug"] not in only:
+            continue
         slug = post["slug"]
         gen = os.path.join(ROOT, "blog", slug)
         twin = gen + ".html"
