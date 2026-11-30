@@ -86,8 +86,12 @@ def main():
     expired, kept = [], []
     for j in jobs:
         st = results.get(j["id"], "unknown")
-        # stale flag: older than STALE_DAYS by posting date, else pull date
-        ref = j.get("created") or j.get("fetched") or ""
+        # stale flag: older than STALE_DAYS by the canonical posting date,
+        # else the discovery date (jobs-sort fix: posted_at/discovered_at
+        # replaced the old created-or-fetched ref; the 60-day rule itself
+        # is unchanged).
+        ref = (j.get("posted_at") or j.get("discovered_at")
+               or j.get("created") or j.get("fetched") or "")
         try:
             age = (today - datetime.date.fromisoformat(ref[:10])).days
         except ValueError:

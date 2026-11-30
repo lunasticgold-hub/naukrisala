@@ -289,6 +289,7 @@
         <label class="ctl"><span>Sort</span><select id="sort" aria-label="Sort jobs">
           <option value="new">Newest first</option>
           <option value="old">Oldest first</option>
+          <option value="company">Company A–Z</option>
         </select></label>
         <label class="ctl"><span>City</span><select id="loc" aria-label="Filter by city">
           <option value="">All locations</option>
@@ -306,7 +307,7 @@
   <section id="listings">
     <div class="wrap">
       <div class="meta">
-        <p class="count" id="count">Loading jobs…</p>
+        <p class="count" id="count" aria-live="polite">Loading jobs…</p>
         <p class="fine" id="updated"></p>
       </div>
       <div class="job-grid" id="grid"></div>
@@ -402,25 +403,89 @@ function openBoard() {
 }
 openBoard();
 
+/* Canonical sort (jobs-sort fix, 30 Nov 2026): newest-first by the
+   machine-readable posted_at timestamp — never by display text like
+   "4 days ago", and never by the discovery (fetched) date, which is
+   what the old (fetched, created) string key sorted on. Tie-breaks:
+   discovered_at desc, then id asc, so the order is deterministic.
+   Jobs with no usable posting date sort last in every mode. Keep in sync
+   with normalize_jobs.sort_key and tools/validate_sort.py. */
+function getValidPostedTimestamp(j) {
+  const t = Date.parse(j.posted_at || '');
+  return Number.isFinite(t) ? t : -Infinity;
+}
+function getValidDiscoveredTimestamp(j) {
+  const t = Date.parse(j.discovered_at || '');
+  return Number.isFinite(t) ? t : -Infinity;
+}
+function compareJobsNewestFirst(a, b) {
+  const aPosted = getValidPostedTimestamp(a);
+  const bPosted = getValidPostedTimestamp(b);
+  if (aPosted !== bPosted) {
+    return bPosted - aPosted;
+  }
+  const aDiscovered = getValidDiscoveredTimestamp(a);
+  const bDiscovered = getValidDiscoveredTimestamp(b);
+  if (aDiscovered !== bDiscovered) {
+    return bDiscovered - aDiscovered;
+  }
+  return String(a.id).localeCompare(String(b.id));
+}
+function compareJobsOldestFirst(a, b) {
+  const aPosted = getValidPostedTimestamp(a);
+  const bPosted = getValidPostedTimestamp(b);
+  if (aPosted !== bPosted) {
+    if (aPosted === -Infinity) return 1;
+    if (bPosted === -Infinity) return -1;
+    return aPosted - bPosted;
+  }
+  const aDiscovered = getValidDiscoveredTimestamp(a);
+  const bDiscovered = getValidDiscoveredTimestamp(b);
+  if (aDiscovered !== bDiscovered) {
+    if (aDiscovered === -Infinity) return 1;
+    if (bDiscovered === -Infinity) return -1;
+    return aDiscovered - bDiscovered;
+  }
+  return String(a.id).localeCompare(String(b.id));
+}
+function compareJobsCompany(a, b) {
+  const c = String(a.company || '').localeCompare(String(b.company || ''));
+  if (c !== 0) return c;
+  return compareJobsNewestFirst(a, b);
+}
+
 function loadJobs() {
 const grid = document.getElementById('grid'),
       chips = document.getElementById('chips'),
       q = document.getElementById('q'),
       count = document.getElementById('count'),
       updated = document.getElementById('updated');
-let JOBS = [], active = 'all', sortMode = 'new', typeF = 'all', locF = '', ageF = 0, page = 1;
+let JOBS = [], active = 'all', activeLabel = 'All tracks', sortMode = 'new', typeF = 'all', locF = '', ageF = 0, page = 1;
 const PER_PAGE = 50;
 
+/* Age label from the canonical posting date: calendar days between the
+   posting date and today in IST (the board's timezone), so a job posted
+   today reads "today" at any hour and the label always agrees with the
+   timestamp the sort uses. Never derived from the refresh date. */
 const rel = iso => {
-  const t = new Date(iso).getTime();
-  if (!t) return '';
-  const d = Math.max(0, Math.round((Date.now() - t) / 864e5));
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+  if (!m) return '';
+  const posted = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const now = new Date();
+  const istNow = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+  const today = Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate());
+  const d = Math.max(0, Math.round((today - posted) / 864e5));
   return d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
 };
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const siteUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 
 function currentList() {
+  /* Filter the COMPLETE dataset first, then sort the complete filtered
+     result — render() paginates the sorted list. Never paginate before
+     sorting, and never sort only the visible page. The age filter uses
+     the canonical posting date (posted_at), not the refresh/discovery
+     date, so "Last 7 days" means posted in the last 7 days. */
   const term = q.value.trim().toLowerCase();
   const now = Date.now();
   const list = JOBS.filter(j =>
@@ -428,10 +493,11 @@ function currentList() {
     (!term || (j.title + ' ' + j.company + ' ' + j.location).toLowerCase().includes(term)) &&
     (typeF === 'all' || (j.contract || 'Full-time') === typeF) &&
     (locF === '' || (locF === '__pan' ? !j.city : j.city === locF)) &&
-    (!ageF || (now - new Date((j.fetched || '1970-01-01') + 'T00:00:00Z').getTime()) / 864e5 <= ageF)
+    (!ageF || (now - getValidPostedTimestamp(j)) / 864e5 <= ageF)
   );
-  const key = j => (j.fetched || '') + '|' + (j.created || '');
-  list.sort((a, b) => sortMode === 'new' ? key(b).localeCompare(key(a)) : key(a).localeCompare(key(b)));
+  list.sort(sortMode === 'old' ? compareJobsOldestFirst
+          : sortMode === 'company' ? compareJobsCompany
+          : compareJobsNewestFirst);
   return list;
 }
 
@@ -532,7 +598,14 @@ function render() {
   if (page > pages) page = pages;
   const start = (page - 1) * PER_PAGE;
   const slice = list.slice(start, start + PER_PAGE);
-  count.textContent = total + (total === 1 ? ' opening' : ' openings');
+  /* Screen-reader announcement of the real ordering, e.g.
+     "1,215 AML & KYC Analyst jobs sorted newest first." — the count
+     element carries aria-live="polite", so a reorder is announced once,
+     not once per card. */
+  const sortLabel = sortMode === 'old' ? 'oldest first'
+    : sortMode === 'company' ? 'by company A–Z' : 'newest first';
+  const scope = active === 'all' ? 'openings' : activeLabel + ' jobs';
+  count.textContent = total.toLocaleString('en-IN') + ' ' + scope + ' sorted ' + sortLabel + '.';
   grid.innerHTML = slice.length ? slice.map(j => `
     <article class="job-card">
       <span class="job-tag">${esc(j.course_label)}</span>
@@ -542,7 +615,7 @@ function render() {
       ${j.snippet ? `<p class="job-snip">${esc(cleanSnip(j.snippet))}</p>` : ''}
       <a class="job-tailor" href="apply?job=${encodeURIComponent(j.id)}">✦ Tailor resume for this job</a>
       <div class="job-foot">
-        <span class="job-date">${rel(j.created) || rel(j.fetched + 'T00:00:00Z')}${j.contract ? ' · ' + esc(j.contract) : ''}${j.stale ? ' · <span class="stale">old listing</span>' : ''}</span>
+        <span class="job-date">${rel(j.posted_at || j.discovered_at || '')}${j.contract ? ' · ' + esc(j.contract) : ''}${j.stale ? ' · <span class="stale">old listing</span>' : ''}</span>
         <span class="foot-links">${siteUrl(j.employer_website) ? `<a class="job-site" href="${esc(j.employer_website)}" target="_blank" rel="noopener nofollow">Company site ↗</a>` : ''}<a class="job-apply" href="${esc(j.direct_url || j.url)}" target="_blank" rel="noopener nofollow">Apply →</a></span>
       </div>
     </article>`).join('')
@@ -569,7 +642,7 @@ function chipRow(el, options, get, set, parse) {
 
 let LOGO_LOCAL = {};
 const logoManifestPromise = fetch('assets/logos/manifest.json?v=20261119a').then(r => r.ok ? r.json() : {}).catch(() => ({}));
-const jobsPromise = fetch('jobs.json?v=202611290343').then(r => { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); });
+const jobsPromise = fetch('jobs.json?v=202611300643').then(r => { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); });
 /* First render waits for the logo manifest too, so cards use local logos from the start. */
 const boardReady = Promise.all([jobsPromise, logoManifestPromise]).then(([d, man]) => { LOGO_LOCAL = man || {}; return d; });
 
@@ -583,6 +656,7 @@ boardReady.then(d => {
   chips.addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     active = b.dataset.s;
+    activeLabel = b.textContent;
     page = 1;
     chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
     render();
@@ -658,14 +732,15 @@ document.getElementById('navToggle').addEventListener('click', () =>
     var kw = /(aml|kyc|sanction|transaction monitoring|financial crime|compliance|due diligence)/i;
     var fresh = jobs.filter(function (j) {
       return j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '');
-    }).sort(function (a, b) {
-      return String(b.fetched || b.created || '').localeCompare(String(a.fetched || a.created || ''));
-    }).slice(0, 4);
+    }).sort(compareJobsNewestFirst).slice(0, 4);
     var box = document.getElementById('bcJobs');
     if (!box || !fresh.length) return;
     var now = Date.now();
     box.innerHTML = fresh.map(function (j) {
-      var isNew = j.fetched && (now - new Date(j.fetched).getTime()) < 2 * 864e5;
+      /* "New" means posted within the last 2 days — the canonical
+         posting date, never the refresh date. */
+      var posted = Date.parse(j.posted_at || '');
+      var isNew = Number.isFinite(posted) && (now - posted) < 2 * 864e5;
       return '<a class="bc-job" href="' + esc(j.url || 'jobs') + '" target="_blank" rel="noopener"><h4>' +
         esc(j.title) + (isNew ? '<span class="bc-new">New</span>' : '') +
         '</h4><p><b>' + esc(j.company || '') + '</b>' + (j.city ? ' · ' + esc(j.city) : '') + '</p></a>';

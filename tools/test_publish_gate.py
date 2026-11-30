@@ -57,14 +57,17 @@ def main():
         else:
             print("control: clean copy passes the gate")
 
-        # 2. stale hard-coded count must fail
+        # 2. stale hard-coded count must fail. The current total is read
+        #    from the page itself (it moves every morning: 7,816 on 29 Nov,
+        #    7,839 on 30 Nov), then replaced with the stale 7,293 figure.
         build_copy(tmp)
         p = os.path.join(tmp, "index.html")
         text = open(p, encoding="utf-8").read()
-        assert '<span data-live-total>7,816</span>' in text
+        m = re.search(r"<span data-live-total>([\d,]+)</span>", text)
+        assert m, "no data-live-total span in index.html"
         open(p, "w", encoding="utf-8").write(
-            text.replace('<span data-live-total>7,816</span>',
-                         '<span data-live-total>7,293</span>', 1))
+            text.replace(m.group(0),
+                         "<span data-live-total>7,293</span>", 1))
         rc, out = run_gate(tmp)
         if rc == 0:
             failures.append("STALE COUNT NOT CAUGHT: gate passed with a 7,293 fallback")
@@ -73,21 +76,25 @@ def main():
         else:
             print("stale count: gate fails and names 7,293")
 
-        # 3. tampered companies figure must fail
+        # 3. tampered companies figure must fail (same treatment: read the
+        #    live figure first — 1,918 on 29 Nov, 1,920 on 30 Nov).
         build_copy(tmp)
         p = os.path.join(tmp, "index.html")
         text = open(p, encoding="utf-8").read()
-        assert "<h3>1,918 companies represented</h3>" in text
+        m = re.search(r"<h3>([\d,]+) companies represented</h3>", text)
+        assert m, "no companies figure in index.html"
+        tampered = int(m.group(1).replace(",", "")) - 18
         open(p, "w", encoding="utf-8").write(
-            text.replace("<h3>1,918 companies represented</h3>",
-                         "<h3>1,900 companies represented</h3>", 1))
+            text.replace(m.group(0),
+                         f"<h3>{tampered:,} companies represented</h3>", 1))
         rc, out = run_gate(tmp)
         if rc == 0:
-            failures.append("TAMPERED COMPANIES FIGURE NOT CAUGHT: gate passed with 1,900")
-        elif "1,900" not in out and "1,918" not in out:
+            failures.append("TAMPERED COMPANIES FIGURE NOT CAUGHT: gate passed "
+                            f"with {tampered:,}")
+        elif f"{tampered:,}" not in out and m.group(1) not in out:
             failures.append(f"companies failure does not name the figure:\n{out}")
         else:
-            print("companies figure: gate fails on a tampered 1,900")
+            print(f"companies figure: gate fails on a tampered {tampered:,}")
 
     if failures:
         print("FAILED:")

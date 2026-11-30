@@ -5,7 +5,24 @@
   Existing values are kept; new jobs are stamped with today's date.
 - contract: normalized to Full-time / Part-time / Contract / Internship / ''.
 - city: canonical city extracted from location ('' when not listed).
-- jobs sorted newest-first by (fetched, created) so fresh pulls sit on top.
+- Canonical posting dates (jobs-sort fix, 30 Nov 2026): every job gets
+  machine-readable posted_at / discovered_at / refreshed_at timestamps
+  (day precision, +05:30), a posted_date_source and a posted_at_valid
+  flag. Derivation priority, highest first:
+    1. `created` — employer/ATS posting date when the source is an
+       employer-direct feed, else a source-provided posting date.
+    2. `posted` when it parses as a YYYY-MM-DD date.
+    3. `posted` relative age ("7 days ago", "yesterday") anchored to the
+       discovery date — a recovery, never an invented date.
+    4. Discovery-date fallback: posted_at := discovered_at, source
+       "discovered_fallback", posted_at_valid False.
+    5. Unknown: posted_at null, source "unknown", valid False (sorts last).
+  A candidate date in the future is quarantined, never published as a
+  posting date: the job falls back to (4) and the run reports how many
+  future dates were quarantined. No posting date is ever invented.
+- jobs sorted newest-first by (posted_at desc, discovered_at desc, id asc)
+  — the same order the board renders — so the published file is already
+  chronological and dedup keeps the newest copy of a duplicate.
 - internships dropped: the site mentions placements only, never internships
   (founder's order 23 Nov 2026) — a job whose contract is Internship, or
   whose title carries an intern/internship word, never reaches the board.
@@ -195,6 +212,109 @@ def dedup(jobs):
 INTERN_RE = re.compile(r"\bintern(ship|ships|s)?\b", re.I)
 
 
+# --- Canonical posting dates (jobs-sort fix, 30 Nov 2026) -----------------
+# Employer-direct feeds publish the employer's own posting date; aggregators
+# republish a source-provided one. The distinction is recorded in
+# posted_date_source only — the sort itself is by timestamp either way.
+EMPLOYER_SOURCES = {"ats", "ats2", "enterprise", "career-pages",
+                    "aml-boards", "browser-boards"}
+# Approved existing rule, mirrored from check_expired.py STALE_DAYS: a job
+# older than this many days (by canonical posting date) is an OLD LISTING.
+STALE_DAYS = 60
+REL_AGE_RE = re.compile(
+    r"^\s*(?:(\d+)\s+days?\s+ago|(yesterday)|(today))\b", re.I)
+ISO_TS = "+05:30"
+
+
+def parse_day(value):
+    """Parse a YYYY-MM-DD or ISO-datetime string to a date, or None.
+
+    Accepts Jooble-style datetimes with 7-digit fractions (fromisoformat
+    handles them on Python 3.11+) and a trailing Z. Anything else —
+    "Full-time", "7 days ago", None — is not a date and returns None."""
+    if not isinstance(value, str):
+        return None
+    s = value.strip()
+    if not s:
+        return None
+    try:
+        if "T" in s:
+            return datetime.datetime.fromisoformat(
+                s.replace("Z", "+00:00")).date()
+        return datetime.date.fromisoformat(s)
+    except ValueError:
+        return None
+
+
+def day_ts(d):
+    """A day-precision date as an ISO timestamp in IST, e.g.
+    2026-11-26T00:00:00+05:30 — the canonical form used for posted_at,
+    discovered_at and refreshed_at."""
+    return f"{d.isoformat()}T00:00:00{ISO_TS}"
+
+
+def canonical_dates(j, run_date):
+    """Derive the canonical date fields for one job.
+
+    Returns (posted_at, discovered_at, refreshed_at, source, valid,
+    quarantined_future) — posted_at is an ISO timestamp or None, source is
+    one of employer / source / discovered_fallback / unknown. No date is
+    invented: the fallback is the discovery date, labelled as such."""
+    fetched = parse_day(j.get("fetched"))
+    discovered = fetched or run_date
+    discovered_at = day_ts(discovered)
+    refreshed_at = day_ts(run_date)
+    src = j.get("source") or ""
+    kind = "employer" if src in EMPLOYER_SOURCES else "source"
+
+    candidates = []
+    created = parse_day(j.get("created"))
+    if created is not None:
+        candidates.append(created)
+    posted_day = parse_day(j.get("posted"))
+    if posted_day is not None:
+        candidates.append(posted_day)
+    quarantined = 0
+    for cand in candidates:
+        if cand > run_date:
+            # Future posting date: a data error, never published as fact.
+            quarantined += 1
+            continue
+        return day_ts(cand), discovered_at, refreshed_at, kind, True, quarantined
+    # Relative-age recovery, anchored to the discovery date: the feed text
+    # ("7 days ago") was captured when the job was first seen, so the
+    # anchor is the fetched date, not today.
+    posted = j.get("posted")
+    if isinstance(posted, str):
+        m = REL_AGE_RE.match(posted)
+        if m:
+            if m.group(1) is not None:
+                rel = discovered - datetime.timedelta(days=int(m.group(1)))
+            elif m.group(2) is not None:
+                rel = discovered - datetime.timedelta(days=1)
+            else:
+                rel = discovered
+            if rel <= run_date:
+                return day_ts(rel), discovered_at, refreshed_at, "source", True, quarantined
+            quarantined += 1
+    # No usable posting date: fall back to the discovery date, labelled.
+    return discovered_at, discovered_at, refreshed_at, "discovered_fallback", False, quarantined
+
+
+def sort_key(j):
+    """Newest-first order: posted_at desc, discovered_at desc, id asc.
+    Jobs with no posted_at at all sort after every dated job. Mirrors the
+    board's client-side comparator in jobs.html — keep the two in sync."""
+    posted = parse_day(j.get("posted_at"))
+    disc = parse_day(j.get("discovered_at"))
+    return (
+        0 if posted is not None else 1,
+        -(posted.toordinal() if posted is not None else 0),
+        -(disc.toordinal() if disc is not None else 0),
+        j.get("id") or "",
+    )
+
+
 def is_internship(j):
     """Internship listing: contract Internship, or an intern/internship
     word in the title. Dropped by main() — placements only, per the
@@ -273,6 +393,9 @@ def main():
     d = json.load(open(JP))
     jobs = d["jobs"]
     today = datetime.date.today().isoformat()
+    run_date = datetime.date.fromisoformat(today)
+    counts = {"employer": 0, "source": 0, "discovered_fallback": 0,
+              "unknown": 0, "future_quarantined": 0}
     for j in jobs:
         j["fetched"] = j.get("fetched") or today
         j["contract"] = norm_contract(j.get("contract")) or "Full-time"
@@ -280,11 +403,23 @@ def main():
         j["city"] = city_of(j.get("location"))
         j["snippet"] = clean_snippet(j.get("snippet"))
         j["salary_text"] = salary_text(j)
+        (j["posted_at"], j["discovered_at"], j["refreshed_at"],
+         j["posted_date_source"], j["posted_at_valid"],
+         quarantined) = canonical_dates(j, run_date)
+        counts[j["posted_date_source"]] += 1
+        counts["future_quarantined"] += quarantined
+        # OLD LISTING badge: older than STALE_DAYS by the canonical posting
+        # date (discovery date for fallbacks). Same approved 60-day rule as
+        # the weekly sweep (check_expired.py STALE_DAYS) — maintained here
+        # daily so jobs added between sweeps are badged correctly too.
+        anchor = parse_day(j["posted_at"]) or parse_day(j["discovered_at"])
+        j["stale"] = bool(anchor is not None
+                          and (run_date - anchor).days > STALE_DAYS)
     before = len(jobs)
     jobs = [j for j in jobs if not is_internship(j)]
     if before != len(jobs):
         print(f"removed {before - len(jobs)} internship listings (placements only)")
-    jobs.sort(key=lambda j: (j["fetched"], j.get("created") or ""), reverse=True)
+    jobs.sort(key=sort_key)
     jobs, dropped = dedup(jobs)
     flagged = load_flagged_ids()
     if flagged:
@@ -297,6 +432,9 @@ def main():
     d["fetched_at"] = today
     json.dump(d, open(JP, "w"), ensure_ascii=False)
     print(f"normalized {len(jobs)} jobs (sorted newest-first, {dropped} duplicates removed, {fixed} ids fixed)")
+    print(f"posted_at: employer {counts['employer']}, source {counts['source']}, "
+          f"discovered_fallback {counts['discovered_fallback']}, unknown {counts['unknown']}, "
+          f"future dates quarantined {counts['future_quarantined']}")
 
 
 if __name__ == "__main__":

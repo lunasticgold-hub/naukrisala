@@ -85,6 +85,16 @@ if ! python3 tools/validate_jobs.py jobs.json > /tmp/ns-validate.log 2>&1; then
   exit 1
 fi
 tail -3 /tmp/ns-validate.log
+# 1b. Sort validation (jobs-sort fix, 30 Nov 2026): the refreshed dataset
+#     must be globally newest-first under the canonical comparator, with
+#     no future posting date surviving. Same restore-and-abort as step 1.
+if ! python3 tools/validate_sort.py jobs.json > /tmp/ns-validate-sort.log 2>&1; then
+  tail -5 /tmp/ns-validate-sort.log
+  alert "jobs sort validation failed — restored last known-good snapshot, aborting refresh"
+  cp "$LAST_GOOD" jobs.json
+  exit 1
+fi
+tail -3 /tmp/ns-validate-sort.log
 # 2. Regenerate every static count fallback from the validated snapshot.
 #    Strict: a sync failure aborts the run, it never publishes stale fallbacks.
 if ! python3 tools/sync_job_counts.py > /tmp/ns-sync.log 2>&1; then
