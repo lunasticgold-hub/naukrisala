@@ -175,7 +175,19 @@ def set_span_text(text, rel, attr, value, what, required=True):
 
 
 def set_data_openings(text, rel, by_course, required=True):
-    pat = re.compile(r'(<span data-openings="([^"]+)">)(.*?)(</span>)')
+    """Refresh the <b> number inside every data-openings element.
+
+    Covers both shapes on the site: the <span> track cards on index.html
+    (inner is exactly "<b>N</b> live openings") and the <p class="lede-sm">
+    count sentence on the 5 course pages (inner is "<b>N</b> live openings
+    on the NaukriSala jobs board for this track."). Only the number inside
+    <b> is replaced, so the surrounding sentence is never rewritten.
+    An element with no <b> number fails loudly instead of being skipped.
+    """
+    pat = re.compile(
+        r'(<(?:span|p)\b[^>]*data-openings="([^"]+)"[^>]*>)(.*?)(</(?:span|p)>)',
+        re.S)
+    bold_pat = re.compile(r'(<b>)([\d,]+)(</b>)')
 
     def _sub(m):
         slug = m.group(2)
@@ -183,14 +195,20 @@ def set_data_openings(text, rel, by_course, required=True):
         if n is None:
             fail(f"{rel}: data-openings slug {slug!r} has no jobs.json count")
             return m.group(0)
-        return m.group(1) + f"<b>{fmt(n)}</b> live openings" + m.group(4)
+        inner = m.group(3)
+        new_inner, nb = bold_pat.subn(
+            lambda b: b.group(1) + fmt(n) + b.group(3), inner, count=1)
+        if nb == 0:
+            fail(f"{rel}: data-openings {slug!r} has no <b> number to refresh")
+            return m.group(0)
+        return m.group(1) + new_inner + m.group(4)
 
     new_text, n = pat.subn(_sub, text)
     if n == 0:
         if required:
-            fail(f"{rel}: no data-openings spans found")
+            fail(f"{rel}: no data-openings elements found")
     elif new_text != text:
-        CHANGES.append(f"{rel}: data-openings fallbacks refreshed ({n} spans)")
+        CHANGES.append(f"{rel}: data-openings fallbacks refreshed ({n} elements)")
     return new_text
 
 
@@ -435,7 +453,13 @@ def main():
     files = {}
     files["index.html"] = sync_index(c, read("index.html"))
     files["jobs.html"] = sync_jobs(c, read("jobs.html"))
-    for rel in ("courses.html", "how-it-works.html", "course-aml-kyc.html"):
+    # courses + how-it-works + all 5 course pages (their <p data-openings>
+    # count sentences are covered by set_data_openings since 30 Nov 2026;
+    # before that the tool only matched <span>, so the course-page ledes
+    # silently kept the previous day's number)
+    for rel in ("courses.html", "how-it-works.html", "course-aml-kyc.html",
+                "course-data-science-ai.html", "course-full-stack-python.html",
+                "course-servicenow.html", "course-stom.html"):
         try:
             files[rel] = sync_simple(c, rel)
         except FileNotFoundError:
