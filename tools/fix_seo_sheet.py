@@ -140,8 +140,6 @@ EDITS = {
         (".post-body h3{font-size:21px;margin:30px 0 12px}",
          ".post-body h2{font-size:21px;margin:30px 0 12px}\n"
          ".legal h2{font-size:21px;margin:28px 0 8px}", 1),
-        (".foot-col h4{font:700 15px var(--font-b);color:var(--amber);margin-bottom:14px}",
-         ".foot-col h2{font:700 15px var(--font-b);color:var(--amber);margin-bottom:14px}", 1),
     ],
     "home.css": [
         (".persona h3{", ".persona h2{", 1),

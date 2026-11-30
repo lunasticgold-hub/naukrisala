@@ -111,7 +111,7 @@
       description: "Onboarding fee — one-time",
       order_id: order.order_id,
       prefill: { name: name, email: email, contact: phone },
-      theme: { color: "#0052ff" },
+      theme: { color: "#3252A4" },
       modal: {
         ondismiss: function () {
           setBusy(false);

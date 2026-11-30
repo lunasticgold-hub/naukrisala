@@ -292,7 +292,7 @@ def sync_index(c, text):
     text = replace(rel, text, pat,
                    lambda m: m.group(1) + f"{pct:.1f}%" + m.group(2),
                    "donut centre %")
-    pat = re.compile(r'(<li><span class="sw" style="background:#0052ff"></span><span><b>)[\d,]+ openings(</b> — AML &amp; KYC Analyst roles</span></li>)')
+    pat = re.compile(r'(<li><span class="sw" style="background:#3252A4"></span><span><b>)[\d,]+ openings(</b> — AML &amp; KYC Analyst roles</span></li>)')
     text = replace(rel, text, pat,
                    lambda m: m.group(1) + f"{fmt(aml)} openings" + m.group(2),
                    "donut legend AML")

@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261130e">
-<link rel="stylesheet" href="../contact-float.css?v=20261123c">
-<link rel="stylesheet" href="../home.css?v=20261130a">
+<link rel="stylesheet" href="../styles.css?v=20261130f">
+<link rel="stylesheet" href="../contact-float.css?v=20261130a">
+<link rel="stylesheet" href="../home.css?v=20261130b">
 <link rel="icon" type="image/png" href="../assets/brand/ns-logo-blue.png">
 <style>
   /* Checkout — two-panel layout (dark summary left, white form right). */
@@ -40,7 +40,7 @@
   .co-left .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
   .co-left .brand-mark-img{width:40px;height:40px}
   .co-left .brand-word{font-family:var(--font-d);font-weight:800;font-size:19px;color:#fff;letter-spacing:-.01em}
-  .co-left .brand-dot{color:#3252A4}
+  .co-left .brand-dot{color:var(--brand-blue-on-dark)}
   .co-total{margin-top:52px}
   .co-total .lbl{font-size:15px;color:var(--muted-on-navy)}
   .co-total .amt{font-family:'Plus Jakarta Sans',sans-serif;font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
@@ -48,7 +48,7 @@
   .co-total .sub{font-size:14px;color:var(--muted-on-navy);margin-top:8px}
   .co-order{margin-top:36px;border-top:1px solid rgba(255,255,255,.16)}
   .co-order .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16)}
-  .co-order .row .k{font-size:15px;color:#DCE6F7;display:flex;align-items:center;gap:8px}
+  .co-order .row .k{font-size:15px;color:var(--text-on-navy);display:flex;align-items:center;gap:8px}
   .co-order .row .v{font-size:15px;font-weight:600;text-align:right;white-space:nowrap}
   .co-order .row .v small{display:block;font-size:12px;font-weight:400;color:var(--muted-on-navy);margin-top:2px}
   .co-trust{margin-top:auto;padding-top:36px}
@@ -56,18 +56,18 @@
   .co-stats div{flex:1;min-width:90px}
   .co-stats b{display:block;font-family:var(--font-d);font-size:19px;font-weight:800;letter-spacing:-.01em}
   .co-stats span{font-size:12.5px;color:var(--muted-on-navy)}
-  .co-badges{margin-top:22px;display:grid;gap:9px;font-size:14px;color:#DCE6F7}
+  .co-badges{margin-top:22px;display:grid;gap:9px;font-size:14px;color:var(--text-on-navy)}
   .co-badges div{display:flex;gap:9px;align-items:flex-start}
   .co-badges svg{flex:none;margin-top:2px}
   .co-note{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--muted-on-navy)}
   .co-included{margin-top:36px;border-top:1px solid rgba(255,255,255,.16);padding-top:24px}
-  .co-included h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9DB8FF;margin:0 0 14px}
+  .co-included h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-blue-on-dark);margin:0 0 14px}
   .co-included ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .co-included li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#DCE6F7}
-  .co-included li .tick{flex:none;color:#9DB8FF;font-weight:700}
+  .co-included li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--text-on-navy)}
+  .co-included li .tick{flex:none;color:var(--brand-blue-on-dark);font-weight:700}
   .co-right{padding:44px 56px 40px;max-width:640px}
   .co-back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
-  .co-back:hover{color:var(--amber)}
+  .co-back:hover{color:var(--brand-blue)}
   .co-right h1{font-family:var(--font-d);font-weight:800;font-size:26px;margin:26px 0 4px;letter-spacing:-.02em}
   .co-right .co-sub{font-size:14px;color:var(--muted);margin:0 0 22px}
   .co-sec{font-family:var(--font-d);font-size:17px;font-weight:700;margin:30px 0 14px}
@@ -78,14 +78,14 @@
   .co-input svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8a8a8a;pointer-events:none}
   .co-input input,.co-input select{width:100%;height:48px;border:1.5px solid #d8d8d8;border-radius:10px;padding:0 14px 0 42px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff;outline:none;transition:border-color .15s}
   .co-input select{padding-left:42px;appearance:none;cursor:pointer}
-  .co-input input:focus,.co-input select:focus{border-color:var(--amber)}
-  .co-input input::placeholder{color:#9a9a9a}
-  .co-pay{width:100%;height:52px;border:none;border-radius:10px;background:var(--amber);color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
-  .co-pay:hover{background:#0043d6}
+  .co-input input:focus,.co-input select:focus{border-color:var(--brand-blue);outline:2px solid var(--focus-color);outline-offset:2px}
+  .co-input input::placeholder{color:var(--muted)}
+  .co-pay{width:100%;height:52px;border:none;border-radius:10px;background:var(--brand-blue);color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+  .co-pay:hover{background:var(--brand-blue-hover)}
   .co-pay:disabled{opacity:.65;cursor:wait}
   .co-msg{font-size:14px;margin:14px 0 0}
   .co-fine{font-size:13px;line-height:1.6;color:var(--muted);margin-top:16px}
-  .co-fine a{color:var(--amber)}
+  .co-fine a{color:var(--brand-blue)}
   .co-result{border-top:1px solid var(--line);margin-top:24px;padding-top:24px}
   .co-result h3{font-size:21px;margin-bottom:8px}
   .co-result .pay-details{display:grid;gap:10px;margin:16px 0}
@@ -250,7 +250,7 @@
 <script src="../script.js"></script>
 <script src="../contact-float.js?v=20261123c"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="../checkout.js?v=20261123a"></script>
+<script src="../checkout.js?v=20261130a"></script>
 
 </body>
 </html>

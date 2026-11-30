@@ -1,6 +1,10 @@
 /* NaukriSala Admin — mobile-first, matches naukrisala.in */
 :root{
-  --blue:#0052ff; --blue-dark:#003092; --navy:#011845;
+  --blue:#3252A4; --blue-dark:#27407F; --navy:#011845;
+  --brand-blue:#3252A4; --brand-blue-hover:#27407F; --brand-blue-active:#1F3365;
+  --brand-blue-light:#E6EAF4; --brand-blue-subtle:#F3F5FA; --brand-blue-border:#7086BF;
+  --brand-blue-text:#3252A4; --brand-blue-on-dark:#9DB8FF;
+  --focus-color:#3252A4; --focus-color-on-dark:#9DB8FF; --text-on-navy:#C9D5EA;
   --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#f4f6fb;
   --card:#ffffff; --ok:#067647; --danger:#b42318; --radius:14px;
 }
@@ -19,7 +23,7 @@ button{font:inherit;cursor:pointer}
 .muted{color:var(--muted);font-size:14px}
 .err{color:var(--danger);font-weight:600;font-size:14px}
 .ok-msg{color:var(--ok);font-weight:600;font-size:14px}
-.note{background:#e9f1ff;border:1px solid #bcd6ff;border-radius:10px;padding:12px;font-size:14px}
+.note{background:var(--brand-blue-light);border:1px solid var(--brand-blue-border);border-radius:10px;padding:12px;font-size:14px}
 
 /* buttons */
 .btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none}
@@ -73,7 +77,7 @@ ul.plain li{margin-bottom:8px}
 .row p{margin:0 0 8px;color:var(--muted);font-size:14px}
 .row .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
 .row .actions{display:flex;gap:8px;flex-wrap:wrap}
-.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e9f1ff;color:var(--blue-dark)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--brand-blue-light);color:var(--blue-dark)}
 .pill.green{background:#dcfae6;color:var(--ok)}
 .pill.amber{background:#fef0c7;color:#93370d}
 .pill.red{background:#fee4e2;color:var(--danger)}
