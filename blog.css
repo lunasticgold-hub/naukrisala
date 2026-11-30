@@ -99,6 +99,6 @@
   .blog-head h1{font-size:30px}
   .blog-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
   .blog-filter{flex:none}
-  .post-hero img{aspect-ratio:16/10}
+  .post-hero img{aspect-ratio:16/9;object-fit:contain}
   .post-cta{flex-direction:column;align-items:flex-start}
 }
