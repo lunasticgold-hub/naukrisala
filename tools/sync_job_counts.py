@@ -224,10 +224,10 @@ def sync_index(c, text):
     text = set_data_openings(text, rel, by_course)
     text = set_counted_date(text, rel, c["date"])
     # 2. distinct-companies figure (persona + edge copy)
-    pat = re.compile(r"1,918")
+    pat = re.compile(r"[\d,]+(?= companies represented)")
     new_text, n = pat.subn(fmt(c["companies"]), text)
     if n == 0:
-        fail(f"{rel}: no 1,918 companies figure found to refresh")
+        fail(f"{rel}: no companies figure found to refresh")
     elif new_text != text:
         CHANGES.append(f"{rel}: companies figure -> {fmt(c['companies'])} ({n} spots)")
         text = new_text
@@ -444,10 +444,10 @@ def main():
     files["skill-gap.html"] = sync_js_map(c, "skill-gap.html", "OPENINGS")
     # comparison page: the companies figure in the hiring-network row
     text = read("naukrisala-vs-career-cracker.html")
-    pat = re.compile(r"1,918")
+    pat = re.compile(r"[\d,]+(?= companies represented)")
     new_text, n = pat.subn(fmt(c["companies"]), text)
     if n == 0:
-        fail("naukrisala-vs-career-cracker.html: no 1,918 companies figure found")
+        fail("naukrisala-vs-career-cracker.html: no companies figure found")
     elif new_text != text:
         CHANGES.append(f"naukrisala-vs-career-cracker.html: companies figure -> {fmt(c['companies'])}")
         text = new_text
