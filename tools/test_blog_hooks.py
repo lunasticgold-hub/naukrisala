@@ -9,7 +9,9 @@ Run from the repo root:
 
 Setup: builds a temp repo containing posts.js and tools/ (copied from the
 real repo), then mutates ONLY the temp copy. The real repo is never
-touched. The test articles are the two image-ready slugs (A and B).
+touched. The test articles are the first two CANVA image-ready slugs
+(A and B) — local-pil records are excluded, because the design-ID test
+(8b) assumes a Canva article.
 
 Tests:
   1. Missing hook — an image-ready article with no image_hook fails.
@@ -20,6 +22,9 @@ Tests:
   5. Label mismatch — B's topic label does not match its track.
   6. Supporting too long — B's supporting text exceeds 55 chars.
   7. Hook repeats the title — B's hook is set to the article title.
+  8. Local-PIL exception (1 Dec 2026) — (a) B re-recorded as
+     image_source "local-pil" with canva_design_id null passes; (b) B
+     with no design ID and no image_source (the Canva default) fails.
   0. Control — the unmutated temp copy passes (exit 0).
 """
 import json
@@ -67,7 +72,8 @@ def ready_slugs(root):
     posts = load_posts(root)
     return [p["slug"] for p in posts
             if isinstance(p.get("featured_image"), dict)
-            and p.get("image_hook")]
+            and p.get("image_hook")
+            and p.get("image_source") != "local-pil"]
 
 
 def check(name, cond, detail=""):
@@ -176,6 +182,26 @@ def main():
                        "--only", f"{a},{b}"], cwd=t)
         ok &= check("Test 7 hook repeats title fails", rc != 0, out[-300:])
         ok &= check("Test 7 names the slug", b in out, out[-300:])
+        shutil.rmtree(t)
+
+        # 8. Local-PIL exception: B as a PIL-built image (no Canva
+        # design) passes; B with no design ID and no image_source
+        # (the Canva default) still fails.
+        t = build_temp()
+        mutate(t, b, image_source="local-pil", canva_design_id=None)
+        rc, out = run([sys.executable, "tools/validate_blog_hooks.py",
+                       "--only", f"{a},{b}"], cwd=t)
+        ok &= check("Test 8a local-pil record without design ID passes",
+                    rc == 0, out[-300:])
+        shutil.rmtree(t)
+
+        t = build_temp()
+        mutate(t, b, canva_design_id=None)
+        rc, out = run([sys.executable, "tools/validate_blog_hooks.py",
+                       "--only", f"{a},{b}"], cwd=t)
+        ok &= check("Test 8b canva record without design ID fails",
+                    rc != 0, out[-300:])
+        ok &= check("Test 8b names the slug", b in out, out[-300:])
         shutil.rmtree(t)
 
         print("ALL HOOK NEGATIVE TESTS PASSED" if ok else

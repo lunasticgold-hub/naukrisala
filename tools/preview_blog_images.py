@@ -96,6 +96,12 @@ def main():
                 f'<dl>'
                 f'<dt>Alt text</dt><dd>{e.get("alt", "")}</dd>'
                 f'<dt>Visual concept</dt><dd>{e.get("visual_concept", "")}</dd>'
+                f'<dt>Source</dt><dd>'
+                + ('Local PIL composite — no Canva design '
+                   '(built while Canva credits were at 100%)'
+                   if e.get("image_source") == "local-pil"
+                   else 'Canva (AI-generated illustration)')
+                + f'</dd>'
                 f'<dt>Canva media ID</dt><dd>{e.get("canva_media_id", "")}</dd>'
                 f'<dt>Canva design ID</dt><dd>{design}'
                 + (f' (<a href="{design_url}">open in Canva</a>)' if design_url else '')

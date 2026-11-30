@@ -22,6 +22,11 @@ Fails when:
   - canva_design_id missing on an image-ready article (featured_image
     present). On a pending article (no featured_image yet) it warns
     instead of failing — the design does not exist yet.
+    LOCAL-PIL EXCEPTION (1 Dec 2026): articles with top-level
+    image_source "local-pil" have no Canva design by construction, so
+    the design-ID check is skipped for them; every other check still
+    applies. A record with image_source "canva" — or no image_source —
+    must still carry a design ID.
 
 Run alongside tools/validate_blog_images.py after every batch.
 """
@@ -151,7 +156,12 @@ def validate(posts, only=None):
             err(f"{slug}: image_template {template!r} is not one of the "
                 "six approved families")
         if not p.get("canva_design_id"):
-            if p.get("featured_image"):
+            # Local-PIL exception: a PIL-built image has no Canva design
+            # by construction — skip the ID check for image_source
+            # "local-pil". Every other check still applies.
+            if p.get("image_source") == "local-pil":
+                pass
+            elif p.get("featured_image"):
                 err(f"{slug}: image-ready article has no canva_design_id")
             else:
                 warn(f"{slug}: no canva_design_id yet (pending article)")

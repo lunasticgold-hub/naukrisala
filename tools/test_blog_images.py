@@ -9,7 +9,9 @@ repo root:
 
 Setup: builds a temp repo containing posts.js, tools/, the blog twins and
 assets/blog/ (copied from the real repo), then mutates ONLY the temp copy.
-The real repo is never touched.
+The real repo is never touched. The test articles A and B are the first
+two CANVA image-ready slugs (local-pil records are excluded — the
+design-ID tests assume Canva articles).
 
 Tests:
   1. Exact duplicate — Article B's master is a byte copy of Article A's.
@@ -31,6 +33,12 @@ Tests:
      Expect: validator fails on the budget error, naming B.
   9. Twin disagreement — after a full --only pipeline run the validator
      passes; corrupting the twin's og:image makes it fail naming the slug.
+  10. Local-PIL exception (1 Dec 2026) — (a) B re-recorded as
+      image_source "local-pil" with canva_design_id null and no
+      canva_media_id passes the validator (every other check still
+      applies); (b) the same record with image_source "canva" fails
+      naming B; (c) the same record with image_source absent fails
+      naming B. The Canva-ID requirement is skipped only for local-pil.
   0. Control — the unmutated temp copy passes the validator (exit 0).
      A failing control means the test setup is broken, not the gate.
 """
@@ -86,12 +94,17 @@ def run(cmd, cwd):
 
 
 def ready_slugs(root):
-    """Slugs with a complete featured_image + files on disk."""
+    """Slugs with a complete featured_image + files on disk. Canva
+    records only (image_source != "local-pil"): the design-ID tests
+    (4, 10) assume A and B are Canva articles — a local-pil B would
+    make Test 10a trivially true and Test 4 test the wrong thing."""
     posts = load_posts(root)
     ready = []
     for p in posts:
         img = p.get("featured_image")
         if isinstance(img, dict) and img.get("master"):
+            if p.get("image_source") == "local-pil":
+                continue
             if (root / "assets" / "blog" / p["slug"] /
                     "featured-1600.webp").exists():
                 ready.append(p["slug"])
@@ -305,6 +318,54 @@ def main():
         ok &= check("Test 9 names the slug and og:image",
                     b in out and "og:image" in out, out[-300:])
         shutil.rmtree(t9)
+
+        # 10. Local-PIL exception: B re-recorded as a PIL-built image
+        # (no Canva IDs anywhere) must PASS; the same record as an
+        # explicit Canva image, or with image_source absent, must FAIL.
+        def to_local_pil(tmp, image_source="local-pil"):
+            # One load/mutate/save cycle: save_posts rewrites the file so
+            # the array no longer ends in "];" — a second save on the same
+            # temp copy would fail to find the end marker.
+            posts = load_posts(tmp)
+            for p in posts:
+                if p["slug"] == b:
+                    if image_source is None:
+                        p.pop("image_source", None)
+                    else:
+                        p["image_source"] = image_source
+                    p["canva_design_id"] = None
+                    p["featured_image"].pop("canva_media_id", None)
+            save_posts(tmp, posts)
+
+        t10a = build_temp()
+        to_local_pil(t10a)
+        rc, out = run([sys.executable, "tools/validate_blog_images.py",
+                       "--root", str(t10a), "--skip-twins",
+                       "--only", f"{a},{b}"], cwd=t10a)
+        ok &= check("Test 10a local-pil record without Canva IDs passes",
+                    rc == 0, out[-500:])
+        shutil.rmtree(t10a)
+
+        t10b = build_temp()
+        to_local_pil(t10b, image_source="canva")
+        rc, out = run([sys.executable, "tools/validate_blog_images.py",
+                       "--root", str(t10b), "--skip-twins",
+                       "--only", f"{a},{b}"], cwd=t10b)
+        ok &= check("Test 10b canva record without Canva IDs fails",
+                    rc != 0, out[-300:])
+        ok &= check("Test 10b names the slug and the design ID",
+                    b in out and "canva_design_id" in out, out[-300:])
+        shutil.rmtree(t10b)
+
+        t10c = build_temp()
+        to_local_pil(t10c, image_source=None)
+        rc, out = run([sys.executable, "tools/validate_blog_images.py",
+                       "--root", str(t10c), "--skip-twins",
+                       "--only", f"{a},{b}"], cwd=t10c)
+        ok &= check("Test 10c no image_source without Canva IDs fails",
+                    rc != 0, out[-300:])
+        ok &= check("Test 10c names the slug", b in out, out[-300:])
+        shutil.rmtree(t10c)
 
         print("ALL NEGATIVE TESTS PASSED" if ok else
               "NEGATIVE TESTS FAILED — see FAIL lines above")

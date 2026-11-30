@@ -16,6 +16,14 @@ Checks (in order):
      the v2 top-level fields: canva_design_id, featured_image_alt,
      image_hook, image_topic_label, image_template (image_logo_placement
      defaults to "top-left").
+     LOCAL-PIL EXCEPTION (1 Dec 2026, documented — see the publishing
+     workflow): articles built locally with PIL carry top-level
+     image_source "local-pil" and canva_design_id null; for those the
+     Canva-ID requirements (canva_design_id top-level AND canva_media_id
+     in featured_image) are SKIPPED. Every other check still applies
+     (logo presence, exact/perceptual duplicates, alt, licence, budgets,
+     twin agreement). A record with image_source "canva" — or no
+     image_source at all — must still carry both Canva IDs.
   2. All four variant files exist under assets/blog/<slug>/ (no other
      location — course photos and old site photos are never blog images).
   3. Exact hash: SHA-256 of featured-1600.webp. Two slugs sharing one →
@@ -35,7 +43,8 @@ Checks (in order):
      distances before changing thresholds.
   5. Canva IDs: canva_media_id (in featured_image) and canva_design_id
      (top-level, v2) present and unique per slug (one design reused for
-     two articles fails — Test 4).
+     two articles fails — Test 4). Skipped for image_source "local-pil"
+     (see check 1) — null IDs are not uniqueness-checked.
   6. Alt text (top-level featured_image_alt, v2) present, >= 4 words, not
      equal to the article title, not equal to the image hook, and not a
      generic label ("Blog image").
@@ -212,12 +221,19 @@ def main():
                 "do not fall back to a track image")
             continue
         for f in REQUIRED_IMAGE_FIELDS:
+            # Local-PIL exception: a PIL-built image has no Canva media
+            # ID by construction — the ID requirements are skipped for
+            # image_source "local-pil" (see the module docstring).
+            if f == "canva_media_id" and p.get("image_source") == "local-pil":
+                continue
             if img.get(f) in (None, ""):
                 err(f"{slug}: featured_image missing field {f!r}")
         # v2 top-level editorial fields (alt + design ID moved out of the
         # image object; hook/label/template are mandatory on image-ready
         # articles). image_logo_placement defaults to "top-left".
         for f in REQUIRED_TOP_FIELDS:
+            if f == "canva_design_id" and p.get("image_source") == "local-pil":
+                continue
             if p.get(f) in (None, ""):
                 err(f"{slug}: missing top-level field {f!r} — v2 record "
                     "needs the hook fields (see the publishing workflow)")
