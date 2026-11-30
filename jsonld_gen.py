@@ -12,8 +12,15 @@ and canonical — nothing invented):
   Blog Articles also get a BreadcrumbList (parsed from the page's own
   breadcrumb nav) and an image (the page's own og:image).
 - Course on the 5 course pages (name/duration/fees parsed from the page
-  itself; no duration when the page states none) and FAQPage on faq.html
-  (all 15 Q&As parsed from the page — never hand-typed).
+  itself; no duration when the page states none). A CourseInstance
+  startDate is added only when the page's own topbar names a batch for
+  that same course (e.g. "AML & KYC Batch 9 begins 10 Jan 2027" on the
+  AML & KYC page) — the topbar is site-wide, so the batch label must
+  match the course or no date is emitted. BreadcrumbList on course
+  pages (parsed from the page's own breadcrumb nav) and FAQPage on
+  faq.html (all 15 Q&As parsed from the page — never hand-typed) and
+  on course-aml-kyc.html (its 5 accordion Q&As, parsed from the same
+  markup — answers must match the visible text exactly).
 
 Idempotent: the block lives between NS-JSONLD-START/END markers and is
 replaced on re-run. On domain day, re-run with the new base:
@@ -105,6 +112,39 @@ DUR_RE = re.compile(r"(\d+)\s*(day|days|month|months)")
 FAQ_RE = re.compile(
     r'<div class="faq-item">\s*<button[^>]*>(.*?)<span class="plus">.*?</span>'
     r'</button>\s*<div class="faq-a">(.*?)</div>\s*</div>', re.S)
+# Course-page accordion: same .faq-item structure, but the button carries
+# aria-controls and the answer div carries an id (ID-linked panels), so
+# the faq.html pattern above does not match it.
+COURSE_FAQ_RE = re.compile(
+    r'<div class="faq-item">\s*<button[^>]*aria-controls="[^"]*"[^>]*>'
+    r'(.*?)<span class="plus">.*?</span></button>\s*'
+    r'<div class="faq-a"[^>]*>(.*?)</div>\s*</div>', re.S)
+TOPBAR_RE = re.compile(r'<div class="topbar">(.*?)</div>', re.S)
+BATCH_RE = re.compile(
+    r"(.+?)\s+Batch\s+\d+\s+begins\s+(\d{1,2})\s+"
+    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})", re.I)
+_MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+           "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
+
+
+def _batch_start_date(html, course_name):
+    """ISO start date from the page's topbar batch line, e.g.
+    "AML & KYC Batch 9 begins 10 Jan 2027" -> "2027-01-10". Returns None
+    unless the batch label names this same course: the topbar is
+    site-wide (every course page shows the AML & KYC banner), so an
+    unmatched label must never stamp another track with this date."""
+    m = TOPBAR_RE.search(html or "")
+    if not m:
+        return None
+    text = _text(m.group(1))
+    b = BATCH_RE.search(text)
+    if not b:
+        return None
+    label = htmlmod.unescape(b.group(1)).strip()
+    if label not in (course_name or ""):
+        return None
+    month = _MONTHS[b.group(3).title()]
+    return f"{int(b.group(4)):04d}-{month:02d}-{int(b.group(2)):02d}"
 
 
 def _text(s):
@@ -136,9 +176,13 @@ def build_course(rel, canonical, desc, html):
               "courseMode": "online"}
     dur = _iso_duration(meta.group(1) if meta else "")
     if dur:
-        course["hasCourseInstance"] = {"@type": "CourseInstance",
-                                       "courseMode": "online",
-                                       "courseWorkload": dur}
+        instance = {"@type": "CourseInstance",
+                    "courseMode": "online",
+                    "courseWorkload": dur}
+        start = _batch_start_date(html, _text(h1.group(1)))
+        if start:
+            instance["startDate"] = start
+        course["hasCourseInstance"] = instance
     if "₹15,000 to start" in html:
         course["offers"] = {
             "@type": "Offer", "price": "15000", "priceCurrency": "INR",
@@ -148,13 +192,20 @@ def build_course(rel, canonical, desc, html):
 
 
 def build_faq(canonical, html):
-    """FAQPage node from the page's own 15 Q&A items."""
+    """FAQPage node from the page's own Q&A items — the faq.html
+    accordion (FAQ_RE) or a course-page accordion (COURSE_FAQ_RE).
+    Questions/answers are parsed from the visible markup, never
+    hand-typed, so schema and page cannot drift apart."""
     items = []
-    for q, a in FAQ_RE.findall(html):
-        q, a = _text(q), _text(a)
-        if q and a:
-            items.append({"@type": "Question", "name": q,
-                          "acceptedAnswer": {"@type": "Answer", "text": a}})
+    seen = set()
+    for pattern in (FAQ_RE, COURSE_FAQ_RE):
+        for q, a in pattern.findall(html):
+            q, a = _text(q), _text(a)
+            if q and a and q not in seen:
+                seen.add(q)
+                items.append({"@type": "Question", "name": q,
+                              "acceptedAnswer": {"@type": "Answer",
+                                                 "text": a}})
     if not items:
         return None
     return {"@type": "FAQPage", "@id": canonical + "#faq",
@@ -191,7 +242,10 @@ def build_graph(rel, title, desc, canonical, html=""):
         course = build_course(rel, canonical, desc, html)
         if course:
             graph.append(course)
-    if rel == "faq.html":
+        crumbs = _breadcrumb_list(canonical, html)
+        if crumbs:
+            graph.append(crumbs)
+    if rel in ("faq.html", "course-aml-kyc.html"):
         faq = build_faq(canonical, html)
         if faq:
             graph.append(faq)

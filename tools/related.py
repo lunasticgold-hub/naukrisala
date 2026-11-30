@@ -98,6 +98,17 @@ def related_for_post(post, posts):
     label, links = BLOG_GROUPS.get(
         track, ("Courses & jobs", [("All courses", "courses"),
                                    ("Jobs board", "jobs")]))
+    # Per-post CTA anchor (posts.js "course_cta") when present: the
+    # track's own course-page link in this group carries the post's
+    # varied anchor instead of the generic track label. Other links
+    # (Jobs board, All courses) are untouched.
+    cta = post.get("course_cta")
+    if cta:
+        page = next((c["page"] for c in COURSES.values()
+                     if c["track"] == track), None)
+        if page:
+            links = [(cta if href == page else text, href)
+                     for text, href in links]
     groups.append((label, links))
     return groups
 

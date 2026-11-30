@@ -496,6 +496,11 @@ for p in POSTS:
     img = featured_image_for(p)
     hero_alt = html.escape(img["alt"])
     cta_label, cta_href = TRACK_COURSE[p['track']]
+    # Per-post CTA anchor (posts.js "course_cta") when present, for the
+    # track's own course page only — never overrides a non-course CTA
+    # such as "Jobs board" or "All courses".
+    if p.get("course_cta") and cta_href.startswith("course-"):
+        cta_label = p["course_cta"]
     if cta_href.startswith('course-'):
         cta_line = (f"Want to learn {html.escape(p['track'])} properly? The "
                     f"{html.escape(p['track'])} programme covers this in live "
