@@ -24,7 +24,7 @@ Design rules (enforced by render_related, not by convention):
   sit inside .post-wrap instead. Never render the section as a direct
   child of <main> — it spans the full viewport width.
 
-Hrefs are stored root-relative (e.g. "jobs", "blog#aml-kyc"); render adds
+Hrefs are stored root-relative (e.g. "jobs", "blog?topic=aml-kyc"); render adds
 the "../" prefix on blog post pages. Labels are plain text, escaped on render.
 """
 
@@ -176,7 +176,7 @@ PAGE_RELATED = {
                                 "naukrisala-vs-career-cracker")]),
     ],
     "jobs.html": [
-        ("Guides & courses", [("Job-hunt guides", "blog#jobs-placement"),
+        ("Guides & courses", [("Job-hunt guides", "blog?topic=jobs-placement"),
                               ("Courses", "courses"),
                               ("Placement stories", "track-record")]),
         ("Application tools", [("Apply Assistant", "apply"),
@@ -185,7 +185,7 @@ PAGE_RELATED = {
     "apply.html": [
         ("Jobs & guides", [("Jobs board", "jobs"),
                            ("Interview & resume guides",
-                            "blog#interviews-resume")]),
+                            "blog?topic=interviews-resume")]),
         ("More tools", [("Resume Evaluator", "resume-evaluator"),
                         ("Skill Gap", "skill-gap"),
                         ("AI Interview Coach", "socrates")]),
@@ -233,13 +233,13 @@ PAGE_RELATED = {
     "resume-evaluator.html": [
         ("Jobs & guides", [("Jobs board", "jobs"),
                            ("Interview & resume guides",
-                            "blog#interviews-resume")]),
+                            "blog?topic=interviews-resume")]),
         ("More tools", [("Apply Assistant", "apply"),
                         ("Skill Gap", "skill-gap")]),
     ],
     "socrates.html": [
         ("Guides & courses", [("Interview & resume guides",
-                               "blog#interviews-resume"),
+                               "blog?topic=interviews-resume"),
                               ("Courses", "courses")]),
         ("More tools", [("Apply Assistant", "apply"),
                         ("Resume Evaluator", "resume-evaluator")]),
@@ -283,7 +283,7 @@ for _slug, _c in COURSES.items():
             _guides = [(p["title"], "blog/" + p["slug"])
                        for p in _track_posts]
         else:
-            _guides = [(f"{_c['track']} guides", "blog#" + _c["track_hash"])]
+            _guides = [(f"{_c['track']} guides", "blog?topic=" + _c["track_hash"])]
     PAGE_RELATED[_c["page"] + ".html"] = [
         ("Guides", _guides),
         ("Courses & enrolment", [("Jobs board", "jobs"),
@@ -294,8 +294,8 @@ for _slug, _c in COURSES.items():
 
 def _target_exists(href):
     """Does the link target exist in the repo? href is root-relative, may
-    carry a #fragment (blog#aml-kyc -> blog.html)."""
-    path = href.split("#", 1)[0]
+    carry a ?query or #fragment (blog?topic=aml-kyc -> blog.html)."""
+    path = href.split("#", 1)[0].split("?", 1)[0]
     if not path or path.startswith("http"):
         return bool(path)
     return (os.path.exists(os.path.join(ROOT, path + ".html"))
@@ -344,7 +344,7 @@ def render_related(groups, prefix="", current="", indent=""):
         lines.append('<ul class="related-list">')
         for text, href in links:
             lines.append('<li><a href="' + htmlmod.escape(href, quote=True)
-                         + '"><span>' + htmlmod.escape(text) + '</span>'
+                         + '"><span class="title-link">' + htmlmod.escape(text) + '</span>'
                          + '<span class="related-arrow" aria-hidden="true">'
                          + '\u2192</span></a></li>')
         lines.append('</ul>')

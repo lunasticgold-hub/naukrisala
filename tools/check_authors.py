@@ -149,7 +149,7 @@ def main():
                   "LinkedIn button must use the canonical URL with "
                   "rel=noopener target=_blank")
             check(results, f"{tag}: card topic link",
-                  f'href="../blog#' in card,
+                  f'href="../blog?topic=' in card,
                   "card must link the article's track")
 
         # review strip: exact wording + disclosure

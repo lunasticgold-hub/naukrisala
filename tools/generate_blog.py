@@ -313,8 +313,42 @@ TRACK_HASH = {"AML & KYC": "aml-kyc", "ServiceNow": "servicenow",
               "Jobs & Placement": "jobs-placement"}
 BASE_URL = "https://naukrisala.in"
 
+# Topic URLs (brief §2, 2026-12-02): /blog?topic=<slug> is the ONE
+# shareable convention for a blog topic. The old #<slug> hash still
+# works as a fallback (LISTING_JS reads it when no ?topic= is present),
+# so old bookmarks and in-page anchors keep working.
+def topic_url(track, prefix=""):
+    """Shareable topic URL. prefix '' on blog.html, '../' elsewhere."""
+    slug = TRACK_HASH[track]
+    return f"{prefix}blog?topic={slug}" if prefix else f"?topic={slug}"
+
+# Counselling form (brief §6/§7): the official embedded Google Form.
+# Route history (2026-12-02): the custom branded form + Apps Script
+# endpoint was built first, but the `hatch_gws_cli script` service is
+# blocked by the CLI wrapper's policy ("unsupported gws top-level command
+# for hatch_gws_cli: script"; the bare gws binary silently returns empty)
+# and the formResponse POST route cannot confirm acceptance from the
+# browser, so it cannot be the success path. The sanctioned fallback is
+# the official embed below — the form's own confirmation is shown inside
+# the frame. The custom-form implementation is preserved at
+# ~/workspace/naukrisala-blog-upgrade-audit/reference/ for a future
+# Apps Script wiring. See
+# ~/workspace/naukrisala-blog-upgrade-audit/counselling-integration.md.
+# COUNSELLING_FORM_EMBED_URL is the single configuration point. It must
+# be the form's respondent link + ?embedded=true. Set to the TEST form
+# while verifying, then to the PRODUCTION form — never submit test data
+# to the production form (the Forms API cannot delete responses).
+COUNSELLING_FORM_EMBED_URL = (
+    "https://docs.google.com/forms/d/e/"
+    "1FAIpQLSczYuuM6waY8tx5EKjAWBY9ZYkaASUn6Cg2-eDO0Ln8ubL6bA/viewform"
+    "?embedded=true")  # TEST form — switch to production after verification
+COUNSELLING_FORM_RESPONDENT_URL = (
+    "https://docs.google.com/forms/d/e/"
+    "1FAIpQLSczYuuM6waY8tx5EKjAWBY9ZYkaASUn6Cg2-eDO0Ln8ubL6bA/viewform")
+
 LISTING_JS = r"""
 var TRACK_BY_HASH = {"aml-kyc":"AML & KYC","servicenow":"ServiceNow","stom":"STOM","data-science-ai":"Data Science & AI","full-stack-python":"Full Stack Python","cloud-devops":"Cloud & DevOps","testing":"Testing","finance-operations":"Finance Operations","career-change":"Career Change","interviews-resume":"Interviews & Resume","jobs-placement":"Jobs & Placement"};
+var HASH_BY_TRACK = {}; Object.keys(TRACK_BY_HASH).forEach(function(k){ HASH_BY_TRACK[TRACK_BY_HASH[k]] = k; });
 var CARDS_PER_PAGE = 12;
 var currentFilter = 'all';
 var currentQuery = '';
@@ -375,6 +409,7 @@ function syncPageParam(){
     var page = Math.max(1, Math.ceil(visible / CARDS_PER_PAGE));
     var params = new URLSearchParams();
     if(currentQueryRaw) params.set('q', currentQueryRaw);
+    if(currentFilter !== 'all' && HASH_BY_TRACK[currentFilter]) params.set('topic', HASH_BY_TRACK[currentFilter]);
     if(page > 1) params.set('page', String(page));
     var qs = params.toString();
     var url = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
@@ -542,53 +577,134 @@ if(resetFilters){
 grid = document.querySelector('.blog-grid');
 sentinel = document.getElementById('blogSentinel');
 pubOrder = Array.prototype.slice.call(document.querySelectorAll('.blog-card'));
-(function initBlog(){
+function readUrlState(){
   var page = 1;
   var q = '';
+  var topic = '';
   try{
     var params = new URLSearchParams(window.location.search);
     var p = parseInt(params.get('page'), 10);
     if(!isNaN(p) && p > 1) page = p;
     q = params.get('q') || '';
+    topic = params.get('topic') || '';
   }catch(e){}
-  var h = window.location.hash.replace('#', '');
-  if(TRACK_BY_HASH[h]){ currentFilter = TRACK_BY_HASH[h]; }
+  currentFilter = 'all';
+  if(topic && TRACK_BY_HASH[topic]){ currentFilter = TRACK_BY_HASH[topic]; }
+  else {
+    var h = window.location.hash.replace('#', '');
+    if(TRACK_BY_HASH[h]){ currentFilter = TRACK_BY_HASH[h]; }
+  }
   document.querySelectorAll('.blog-filter').forEach(function(b){
     var on = b.getAttribute('data-track') === currentFilter;
     b.classList.toggle('active', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  if(q && searchInput){
-    searchInput.value = q;
-    currentQueryRaw = q.replace(/^\s+|\s+$/g, '');
-    currentQuery = nsNorm(q);
-  }
+  if(searchInput){ searchInput.value = q; }
+  currentQueryRaw = q.replace(/^\s+|\s+$/g, '');
+  currentQuery = nsNorm(q);
   shown = CARDS_PER_PAGE * page;
   autoCycles = Math.min(Math.max(page - 1, 0), 2);
   renderBlog();
+}
+(function initBlog(){
+  readUrlState();
+  window.addEventListener('popstate', function(){ readUrlState(); });
 })();
 """
 
-ARTICLE_JS = """
+ARTICLE_JS = r"""
 (function(){
-  var b=document.querySelector('[data-share-url]');
-  if(b){
-    b.addEventListener('click',function(){
-      var u=b.getAttribute('data-share-url');
-      function done(){b.textContent='Link copied';b.classList.add('copied');setTimeout(function(){b.textContent='Copy link';b.classList.remove('copied');},2000);}
-      function fallback(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fallback();});}else{fallback();}
+  function setLabel(btn, text){
+    var l = btn.querySelector('.share-action-label');
+    if(l){ l.textContent = text; } else { btn.textContent = text; }
+  }
+  function copyText(url, done){
+    function fallback(){
+      var t = document.createElement('textarea');
+      t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(t);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ fallback(); });
+    } else { fallback(); }
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-share-url]:not([data-share-more])')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var u = b.getAttribute('data-share-url');
+      function done(){
+        setLabel(b, 'Link copied'); b.classList.add('copied');
+        setTimeout(function(){ setLabel(b, 'Copy link'); b.classList.remove('copied'); }, 2000);
+      }
+      copyText(u, done);
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('[data-share-more]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var u = b.getAttribute('data-share-url');
+      var t = b.getAttribute('data-share-title') || document.title;
+      function done(){
+        setLabel(b, 'Link copied'); b.classList.add('copied');
+        setTimeout(function(){ setLabel(b, 'More'); b.classList.remove('copied'); }, 2000);
+      }
+      if(navigator.share){
+        navigator.share({title: t, url: u}).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          copyText(u, done);
+        });
+      } else { copyText(u, done); }
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.post-contents-nav a, .post-contents-mobile nav a'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  var lastActive = null;
+  function updateContents(){
+    if(!heads.length) return;
+    var pos = window.scrollY + 120, cur = heads[0];
+    heads.forEach(function(hh){ if(hh.offsetTop <= pos) cur = hh; });
+    links.forEach(function(a){ a.classList.toggle('active', !!(cur && a.getAttribute('href') === '#' + cur.id)); });
+    if(cur && cur.id !== lastActive){
+      lastActive = cur.id;
+      var side = document.querySelector('.post-contents-nav a.active');
+      if(side && side.scrollIntoView){ try{ side.scrollIntoView({block: 'nearest'}); }catch(e){} }
+    }
+  }
+
+  var bar = document.querySelector('.reading-progress-fill');
+  var body = document.querySelector('.post-body');
+  function updateProgress(){
+    if(!bar || !body) return;
+    var rect = body.getBoundingClientRect();
+    var top = rect.top + window.scrollY;
+    var h = body.offsetHeight || 1;
+    var range = h - window.innerHeight;
+    var p;
+    if(range <= 0){
+      p = (rect.bottom <= window.innerHeight) ? 1 : 0;
+    } else {
+      p = (window.scrollY - top) / range;
+    }
+    if(p < 0) p = 0; if(p > 1) p = 1;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      updateContents();
+      updateProgress();
     });
   }
-  var links=document.querySelectorAll('.toc a');
-  if(!links.length) return;
-  var heads=Array.prototype.slice.call(links).map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
-  function onScroll(){
-    var pos=window.scrollY+120, cur=heads[0];
-    heads.forEach(function(hh){if(hh.offsetTop<=pos)cur=hh;});
-    links.forEach(function(a){a.classList.toggle('active', cur && a.getAttribute('href')==='#'+cur.id);});
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', function(){ updateContents(); updateProgress(); });
+  window.addEventListener('load', function(){ updateContents(); updateProgress(); });
+  updateContents();
+  updateProgress();
 })();
 """
 
@@ -724,7 +840,7 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None,
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}styles.css?v=20261130h">
 <link rel="stylesheet" href="{prefix}home.css?v=20261202a">
-<link rel="stylesheet" href="{prefix}blog.css?v=20261202b">
+<link rel="stylesheet" href="{prefix}blog.css?v=20261202c">
 <link rel="stylesheet" href="{prefix}contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
@@ -763,28 +879,106 @@ def summary_html(post, headings):
             f'<p class="summary-label">Quick summary</p>'
             f'<p>{html.escape(post["excerpt"])}</p>{covers}</aside>')
 
-def toc_html(headings):
-    """Table of Contents from the real headings. None when under 2 — a
-    one-item TOC helps nobody; it appears once the article has sections."""
-    if len(headings) < 2:
-        return ''
-    items = ''.join(
-        f'<li class="{"toc-h3" if lvl == "3" else "toc-h2"}">'
+def _contents_items(headings):
+    return ''.join(
+        f'<li class="{"contents-h3" if lvl == "3" else "contents-h2"}">'
         f'<a href="#{hid}">{html.escape(text)}</a></li>'
         for lvl, text, hid in headings)
-    return (f'<nav class="toc" aria-label="On this page">'
-            f'<p class="toc-label">On this page</p><ol>{items}</ol></nav>')
+
+def contents_html(headings):
+    """Desktop Contents panel (brief §3): sticky sidebar nav + the
+    'Ask for career guidance' link beneath it. Omitted when the article
+    has fewer than two useful sections — same threshold as the old TOC."""
+    if len(headings) < 2:
+        return ''
+    return (f'<aside class="post-contents" aria-label="Contents">'
+            f'<nav class="post-contents-nav" aria-label="Contents">'
+            f'<p class="post-contents-label">Contents</p>'
+            f'<ol>{_contents_items(headings)}</ol></nav>'
+            f'<a class="contents-guidance" href="#counselling">Ask for '
+            f'career guidance <span aria-hidden="true">&rarr;</span></a>'
+            f'</aside>')
+
+def contents_mobile_html(headings):
+    """Mobile Contents control (brief §3): a native <details> above the
+    article body, same heading list as the sidebar. Omitted with it."""
+    if len(headings) < 2:
+        return ''
+    return (f'<details class="post-contents-mobile">'
+            f'<summary>Contents</summary>'
+            f'<nav aria-label="Contents">'
+            f'<ol>{_contents_items(headings)}</ol></nav></details>')
 
 def share_html(post):
     url = f"{BASE_URL}/blog/{post['slug']}"
     text = quote_plus(post['title'])
     u = quote_plus(url)
     return (f'<div class="share-row" role="group" aria-label="Share this article">'
-            f'<button type="button" class="share-btn" data-share-url="{url}">Copy link</button>'
+            f'<button type="button" class="share-btn" data-share-url="{url}"><span class="share-action-label">Copy link</span></button>'
             f'<a class="share-btn" href="https://wa.me/?text={text}%20{u}" target="_blank" rel="noopener">WhatsApp</a>'
             f'<a class="share-btn" href="https://twitter.com/intent/tweet?text={text}&amp;url={u}" target="_blank" rel="noopener">X</a>'
             f'<a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener">LinkedIn</a>'
             f'</div>')
+
+# Locally bundled share icons (brief §5) — no external icon font.
+X_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+         '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214'
+         '-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm'
+         '-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>')
+REDDIT_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+              '<path d="M12 2.5c-1.4 0-2.5 1.1-2.5 2.5 0 .3.1.6.2.9C5.6 6.8 '
+              '3 9.6 3 12.5c0 4 4 7.5 9 7.5s9-3.5 9-7.5c0-2.9-2.6-5.7-6.7-6.6'
+              '.1-.3.2-.6.2-.9 0-1.4-1.1-2.5-2.5-2.5zM7.6 10.2c.8 0 1.4.6 1.4'
+              ' 1.4s-.6 1.4-1.4 1.4-1.4-.6-1.4-1.4.6-1.4 1.4-1.4zm8.8 0c.8 0 '
+              '1.4.6 1.4 1.4s-.6 1.4-1.4 1.4-1.4-.6-1.4-1.4.6-1.4 1.4-1.4zM12 '
+              '14.6c-1.6 0-3-.8-3.7-2h7.4c-.7 1.2-2.1 2-3.7 2z"/></svg>')
+COPY_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+            'aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/>'
+            '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
+            '</svg>')
+SHARE_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+             'aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" '
+             'cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" '
+             'x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>'
+             '</svg>')
+
+def share_end_html(post):
+    """'Share this article' row below the author card (brief §5): X,
+    LinkedIn, Reddit, Copy link, More. Share links open in a new tab, so
+    the reader's article stays open. The copy button only ever says
+    'Link copied' after the copy actually succeeds (see ARTICLE_JS)."""
+    url = f"{BASE_URL}/blog/{post['slug']}"
+    text = quote_plus(post['title'])
+    u = quote_plus(url)
+    title = html.escape(post['title'], quote=True)
+    return (f'<section class="share-end" aria-labelledby="shareEndTitle">'
+            f'<h2 id="shareEndTitle">Share this article</h2>'
+            f'<div class="share-actions" role="group" aria-label="Share this article">'
+            f'<a class="share-action" href="https://twitter.com/intent/tweet?text={text}&amp;url={u}" target="_blank" rel="noopener" aria-label="Share on X">{X_SVG}<span class="share-action-label">X</span></a>'
+            f'<a class="share-action" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener" aria-label="Share on LinkedIn">{LINKEDIN_SVG}<span class="share-action-label">LinkedIn</span></a>'
+            f'<a class="share-action" href="https://www.reddit.com/submit?url={u}&amp;title={text}" target="_blank" rel="noopener" aria-label="Share on Reddit">{REDDIT_SVG}<span class="share-action-label">Reddit</span></a>'
+            f'<button type="button" class="share-action" data-share-url="{url}" aria-label="Copy article link">{COPY_SVG}<span class="share-action-label">Copy link</span></button>'
+            f'<button type="button" class="share-action" data-share-more data-share-url="{url}" data-share-title="{title}" aria-label="More sharing options">{SHARE_SVG}<span class="share-action-label">More</span></button>'
+            f'</div></section>')
+
+def counselling_html(post):
+    """Career-counselling section (brief §6/§7): the official embedded
+    Google Form in the styled section. The form itself carries the 7
+    required questions (name, email, mobile, graduation year, role,
+    program, consent) with the exact accepted values — see
+    ~/workspace/naukrisala-counselling-form/form-details.md. Google
+    enforces the required fields and shows its own confirmation inside
+    the frame; the blog cannot style the form's internals or read its
+    state, which is the documented limitation of this route. The 'open
+    in a new tab' link is there for readers whose iframe is blocked."""
+    return (f'<section class="counselling" id="counselling" aria-labelledby="counsellingTitle">'
+            f'<h2 id="counsellingTitle">Get Free Career Counselling</h2>'
+            f"<p class=\"counselling-intro\">Tell us which career path you're considering so the NaukriSala team can follow up.</p>"
+            f'<iframe class="counselling-frame" src="{html.escape(COUNSELLING_FORM_EMBED_URL, quote=True)}" title="Get Free Career Counselling form" loading="lazy" frameborder="0" marginheight="0" marginwidth="0">Loading&hellip;</iframe>'
+            f'<p class="counselling-open">Form not loading? <a href="{html.escape(COUNSELLING_FORM_RESPONDENT_URL, quote=True)}" target="_blank" rel="noopener">Open the counselling form in a new tab</a>.</p>'
+            f'</section>')
 
 # ---------- author system ----------
 # Reuse the footer's inline LinkedIn SVG (soc-li) — no new asset.
@@ -909,7 +1103,7 @@ def author_card_html(post):
         f'    <p class="author-card-role">{html.escape(a["role"])}</p>',
         f'    <p class="author-card-bio">{html.escape(a["shortBio"])}</p>',
         f'    <p class="author-card-topics">Writes about: '
-        f'<a href="../blog#{TRACK_HASH[post["track"]]}">'
+        f'<a href="{topic_url(post["track"], "../")}">'
         f'{html.escape(post["track"])}</a></p>',
         '    <div class="author-card-actions">',
         '      <a class="author-card-profile" '
@@ -935,8 +1129,8 @@ def author_library_card(p):
     return f'''<article class="blog-card author-lib-card" data-track="{html.escape(p["track"])}">
         {card_image_html(img, "../", "../blog/" + p["slug"])}
         <div class="blog-card-body">
-          <span class="blog-tag">{html.escape(p["track"])}</span>
-          <h2><a href="../blog/{p["slug"]}">{html.escape(p["title"])}</a></h2>
+          <a class="blog-tag" href="{topic_url(p["track"], "../")}">{html.escape(p["track"])}</a>
+          <h2><a class="title-link" href="../blog/{p["slug"]}">{html.escape(p["title"])}</a></h2>
           <p>{html.escape(p["excerpt"])}</p>
           <p class="author-lib-dates">{dates_line(p)}</p>
           <div class="blog-card-meta"><span class="blog-read">{p["read"]} min read</span><a class="blog-more" href="../blog/{p["slug"]}">Read article &rarr;</a></div>
@@ -965,7 +1159,7 @@ def render_author_page():
     total = len(POSTS)
     topics = sorted({p["track"] for p in POSTS})
     topic_links = ", ".join(
-        f'<a href="../blog#{TRACK_HASH[t]}">{html.escape(t)}</a>'
+        f'<a href="{topic_url(t, "../")}">{html.escape(t)}</a>'
         for t in topics)
     feat_cards = "\n".join(author_library_card(p)
                            for p in featured_posts(POSTS))
@@ -1106,8 +1300,8 @@ def card_html(p):
     return f'''      <article class="blog-card" data-track="{html.escape(p["track"])}">
         {card_image_html(img, "", "blog/" + p["slug"])}
         <div class="blog-card-body">
-          <span class="blog-tag">{html.escape(p["track"])}</span>
-          <h2><a href="blog/{p["slug"]}">{html.escape(p["title"])}</a></h2>
+          <a class="blog-tag" href="{topic_url(p["track"])}">{html.escape(p["track"])}</a>
+          <h2><a class="title-link" href="blog/{p["slug"]}">{html.escape(p["title"])}</a></h2>
           <p>{html.escape(p["excerpt"])}</p>
           <div class="blog-card-meta"><span class="blog-read">{p["read"]} min read</span><a class="blog-more" href="blog/{p["slug"]}">Read article &rarr;</a></div>
         </div>
@@ -1218,36 +1412,49 @@ for p in POSTS:
     else:
         cta_line = ("Want structured training for your next move? Browse all "
                     "15 NaukriSala programmes and pick the track that fits.")
+    has_contents = len(headings) >= 2
+    layout_class = ("post-layout" if has_contents
+                    else "post-layout post-layout-single")
     page = head(p['title'], p['excerpt'], f"blog/{p['slug']}", '../',
                 og_type='article',
                 og_image=f"{BASE_URL}/{img['large']}",
                 og_width=img["width"], og_height=img["height"]) + nav2 + f"""
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-fill"></div></div>
 <main id="main">
   <section class="section">
     <div class="wrap post-wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="../">Home</a><span aria-hidden="true">&rsaquo;</span>
         <a href="../blog">Blog</a><span aria-hidden="true">&rsaquo;</span>
-        <a href="../blog#{TRACK_HASH[p['track']]}">{html.escape(p['track'])}</a><span aria-hidden="true">&rsaquo;</span>
+        <a href="{topic_url(p['track'], '../')}">{html.escape(p['track'])}</a><span aria-hidden="true">&rsaquo;</span>
         <span aria-current="page">{html.escape(p['title'])}</span>
       </nav>
-      <p class="eyebrow"><span class="dot"></span>{html.escape(p['track'])}</p>
+      <a class="eyebrow" href="{topic_url(p['track'], '../')}"><span class="dot"></span>{html.escape(p['track'])}</a>
       <h1>{html.escape(p['title'])}</h1>
       <div class="post-meta"><span class="blog-read">{p['read']} min read</span>{share_html(p)}</div>
       {byline_html(p)}
       {hero}
       {summary_html(p, headings)}
-      {toc_html(headings)}
-      <div class="post-body">{body}</div>
+    </div>
+    <div class="wrap post-layout-wrap">
+      <div class="{layout_class}">
+{contents_html(headings)}
+        <div class="post-main">
+{contents_mobile_html(headings)}
+          <div class="post-body">{body}</div>
 {author_card_html(p)}
+{share_end_html(p)}
+{counselling_html(p)}
 {related_html}
-      <div class="post-cta">
-        <p><strong>Your next step.</strong> {cta_line}</p>
-        <a class="btn btn-primary" href="../{cta_href}">{html.escape(cta_label)} <span class="arr">&rarr;</span></a>
-      </div>
-      <div class="post-foot">
-        <a class="link-arrow" href="../blog">&larr; Back to the blog</a>
-        <a class="btn btn-primary" href="../#demo">Book a free demo <span class="arr">→</span></a>
+          <div class="post-cta">
+            <p><strong>Your next step.</strong> {cta_line}</p>
+            <a class="btn btn-primary" href="../{cta_href}">{html.escape(cta_label)} <span class="arr">&rarr;</span></a>
+          </div>
+          <div class="post-foot">
+            <a class="link-arrow" href="../blog">&larr; Back to the blog</a>
+            <a class="btn btn-primary" href="../#demo">Book a free demo <span class="arr">→</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

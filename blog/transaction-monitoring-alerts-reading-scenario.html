@@ -31,7 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=20261130h">
 <link rel="stylesheet" href="../home.css?v=20261202a">
-<link rel="stylesheet" href="../blog.css?v=20261202b">
+<link rel="stylesheet" href="../blog.css?v=20261202c">
 <link rel="stylesheet" href="../contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="../assets/brand/ns-logo-blue.png">
 
@@ -95,7 +95,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "AML & KYC",
-          "item": "https://naukrisala.in/blog#aml-kyc"
+          "item": "https://naukrisala.in/blog?topic=aml-kyc"
         },
         {
           "@type": "ListItem",
@@ -196,30 +196,36 @@
     </div>
   </div>
 </header>
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-fill"></div></div>
 <main id="main">
   <section class="section">
     <div class="wrap post-wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="../">Home</a><span aria-hidden="true">&rsaquo;</span>
         <a href="../blog">Blog</a><span aria-hidden="true">&rsaquo;</span>
-        <a href="../blog#aml-kyc">AML &amp; KYC</a><span aria-hidden="true">&rsaquo;</span>
+        <a href="../blog?topic=aml-kyc">AML &amp; KYC</a><span aria-hidden="true">&rsaquo;</span>
         <span aria-current="page">Transaction monitoring for AML analysts</span>
       </nav>
-      <p class="eyebrow"><span class="dot"></span>AML &amp; KYC</p>
+      <a class="eyebrow" href="../blog?topic=aml-kyc"><span class="dot"></span>AML &amp; KYC</a>
       <h1>Transaction monitoring for AML analysts</h1>
-      <div class="post-meta"><span class="blog-read">6 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/transaction-monitoring-alerts-reading-scenario">Copy link</button><a class="share-btn" href="https://wa.me/?text=Transaction+monitoring+for+AML+analysts%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Transaction+monitoring+for+AML+analysts&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario" target="_blank" rel="noopener">LinkedIn</a></div></div>
+      <div class="post-meta"><span class="blog-read">6 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/transaction-monitoring-alerts-reading-scenario"><span class="share-action-label">Copy link</span></button><a class="share-btn" href="https://wa.me/?text=Transaction+monitoring+for+AML+analysts%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Transaction+monitoring+for+AML+analysts&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario" target="_blank" rel="noopener">LinkedIn</a></div></div>
       <p class="post-byline-compact"><span class="byline-seg">Written by <a href="../authors/abhigyan-rai">Abhigyan Rai</a></span> <span aria-hidden="true">·</span> <span class="byline-seg">Published <time class="byline-published" datetime="2026-10-25">25 October 2026</time></span> <span aria-hidden="true">·</span> <span class="byline-seg">Updated <time class="byline-updated" datetime="2026-11-30">30 November 2026</time></span> <span aria-hidden="true">·</span> <span class="byline-seg">Reviewed <time class="byline-reviewed" datetime="2026-12-02">2 December 2026</time></span></p>
       <figure class="post-hero"><picture><source type="image/webp" srcset="../assets/blog/transaction-monitoring-alerts-reading-scenario/featured-1200.webp 1200w, ../assets/blog/transaction-monitoring-alerts-reading-scenario/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../assets/blog/transaction-monitoring-alerts-reading-scenario/featured-1200.webp" srcset="../assets/blog/transaction-monitoring-alerts-reading-scenario/featured-1200.webp 1200w, ../assets/blog/transaction-monitoring-alerts-reading-scenario/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="Alert queue on a monitor with one flagged transaction highlighted" decoding="async"></picture></figure>
       <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>Transaction monitoring explained for aspiring AML analysts: how alerts are generated, reviewed, investigated, and escalated.</p><p class="summary-covers">In this article:</p><ul><li><a href="#how-alerts-are-generated">How alerts are generated</a></li><li><a href="#a-sensible-order-of-work">A sensible order of work</a></li><li><a href="#three-patterns-two-readings-each">Three patterns, two readings each</a></li><li><a href="#from-alert-to-investigation">From alert to investigation</a></li><li><a href="#escalation-when-an-alert-becomes-a-case">Escalation: when an alert becomes a case</a></li><li><a href="#writing-the-alert-decision">Writing the alert decision</a></li><li><a href="#documentation-that-survives-review">Documentation that survives review</a></li><li><a href="#a-note-on-regulation">A note on regulation</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></aside>
-      <nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><ol><li class="toc-h2"><a href="#how-alerts-are-generated">How alerts are generated</a></li><li class="toc-h2"><a href="#a-sensible-order-of-work">A sensible order of work</a></li><li class="toc-h2"><a href="#three-patterns-two-readings-each">Three patterns, two readings each</a></li><li class="toc-h2"><a href="#from-alert-to-investigation">From alert to investigation</a></li><li class="toc-h2"><a href="#escalation-when-an-alert-becomes-a-case">Escalation: when an alert becomes a case</a></li><li class="toc-h2"><a href="#writing-the-alert-decision">Writing the alert decision</a></li><li class="toc-h2"><a href="#documentation-that-survives-review">Documentation that survives review</a></li><li class="toc-h2"><a href="#a-note-on-regulation">A note on regulation</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="toc-h3"><a href="#what-is-transaction-monitoring">What is transaction monitoring?</a></li><li class="toc-h3"><a href="#what-should-i-do-first-when-an-alert-fires">What should I do first when an alert fires?</a></li><li class="toc-h3"><a href="#when-should-i-close-an-alert-and-when-should-i-escalate-it">When should I close an alert, and when should I escalate it?</a></li><li class="toc-h3"><a href="#what-does-a-good-disposition-note-contain">What does a good disposition note contain?</a></li><li class="toc-h3"><a href="#can-i-tell-the-customer-about-an-alert">Can I tell the customer about an alert?</a></li></ol></nav>
-      <div class="post-body"><p>Transaction monitoring systems raise alerts when activity matches a scenario, such as rapid movement of funds, round amounts just below a threshold, or activity that does not fit the account profile. The alert tells you what pattern fired, not whether the activity is wrong. Read the pattern in full before forming any view. Monitoring is one part of <a href='../blog/what-does-an-aml-analyst-do'>what an AML analyst does</a> — the role also covers investigations, escalation, and reporting.</p><h2 id="how-alerts-are-generated">How alerts are generated</h2><p>Alerts come from scenarios the system is told to watch for. A scenario is a rule with a threshold and a time window: cash deposits above a set amount within a week, for example, or funds that arrive and leave within a day. Some scenarios match known typologies; others compare today's activity with the customer's own history. The system also profiles each account — expected volumes, usual counterparties, typical channels — and measures new activity against it. A fired alert carries the rule, the threshold, the window, and the transactions that tripped it. None of that is a verdict — it is a starting point to investigate.</p><h2 id="a-sensible-order-of-work">A sensible order of work</h2><ul><li>Read the scenario description and the exact rule that fired, including the time window and thresholds used.</li><li>Pull the full transaction history for that window, not just the flagged items, so you see context.</li><li>Compare the activity with the stated purpose of the account and the customer's known profile.</li><li>Check for an innocent explanation first, such as a property purchase or a business season, and test it against the documents.</li></ul><h2 id="three-patterns-two-readings-each">Three patterns, two readings each</h2><p>Most alerts have both an innocent reading and a suspicious one. Your job is to test the innocent reading against the evidence before deciding.</p><ul><li>Rapid movement of funds. Innocent: a property purchase, a business paying suppliers at month end. Suspicious: money arrives and leaves within hours, through several accounts, with no business reason.</li><li>Round amounts just below a threshold. Innocent: a fixed-price contract paid in instalments of the same amount. Suspicious: repeated deposits just under the reporting threshold, with no contract behind them.</li><li>A dormant account suddenly active. Innocent: the customer returned from abroad, or sold an asset. Suspicious: no explanation, and the funds move onward immediately.</li></ul><p>The pattern alone never settles it. The documents, the profile, and the customer's explanation — tested, not assumed — do.</p><p>The three patterns above are only part of the picture. For the wider set of warning signs behind alerts like these, see our catalogue of <a href='../blog/aml-red-flags-practical-examples'>AML red flags with practical examples</a>.</p><h2 id="from-alert-to-investigation">From alert to investigation</h2><p>Then widen the lens. Pull the full history for the window, and further back if the pattern started earlier. Compare the activity with the account purpose, the customer profile, and the counterparties. Check the KYC file: a source of funds recorded at onboarding may explain the activity, or contradict it. Test any plausible innocent explanation — ask for the contract, invoice, or sale agreement, and check it against the amounts and dates. An explanation you have not tested is a guess, not a finding. Our guide to <a href='../blog/cdd-vs-edd-when-each-applies'>CDD vs EDD</a> covers when a case needs deeper checks.</p><h2 id="escalation-when-an-alert-becomes-a-case">Escalation: when an alert becomes a case</h2><p>Escalate when the explanation does not hold, the customer cannot or will not explain the funds, or the pattern matches a known laundering typology. Escalation goes to a senior analyst or the compliance team — never to the customer. Write it like a disposition: pattern, checks, findings, unknowns, and why it needs a senior look. If the case is filed onward, it becomes a suspicious activity or suspicious transaction report; our guide to <a href='../blog/sar-str-reports-useful-filing'>filing a SAR or STR that helps</a> explains what a strong filing contains. One rule throughout: never tip the customer off that a report may be filed.</p><h2 id="writing-the-alert-decision">Writing the alert decision</h2><p>A good disposition note is short and complete: the pattern that fired, what you checked, what each check showed, the explanation and the evidence behind it, and your decision with the reason. A reviewer should be able to follow it without reopening the case.</p><p>If the explanation holds, close the alert and say why. If it does not hold, escalate with the same structure — plus a clear line on what is still unknown. An escalation that lists the unknowns is more useful than one that pretends they do not exist.</p><p>Close an alert only when the pattern is explained by evidence. If it is not explained, escalate with a clear summary of what you found and what is still unknown.</p><h2 id="documentation-that-survives-review">Documentation that survives review</h2><p>Every alert leaves a trail a reviewer can retrace months later: the scenario and threshold that fired, the transactions reviewed, the explanation and the evidence, the decision, and the analyst who made it. Keep the note attached to the alert, not in a chat message. Record clean checks too — a clean check is evidence. If a case is escalated, record who received it, when, and what they decided.</p><h2 id="a-note-on-regulation">A note on regulation</h2><p>This article is career education, not legal advice. The rules analysts work under come from Indian law and regulator directions: the Prevention of Money Laundering Act, 2002 frames anti-money laundering duties in India, and the Reserve Bank of India issues the KYC directions that banks and other regulated entities follow. Details change and differ by institution — treat this as orientation, not a rulebook. For the current rule, read the regulator's own text or ask a senior analyst.</p><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-transaction-monitoring">What is transaction monitoring?</h3><p>Transaction monitoring is the system that watches account activity against scenarios — rules with thresholds and time windows — and raises an alert when activity matches one. The alert tells you what pattern fired, not whether the activity is wrong; deciding that is the analyst's job.</p><h3 id="what-should-i-do-first-when-an-alert-fires">What should I do first when an alert fires?</h3><p>Read the scenario description and the exact rule that fired, including the time window and thresholds. Then pull the full transaction history for that window, not just the flagged items, and compare the activity with the stated purpose of the account and the customer's known profile.</p><h3 id="when-should-i-close-an-alert-and-when-should-i-escalate-it">When should I close an alert, and when should I escalate it?</h3><p>Close an alert only when the pattern is explained by evidence — a contract, an invoice, or a sale agreement that matches the amounts and dates. Escalate when the explanation does not hold, the customer cannot or will not explain the funds, or the pattern matches a known laundering typology. Escalation goes to a senior analyst or the compliance team, never to the customer.</p><h3 id="what-does-a-good-disposition-note-contain">What does a good disposition note contain?</h3><p>The pattern that fired, what you checked, what each check showed, the explanation and the evidence behind it, your decision with the reason, and what is still unknown. A reviewer should be able to follow it without reopening the case — and clean checks count as evidence too, so record them.</p><h3 id="can-i-tell-the-customer-about-an-alert">Can I tell the customer about an alert?</h3><p>No. Never tell the customer that an alert fired or that a report may be filed. If a case is escalated and filed onward, it becomes a suspicious activity or suspicious transaction report, and the customer must never be tipped off.</p><p>To learn this workflow with guided practice, <a href='../course-aml-kyc'>the AML and KYC course at NaukriSala</a> covers transaction monitoring in live classes, with a one-hour live class daily over 45 days and free demo classes from 2 to 7 January 2027. Book a free demo first.</p></div>
+    </div>
+    <div class="wrap post-layout-wrap">
+      <div class="post-layout">
+<aside class="post-contents" aria-label="Contents"><nav class="post-contents-nav" aria-label="Contents"><p class="post-contents-label">Contents</p><ol><li class="contents-h2"><a href="#how-alerts-are-generated">How alerts are generated</a></li><li class="contents-h2"><a href="#a-sensible-order-of-work">A sensible order of work</a></li><li class="contents-h2"><a href="#three-patterns-two-readings-each">Three patterns, two readings each</a></li><li class="contents-h2"><a href="#from-alert-to-investigation">From alert to investigation</a></li><li class="contents-h2"><a href="#escalation-when-an-alert-becomes-a-case">Escalation: when an alert becomes a case</a></li><li class="contents-h2"><a href="#writing-the-alert-decision">Writing the alert decision</a></li><li class="contents-h2"><a href="#documentation-that-survives-review">Documentation that survives review</a></li><li class="contents-h2"><a href="#a-note-on-regulation">A note on regulation</a></li><li class="contents-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="contents-h3"><a href="#what-is-transaction-monitoring">What is transaction monitoring?</a></li><li class="contents-h3"><a href="#what-should-i-do-first-when-an-alert-fires">What should I do first when an alert fires?</a></li><li class="contents-h3"><a href="#when-should-i-close-an-alert-and-when-should-i-escalate-it">When should I close an alert, and when should I escalate it?</a></li><li class="contents-h3"><a href="#what-does-a-good-disposition-note-contain">What does a good disposition note contain?</a></li><li class="contents-h3"><a href="#can-i-tell-the-customer-about-an-alert">Can I tell the customer about an alert?</a></li></ol></nav><a class="contents-guidance" href="#counselling">Ask for career guidance <span aria-hidden="true">&rarr;</span></a></aside>
+        <div class="post-main">
+<details class="post-contents-mobile"><summary>Contents</summary><nav aria-label="Contents"><ol><li class="contents-h2"><a href="#how-alerts-are-generated">How alerts are generated</a></li><li class="contents-h2"><a href="#a-sensible-order-of-work">A sensible order of work</a></li><li class="contents-h2"><a href="#three-patterns-two-readings-each">Three patterns, two readings each</a></li><li class="contents-h2"><a href="#from-alert-to-investigation">From alert to investigation</a></li><li class="contents-h2"><a href="#escalation-when-an-alert-becomes-a-case">Escalation: when an alert becomes a case</a></li><li class="contents-h2"><a href="#writing-the-alert-decision">Writing the alert decision</a></li><li class="contents-h2"><a href="#documentation-that-survives-review">Documentation that survives review</a></li><li class="contents-h2"><a href="#a-note-on-regulation">A note on regulation</a></li><li class="contents-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="contents-h3"><a href="#what-is-transaction-monitoring">What is transaction monitoring?</a></li><li class="contents-h3"><a href="#what-should-i-do-first-when-an-alert-fires">What should I do first when an alert fires?</a></li><li class="contents-h3"><a href="#when-should-i-close-an-alert-and-when-should-i-escalate-it">When should I close an alert, and when should I escalate it?</a></li><li class="contents-h3"><a href="#what-does-a-good-disposition-note-contain">What does a good disposition note contain?</a></li><li class="contents-h3"><a href="#can-i-tell-the-customer-about-an-alert">Can I tell the customer about an alert?</a></li></ol></nav></details>
+          <div class="post-body"><p>Transaction monitoring systems raise alerts when activity matches a scenario, such as rapid movement of funds, round amounts just below a threshold, or activity that does not fit the account profile. The alert tells you what pattern fired, not whether the activity is wrong. Read the pattern in full before forming any view. Monitoring is one part of <a href='../blog/what-does-an-aml-analyst-do'>what an AML analyst does</a> — the role also covers investigations, escalation, and reporting.</p><h2 id="how-alerts-are-generated">How alerts are generated</h2><p>Alerts come from scenarios the system is told to watch for. A scenario is a rule with a threshold and a time window: cash deposits above a set amount within a week, for example, or funds that arrive and leave within a day. Some scenarios match known typologies; others compare today's activity with the customer's own history. The system also profiles each account — expected volumes, usual counterparties, typical channels — and measures new activity against it. A fired alert carries the rule, the threshold, the window, and the transactions that tripped it. None of that is a verdict — it is a starting point to investigate.</p><h2 id="a-sensible-order-of-work">A sensible order of work</h2><ul><li>Read the scenario description and the exact rule that fired, including the time window and thresholds used.</li><li>Pull the full transaction history for that window, not just the flagged items, so you see context.</li><li>Compare the activity with the stated purpose of the account and the customer's known profile.</li><li>Check for an innocent explanation first, such as a property purchase or a business season, and test it against the documents.</li></ul><h2 id="three-patterns-two-readings-each">Three patterns, two readings each</h2><p>Most alerts have both an innocent reading and a suspicious one. Your job is to test the innocent reading against the evidence before deciding.</p><ul><li>Rapid movement of funds. Innocent: a property purchase, a business paying suppliers at month end. Suspicious: money arrives and leaves within hours, through several accounts, with no business reason.</li><li>Round amounts just below a threshold. Innocent: a fixed-price contract paid in instalments of the same amount. Suspicious: repeated deposits just under the reporting threshold, with no contract behind them.</li><li>A dormant account suddenly active. Innocent: the customer returned from abroad, or sold an asset. Suspicious: no explanation, and the funds move onward immediately.</li></ul><p>The pattern alone never settles it. The documents, the profile, and the customer's explanation — tested, not assumed — do.</p><p>The three patterns above are only part of the picture. For the wider set of warning signs behind alerts like these, see our catalogue of <a href='../blog/aml-red-flags-practical-examples'>AML red flags with practical examples</a>.</p><h2 id="from-alert-to-investigation">From alert to investigation</h2><p>Then widen the lens. Pull the full history for the window, and further back if the pattern started earlier. Compare the activity with the account purpose, the customer profile, and the counterparties. Check the KYC file: a source of funds recorded at onboarding may explain the activity, or contradict it. Test any plausible innocent explanation — ask for the contract, invoice, or sale agreement, and check it against the amounts and dates. An explanation you have not tested is a guess, not a finding. Our guide to <a href='../blog/cdd-vs-edd-when-each-applies'>CDD vs EDD</a> covers when a case needs deeper checks.</p><h2 id="escalation-when-an-alert-becomes-a-case">Escalation: when an alert becomes a case</h2><p>Escalate when the explanation does not hold, the customer cannot or will not explain the funds, or the pattern matches a known laundering typology. Escalation goes to a senior analyst or the compliance team — never to the customer. Write it like a disposition: pattern, checks, findings, unknowns, and why it needs a senior look. If the case is filed onward, it becomes a suspicious activity or suspicious transaction report; our guide to <a href='../blog/sar-str-reports-useful-filing'>filing a SAR or STR that helps</a> explains what a strong filing contains. One rule throughout: never tip the customer off that a report may be filed.</p><h2 id="writing-the-alert-decision">Writing the alert decision</h2><p>A good disposition note is short and complete: the pattern that fired, what you checked, what each check showed, the explanation and the evidence behind it, and your decision with the reason. A reviewer should be able to follow it without reopening the case.</p><p>If the explanation holds, close the alert and say why. If it does not hold, escalate with the same structure — plus a clear line on what is still unknown. An escalation that lists the unknowns is more useful than one that pretends they do not exist.</p><p>Close an alert only when the pattern is explained by evidence. If it is not explained, escalate with a clear summary of what you found and what is still unknown.</p><h2 id="documentation-that-survives-review">Documentation that survives review</h2><p>Every alert leaves a trail a reviewer can retrace months later: the scenario and threshold that fired, the transactions reviewed, the explanation and the evidence, the decision, and the analyst who made it. Keep the note attached to the alert, not in a chat message. Record clean checks too — a clean check is evidence. If a case is escalated, record who received it, when, and what they decided.</p><h2 id="a-note-on-regulation">A note on regulation</h2><p>This article is career education, not legal advice. The rules analysts work under come from Indian law and regulator directions: the Prevention of Money Laundering Act, 2002 frames anti-money laundering duties in India, and the Reserve Bank of India issues the KYC directions that banks and other regulated entities follow. Details change and differ by institution — treat this as orientation, not a rulebook. For the current rule, read the regulator's own text or ask a senior analyst.</p><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-transaction-monitoring">What is transaction monitoring?</h3><p>Transaction monitoring is the system that watches account activity against scenarios — rules with thresholds and time windows — and raises an alert when activity matches one. The alert tells you what pattern fired, not whether the activity is wrong; deciding that is the analyst's job.</p><h3 id="what-should-i-do-first-when-an-alert-fires">What should I do first when an alert fires?</h3><p>Read the scenario description and the exact rule that fired, including the time window and thresholds. Then pull the full transaction history for that window, not just the flagged items, and compare the activity with the stated purpose of the account and the customer's known profile.</p><h3 id="when-should-i-close-an-alert-and-when-should-i-escalate-it">When should I close an alert, and when should I escalate it?</h3><p>Close an alert only when the pattern is explained by evidence — a contract, an invoice, or a sale agreement that matches the amounts and dates. Escalate when the explanation does not hold, the customer cannot or will not explain the funds, or the pattern matches a known laundering typology. Escalation goes to a senior analyst or the compliance team, never to the customer.</p><h3 id="what-does-a-good-disposition-note-contain">What does a good disposition note contain?</h3><p>The pattern that fired, what you checked, what each check showed, the explanation and the evidence behind it, your decision with the reason, and what is still unknown. A reviewer should be able to follow it without reopening the case — and clean checks count as evidence too, so record them.</p><h3 id="can-i-tell-the-customer-about-an-alert">Can I tell the customer about an alert?</h3><p>No. Never tell the customer that an alert fired or that a report may be filed. If a case is escalated and filed onward, it becomes a suspicious activity or suspicious transaction report, and the customer must never be tipped off.</p><p>To learn this workflow with guided practice, <a href='../course-aml-kyc'>the AML and KYC course at NaukriSala</a> covers transaction monitoring in live classes, with a one-hour live class daily over 45 days and free demo classes from 2 to 7 January 2027. Book a free demo first.</p></div>
       <section class="author-card" aria-label="About the author">
         <span class="author-monogram" aria-hidden="true">AR</span>
         <div class="author-card-body">
           <p class="author-card-name">Abhigyan Rai</p>
           <p class="author-card-role">Founder of NaukriSala</p>
           <p class="author-card-bio">Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India.</p>
-          <p class="author-card-topics">Writes about: <a href="../blog#aml-kyc">AML &amp; KYC</a></p>
+          <p class="author-card-topics">Writes about: <a href="../blog?topic=aml-kyc">AML &amp; KYC</a></p>
           <div class="author-card-actions">
             <a class="author-card-profile" href="../authors/abhigyan-rai">View author profile <span aria-hidden="true">&rarr;</span></a>
             <a class="author-linkedin" href="https://www.linkedin.com/in/abhigyan-r-60a98b441/" target="_blank" rel="noopener" aria-label="Abhigyan Rai on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg><span>LinkedIn</span></a>
@@ -230,31 +236,35 @@
         <p>Reviewed and updated by Abhigyan Rai on <time datetime="2026-12-02">2 December 2026</time>. This was an internal editorial review by the article's author, not an independent external review.</p>
         <p>This article was internally reviewed by its author for clarity and accuracy. It was not independently reviewed by an external subject-matter expert.</p>
       </div>
+<section class="share-end" aria-labelledby="shareEndTitle"><h2 id="shareEndTitle">Share this article</h2><div class="share-actions" role="group" aria-label="Share this article"><a class="share-action" href="https://twitter.com/intent/tweet?text=Transaction+monitoring+for+AML+analysts&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="share-action-label">X</span></a><a class="share-action" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg><span class="share-action-label">LinkedIn</span></a><a class="share-action" href="https://www.reddit.com/submit?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Ftransaction-monitoring-alerts-reading-scenario&amp;title=Transaction+monitoring+for+AML+analysts" target="_blank" rel="noopener" aria-label="Share on Reddit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-1.4 0-2.5 1.1-2.5 2.5 0 .3.1.6.2.9C5.6 6.8 3 9.6 3 12.5c0 4 4 7.5 9 7.5s9-3.5 9-7.5c0-2.9-2.6-5.7-6.7-6.6.1-.3.2-.6.2-.9 0-1.4-1.1-2.5-2.5-2.5zM7.6 10.2c.8 0 1.4.6 1.4 1.4s-.6 1.4-1.4 1.4-1.4-.6-1.4-1.4.6-1.4 1.4-1.4zm8.8 0c.8 0 1.4.6 1.4 1.4s-.6 1.4-1.4 1.4-1.4-.6-1.4-1.4.6-1.4 1.4-1.4zM12 14.6c-1.6 0-3-.8-3.7-2h7.4c-.7 1.2-2.1 2-3.7 2z"/></svg><span class="share-action-label">Reddit</span></a><button type="button" class="share-action" data-share-url="https://naukrisala.in/blog/transaction-monitoring-alerts-reading-scenario" aria-label="Copy article link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="share-action-label">Copy link</span></button><button type="button" class="share-action" data-share-more data-share-url="https://naukrisala.in/blog/transaction-monitoring-alerts-reading-scenario" data-share-title="Transaction monitoring for AML analysts" aria-label="More sharing options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg><span class="share-action-label">More</span></button></div></section>
+<section class="counselling" id="counselling" aria-labelledby="counsellingTitle"><h2 id="counsellingTitle">Get Free Career Counselling</h2><p class="counselling-intro">Tell us which career path you're considering so the NaukriSala team can follow up.</p><iframe class="counselling-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSczYuuM6waY8tx5EKjAWBY9ZYkaASUn6Cg2-eDO0Ln8ubL6bA/viewform?embedded=true" title="Get Free Career Counselling form" loading="lazy" frameborder="0" marginheight="0" marginwidth="0">Loading&hellip;</iframe><p class="counselling-open">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSczYuuM6waY8tx5EKjAWBY9ZYkaASUn6Cg2-eDO0Ln8ubL6bA/viewform" target="_blank" rel="noopener">Open the counselling form in a new tab</a>.</p></section>
       <section class="related" aria-label="Related pages">
       <h2 class="related-label">Keep exploring</h2>
       <div class="related-group">
       <h3 class="related-group-label">More AML &amp; KYC guides</h3>
       <ul class="related-list">
-      <li><a href="../blog/what-kyc-analysts-check-new-account"><span>What KYC analysts check in a new account</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="../blog/cdd-vs-edd-when-each-applies"><span>CDD vs EDD: differences and practical examples</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="../blog/sanctions-screening-false-positives-cleared"><span>Sanctions screening: clearing false positives</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="../blog/what-kyc-analysts-check-new-account"><span class="title-link">What KYC analysts check in a new account</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="../blog/cdd-vs-edd-when-each-applies"><span class="title-link">CDD vs EDD: differences and practical examples</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="../blog/sanctions-screening-false-positives-cleared"><span class="title-link">Sanctions screening: clearing false positives</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
       </ul>
       </div>
       <div class="related-group">
       <h3 class="related-group-label">Courses &amp; jobs</h3>
       <ul class="related-list">
-      <li><a href="../course-aml-kyc"><span>learn transaction monitoring</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="../jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="../course-aml-kyc"><span class="title-link">learn transaction monitoring</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="../jobs"><span class="title-link">Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
       </ul>
       </div>
       </section>
-      <div class="post-cta">
-        <p><strong>Your next step.</strong> Want to learn AML &amp; KYC properly? The AML &amp; KYC programme covers this in live classes, with interview prep and placement support.</p>
-        <a class="btn btn-primary" href="../course-aml-kyc">learn transaction monitoring <span class="arr">&rarr;</span></a>
-      </div>
-      <div class="post-foot">
-        <a class="link-arrow" href="../blog">&larr; Back to the blog</a>
-        <a class="btn btn-primary" href="../#demo">Book a free demo <span class="arr">→</span></a>
+          <div class="post-cta">
+            <p><strong>Your next step.</strong> Want to learn AML &amp; KYC properly? The AML &amp; KYC programme covers this in live classes, with interview prep and placement support.</p>
+            <a class="btn btn-primary" href="../course-aml-kyc">learn transaction monitoring <span class="arr">&rarr;</span></a>
+          </div>
+          <div class="post-foot">
+            <a class="link-arrow" href="../blog">&larr; Back to the blog</a>
+            <a class="btn btn-primary" href="../#demo">Book a free demo <span class="arr">→</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -326,24 +336,97 @@
 <script>(function(){var b=document.getElementById('stickyCta');if(!b)return;try{if(localStorage.getItem('ns-sticky-cta')==='0'){b.hidden=true;return;}}catch(e){}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('ns-sticky-cta','0');}catch(e){}});})();</script>
 <script>
 (function(){
-  var b=document.querySelector('[data-share-url]');
-  if(b){
-    b.addEventListener('click',function(){
-      var u=b.getAttribute('data-share-url');
-      function done(){b.textContent='Link copied';b.classList.add('copied');setTimeout(function(){b.textContent='Copy link';b.classList.remove('copied');},2000);}
-      function fallback(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fallback();});}else{fallback();}
+  function setLabel(btn, text){
+    var l = btn.querySelector('.share-action-label');
+    if(l){ l.textContent = text; } else { btn.textContent = text; }
+  }
+  function copyText(url, done){
+    function fallback(){
+      var t = document.createElement('textarea');
+      t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(t);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ fallback(); });
+    } else { fallback(); }
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-share-url]:not([data-share-more])')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var u = b.getAttribute('data-share-url');
+      function done(){
+        setLabel(b, 'Link copied'); b.classList.add('copied');
+        setTimeout(function(){ setLabel(b, 'Copy link'); b.classList.remove('copied'); }, 2000);
+      }
+      copyText(u, done);
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('[data-share-more]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var u = b.getAttribute('data-share-url');
+      var t = b.getAttribute('data-share-title') || document.title;
+      function done(){
+        setLabel(b, 'Link copied'); b.classList.add('copied');
+        setTimeout(function(){ setLabel(b, 'More'); b.classList.remove('copied'); }, 2000);
+      }
+      if(navigator.share){
+        navigator.share({title: t, url: u}).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          copyText(u, done);
+        });
+      } else { copyText(u, done); }
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.post-contents-nav a, .post-contents-mobile nav a'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  var lastActive = null;
+  function updateContents(){
+    if(!heads.length) return;
+    var pos = window.scrollY + 120, cur = heads[0];
+    heads.forEach(function(hh){ if(hh.offsetTop <= pos) cur = hh; });
+    links.forEach(function(a){ a.classList.toggle('active', !!(cur && a.getAttribute('href') === '#' + cur.id)); });
+    if(cur && cur.id !== lastActive){
+      lastActive = cur.id;
+      var side = document.querySelector('.post-contents-nav a.active');
+      if(side && side.scrollIntoView){ try{ side.scrollIntoView({block: 'nearest'}); }catch(e){} }
+    }
+  }
+
+  var bar = document.querySelector('.reading-progress-fill');
+  var body = document.querySelector('.post-body');
+  function updateProgress(){
+    if(!bar || !body) return;
+    var rect = body.getBoundingClientRect();
+    var top = rect.top + window.scrollY;
+    var h = body.offsetHeight || 1;
+    var range = h - window.innerHeight;
+    var p;
+    if(range <= 0){
+      p = (rect.bottom <= window.innerHeight) ? 1 : 0;
+    } else {
+      p = (window.scrollY - top) / range;
+    }
+    if(p < 0) p = 0; if(p > 1) p = 1;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      updateContents();
+      updateProgress();
     });
   }
-  var links=document.querySelectorAll('.toc a');
-  if(!links.length) return;
-  var heads=Array.prototype.slice.call(links).map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
-  function onScroll(){
-    var pos=window.scrollY+120, cur=heads[0];
-    heads.forEach(function(hh){if(hh.offsetTop<=pos)cur=hh;});
-    links.forEach(function(a){a.classList.toggle('active', cur && a.getAttribute('href')==='#'+cur.id);});
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', function(){ updateContents(); updateProgress(); });
+  window.addEventListener('load', function(){ updateContents(); updateProgress(); });
+  updateContents();
+  updateProgress();
 })();
 </script>
 </body>

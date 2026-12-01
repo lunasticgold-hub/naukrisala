@@ -48,23 +48,7 @@
 .post-hero{margin:0 0 30px;border-radius:12px;overflow:hidden}
 .post-hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 
-/* --- article: quick summary + table of contents --- */
-.summary-box{background:var(--paper-2);border-left:3px solid var(--brand-blue);border-radius:0 12px 12px 0;padding:20px 22px;margin:0 0 30px}
-.summary-label{font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-blue-text);margin:0 0 8px}
-.summary-box p{font-size:16px;line-height:1.7;margin:0 0 10px}
-.summary-box p:last-child{margin-bottom:0}
-.summary-covers{font-weight:700;font-size:14px;margin:14px 0 6px}
-.summary-box ul{margin:0;padding-left:20px}
-.summary-box li{font-size:15px;line-height:1.65;margin-bottom:4px}
-.summary-box li a{color:var(--brand-blue);text-decoration:none}
-.summary-box li a:hover{text-decoration:underline}
-.toc{border:1px solid var(--line-soft);border-radius:12px;padding:18px 22px;margin:0 0 30px;background:#fff}
-.toc-label{font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.toc ol{margin:0;padding-left:20px}
-.toc li{font-size:15px;line-height:1.7;margin-bottom:4px}
-.toc li a{color:var(--ink);text-decoration:none}
-.toc li a:hover,.toc li a.active{color:var(--brand-blue);font-weight:700}
-.toc li.toc-h3{margin-left:16px;font-size:14px}
+/* --- article: quick summary --- */
 
 /* --- article: body extras (tables, code, takeaways) --- */
 .post-body h3{font-size:19px;margin:26px 0 10px}
@@ -156,4 +140,82 @@
 }
 @media (prefers-reduced-motion: reduce){
   .blog-card,.author-linkedin,.share-btn,.show-more-btn{transition:none}
+}
+
+/* --- blog upgrade (2026-12-02): title links, topic tags, contents,
+   progress bar, share row, counselling form --- */
+
+/* --- title links: marker underline behind the bottom of each line --- */
+.title-link{background-image:linear-gradient(rgba(50,82,164,.30),rgba(50,82,164,.30));background-repeat:no-repeat;background-position:0 88%;background-size:0% 34%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .18s ease}
+a.title-link:hover,a.title-link:focus-visible,a.title-link:active{background-size:100% 34%}
+.blog-card h2 a.title-link:hover{color:var(--ink)}
+.related-list a:hover .title-link,.related-list a:focus-visible .title-link,.related-list a:active .title-link{background-size:100% 34%}
+
+/* --- topic tags: real links, brand-blue pill, white text --- */
+a.blog-tag{background:var(--brand-blue);color:#fff;text-decoration:none;max-width:100%}
+a.blog-tag:hover{background:var(--brand-blue-hover);color:#fff}
+a.blog-tag:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
+.eyebrow[href]{text-decoration:none}
+.eyebrow[href]:hover{background:rgba(50,82,164,.22)}
+
+/* --- contents panel: two-column reading layout (wide) --- */
+.post-layout-wrap{max-width:1120px}
+.post-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+.post-layout-single{display:block}
+.post-layout-single .post-main{max-width:760px;margin:0 auto}
+.post-layout .post-main{max-width:660px;min-width:0}
+.post-contents{position:sticky;top:96px}
+.post-contents-nav{border:1px solid var(--line-soft);border-radius:12px;padding:18px 0;background:#fff}
+.post-contents-label{font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;padding:0 20px}
+.post-contents-nav ol{margin:0;padding:0;list-style:none;max-height:calc(100vh - 230px);overflow-y:auto}
+.post-contents-nav li a{display:block;padding:7px 20px 7px 17px;border-left:3px solid transparent;color:var(--ink2);text-decoration:none;font-size:14.5px;line-height:1.5}
+.post-contents-nav li a:hover{color:var(--brand-blue);background:var(--brand-blue-subtle)}
+.post-contents-nav li a.active{background:var(--brand-blue-light);color:var(--ink);font-weight:700;border-left-color:var(--brand-blue)}
+.post-contents-nav li.contents-h3 a{padding-left:33px;font-size:13.5px}
+.contents-guidance{display:block;margin-top:14px;font:700 14px var(--font-b);color:var(--brand-blue-text);text-decoration:none}
+.contents-guidance:hover{text-decoration:underline}
+.post-contents-mobile{display:none}
+
+/* --- reading progress bar: article body only --- */
+.reading-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--line-soft);z-index:102;pointer-events:none}
+.reading-progress-fill{height:100%;width:0;background:var(--brand-blue);transition:width .12s linear}
+
+/* --- share row below the author card --- */
+.share-end{border-top:1px solid var(--line-soft);margin:34px 0 0;padding-top:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.share-end h2{font-size:18px;margin:0}
+.share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.share-action{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font-b);color:var(--navy);background:#fff;border:1px solid var(--line-soft);border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none}
+.share-action svg{width:16px;height:16px;flex:none}
+.share-action:hover{border-color:var(--brand-blue);color:var(--brand-blue)}
+.share-action.copied{border-color:var(--good);color:var(--good)}
+
+/* --- counselling form (embedded Google Form) --- */
+.counselling{background:var(--brand-blue-subtle);border:1px solid var(--line-soft);border-radius:12px;padding:26px 26px 24px;margin:34px 0 0}
+.counselling h2{font-size:22px;margin:0 0 8px}
+.counselling-intro{font-size:15.5px;line-height:1.65;color:var(--ink2);margin:0 0 20px}
+.counselling-frame{display:block;width:100%;height:1350px;border:0;border-radius:8px;background:#fff}
+.counselling-open{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.counselling-open a{color:var(--brand-blue-text)}
+
+@media(max-width:1023px){
+  .post-layout{display:block}
+  .post-contents{display:none}
+  .post-layout .post-main{max-width:760px;margin:0 auto}
+  .post-contents-mobile{display:block;border:1px solid var(--line-soft);border-radius:12px;background:#fff;margin:0 0 24px}
+  .post-contents-mobile summary{font:700 15px var(--font-b);color:var(--ink);padding:14px 18px;cursor:pointer;list-style:none}
+  .post-contents-mobile summary::-webkit-details-marker{display:none}
+  .post-contents-mobile summary::after{content:"\25BE";float:right;color:var(--muted)}
+  .post-contents-mobile[open] summary::after{content:"\25B4"}
+  .post-contents-mobile nav{border-top:1px solid var(--line-soft);padding:10px 0}
+  .post-contents-mobile ol{margin:0;padding:0;list-style:none}
+  .post-contents-mobile li a{display:block;padding:8px 18px;color:var(--ink2);text-decoration:none;font-size:15px;line-height:1.5}
+  .post-contents-mobile li a:hover,.post-contents-mobile li a.active{color:var(--brand-blue);font-weight:700}
+  .post-contents-mobile li.contents-h3 a{padding-left:34px;font-size:14px}
+}
+@media(max-width:600px){
+  .counselling{padding:20px}
+  .share-end{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){
+  .title-link,.reading-progress-fill{transition:none}
 }
