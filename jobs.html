@@ -30,6 +30,18 @@
 <link rel="stylesheet" href="styles.css?v=20261130h">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
+
+<style>
+/* Info-page FAQ: same pattern as course pages — answers are visible
+   without JavaScript (panels are collapsed by script only, never by CSS). */
+.course-faq .faq-a{max-height:none;overflow:visible}
+.course-faq .faq-item.open .faq-a{max-height:none}
+.course-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .course-faq .faq-q .plus{transition:none}
+  .course-faq .faq-a{transition:none}
+}
+</style>
 <style>
 .jobs-hero{background:radial-gradient(680px 380px at 90% -10%,rgba(50,82,164,.12),rgba(50,82,164,0) 62%),var(--paper-2);color:var(--ink);padding:62px 0 56px}
 .jobs-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
@@ -167,6 +179,60 @@
       "about": {
         "@id": "https://naukrisala.in/#organization"
       }
+    },
+    {
+        "@type": "FAQPage",
+        "@id": "https://naukrisala.in/jobs#faq",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How does filtering work on this board?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Search by role, company or city, then narrow the results with the career-track chips, the job-type and city filters, and the “Added” filter for jobs posted in the last 24 hours, 7 days or 30 days. Sort by newest first, oldest first or company A–Z. Your filters are reflected in the page address, so a filtered view can be shared or bookmarked."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What does the date on a job mean?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is the date the employer posted the job — shown as “today”, “yesterday” or “N days ago” in Indian time. It is the posting date, not the date the board first picked the listing up, and the board sorts newest first by that same date."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What does “old listing” mean?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A listing posted more than 60 days ago carries an “old listing” badge. It is still shown on the board, but it may already be filled — check the employer’s page before you apply."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I apply for a job on this board?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Click “Apply” on the job card — it opens the employer’s own site in a new tab, where you apply directly. NaukriSala never submits an application on your behalf."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Where does my application go?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Straight to the employer, on their own site. There is no NaukriSala application form on this board, and NaukriSala does not receive or store your application."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I tailor my resume for a job I find here?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes — every job card has a “Tailor resume for this job” link that opens the Apply Assistant with that job loaded, so your resume is rebuilt around the keywords that opening actually asks for."
+                }
+            }
+        ]
     }
   ]
 }
@@ -324,6 +390,41 @@
     </div>
   </section>
   </div>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions about the jobs board.</h2>
+    </div>
+    <div class="faq course-faq" id="courseFaq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">How does filtering work on this board?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Search by role, company or city, then narrow the results with the career-track chips, the job-type and city filters, and the “Added” filter for jobs posted in the last 24 hours, 7 days or 30 days. Sort by newest first, oldest first or company A–Z. Your filters are reflected in the page address, so a filtered view can be shared or bookmarked.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="true" aria-controls="faq-a2">What does the date on a job mean?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>It is the date the employer posted the job — shown as “today”, “yesterday” or “N days ago” in Indian time. It is the posting date, not the date the board first picked the listing up, and the board sorts newest first by that same date.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="true" aria-controls="faq-a3">What does “old listing” mean?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>A listing posted more than 60 days ago carries an “old listing” badge. It is still shown on the board, but it may already be filled — check the employer’s page before you apply.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">How do I apply for a job on this board?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Click “Apply” on the job card — it opens the employer’s own site in a new tab, where you apply directly. NaukriSala never submits an application on your behalf.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">Where does my application go?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Straight to the employer, on their own site. There is no NaukriSala application form on this board, and NaukriSala does not receive or store your application.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q6" aria-expanded="true" aria-controls="faq-a6">Can I tailor my resume for a job I find here?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Yes — every job card has a “Tailor resume for this job” link that opens the Apply Assistant with that job loaded, so your resume is rebuilt around the keywords that opening actually asks for.</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+
       <div class="wrap">      <section class="related" aria-label="Related pages">
       <h2 class="related-label">Keep exploring</h2>
       <div class="related-group">
@@ -864,6 +965,33 @@ document.getElementById('navToggle').addEventListener('click', () =>
 })();
 </script>
 <script src="contact-float.js?v=20261123c"></script>
+
+<script>
+/* Info-page FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('courseFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+</script>
 
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
   <p>Ready to get placed? Talk to us at <a href="tel:+918120694235">81206 94235</a> or <a class="sticky-cta-btn" href="./#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>

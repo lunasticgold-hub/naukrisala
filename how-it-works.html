@@ -32,6 +32,18 @@
 <link rel="stylesheet" href="home.css?v=20261202a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
+<style>
+/* Info-page FAQ: same pattern as course pages — answers are visible
+   without JavaScript (panels are collapsed by script only, never by CSS). */
+.course-faq .faq-a{max-height:none;overflow:visible}
+.course-faq .faq-item.open .faq-a{max-height:none}
+.course-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .course-faq .faq-q .plus{transition:none}
+  .course-faq .faq-a{transition:none}
+}
+</style>
+
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
 {
@@ -66,6 +78,60 @@
       "about": {
         "@id": "https://naukrisala.in/#organization"
       }
+    },
+    {
+        "@type": "FAQPage",
+        "@id": "https://naukrisala.in/how-it-works#faq",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How does pay after placement work?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You pay ₹15,000 once to start, nothing while you train, and the rest only after you are placed — in easy instalments from your salary. No offer means nothing more to pay."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a pay-after-placement course?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A course where the main fee waits until you have a job. At NaukriSala you start with a ₹15,000 onboarding fee, train live online for 45 days, and pay the balance only after placement, in instalments from your salary."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What does placement assistance mean at NaukriSala?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It means your resume is overhauled, your LinkedIn and Naukri profiles are furnished, you practise with scored mock interviews, and referrals and interviews are arranged for you through NaukriSala’s hiring network. Placement assistance is not a guarantee of employment, and no placement rate is stated here."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How long does the programme take?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "45 days in total — 30 days of teaching followed by 15 days of interview preparation — with a 1-hour live class every day. It is 100% online, in evening batches."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Who can join? Do I need experience or a particular degree?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The flagship AML & KYC course is open to any graduate, from any stream — no prior experience and no coding background are needed. Eligibility for the programme is graduation in any stream plus basic English communication."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "When can I start?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Free demo classes run from 2 to 7 January 2027, live online, and the AML & KYC Batch 9 begins on 10 January 2027. Book a free demo first — there is no card and no commitment."
+                }
+            }
+        ]
     }
   ]
 }
@@ -231,7 +297,41 @@
       </ul>
       <a class="btn btn-primary" href="./#demo" style="margin-top:30px">Book my free demo <span class="arr">→</span></a>
     </div>
-  </section>
+  <section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions about how it works.</h2>
+    </div>
+    <div class="faq course-faq" id="courseFaq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">How does pay after placement work?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>You pay ₹15,000 once to start, nothing while you train, and the rest only after you are placed — in easy instalments from your salary. No offer means nothing more to pay.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="true" aria-controls="faq-a2">What is a pay-after-placement course?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>A course where the main fee waits until you have a job. At NaukriSala you start with a ₹15,000 onboarding fee, train live online for 45 days, and pay the balance only after placement, in instalments from your salary.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="true" aria-controls="faq-a3">What does placement assistance mean at NaukriSala?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>It means your resume is overhauled, your LinkedIn and Naukri profiles are furnished, you practise with scored mock interviews, and referrals and interviews are arranged for you through NaukriSala’s hiring network. Placement assistance is not a guarantee of employment, and no placement rate is stated here.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">How long does the programme take?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>45 days in total — 30 days of teaching followed by 15 days of interview preparation — with a 1-hour live class every day. It is 100% online, in evening batches.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">Who can join? Do I need experience or a particular degree?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>The flagship AML &amp; KYC course is open to any graduate, from any stream — no prior experience and no coding background are needed. Eligibility for the programme is graduation in any stream plus basic English communication.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q6" aria-expanded="true" aria-controls="faq-a6">When can I start?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Free demo classes run from 2 to 7 January 2027, live online, and the AML &amp; KYC Batch 9 begins on 10 January 2027. Book a free demo first — there is no card and no commitment.</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+</section>
 
       <div class="wrap">
       <section class="related" aria-label="Related pages">
@@ -388,6 +488,33 @@
         '</h4><p><b>' + esc(j.company || '') + '</b>' + (j.city ? ' · ' + esc(j.city) : '') + '</p></a>';
     }).join('');
   }).catch(function () { /* static fallback stays */ });
+})();
+</script>
+
+<script>
+/* Info-page FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('courseFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 })();
 </script>
 
