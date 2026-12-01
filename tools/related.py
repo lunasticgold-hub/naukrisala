@@ -36,20 +36,65 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_LINKS = 6
 
 # --- dedicated course pages: slug -> track + blog filter hash + page --------
-# The 5 courses with their own page. The other 10 courses have no dedicated
-# page, so their guides point at the course listing instead.
+# All 15 courses have their own page (the 10 added 2026-12-02 by the
+# course-pages project). "track" is the nearest blog track, used for the
+# Guides-group fallback and the blog course_cta lookup.
 COURSES = {
     "aml-kyc": {"track": "AML & KYC", "track_hash": "aml-kyc",
                 "page": "course-aml-kyc"},
     "servicenow": {"track": "ServiceNow", "track_hash": "servicenow",
-                   "page": "course-servicenow"},
-    "stom": {"track": "STOM", "track_hash": "stom", "page": "course-stom"},
+                   "page": "course-servicenow",
+                "guides": ["servicenow-admin-vs-developer", "incident-problem-change-itsm-tickets", "first-flow-designer-workflow-no-code"]},
+    "stom": {"track": "STOM", "track_hash": "stom", "page": "course-stom",
+                "guides": ["service-transition-vs-operations", "change-enablement-checks-before-release", "service-desk-to-operations-engineer"]},
     "data-science-ai": {"track": "Data Science & AI",
                         "track_hash": "data-science-ai",
-                        "page": "course-data-science-ai"},
+                        "page": "course-data-science-ai",
+                "guides": ["cleaning-messy-data-pandas", "train-test-split-false-confidence", "regression-vs-classification-model-type"]},
     "full-stack-python": {"track": "Full Stack Python",
                           "track_hash": "full-stack-python",
-                          "page": "course-full-stack-python"},
+                          "page": "course-full-stack-python",
+                "guides": ["python-basics-carry-into-frameworks", "django-vs-flask-first-project", "building-rest-api-frontend-use"]},
+    # Added 2026-12-02 (course-pages project). Per-course hand-picked
+    # guide slugs live in "guides" (from
+    # tools/course-content/<slug>.json "related_blog") when present.
+    "power-bi": {"track": "Data Science & AI",
+                 "track_hash": "data-science-ai",
+                 "page": "course-power-bi",
+                "guides": ["spreadsheet-work-to-data-analyst", "sql-questions-data-interviews-practise", "data-portfolio-project-shows-thinking"]},
+    "data-analyst": {"track": "Data Science & AI",
+                     "track_hash": "data-science-ai",
+                     "page": "course-data-analyst",
+                "guides": ["spreadsheet-work-to-data-analyst", "cleaning-messy-data-pandas", "sql-questions-data-interviews-practise"]},
+    "workday": {"track": "ServiceNow", "track_hash": "servicenow",
+                "page": "course-workday",
+                "guides": ["payroll-inputs-data-right-before-payday", "finance-operations-interview-process-questions", "switching-careers-without-coding"]},
+    "java-fullstack": {"track": "Full Stack Python",
+                       "track_hash": "full-stack-python",
+                       "page": "course-java-fullstack",
+                "guides": ["full-stack-project-database-api-ui", "building-rest-api-frontend-use", "html-css-javascript-minimum-python-developer"]},
+    "qa-testing": {"track": "Testing", "track_hash": "testing",
+                   "page": "course-qa-testing",
+                "guides": ["writing-test-case-stranger-execute", "bug-reports-developers-act-on", "qa-interview-questions-thinking"]},
+    "ib-operations": {"track": "Finance Operations",
+                      "track_hash": "finance-operations",
+                      "page": "course-ib-operations",
+                "guides": ["reconciliation-breaks-records-disagree", "bank-reconciliations-statements-ledger", "finance-operations-interview-process-questions"]},
+    "sap-fico": {"track": "Finance Operations",
+                 "track_hash": "finance-operations",
+                 "page": "course-sap-fico",
+                "guides": ["accounts-payable-three-way-match", "month-end-close-checklists", "bank-reconciliations-statements-ledger"]},
+    "web-dev": {"track": "Full Stack Python",
+                "track_hash": "full-stack-python",
+                "page": "course-web-development",
+                "guides": ["html-css-javascript-minimum-python-developer", "building-rest-api-frontend-use", "full-stack-project-database-api-ui"]},
+    "dotnet": {"track": "Full Stack Python",
+               "track_hash": "full-stack-python",
+               "page": "course-dotnet",
+                "guides": ["building-rest-api-frontend-use", "full-stack-project-database-api-ui", "sql-questions-data-interviews-practise"]},
+    "dbi": {"track": "Data Science & AI", "track_hash": "data-science-ai",
+            "page": "course-dbi",
+                "guides": ["sql-questions-data-interviews-practise", "spreadsheet-work-to-data-analyst", "data-portfolio-project-shows-thinking"]},
 }
 
 # --- blog post "explore further" group, keyed by track -----------------------
@@ -71,10 +116,16 @@ BLOG_GROUPS = {
                            ("Jobs board", "jobs")]),
     "Cloud & DevOps": ("Courses & jobs", [("All courses", "courses"),
                                           ("Jobs board", "jobs")]),
-    "Testing": ("Courses & jobs", [("All courses", "courses"),
-                                   ("Jobs board", "jobs")]),
-    "Finance Operations": ("Courses & jobs", [("All courses", "courses"),
-                                              ("Jobs board", "jobs")]),
+    # Testing and Finance Operations gained dedicated course pages
+    # 2026-12-02 (course-pages project), so their posts now link to the
+    # course instead of the catalogue.
+    "Testing": ("Courses & jobs",
+                [("Software Testing (QA) course", "course-qa-testing"),
+                 ("Jobs board", "jobs")]),
+    "Finance Operations": ("Courses & jobs",
+                           [("Investment Banking Operations course",
+                             "course-ib-operations"),
+                            ("Jobs board", "jobs")]),
     "Career Change": ("Courses & stories", [("All courses", "courses"),
                                             ("Placement stories", "track-record")]),
     "Interviews & Resume": ("Jobs & tools", [("Jobs board", "jobs"),
@@ -219,11 +270,20 @@ def _load_posts():
 _POSTS = _load_posts()
 
 for _slug, _c in COURSES.items():
-    _track_posts = [p for p in _POSTS if p["track"] == _c["track"]][:3]
-    if _track_posts:
-        _guides = [(p["title"], "blog/" + p["slug"]) for p in _track_posts]
-    else:
-        _guides = [(f"{_c['track']} guides", "blog#" + _c["track_hash"])]
+    # A course may name explicit guide slugs ("guides", from its content
+    # JSON "related_blog") — those win over the track-based first 3 posts.
+    _guides = []
+    for _gs in _c.get("guides") or []:
+        _p = next((p for p in _POSTS if p["slug"] == _gs), None)
+        if _p:
+            _guides.append((_p["title"], "blog/" + _gs))
+    if not _guides:
+        _track_posts = [p for p in _POSTS if p["track"] == _c["track"]][:3]
+        if _track_posts:
+            _guides = [(p["title"], "blog/" + p["slug"])
+                       for p in _track_posts]
+        else:
+            _guides = [(f"{_c['track']} guides", "blog#" + _c["track_hash"])]
     PAGE_RELATED[_c["page"] + ".html"] = [
         ("Guides", _guides),
         ("Courses & enrolment", [("Jobs board", "jobs"),

@@ -156,11 +156,20 @@ def main():
         t = open(twin, encoding="utf-8").read()
         m = two_strips.search(t)
         if not m:
-            # Already converted (or no strips): only accept the new section.
-            if NEW_RE.search(t):
+            # Already converted: replace the existing <section> with the
+            # freshly generated one, so related-link changes (e.g. a blog
+            # track gaining a dedicated course page) actually propagate to
+            # the twin. Previously this branch silently skipped the twin.
+            # Splice VERBATIM (no re-indent): the generated section already
+            # carries the file's 6-space indent, and replace_section's
+            # INDENT prepend would double it to 12.
+            new_m = NEW_RE.search(t)
+            if not new_m:
+                print(f"FAIL blog/{slug}: no related block in twin")
+                blog_fail += 1
                 continue
-            print(f"FAIL blog/{slug}: no two-strip block in twin")
-            blog_fail += 1
+            open(twin, "w", encoding="utf-8").write(
+                t[:new_m.start()] + section.group(0) + t[new_m.end():])
             continue
         line_start = t.rfind("\n", 0, m.start()) + 1
         prefix = t[line_start:m.start()]

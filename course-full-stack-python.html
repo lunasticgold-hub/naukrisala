@@ -12,17 +12,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Full Stack Python Course | NaukriSala</title>
-<meta name="description" content="Best for coding aspirants. Placement-first training, 100% online.">
+<meta name="description" content="Best for coding aspirants. Full Stack Python is about building complete web apps with Python: the pages users see, the server that handles their requests…">
 <link rel="canonical" href="https://naukrisala.in/course-full-stack-python">
 <meta property="og:title" content="Full Stack Python Course | NaukriSala">
-<meta property="og:description" content="Best for coding aspirants. Placement-first training, 100% online.">
+<meta property="og:description" content="Best for coding aspirants. Full Stack Python is about building complete web apps with Python: the pages users see, the server that handles their requests…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naukrisala.in/course-full-stack-python">
 <meta property="og:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Full Stack Python Course | NaukriSala">
-<meta name="twitter:description" content="Best for coding aspirants. Placement-first training, 100% online.">
+<meta name="twitter:description" content="Best for coding aspirants. Full Stack Python is about building complete web apps with Python: the pages users see, the server that handles their requests…">
 <meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,55 @@
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="stylesheet" href="home.css?v=20261202a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
+<style>
+/* Course page only: breadcrumb (same treatment as blog.css .crumbs),
+   module descriptions, and a FAQ accordion whose answers are visible
+   without JavaScript (panels are collapsed by script only, never by CSS). */
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--brand-blue)}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.mod-list li strong{display:block;font:700 16px var(--font-d);letter-spacing:-.01em;margin-bottom:6px}
+.mod-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6;font-weight:400}
+.course-faq .faq-a{max-height:none;overflow:visible}
+.course-faq .faq-item.open .faq-a{max-height:none}
+.course-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .course-faq .faq-q .plus{transition:none}
+  .course-faq .faq-a{transition:none}
+}
+
+/* Course template (generated pages): facts box, task callout, roles list,
+   choose-vs list, prerequisites grid. All colours reuse the site tokens. */
+.facts-box{border:1px solid var(--line-soft);border-radius:14px;padding:6px 20px;background:var(--card);max-width:680px}
+.facts-box .fact-row{border-top:1px solid var(--line-soft)}
+.facts-box .fact-row:first-child{border-top:0}
+/* .fact-row strong is white-space:nowrap in home.css; the facts-box values
+   ("Shared when you enquire", "Any graduate · Basic English") are wider
+   than a 320px row, so let them wrap inside the box. */
+.facts-box .fact-row strong{white-space:normal}
+.task-callout{border:1px solid var(--brand-blue-border);border-left:4px solid var(--brand-blue);border-radius:12px;background:var(--brand-blue-subtle);padding:18px 20px;max-width:680px}
+.task-callout h3{margin:0 0 8px;font:700 16px var(--font-d)}
+.task-callout p{margin:0;color:var(--ink2);font-size:15px;line-height:1.65}
+.role-list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-list li{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.role-list li strong{display:block;font:700 16px var(--font-d);margin-bottom:6px}
+.role-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+.role-badge{display:inline-block;font:700 11.5px var(--font-b);letter-spacing:.04em;text-transform:uppercase;color:var(--brand-blue-text);background:var(--brand-blue-light);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+@media(max-width:700px){.role-list{grid-template-columns:1fr}}
+.choose-list{list-style:none;margin:24px 0 0;padding:0;max-width:680px}
+.choose-list li{padding:14px 0;border-top:1px solid var(--line-soft)}
+.choose-list li:first-child{border-top:0}
+.choose-list strong{font:700 15.5px var(--font-d)}
+.choose-list p{margin:4px 0 0;color:var(--ink2);font-size:15px;line-height:1.65}
+.outlook-src{font-size:13.5px;color:var(--muted);max-width:680px}
+.skill-note{font-size:13.5px;color:var(--muted);max-width:680px}
+.prereq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px}
+.prereq-grid>div{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.prereq-grid h3{margin:0 0 8px;font:700 15px var(--font-d)}
+.prereq-grid p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+@media(max-width:700px){.prereq-grid{grid-template-columns:1fr}}
+</style>
 
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
@@ -58,8 +107,8 @@
       "@type": "WebPage",
       "@id": "https://naukrisala.in/course-full-stack-python#webpage",
       "url": "https://naukrisala.in/course-full-stack-python",
-      "name": "Full Stack Python Course",
-      "description": "Best for coding aspirants. Placement-first training, 100% online.",
+      "name": "Full Stack Python Course | NaukriSala",
+      "description": "Best for coding aspirants. Full Stack Python is about building complete web apps with Python: the pages users see, the server that handles their requests…",
       "isPartOf": {
         "@id": "https://naukrisala.in/#website"
       },
@@ -70,12 +119,86 @@
     {
       "@type": "Course",
       "@id": "https://naukrisala.in/course-full-stack-python#course",
-      "name": "Full Stack Python",
-      "description": "Best for coding aspirants. Placement-first training, 100% online.",
+      "name": "Full Stack Python Course",
+      "description": "Best for coding aspirants. Full Stack Python is about building complete web apps with Python: the pages users see, the server that handles their requests…",
       "provider": {
         "@id": "https://naukrisala.in/#organization"
       },
-      "courseMode": "online"
+      "courseMode": "online",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://naukrisala.in/course-full-stack-python#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://naukrisala.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Courses",
+          "item": "https://naukrisala.in/courses"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Full Stack Python",
+          "item": "https://naukrisala.in/course-full-stack-python"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/course-full-stack-python#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long is the course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The duration is not confirmed yet. It is shared in the free demo class, as the page says."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need coding experience to start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The course is built for coding aspirants starting out. You will need patience and regular practice, not prior experience."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does 'full stack' mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A full-stack developer builds both sides of a web app: the screens users see and the server and database behind them. Python is the language used for the server side here."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I get placed after the course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Interviews are arranged through NaukriSala's hiring network, and you must crack them yourself. Placement assistance is not a guarantee of employment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the fees, and is there a certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask when you enquire — the fee and certificate details for this track are not published yet."
+          }
+        }
+      ]
     }
   ]
 }
@@ -114,13 +237,19 @@
 
 <section class="section section-soft">
   <div class="wrap">
-    <p class="eyebrow"><span class="dot"></span>Career track</p>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span aria-hidden="true">&rsaquo;</span>
+      <a href="courses">Courses</a><span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">Full Stack Python</span>
+    </nav>
+    <p class="eyebrow"><span class="dot"></span>Software Development · Career track</p>
     <h1 class="page-headline">Full Stack Python</h1>
-    <p class="lede-sm">Best for coding aspirants</p>
-    <p class="course-hero-meta">Live online · Upcoming batch</p>
+    <p class="lede-sm">Full Stack Python is about building complete web apps with Python: the pages users see, the server that handles their requests, and the database that stores their data. This course is for coding aspirants starting a full-stack Python career.</p>
+    <p class="course-hero-meta">Fully online · Live classes · Open for enquiries</p>
     <div class="cta-row">
+      <a class="btn btn-primary" href="contact?course=python-fullstack">Enquire about this course <span class="arr">→</span></a>
       <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
-      <a class="link-arrow" href="jobs?track=python-fullstack">See live openings <span class="arr">→</span></a>
+      <a class="link-arrow" href="jobs?track=python-fullstack">See live Full Stack Python openings <span class="arr">→</span></a>
       <a class="link-arrow" href="courses">All courses <span class="arr">→</span></a>
     </div>
   </div>
@@ -129,22 +258,134 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Who this is for</h2>
+      <h2>Course facts.</h2>
     </div>
-    <p class="lede-sm">Coding aspirants starting a full-stack Python career. Duration and placement range are shared in the free demo class.</p>
+    <div class="facts-box">
+      <div class="fact-row"><span>Format</span><strong>Live online</strong></div>
+      <div class="fact-row"><span>Duration</span><strong>Shared when you enquire</strong></div>
+      <div class="fact-row"><span>Who can join</span><strong>Any graduate · Basic English</strong></div>
+      <div class="fact-row"><span>Live openings</span><strong><em>407</em> on the jobs board</strong></div>
+      <div class="fact-row"><span>Status</span><strong>Open for enquiries</strong></div>
+    </div>
+    <p class="lede-sm" style="margin-top:14px">Fees, batch dates, class timings and certificate details are confirmed when you enquire — the onboarding fee is collected only after the free demo.</p>
   </div>
 </section>
 
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Live openings</h2>
+      <h2>What is this field?</h2>
     </div>
+    <p class="lede-sm">A web app has three parts. The front end is what users see and click. The back end is the server code that handles requests, checks logins and applies the rules. The database is where the data lives. A full-stack developer can work on all three, which is why small teams and startups value the skill.</p>
+    <p class="lede-sm">A day in this work might start with a bug report: a button that does nothing. You trace it from the page to the API to the database, find the fault, and fix it. Later you build something new: a login, a form that saves an order, or a page that lists results from the database. The work is mostly writing code, testing it, and fixing what breaks.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One task you will do.</h2>
+    </div>
+    <div class="task-callout">
+      <h3>Build a login and an orders page</h3>
+      <p>A small business wants customers to log in and see their orders. You build the database table for orders, the login, the API that fetches a customer&#x27;s orders, and the page that shows them. Then you test it with a real account, fix the broken cases, and put it online.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Who this is for.</h2>
+    </div>
+    <p class="lede-sm">Coding aspirants starting a full-stack Python career.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Prerequisites.</h2>
+    </div>
+    <div class="prereq-grid">
+      <div>
+        <h3>Required</h3>
+        <p>Graduation in any stream + basic English communication.</p>
+      </div>
+      <div>
+        <h3>Helpful, not required</h3>
+        <p>Helpful, not required: basic computer skills and any earlier exposure to Python or HTML. None of these is needed to start.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skills used in this field.</h2>
+    </div>
+    <ul class="mod-list">
+      <li><strong>Python fundamentals</strong><p>Writing clear Python: functions, data structures and error handling.</p></li>
+      <li><strong>Web frameworks (Django or Flask)</strong><p>Building the server side of a web app: routes, views and templates.</p></li>
+      <li><strong>Databases and SQL</strong><p>Storing data in tables and fetching exactly what a page needs.</p></li>
+      <li><strong>Building REST APIs</strong><p>Creating endpoints a front end or another app can call.</p></li>
+      <li><strong>HTML, CSS and JavaScript basics</strong><p>Building the screens users see and connecting them to the API.</p></li>
+      <li><strong>Deploying a small app</strong><p>Putting an app online and keeping it running.</p></li>
+    </ul>
+    <p class="skill-note" style="margin-top:14px">These are the skills the work uses in the industry — not a graded NaukriSala syllabus. The full course syllabus is shared in the free demo class.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Roles you can target.</h2>
+    </div>
+    <ul class="role-list">
+      <li><strong>Junior Python Developer<span class="role-badge">Entry level</span></strong><p>Builds server-side features with a framework such as Django or Flask.</p></li>
+      <li><strong>Full Stack Developer<span class="role-badge">Entry level</span></strong><p>Builds both the front end and the back end of a web app.</p></li>
+      <li><strong>Backend Developer (Python)<span class="role-badge">Entry level</span></strong><p>Builds APIs and the database logic behind an app.</p></li>
+      <li><strong>Frontend Developer<span class="role-badge">Entry level</span></strong><p>Builds the screens users see and connects them to the back end.</p></li>
+      <li><strong>Senior Full Stack Developer<span class="role-badge">Needs experience</span></strong><p>Owns the design of an app end to end and guides junior developers.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Choosing between similar courses.</h2>
+    </div>
+    <ul class="choose-list">
+      <li><strong>Instead of Full Stack Java Developer</strong><p>The work is similar: building web apps end to end. The difference is the language and ecosystem. Python is also used heavily in data and AI work, while Java is common in large enterprise systems. Pick Python if you want one language that opens both web and data work.</p></li>
+      <li><strong>Instead of Web Development</strong><p>Web Development focuses on the front end: the screens users see. Full Stack Python covers the front end plus the server and the database, so you can build a complete working app on your own.</p></li>
+      <li><strong>Instead of Data Science &amp; AI Engineering</strong><p>Both use Python. Data Science &amp; AI is about working with data and models: cleaning data, training models and building AI features. Full Stack Python is about building web apps: pages, logins, APIs and databases.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Career outlook.</h2>
+    </div>
+    <p class="lede-sm">Almost every business needs a web app: a store, a booking page, a dashboard, a customer portal. Python is one of the most common languages for building the server side of those apps, and it is also the language of data work, which keeps options open later. The jobs board showed 407 openings for this track on 30 November 2026. That is today&#x27;s board, not a forecast of future demand.</p>
+    <p class="outlook-src">Source: World Economic Forum, Future of Jobs Report 2025, 2025 — Software and application developers are among the fastest-growing roles to 2030, and among the roles adding the most jobs in absolute numbers.</p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Fees &amp; openings.</h2>
+    </div>
+    <p class="lede-sm">Fees, batch dates, class timings and certificate details are confirmed when you enquire. Nothing is charged before the free demo.</p>
     <p class="lede-sm" data-openings="python-fullstack"><b>407</b> live openings on the NaukriSala jobs board for this track.</p>
     <div class="cta-row">
+      <a class="btn btn-primary" href="contact?course=python-fullstack">Enquire about this course <span class="arr">→</span></a>
       <a class="link-arrow" href="fees">How the fees work <span class="arr">→</span></a>
-      <a class="link-arrow" href="jobs?track=python-fullstack">Jobs board <span class="arr">→</span></a>
-      <a class="link-arrow" href="track-record">Learner stories <span class="arr">→</span></a>
+      <a class="link-arrow" href="jobs?track=python-fullstack">See live Full Stack Python openings <span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -153,11 +394,12 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>See if this track fits you.</h2>
-      <p class="lede-sm">Book a free demo class — demo classes 2–7 Jan.</p>
+      <p class="lede-sm">Book a free demo class — demo classes run 2–7 Jan 2027.</p>
     </div>
     <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
   </div>
 </section>
+
 
 <!-- Placements strip temporarily hidden 30 Nov 2026: learner stories pending Q14 verification (see claims register). Records preserved in track-record.html + placements.js. -->
 <section class="section pl-section pl-strip" aria-label="Placements" hidden>
@@ -172,26 +414,57 @@
   </div>
 </section>
 
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions about the Full Stack Python course.</h2>
+    </div>
+    <div class="faq course-faq" id="courseFaq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">How long is the course?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>The duration is not confirmed yet. It is shared in the free demo class, as the page says.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="true" aria-controls="faq-a2">Do I need coding experience to start?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>No. The course is built for coding aspirants starting out. You will need patience and regular practice, not prior experience.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="true" aria-controls="faq-a3">What does &#x27;full stack&#x27; mean?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>A full-stack developer builds both sides of a web app: the screens users see and the server and database behind them. Python is the language used for the server side here.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">Will I get placed after the course?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Interviews are arranged through NaukriSala&#x27;s hiring network, and you must crack them yourself. Placement assistance is not a guarantee of employment.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">What are the fees, and is there a certificate?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Ask when you enquire — the fee and certificate details for this track are not published yet.</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
 <div class="wrap">
       <section class="related" aria-label="Related pages">
-      <h2 class="related-label">Keep exploring</h2>
-      <div class="related-group">
-      <h3 class="related-group-label">Guides</h3>
-      <ul class="related-list">
-      <li><a href="blog/python-basics-carry-into-frameworks"><span>Python basics that carry into frameworks</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="blog/django-vs-flask-first-project"><span>Django vs Flask for your first project</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="blog/building-rest-api-frontend-use"><span>Building a REST API a frontend can use</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      </div>
-      <div class="related-group">
-      <h3 class="related-group-label">Courses &amp; enrolment</h3>
-      <ul class="related-list">
-      <li><a href="jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="courses"><span>All courses</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="fees"><span>Fees &amp; enrolment</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      </div>
-      </section>
+<h2 class="related-label">Keep exploring</h2>
+<div class="related-group">
+<h3 class="related-group-label">Guides</h3>
+<ul class="related-list">
+<li><a href="blog/python-basics-carry-into-frameworks"><span>Python basics that carry into frameworks</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="blog/django-vs-flask-first-project"><span>Django vs Flask for your first project</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="blog/building-rest-api-frontend-use"><span>Building a REST API a frontend can use</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3 class="related-group-label">Courses &amp; enrolment</h3>
+<ul class="related-list">
+<li><a href="jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="courses"><span>All courses</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="fees"><span>Fees &amp; enrolment</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+</section>
                                                 </div>
 </main>
 
@@ -268,6 +541,33 @@
       if (n && b) b.textContent = Number(n).toLocaleString('en-IN');
     });
   }).catch(function () { /* static fallback stays */ });
+})();
+</script>
+
+<script>
+/* Course FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('courseFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 })();
 </script>
 

@@ -3,20 +3,20 @@ const WHATSAPP_NUMBER = "918120694235"; // NaukriSala demo bookings (confirmed b
 
 const COURSES = [
   { name: "AML & KYC Analyst", tag: "Financial crime compliance · any graduate", dur: "45 days", pay: "TBA", flagship: true,  status: "Batch 9 · Begins 10 Jan", img: "assets/courses/aml-kyc.jpg" },
-  { name: "ServiceNow Developer", tag: "Best for freshers & IT support", dur: "3 months", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/servicenow.jpg" },
-  { name: "Data Science & AI Engineering", tag: "Python, ML, GenAI, LLMs, MLOps", dur: "4 months", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/data-science-ai.jpg" },
-  { name: "STOM — Service Transition & Ops", tag: "Best for non-coders & career switchers", dur: "2 months", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/stom.jpg" },
-  { name: "Power BI Developer", tag: "BI & analytics · dashboards + DAX", dur: "2 months", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/power-bi.jpg" },
-  { name: "Data Analyst", tag: "Best for freshers & aspiring analysts", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/data-analyst.jpg" },
-  { name: "Workday Consultant", tag: "Best for HR & operations professionals", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/workday.jpg" },
-  { name: "Full Stack Python", tag: "Best for coding aspirants", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/python-fullstack.jpg" },
-  { name: "Full Stack Java Developer", tag: "Best for coding aspirants", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/java-fullstack.jpg" },
-  { name: "Software Testing (QA)", tag: "Best for detail-oriented freshers", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/qa-testing.jpg" },
-  { name: "Investment Banking Operations", tag: "Any graduate, no coding needed", dur: "45 days", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/ib-operations.jpg" },
-  { name: "SAP FICO (S/4HANA Finance)", tag: "Best for B.Com, MBA & finance pros", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/sap-fico.jpg" },
-  { name: "Web Development", tag: "Best for creative coders", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/web-dev.jpg" },
-  { name: ".NET Developer", tag: "Enterprise stack", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/dotnet.jpg" },
-  { name: "Database & Business Intelligence", tag: "SQL + BI tools", dur: "TBA", pay: "TBA", flagship: false, status: "Upcoming", img: "assets/courses/dbi.jpg" },
+  { name: "ServiceNow Developer", tag: "Best for freshers & IT support", dur: "3 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/servicenow.jpg" },
+  { name: "Data Science & AI Engineering", tag: "Python, ML, GenAI, LLMs, MLOps", dur: "4 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-science-ai.jpg" },
+  { name: "STOM — Service Transition & Ops", tag: "Best for non-coders & career switchers", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/stom.jpg" },
+  { name: "Power BI Developer", tag: "BI & analytics · dashboards + DAX", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/power-bi.jpg" },
+  { name: "Data Analyst", tag: "Best for freshers & aspiring analysts", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-analyst.jpg" },
+  { name: "Workday Consultant", tag: "Best for HR & operations professionals", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/workday.jpg" },
+  { name: "Full Stack Python", tag: "Best for coding aspirants", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/python-fullstack.jpg" },
+  { name: "Full Stack Java Developer", tag: "Best for coding aspirants", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/java-fullstack.jpg" },
+  { name: "Software Testing (QA)", tag: "Best for detail-oriented freshers", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/qa-testing.jpg" },
+  { name: "Investment Banking Operations", tag: "Any graduate, no coding needed", dur: "45 days", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/ib-operations.jpg" },
+  { name: "SAP FICO (S/4HANA Finance)", tag: "Best for B.Com, MBA & finance pros", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/sap-fico.jpg" },
+  { name: "Web Development", tag: "Best for creative coders", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/web-dev.jpg" },
+  { name: ".NET Developer", tag: "Enterprise stack", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/dotnet.jpg" },
+  { name: "Database & Business Intelligence", tag: "SQL + BI tools", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/dbi.jpg" },
 ];
 
 /* Per-track live-openings counts, counted from jobs.json on 2026-11-30.
@@ -44,7 +44,17 @@ const COURSE_PAGE = {
   "servicenow": "course-servicenow",
   "stom": "course-stom",
   "data-science-ai": "course-data-science-ai",
-  "python-fullstack": "course-full-stack-python"
+  "python-fullstack": "course-full-stack-python",
+  "power-bi": "course-power-bi",
+  "data-analyst": "course-data-analyst",
+  "workday": "course-workday",
+  "java-fullstack": "course-java-fullstack",
+  "qa-testing": "course-qa-testing",
+  "ib-operations": "course-ib-operations",
+  "sap-fico": "course-sap-fico",
+  "web-dev": "course-web-development",
+  "dotnet": "course-dotnet",
+  "dbi": "course-dbi"
 };
 // Only these two course pages have a syllabus (module/topic list) to link to.
 const COURSE_SYLLABUS = {
@@ -82,7 +92,7 @@ function renderCourses() {
     const slug = COURSE_SLUGS[c.name] || "";
     const openings = COURSE_OPENINGS[slug];
     const hasDur = c.dur && c.dur !== "TBA";
-    const batch = c.flagship ? "Batch Starts on 10 Jan 2027" : "Enrolments open";
+    const batch = c.flagship ? "Batch Starts on 10 Jan 2027" : "Open for enquiries";
     return `
     <div class="course${c.flagship ? " flagship" : ""} reveal">
       <a class="course-link" href="${COURSE_PAGE[slug] || "/#demo"}" aria-label="View ${c.name} programme"></a>

@@ -12,17 +12,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ServiceNow Developer Course | NaukriSala</title>
-<meta name="description" content="Best for freshers & IT support. Placement-first training, 100% online.">
+<meta name="description" content="Best for freshers &amp; IT support. ServiceNow is the platform large companies use to run their IT service desks.">
 <link rel="canonical" href="https://naukrisala.in/course-servicenow">
 <meta property="og:title" content="ServiceNow Developer Course | NaukriSala">
-<meta property="og:description" content="Best for freshers & IT support. Placement-first training, 100% online.">
+<meta property="og:description" content="Best for freshers &amp; IT support. ServiceNow is the platform large companies use to run their IT service desks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naukrisala.in/course-servicenow">
 <meta property="og:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ServiceNow Developer Course | NaukriSala">
-<meta name="twitter:description" content="Best for freshers & IT support. Placement-first training, 100% online.">
+<meta name="twitter:description" content="Best for freshers &amp; IT support. ServiceNow is the platform large companies use to run their IT service desks.">
 <meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,55 @@
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="stylesheet" href="home.css?v=20261202a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
+<style>
+/* Course page only: breadcrumb (same treatment as blog.css .crumbs),
+   module descriptions, and a FAQ accordion whose answers are visible
+   without JavaScript (panels are collapsed by script only, never by CSS). */
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--brand-blue)}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.mod-list li strong{display:block;font:700 16px var(--font-d);letter-spacing:-.01em;margin-bottom:6px}
+.mod-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6;font-weight:400}
+.course-faq .faq-a{max-height:none;overflow:visible}
+.course-faq .faq-item.open .faq-a{max-height:none}
+.course-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .course-faq .faq-q .plus{transition:none}
+  .course-faq .faq-a{transition:none}
+}
+
+/* Course template (generated pages): facts box, task callout, roles list,
+   choose-vs list, prerequisites grid. All colours reuse the site tokens. */
+.facts-box{border:1px solid var(--line-soft);border-radius:14px;padding:6px 20px;background:var(--card);max-width:680px}
+.facts-box .fact-row{border-top:1px solid var(--line-soft)}
+.facts-box .fact-row:first-child{border-top:0}
+/* .fact-row strong is white-space:nowrap in home.css; the facts-box values
+   ("Shared when you enquire", "Any graduate · Basic English") are wider
+   than a 320px row, so let them wrap inside the box. */
+.facts-box .fact-row strong{white-space:normal}
+.task-callout{border:1px solid var(--brand-blue-border);border-left:4px solid var(--brand-blue);border-radius:12px;background:var(--brand-blue-subtle);padding:18px 20px;max-width:680px}
+.task-callout h3{margin:0 0 8px;font:700 16px var(--font-d)}
+.task-callout p{margin:0;color:var(--ink2);font-size:15px;line-height:1.65}
+.role-list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-list li{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.role-list li strong{display:block;font:700 16px var(--font-d);margin-bottom:6px}
+.role-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+.role-badge{display:inline-block;font:700 11.5px var(--font-b);letter-spacing:.04em;text-transform:uppercase;color:var(--brand-blue-text);background:var(--brand-blue-light);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+@media(max-width:700px){.role-list{grid-template-columns:1fr}}
+.choose-list{list-style:none;margin:24px 0 0;padding:0;max-width:680px}
+.choose-list li{padding:14px 0;border-top:1px solid var(--line-soft)}
+.choose-list li:first-child{border-top:0}
+.choose-list strong{font:700 15.5px var(--font-d)}
+.choose-list p{margin:4px 0 0;color:var(--ink2);font-size:15px;line-height:1.65}
+.outlook-src{font-size:13.5px;color:var(--muted);max-width:680px}
+.skill-note{font-size:13.5px;color:var(--muted);max-width:680px}
+.prereq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px}
+.prereq-grid>div{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.prereq-grid h3{margin:0 0 8px;font:700 15px var(--font-d)}
+.prereq-grid p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+@media(max-width:700px){.prereq-grid{grid-template-columns:1fr}}
+</style>
 
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
@@ -58,8 +107,8 @@
       "@type": "WebPage",
       "@id": "https://naukrisala.in/course-servicenow#webpage",
       "url": "https://naukrisala.in/course-servicenow",
-      "name": "ServiceNow Developer Course",
-      "description": "Best for freshers & IT support. Placement-first training, 100% online.",
+      "name": "ServiceNow Developer Course | NaukriSala",
+      "description": "Best for freshers & IT support. ServiceNow is the platform large companies use to run their IT service desks.",
       "isPartOf": {
         "@id": "https://naukrisala.in/#website"
       },
@@ -70,8 +119,8 @@
     {
       "@type": "Course",
       "@id": "https://naukrisala.in/course-servicenow#course",
-      "name": "ServiceNow Developer",
-      "description": "Best for freshers & IT support. Placement-first training, 100% online.",
+      "name": "ServiceNow Developer Course",
+      "description": "Best for freshers & IT support. ServiceNow is the platform large companies use to run their IT service desks.",
       "provider": {
         "@id": "https://naukrisala.in/#organization"
       },
@@ -81,6 +130,76 @@
         "courseMode": "online",
         "courseWorkload": "P3M"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://naukrisala.in/course-servicenow#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://naukrisala.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Courses",
+          "item": "https://naukrisala.in/courses"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ServiceNow",
+          "item": "https://naukrisala.in/course-servicenow"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/course-servicenow#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need coding experience to start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The course is built for freshers and IT support professionals. Some JavaScript helps later, but it is not needed to start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3 months, as published on this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a ServiceNow admin and a ServiceNow developer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An admin keeps the platform running: users, access and day-to-day fixes. A developer builds new things on it: forms, workflows and apps. Admin work is a common first step into developer work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I get placed after the course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Interviews are arranged through NaukriSala's hiring network, and you must crack them yourself. Placement assistance is not a guarantee of employment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the fees, and is there a certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask when you enquire — the fee and certificate details for this track are not published yet."
+          }
+        }
+      ]
     }
   ]
 }
@@ -119,13 +238,19 @@
 
 <section class="section section-soft">
   <div class="wrap">
-    <p class="eyebrow"><span class="dot"></span>Career track</p>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span aria-hidden="true">&rsaquo;</span>
+      <a href="courses">Courses</a><span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">ServiceNow</span>
+    </nav>
+    <p class="eyebrow"><span class="dot"></span>Enterprise Apps &amp; Ops · Career track</p>
     <h1 class="page-headline">ServiceNow Developer</h1>
-    <p class="lede-sm">Best for freshers & IT support</p>
-    <p class="course-hero-meta">3 months · Live online · Upcoming batch</p>
+    <p class="lede-sm">ServiceNow is the platform large companies use to run their IT service desks. This course is for freshers and IT support professionals who want to move into building on that platform — forms, workflows and apps that replace email chains and spreadsheets.</p>
+    <p class="course-hero-meta">3 months · Fully online · Live classes · Open for enquiries</p>
     <div class="cta-row">
+      <a class="btn btn-primary" href="contact?course=servicenow">Enquire about this course <span class="arr">→</span></a>
       <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
-      <a class="link-arrow" href="jobs?track=servicenow">See live openings <span class="arr">→</span></a>
+      <a class="link-arrow" href="jobs?track=servicenow">See live ServiceNow openings <span class="arr">→</span></a>
       <a class="link-arrow" href="courses">All courses <span class="arr">→</span></a>
     </div>
   </div>
@@ -134,22 +259,133 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Who this is for</h2>
+      <h2>Course facts.</h2>
     </div>
-    <p class="lede-sm">Freshers and IT support professionals moving into ServiceNow development. The full curriculum is covered in the free demo class.</p>
+    <div class="facts-box">
+      <div class="fact-row"><span>Format</span><strong>Live online</strong></div>
+      <div class="fact-row"><span>Duration</span><strong>3 months</strong></div>
+      <div class="fact-row"><span>Who can join</span><strong>Any graduate · Basic English</strong></div>
+      <div class="fact-row"><span>Live openings</span><strong><em>202</em> on the jobs board</strong></div>
+      <div class="fact-row"><span>Status</span><strong>Open for enquiries</strong></div>
+    </div>
+    <p class="lede-sm" style="margin-top:14px">Fees, batch dates, class timings and certificate details are confirmed when you enquire — the onboarding fee is collected only after the free demo.</p>
   </div>
 </section>
 
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Openings</h2>
+      <h2>What is this field?</h2>
     </div>
+    <p class="lede-sm">ServiceNow is a cloud platform that organises how a company handles IT requests. When an employee needs a laptop, access to a system, or help with a broken service, the request runs through ServiceNow. Developers build the forms, approval steps, workflows and small apps that make those requests move without manual chasing.</p>
+    <p class="lede-sm">A ServiceNow developer spends the day building and fixing things on the platform. One day it is a request form with an approval step. Another day it is a workflow that routes a task to the right team, or a fix to a form that keeps breaking. The work is a mix of configuration, small amounts of scripting, and testing before anything goes live.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One task you will do.</h2>
+    </div>
+    <div class="task-callout">
+      <h3>Build a laptop request that routes itself</h3>
+      <p>An employee needs a new laptop. You build the request form, add the manager approval step, and set up the task that reaches the IT team once it is approved. Then you test the whole flow end to end, so a real request moves from form to delivery without anyone sending a manual email.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Who this is for.</h2>
+    </div>
+    <p class="lede-sm">Freshers and IT support professionals moving into ServiceNow development.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Prerequisites.</h2>
+    </div>
+    <div class="prereq-grid">
+      <div>
+        <h3>Required</h3>
+        <p>Graduation in any stream + basic English communication.</p>
+      </div>
+      <div>
+        <h3>Helpful, not required</h3>
+        <p>Helpful, not required: basic computer skills, some exposure to an IT helpdesk or support queue, and a little JavaScript. None of these is needed to start.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skills used in this field.</h2>
+    </div>
+    <ul class="mod-list">
+      <li><strong>Navigating the ServiceNow platform</strong><p>Knowing where tables, forms and workflows live, and how they connect to each other.</p></li>
+      <li><strong>Building catalog items and workflows</strong><p>Turning a request, like a laptop or system access, into a form with approvals and tasks.</p></li>
+      <li><strong>JavaScript basics</strong><p>Writing small scripts that fill in fields, check values and automate routine steps.</p></li>
+      <li><strong>Working with incidents, problems and changes</strong><p>Understanding how IT teams log, track and fix issues through the platform.</p></li>
+      <li><strong>GlideRecord and data queries</strong><p>Reading and updating records in the platform&#x27;s tables.</p></li>
+      <li><strong>Testing before release</strong><p>Checking a build in a test instance so a mistake never reaches live users.</p></li>
+    </ul>
+    <p class="skill-note" style="margin-top:14px">These are the skills the work uses in the industry — not a graded NaukriSala syllabus. The full course syllabus is shared in the free demo class.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Roles you can target.</h2>
+    </div>
+    <ul class="role-list">
+      <li><strong>ServiceNow Developer<span class="role-badge">Entry level</span></strong><p>Builds and customises apps, workflows and forms on the ServiceNow platform.</p></li>
+      <li><strong>ServiceNow Administrator<span class="role-badge">Entry level</span></strong><p>Keeps the platform running day to day: users, access, data and small fixes.</p></li>
+      <li><strong>ITSM Support Analyst<span class="role-badge">Entry level</span></strong><p>Works the ServiceNow ticket queue: incidents, service requests and changes.</p></li>
+      <li><strong>ServiceNow Consultant<span class="role-badge">Needs experience</span></strong><p>Designs ServiceNow solutions for a client and guides the team building them.</p></li>
+      <li><strong>ServiceNow Architect<span class="role-badge">Needs experience</span></strong><p>Designs how the whole platform fits together across teams and business units.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Choosing between similar courses.</h2>
+    </div>
+    <ul class="choose-list">
+      <li><strong>Instead of STOM — Service Transition &amp; Ops</strong><p>STOM is about running services and managing change: coordinating incidents, releases and handovers. ServiceNow Developer is about building the platform those services run on. Pick STOM if you want operations work without coding; pick ServiceNow if you want to build.</p></li>
+      <li><strong>Instead of Workday Consultant</strong><p>Workday is used for HR and finance work, like payroll and hiring. ServiceNow is used for IT service work, like tickets and requests. The day-to-day work and the teams you sit with are different, even though both are enterprise platforms.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Career outlook.</h2>
+    </div>
+    <p class="lede-sm">ServiceNow runs the IT service desks of large companies, so the platform sits at the centre of everyday IT work. As companies add AI assistants to those workflows, people who can build and change them stay useful. The jobs board showed 202 openings for this track on 30 November 2026. That is today&#x27;s board, not a forecast of future demand.</p>
+    <p class="outlook-src">Source: ServiceNow-Pearson AI Skills Research 2025, 2025 — Agentic AI is redefining millions of roles in India and creating over 3 million new tech jobs by 2030; implementation consultants and system administrators are among the roles being augmented by AI rather than displaced.</p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Fees &amp; openings.</h2>
+    </div>
+    <p class="lede-sm">Fees, batch dates, class timings and certificate details are confirmed when you enquire. Nothing is charged before the free demo.</p>
     <p class="lede-sm" data-openings="servicenow"><b>202</b> live openings on the NaukriSala jobs board for this track.</p>
     <div class="cta-row">
+      <a class="btn btn-primary" href="contact?course=servicenow">Enquire about this course <span class="arr">→</span></a>
       <a class="link-arrow" href="fees">How the fees work <span class="arr">→</span></a>
-      <a class="link-arrow" href="jobs?track=servicenow">Jobs board <span class="arr">→</span></a>
-      <a class="link-arrow" href="track-record">Learner stories <span class="arr">→</span></a>
+      <a class="link-arrow" href="jobs?track=servicenow">See live ServiceNow openings <span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -158,11 +394,12 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>See if this track fits you.</h2>
-      <p class="lede-sm">Book a free demo class — demo classes 2–7 Jan.</p>
+      <p class="lede-sm">Book a free demo class — demo classes run 2–7 Jan 2027.</p>
     </div>
     <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
   </div>
 </section>
+
 
 <!-- Placements strip temporarily hidden 30 Nov 2026: learner stories pending Q14 verification (see claims register). Records preserved in track-record.html + placements.js. -->
 <section class="section pl-section pl-strip" aria-label="Placements" hidden>
@@ -177,26 +414,57 @@
   </div>
 </section>
 
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions about the ServiceNow course.</h2>
+    </div>
+    <div class="faq course-faq" id="courseFaq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">Do I need coding experience to start?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>No. The course is built for freshers and IT support professionals. Some JavaScript helps later, but it is not needed to start.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="true" aria-controls="faq-a2">How long is the course?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>3 months, as published on this page.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="true" aria-controls="faq-a3">What is the difference between a ServiceNow admin and a ServiceNow developer?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>An admin keeps the platform running: users, access and day-to-day fixes. A developer builds new things on it: forms, workflows and apps. Admin work is a common first step into developer work.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">Will I get placed after the course?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Interviews are arranged through NaukriSala&#x27;s hiring network, and you must crack them yourself. Placement assistance is not a guarantee of employment.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">What are the fees, and is there a certificate?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Ask when you enquire — the fee and certificate details for this track are not published yet.</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
 <div class="wrap">
       <section class="related" aria-label="Related pages">
-      <h2 class="related-label">Keep exploring</h2>
-      <div class="related-group">
-      <h3 class="related-group-label">Guides</h3>
-      <ul class="related-list">
-      <li><a href="blog/servicenow-admin-vs-developer"><span>ServiceNow admin vs developer: which fits you</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="blog/incident-problem-change-itsm-tickets"><span>Incident, problem, change: how ITSM connects</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="blog/first-flow-designer-workflow-no-code"><span>Your first Flow Designer workflow, no code</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      </div>
-      <div class="related-group">
-      <h3 class="related-group-label">Courses &amp; enrolment</h3>
-      <ul class="related-list">
-      <li><a href="jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="courses"><span>All courses</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="fees"><span>Fees &amp; enrolment</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      </div>
-      </section>
+<h2 class="related-label">Keep exploring</h2>
+<div class="related-group">
+<h3 class="related-group-label">Guides</h3>
+<ul class="related-list">
+<li><a href="blog/servicenow-admin-vs-developer"><span>ServiceNow admin vs developer: which fits you</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="blog/incident-problem-change-itsm-tickets"><span>Incident, problem, change: how ITSM connects</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="blog/first-flow-designer-workflow-no-code"><span>Your first Flow Designer workflow, no code</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3 class="related-group-label">Courses &amp; enrolment</h3>
+<ul class="related-list">
+<li><a href="jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="courses"><span>All courses</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="fees"><span>Fees &amp; enrolment</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+</section>
                                                 </div>
 </main>
 
@@ -273,6 +541,33 @@
       if (n && b) b.textContent = Number(n).toLocaleString('en-IN');
     });
   }).catch(function () { /* static fallback stays */ });
+})();
+</script>
+
+<script>
+/* Course FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('courseFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 })();
 </script>
 

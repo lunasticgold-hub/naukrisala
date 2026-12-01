@@ -11,18 +11,18 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Science & AI Engineering Course | NaukriSala</title>
-<meta name="description" content="Python, ML, GenAI, LLMs, MLOps. Placement-first training, 100% online.">
+<title>Data Science &amp; AI Engineering Course | NaukriSala</title>
+<meta name="description" content="Python, ML, GenAI, LLMs, MLOps. Data Science &amp; AI Engineering is about turning raw data into something a business can use: predictions, recommendations and…">
 <link rel="canonical" href="https://naukrisala.in/course-data-science-ai">
-<meta property="og:title" content="Data Science & AI Engineering Course | NaukriSala">
-<meta property="og:description" content="Python, ML, GenAI, LLMs, MLOps. Placement-first training, 100% online.">
+<meta property="og:title" content="Data Science &amp; AI Engineering Course | NaukriSala">
+<meta property="og:description" content="Python, ML, GenAI, LLMs, MLOps. Data Science &amp; AI Engineering is about turning raw data into something a business can use: predictions, recommendations and…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naukrisala.in/course-data-science-ai">
 <meta property="og:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Data Science & AI Engineering Course | NaukriSala">
-<meta name="twitter:description" content="Python, ML, GenAI, LLMs, MLOps. Placement-first training, 100% online.">
+<meta name="twitter:title" content="Data Science &amp; AI Engineering Course | NaukriSala">
+<meta name="twitter:description" content="Python, ML, GenAI, LLMs, MLOps. Data Science &amp; AI Engineering is about turning raw data into something a business can use: predictions, recommendations and…">
 <meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,55 @@
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="stylesheet" href="home.css?v=20261202a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
+<style>
+/* Course page only: breadcrumb (same treatment as blog.css .crumbs),
+   module descriptions, and a FAQ accordion whose answers are visible
+   without JavaScript (panels are collapsed by script only, never by CSS). */
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--brand-blue)}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.mod-list li strong{display:block;font:700 16px var(--font-d);letter-spacing:-.01em;margin-bottom:6px}
+.mod-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6;font-weight:400}
+.course-faq .faq-a{max-height:none;overflow:visible}
+.course-faq .faq-item.open .faq-a{max-height:none}
+.course-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .course-faq .faq-q .plus{transition:none}
+  .course-faq .faq-a{transition:none}
+}
+
+/* Course template (generated pages): facts box, task callout, roles list,
+   choose-vs list, prerequisites grid. All colours reuse the site tokens. */
+.facts-box{border:1px solid var(--line-soft);border-radius:14px;padding:6px 20px;background:var(--card);max-width:680px}
+.facts-box .fact-row{border-top:1px solid var(--line-soft)}
+.facts-box .fact-row:first-child{border-top:0}
+/* .fact-row strong is white-space:nowrap in home.css; the facts-box values
+   ("Shared when you enquire", "Any graduate · Basic English") are wider
+   than a 320px row, so let them wrap inside the box. */
+.facts-box .fact-row strong{white-space:normal}
+.task-callout{border:1px solid var(--brand-blue-border);border-left:4px solid var(--brand-blue);border-radius:12px;background:var(--brand-blue-subtle);padding:18px 20px;max-width:680px}
+.task-callout h3{margin:0 0 8px;font:700 16px var(--font-d)}
+.task-callout p{margin:0;color:var(--ink2);font-size:15px;line-height:1.65}
+.role-list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-list li{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.role-list li strong{display:block;font:700 16px var(--font-d);margin-bottom:6px}
+.role-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+.role-badge{display:inline-block;font:700 11.5px var(--font-b);letter-spacing:.04em;text-transform:uppercase;color:var(--brand-blue-text);background:var(--brand-blue-light);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+@media(max-width:700px){.role-list{grid-template-columns:1fr}}
+.choose-list{list-style:none;margin:24px 0 0;padding:0;max-width:680px}
+.choose-list li{padding:14px 0;border-top:1px solid var(--line-soft)}
+.choose-list li:first-child{border-top:0}
+.choose-list strong{font:700 15.5px var(--font-d)}
+.choose-list p{margin:4px 0 0;color:var(--ink2);font-size:15px;line-height:1.65}
+.outlook-src{font-size:13.5px;color:var(--muted);max-width:680px}
+.skill-note{font-size:13.5px;color:var(--muted);max-width:680px}
+.prereq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px}
+.prereq-grid>div{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.prereq-grid h3{margin:0 0 8px;font:700 15px var(--font-d)}
+.prereq-grid p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+@media(max-width:700px){.prereq-grid{grid-template-columns:1fr}}
+</style>
 
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
@@ -58,8 +107,8 @@
       "@type": "WebPage",
       "@id": "https://naukrisala.in/course-data-science-ai#webpage",
       "url": "https://naukrisala.in/course-data-science-ai",
-      "name": "Data Science & AI Engineering Course",
-      "description": "Python, ML, GenAI, LLMs, MLOps. Placement-first training, 100% online.",
+      "name": "Data Science & AI Engineering Course | NaukriSala",
+      "description": "Python, ML, GenAI, LLMs, MLOps. Data Science & AI Engineering is about turning raw data into something a business can use: predictions, recommendations and…",
       "isPartOf": {
         "@id": "https://naukrisala.in/#website"
       },
@@ -70,8 +119,8 @@
     {
       "@type": "Course",
       "@id": "https://naukrisala.in/course-data-science-ai#course",
-      "name": "Data Science & AI Engineering",
-      "description": "Python, ML, GenAI, LLMs, MLOps. Placement-first training, 100% online.",
+      "name": "Data Science & AI Engineering Course",
+      "description": "Python, ML, GenAI, LLMs, MLOps. Data Science & AI Engineering is about turning raw data into something a business can use: predictions, recommendations and…",
       "provider": {
         "@id": "https://naukrisala.in/#organization"
       },
@@ -81,6 +130,76 @@
         "courseMode": "online",
         "courseWorkload": "P4M"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://naukrisala.in/course-data-science-ai#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://naukrisala.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Courses",
+          "item": "https://naukrisala.in/courses"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Science & AI",
+          "item": "https://naukrisala.in/course-data-science-ai"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/course-data-science-ai#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to know Python or maths before joining?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some Python helps, but the course starts from the basics. You will need to be comfortable with numbers and logical thinking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "4 months, as published on this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What will I learn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The page lists five topics: Python, ML, GenAI, LLMs and MLOps. The full curriculum is covered in the free demo class."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I get placed after the course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Interviews are arranged through NaukriSala's hiring network, and you must crack them yourself. Placement assistance is not a guarantee of employment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the fees, and is there a certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask when you enquire — the fee and certificate details for this track are not published yet."
+          }
+        }
+      ]
     }
   ]
 }
@@ -119,37 +238,154 @@
 
 <section class="section section-soft">
   <div class="wrap">
-    <p class="eyebrow"><span class="dot"></span>Career track</p>
-    <h1 class="page-headline">Data Science & AI Engineering</h1>
-    <p class="lede-sm">Python, ML, GenAI, LLMs, MLOps</p>
-    <p class="course-hero-meta">4 months · Live online · Upcoming batch</p>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span aria-hidden="true">&rsaquo;</span>
+      <a href="courses">Courses</a><span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">Data Science &amp; AI</span>
+    </nav>
+    <p class="eyebrow"><span class="dot"></span>Data &amp; AI · Career track</p>
+    <h1 class="page-headline">Data Science &amp; AI Engineering</h1>
+    <p class="lede-sm">Data Science &amp; AI Engineering is about turning raw data into something a business can use: predictions, recommendations and AI features. This course is for graduates who want to build models and work with large language models, not just read dashboards.</p>
+    <p class="course-hero-meta">4 months · Fully online · Live classes · Open for enquiries</p>
     <div class="cta-row">
+      <a class="btn btn-primary" href="contact?course=data-science-ai">Enquire about this course <span class="arr">→</span></a>
       <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
-      <a class="link-arrow" href="jobs?track=data-science-ai">See live openings <span class="arr">→</span></a>
+      <a class="link-arrow" href="jobs?track=data-science-ai">See live Data Science &amp; AI openings <span class="arr">→</span></a>
       <a class="link-arrow" href="courses">All courses <span class="arr">→</span></a>
     </div>
   </div>
 </section>
 
-<section class="section" id="syllabus">
+<section class="section">
   <div class="wrap">
     <div class="sec-head">
-      <h2>What you’ll learn</h2>
+      <h2>Course facts.</h2>
     </div>
-    <div class="c-chips"><span class="c-chip">Python</span><span class="c-chip">ML</span><span class="c-chip">GenAI</span><span class="c-chip">LLMs</span><span class="c-chip">MLOps</span></div><p class="lede-sm" style="margin-top:16px">The full curriculum is covered in the free demo class.</p>
+    <div class="facts-box">
+      <div class="fact-row"><span>Format</span><strong>Live online</strong></div>
+      <div class="fact-row"><span>Duration</span><strong>4 months</strong></div>
+      <div class="fact-row"><span>Who can join</span><strong>Any graduate · Basic English</strong></div>
+      <div class="fact-row"><span>Live openings</span><strong><em>443</em> on the jobs board</strong></div>
+      <div class="fact-row"><span>Status</span><strong>Open for enquiries</strong></div>
+    </div>
+    <p class="lede-sm" style="margin-top:14px">Fees, batch dates, class timings and certificate details are confirmed when you enquire — the onboarding fee is collected only after the free demo.</p>
   </div>
 </section>
 
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Openings</h2>
+      <h2>What is this field?</h2>
     </div>
+    <p class="lede-sm">Data science is the work of finding useful answers in data. A company has sales records, customer complaints, website logs and more. A data scientist cleans that data, looks for patterns, and builds models that predict what will happen next — which customers might leave, which products will sell, or which transactions look suspicious.</p>
+    <p class="lede-sm">AI engineering builds on that. It takes models, including large language models, and turns them into features people can use: a search that understands plain language, an assistant that answers from company documents, or a system that drafts first versions for a human to check. The day-to-day work is a mix of cleaning data, testing models, checking their outputs honestly, and making sure they keep working once live.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One task you will do.</h2>
+    </div>
+    <div class="task-callout">
+      <h3>Predict next month&#x27;s sales from a messy file</h3>
+      <p>A shop gives you a messy sales file: half the dates are in different formats and some rows are missing values. You clean the file with pandas, look for patterns, and build a simple model that predicts next month&#x27;s sales. Then you test it on data it has never seen, so you know whether the prediction is real or just memorised.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Who this is for.</h2>
+    </div>
+    <p class="lede-sm">Graduates who want to work with data and AI — building models and AI features, not just reading dashboards.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Prerequisites.</h2>
+    </div>
+    <div class="prereq-grid">
+      <div>
+        <h3>Required</h3>
+        <p>Graduation in any stream + basic English communication.</p>
+      </div>
+      <div>
+        <h3>Helpful, not required</h3>
+        <p>Helpful, not required: some Python, basic statistics, and comfort with spreadsheets. None of these is needed to start, but they make the first weeks easier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skills used in this field.</h2>
+    </div>
+    <ul class="mod-list">
+      <li><strong>Python for data work</strong><p>Using Python and pandas to clean, explore and reshape data.</p></li>
+      <li><strong>Statistics and probability</strong><p>Understanding averages, distributions and what a result really means.</p></li>
+      <li><strong>Machine learning basics</strong><p>Training models that predict or classify, and testing them honestly.</p></li>
+      <li><strong>Working with large language models</strong><p>Prompting, grounding answers in your own documents, and checking outputs.</p></li>
+      <li><strong>Evaluating models</strong><p>Knowing when a model is good enough, and when it is fooling you.</p></li>
+      <li><strong>MLOps basics</strong><p>Packaging a model so it can run reliably in production and be updated safely.</p></li>
+    </ul>
+    <p class="skill-note" style="margin-top:14px">These are the skills the work uses in the industry — not a graded NaukriSala syllabus. The full course syllabus is shared in the free demo class.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Roles you can target.</h2>
+    </div>
+    <ul class="role-list">
+      <li><strong>Data Analyst<span class="role-badge">Entry level</span></strong><p>Cleans data, builds dashboards and answers business questions with numbers.</p></li>
+      <li><strong>Junior Data Scientist<span class="role-badge">Entry level</span></strong><p>Builds models that predict or classify, and checks honestly whether they work.</p></li>
+      <li><strong>Machine Learning Engineer<span class="role-badge">Needs experience</span></strong><p>Takes models into production and keeps them running reliably.</p></li>
+      <li><strong>AI Engineer / LLM Engineer<span class="role-badge">Needs experience</span></strong><p>Builds features on large language models, such as assistants that answer from company documents.</p></li>
+      <li><strong>MLOps Engineer<span class="role-badge">Needs experience</span></strong><p>Builds the pipelines that train, test and deploy models safely.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Choosing between similar courses.</h2>
+    </div>
+    <ul class="choose-list">
+      <li><strong>Instead of Data Analyst</strong><p>A data analyst answers business questions with cleaned data and dashboards. Data Science &amp; AI goes further: building models that predict or classify, working with large language models, and putting models into production. It needs more Python and more maths, and the course is longer.</p></li>
+      <li><strong>Instead of Full Stack Python</strong><p>Full Stack Python is about building web apps: the front end, the server and the database. Data Science &amp; AI is about working with data and models: cleaning data, training models and building AI features. Both use Python, but the day-to-day work is different.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Career outlook.</h2>
+    </div>
+    <p class="lede-sm">Every company now collects data, and AI features are moving from experiments into everyday products. That is why the skills in this field — cleaning data, building models and working with large language models — are in demand across industries. The jobs board showed 443 openings for this track on 30 November 2026. That is today&#x27;s board, not a forecast of future demand.</p>
+    <p class="outlook-src">Source: World Economic Forum, Future of Jobs Report 2025, 2025 — AI and machine learning specialists and big data specialists are among the fastest-growing roles to 2030, and AI and big data is the fastest-growing skill employers report.</p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Fees &amp; openings.</h2>
+    </div>
+    <p class="lede-sm">Fees, batch dates, class timings and certificate details are confirmed when you enquire. Nothing is charged before the free demo.</p>
     <p class="lede-sm" data-openings="data-science-ai"><b>443</b> live openings on the NaukriSala jobs board for this track.</p>
     <div class="cta-row">
+      <a class="btn btn-primary" href="contact?course=data-science-ai">Enquire about this course <span class="arr">→</span></a>
       <a class="link-arrow" href="fees">How the fees work <span class="arr">→</span></a>
-      <a class="link-arrow" href="jobs?track=data-science-ai">Jobs board <span class="arr">→</span></a>
-      <a class="link-arrow" href="track-record">Learner stories <span class="arr">→</span></a>
+      <a class="link-arrow" href="jobs?track=data-science-ai">See live Data Science &amp; AI openings <span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -158,11 +394,12 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>See if this track fits you.</h2>
-      <p class="lede-sm">Book a free demo class — demo classes 2–7 Jan.</p>
+      <p class="lede-sm">Book a free demo class — demo classes run 2–7 Jan 2027.</p>
     </div>
     <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
   </div>
 </section>
+
 
 <!-- Placements strip temporarily hidden 30 Nov 2026: learner stories pending Q14 verification (see claims register). Records preserved in track-record.html + placements.js. -->
 <section class="section pl-section pl-strip" aria-label="Placements" hidden>
@@ -177,26 +414,57 @@
   </div>
 </section>
 
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions about the Data Science &amp; AI course.</h2>
+    </div>
+    <div class="faq course-faq" id="courseFaq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">Do I need to know Python or maths before joining?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Some Python helps, but the course starts from the basics. You will need to be comfortable with numbers and logical thinking.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="true" aria-controls="faq-a2">How long is the course?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>4 months, as published on this page.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="true" aria-controls="faq-a3">What will I learn?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>The page lists five topics: Python, ML, GenAI, LLMs and MLOps. The full curriculum is covered in the free demo class.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">Will I get placed after the course?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Interviews are arranged through NaukriSala&#x27;s hiring network, and you must crack them yourself. Placement assistance is not a guarantee of employment.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">What are the fees, and is there a certificate?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Ask when you enquire — the fee and certificate details for this track are not published yet.</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
 <div class="wrap">
       <section class="related" aria-label="Related pages">
-      <h2 class="related-label">Keep exploring</h2>
-      <div class="related-group">
-      <h3 class="related-group-label">Guides</h3>
-      <ul class="related-list">
-      <li><a href="blog/cleaning-messy-data-pandas"><span>Cleaning messy data with pandas</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="blog/train-test-split-false-confidence"><span>Train-test split: avoiding false confidence</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="blog/regression-vs-classification-model-type"><span>Regression vs classification: picking the type</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      </div>
-      <div class="related-group">
-      <h3 class="related-group-label">Courses &amp; enrolment</h3>
-      <ul class="related-list">
-      <li><a href="jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="courses"><span>All courses</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="fees"><span>Fees &amp; enrolment</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      </div>
-      </section>
+<h2 class="related-label">Keep exploring</h2>
+<div class="related-group">
+<h3 class="related-group-label">Guides</h3>
+<ul class="related-list">
+<li><a href="blog/cleaning-messy-data-pandas"><span>Cleaning messy data with pandas</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="blog/train-test-split-false-confidence"><span>Train-test split: avoiding false confidence</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="blog/regression-vs-classification-model-type"><span>Regression vs classification: picking the type</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3 class="related-group-label">Courses &amp; enrolment</h3>
+<ul class="related-list">
+<li><a href="jobs"><span>Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="courses"><span>All courses</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="fees"><span>Fees &amp; enrolment</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+</section>
                                                 </div>
 </main>
 
@@ -273,6 +541,33 @@
       if (n && b) b.textContent = Number(n).toLocaleString('en-IN');
     });
   }).catch(function () { /* static fallback stays */ });
+})();
+</script>
+
+<script>
+/* Course FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('courseFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 })();
 </script>
 

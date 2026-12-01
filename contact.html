@@ -215,6 +215,41 @@
 })();
 </script>
 
+<script>
+// Course enquiry deep link (course-pages project, 2026-12-02): course pages
+// link here as contact?course=<slug>. Preselects the picker and prefills
+// the message; never overwrites text the visitor already typed. Unknown
+// slugs are ignored (picker stays on "Not sure yet").
+(function(){
+  var map = {
+    "aml-kyc": ["AML & KYC Analyst", "AML & KYC"],
+    "servicenow": ["ServiceNow Developer", "ServiceNow"],
+    "data-science-ai": ["Data Science & AI Engineering", "Data Science & AI"],
+    "stom": ["STOM — Service Transition & Ops", "STOM"],
+    "power-bi": ["Power BI Developer", "Power BI"],
+    "data-analyst": ["Data Analyst", "Data Analyst"],
+    "workday": ["Workday Consultant", "Workday"],
+    "python-fullstack": ["Full Stack Python", "Full Stack Python"],
+    "java-fullstack": ["Full Stack Java Developer", "Full Stack Java"],
+    "qa-testing": ["Software Testing (QA)", "Software Testing"],
+    "ib-operations": ["Investment Banking Operations", "Investment Banking Operations"],
+    "sap-fico": ["SAP FICO (S/4HANA Finance)", "SAP FICO"],
+    "web-dev": ["Web Development", "Web Development"],
+    "dotnet": [".NET Developer", ".NET"],
+    "dbi": ["Database & Business Intelligence", "Database & BI"]
+  };
+  var q;
+  try { q = new URLSearchParams(window.location.search).get("course"); }
+  catch (e) { return; }
+  if (!q || !map[q]) return;
+  var sel = document.getElementById('ctCourse');
+  var msg = document.getElementById('ctMsg');
+  if (sel) sel.value = map[q][0];
+  if (msg && !msg.value.trim())
+    msg.value = "Hi, I'd like to enquire about the " + map[q][1] + " course.";
+})();
+</script>
+
       <div class="wrap">
       <section class="related" aria-label="Related pages">
       <h2 class="related-label">Keep exploring</h2>

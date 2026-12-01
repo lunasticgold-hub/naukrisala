@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6780L68WJM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6780L68WJM');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%META_DESCRIPTION%%">
+<link rel="canonical" href="%%CANONICAL%%">
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%META_DESCRIPTION%%">
+<meta property="og:type" content="website">
+<meta property="og:url" content="%%CANONICAL%%">
+<meta property="og:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
+<meta property="og:site_name" content="NaukriSala">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="%%TITLE%%">
+<meta name="twitter:description" content="%%META_DESCRIPTION%%">
+<meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="contact-float.css?v=20261130a">
+<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
+<style>
+/* Course page only: breadcrumb (same treatment as blog.css .crumbs),
+   module descriptions, and a FAQ accordion whose answers are visible
+   without JavaScript (panels are collapsed by script only, never by CSS). */
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--brand-blue)}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.mod-list li strong{display:block;font:700 16px var(--font-d);letter-spacing:-.01em;margin-bottom:6px}
+.mod-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6;font-weight:400}
+.course-faq .faq-a{max-height:none;overflow:visible}
+.course-faq .faq-item.open .faq-a{max-height:none}
+.course-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .course-faq .faq-q .plus{transition:none}
+  .course-faq .faq-a{transition:none}
+}
+
+/* Course template (generated pages): facts box, task callout, roles list,
+   choose-vs list, prerequisites grid. All colours reuse the site tokens. */
+.facts-box{border:1px solid var(--line-soft);border-radius:14px;padding:6px 20px;background:var(--card);max-width:680px}
+.facts-box .fact-row{border-top:1px solid var(--line-soft)}
+.facts-box .fact-row:first-child{border-top:0}
+/* .fact-row strong is white-space:nowrap in home.css; the facts-box values
+   ("Shared when you enquire", "Any graduate · Basic English") are wider
+   than a 320px row, so let them wrap inside the box. */
+.facts-box .fact-row strong{white-space:normal}
+.task-callout{border:1px solid var(--brand-blue-border);border-left:4px solid var(--brand-blue);border-radius:12px;background:var(--brand-blue-subtle);padding:18px 20px;max-width:680px}
+.task-callout h3{margin:0 0 8px;font:700 16px var(--font-d)}
+.task-callout p{margin:0;color:var(--ink2);font-size:15px;line-height:1.65}
+.role-list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-list li{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.role-list li strong{display:block;font:700 16px var(--font-d);margin-bottom:6px}
+.role-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+.role-badge{display:inline-block;font:700 11.5px var(--font-b);letter-spacing:.04em;text-transform:uppercase;color:var(--brand-blue-text);background:var(--brand-blue-light);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+@media(max-width:700px){.role-list{grid-template-columns:1fr}}
+.choose-list{list-style:none;margin:24px 0 0;padding:0;max-width:680px}
+.choose-list li{padding:14px 0;border-top:1px solid var(--line-soft)}
+.choose-list li:first-child{border-top:0}
+.choose-list strong{font:700 15.5px var(--font-d)}
+.choose-list p{margin:4px 0 0;color:var(--ink2);font-size:15px;line-height:1.65}
+.outlook-src{font-size:13.5px;color:var(--muted);max-width:680px}
+.skill-note{font-size:13.5px;color:var(--muted);max-width:680px}
+.prereq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px}
+.prereq-grid>div{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.prereq-grid h3{margin:0 0 8px;font:700 15px var(--font-d)}
+.prereq-grid p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+@media(max-width:700px){.prereq-grid{grid-template-columns:1fr}}
+</style>
+
+%%JSON_LD%%
+<!-- NS-JSONLD-END -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="topbar"><b>AML &amp; KYC Batch 9 begins 10 Jan 2027</b> &nbsp;·&nbsp; Free Demo Classes from 2–7 Jan &nbsp;·&nbsp; Enrolments Open</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./">
+      <img class="brand-mark-img" src="assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
+      <span class="brand-word">naukrisala<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="courses">Courses</a>
+      <a href="how-it-works">How it works</a>
+      <a href="fees">Fees</a>
+      <a href="jobs">Jobs</a>
+      <a href="ai-tools">AI Tools</a>
+      <a href="faq">FAQ</a>
+      <a href="blog">Blog</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-outline btn-sm nav-contact" href="./contact">Contact</a>
+      <a class="btn btn-primary btn-sm" href="./#demo">Book free demo <span class="arr">→</span></a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+%%BODY%%
+
+
+<!-- Placements strip temporarily hidden 30 Nov 2026: learner stories pending Q14 verification (see claims register). Records preserved in track-record.html + placements.js. -->
+<section class="section pl-section pl-strip" aria-label="Placements" hidden>
+  <div class="wrap">
+    <div class="sec-head pl-head">
+      <div>
+        <h2>Placements.</h2>
+        <p class="lede-sm">Learners placed &mdash; before role, after role, in their words. <a class="link-arrow" href="track-record">See all stories <span class="arr">&rarr;</span></a></p>
+      </div>
+    </div>
+    <div class="pl-track" tabindex="0" aria-label="Placed learners, scrollable"></div>
+  </div>
+</section>
+
+%%FAQ%%
+
+
+<div class="wrap">
+      %%RELATED%%
+                                                </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="foot-brand">
+      <a class="brand" href="./">
+        <img class="brand-mark-img" src="assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
+        <span class="brand-word">naukrisala<span class="brand-dot">.</span></span>
+      </a>
+      <div class="foot-social">
+        <a class="soc-x" href="https://x.com/Naukrisala?s=20" target="_blank" rel="noopener" aria-label="NaukriSala on X" title="NaukriSala on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="soc-li" href="https://www.linkedin.com/company/naukrysala-academy/home/?viewAsMember=true" target="_blank" rel="noopener" aria-label="NaukriSala on LinkedIn" title="NaukriSala on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+        <a class="soc-ig" href="https://www.instagram.com/naukrisala/" target="_blank" rel="noopener" aria-label="NaukriSala on Instagram" title="NaukriSala on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+      <p class="fine">Get placed first. Pay from your salary.</p>
+      <a class="foot-cta" href="./#demo">Book a free demo <span class="arr">→</span></a>
+      <p class="foot-cta-sub">AML &amp; KYC Batch 9 begins 10 Jan 2027 · Free Demo Classes from 2–7 Jan · Enrolments Open</p>
+    </div>
+    <nav class="foot-col">
+      <h2>Top courses</h2>
+      <a href="course-aml-kyc">AML &amp; KYC</a>
+      <a href="course-servicenow">ServiceNow</a>
+      <a href="course-stom">STOM</a>
+      <a href="course-data-science-ai">Data Science &amp; AI</a>
+      <a href="course-full-stack-python">Full Stack Python</a>
+      <a href="courses">All courses</a>
+    </nav>
+    <nav class="foot-col">
+      <h2>AI tools</h2>
+      <a href="socrates">AI Interview Coach</a>
+      <a href="resume-evaluator">Resume Evaluator</a>
+      <a href="skill-gap">Skill Gap</a>
+      <a href="apply">Apply Assistant</a>
+    </nav>
+    <nav class="foot-col">
+      <h2>Company</h2>
+      <a href="how-it-works">How it works</a>
+      <a href="fees">Fees</a>
+      <a href="jobs">Jobs</a>
+      <a href="faq">FAQ</a>
+      <a href="contact">Contact</a>
+      <a href="track-record">Track record</a>
+      <a href="blog">Blog</a>
+      <a href="terms">Terms</a>
+      <a href="privacy">Privacy</a>
+      <a href="refund-policy">Refund Policy</a>
+    </nav>
+    <div class="foot-col">
+      <h2>Contact</h2>
+      <a href="tel:+918120694235">+91 81206 94235</a>
+      <a href="https://wa.me/918120694235">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="foot-mark" aria-hidden="true">#GetPlaced</div>
+  <div class="wrap foot-bar">
+    <p>© 2026 NaukriSala. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js?v=20261202a"></script>
+<script src="contact-float.js?v=20261123c"></script>
+<script>
+/* Course-page live openings: counted from jobs.json on every load, same as the jobs board, so this page can never drift from the board again. The static number above is the 2026-11-29 fallback. */
+(function () {
+  if (!('fetch' in window)) return;
+  fetch('jobs.json').then(function (r) { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); }).then(function (d) {
+    var jobs = d.jobs || []; if (!jobs.length) return;
+    var byCourse = {};
+    jobs.forEach(function (j) { byCourse[j.course] = (byCourse[j.course] || 0) + 1; });
+    document.querySelectorAll('[data-openings]').forEach(function (el) {
+      var n = byCourse[el.getAttribute('data-openings')];
+      var b = el.querySelector('b');
+      if (n && b) b.textContent = Number(n).toLocaleString('en-IN');
+    });
+  }).catch(function () { /* static fallback stays */ });
+})();
+</script>
+
+<script>
+/* Course FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('courseFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+
+<script src="placements.js?v=20261122a"></script>
+<script src="placements-strip.js?v=20261130d"></script>
+<div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
+  <p>Ready to get placed? Talk to us at <a href="tel:+918120694235">81206 94235</a> or <a class="sticky-cta-btn" href="./#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>
+  <button type="button" class="sticky-cta-close" aria-label="Dismiss">&times;</button>
+</div>
+<script>(function(){var b=document.getElementById('stickyCta');if(!b)return;try{if(localStorage.getItem('ns-sticky-cta')==='0'){b.hidden=true;return;}}catch(e){}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('ns-sticky-cta','0');}catch(e){}});})();</script>
+</body>
+</html>
