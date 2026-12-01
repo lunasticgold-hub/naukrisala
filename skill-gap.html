@@ -32,6 +32,18 @@
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <link rel="stylesheet" href="tools.css?v=20261202a">
 
+<style>
+/* Tool FAQ: answers are visible without JavaScript (panels are collapsed
+   by script only, never by CSS) — same pattern as course pages. */
+.tool-faq .faq-a{max-height:none;overflow:visible}
+.tool-faq .faq-item.open .faq-a{max-height:none}
+.tool-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .tool-faq .faq-q .plus{transition:none}
+  .tool-faq .faq-a{transition:none}
+}
+</style>
+
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
 {
@@ -66,6 +78,60 @@
       "about": {
         "@id": "https://naukrisala.in/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/skill-gap#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the Skill Gap Planner work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pick your target track, then honestly tick the skills you already have. The Planner shows your readiness as a percentage, lists the skills still to learn, and points you to the matching course and the live openings for that track."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which roles does it cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All 15 NaukriSala tracks, including Data Analyst, Data Science and AI for machine learning engineer roles, Database and Business Intelligence for business intelligence developer roles, and .NET, Java and Python full stack, Power BI, SAP FICO, ServiceNow, QA, Workday, STOM and AML and KYC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it compare my skills to a specific job posting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It compares your skills against the checklist of skills the roles in that track screen for, drawn from the same skill dictionary the Apply Assistant uses against real job descriptions. To check yourself against one specific live job, use the Apply Assistant keyword match instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does my readiness percentage mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the share of your track checklist you have ticked. 80 percent or above is nearly job-ready, 50 percent or above is halfway there, 25 percent or above is a real start, and below 25 percent means the whole path is now mapped."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I tick a skill I am still learning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Tick a skill only if you could answer interview questions on it today. An honest gap list is a study plan; an inflated one is a surprise waiting in the interview."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I do after I see my gaps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Work through the skills-to-learn list top to bottom, learn them through the matching course, and practise interviews with Socrates. The jobs button opens your track live openings on the board, already filtered."
+          }
+        }
+      ]
     }
   ]
 }
@@ -142,6 +208,40 @@
       <a class="btn btn-outline" href="socrates">Practise interviews with Socrates</a>
     </div>
   </div>
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions about the Skill Gap Planner.</h2>
+    </div>
+    <div class="faq tool-faq" id="toolFaq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">How does the Skill Gap Planner work?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Pick your target track, then honestly tick the skills you already have. The Planner shows your readiness as a percentage, lists the skills still to learn, and points you to the matching course and the live openings for that track.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="true" aria-controls="faq-a2">Which roles does it cover?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>All 15 NaukriSala tracks, including Data Analyst, Data Science and AI for machine learning engineer roles, Database and Business Intelligence for business intelligence developer roles, and .NET, Java and Python full stack, Power BI, SAP FICO, ServiceNow, QA, Workday, STOM and AML and KYC.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="true" aria-controls="faq-a3">Does it compare my skills to a specific job posting?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>No. It compares your skills against the checklist of skills the roles in that track screen for, drawn from the same skill dictionary the Apply Assistant uses against real job descriptions. To check yourself against one specific live job, use the Apply Assistant keyword match instead.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">What does my readiness percentage mean?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>It is the share of your track checklist you have ticked. 80 percent or above is nearly job-ready, 50 percent or above is halfway there, 25 percent or above is a real start, and below 25 percent means the whole path is now mapped.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">Should I tick a skill I am still learning?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>No. Tick a skill only if you could answer interview questions on it today. An honest gap list is a study plan; an inflated one is a surprise waiting in the interview.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q6" aria-expanded="true" aria-controls="faq-a6">What do I do after I see my gaps?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Work through the skills-to-learn list top to bottom, learn them through the matching course, and practise interviews with Socrates. The jobs button opens your track live openings on the board, already filtered.</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+
       <div class="wrap">
       <section class="related" aria-label="Related pages">
       <h2 class="related-label">Keep exploring</h2>
@@ -309,6 +409,32 @@ if ('fetch' in window) {
 
 document.getElementById('navToggle').addEventListener('click', () =>
   document.getElementById('navLinks').classList.toggle('open'));
+</script>
+<script>
+/* Tool FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('toolFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
 </script>
 <script src="contact-float.js?v=20261123c"></script>
 
