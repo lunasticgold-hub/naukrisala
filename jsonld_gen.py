@@ -13,16 +13,15 @@ and canonical — nothing invented):
   no <time> and gets no exact date in schema). ProfilePage + Person on
   authors/abhigyan-rai.html (Person from tools/authors.json, no image:
   no approved photograph exists).
-- Course on the 5 course pages (name/duration/fees parsed from the page
-  itself; no duration when the page states none). A CourseInstance
-  startDate is added only when the page's own topbar names a batch for
-  that same course (e.g. "AML & KYC Batch 9 begins 10 Jan 2027" on the
-  AML & KYC page) — the topbar is site-wide, so the batch label must
-  match the course or no date is emitted. BreadcrumbList on course
-  pages (parsed from the page's own breadcrumb nav) and FAQPage on
-  faq.html (all 15 Q&As parsed from the page — never hand-typed) and
-  on course-aml-kyc.html (its 5 accordion Q&As, parsed from the same
-  markup — answers must match the visible text exactly).
+- Course pages (course-*.html) are SKIPPED: their JSON-LD (Course +
+  FAQPage) is owned by tools/generate_courses.py, which writes the full
+  @graph. This tool must not overwrite it — a full run on 2026-12-02
+  clobbered the 15 course pages' Course/FAQPage nodes and failed
+  tools/check_courses.py. (The Course/BreadcrumbList/FAQPage builders
+  below are dead code for course pages now; they are kept only so the
+  --only= blog path and the faq.html FAQPage still work.)
+  FAQPage on faq.html (all 15 Q&As parsed from the page — never
+  hand-typed).
 
 Idempotent: the block lives between NS-JSONLD-START/END markers and is
 replaced on re-run. On domain day, re-run with the new base:
@@ -349,6 +348,12 @@ def main():
                     if f.endswith(".html") and f != "index.html"
                     and f != "admin.html"  # app shell, not a content page
                     and f != "checkout.html"  # redirect stub, not a content page
+                    and not f.startswith("course-")  # course pages: their
+                    # JSON-LD (Course + FAQPage) is owned by
+                    # tools/generate_courses.py — this tool must not
+                    # overwrite it (2026-12-02: a full run clobbered the
+                    # 15 course pages' Course/FAQPage nodes, failing
+                    # tools/check_courses.py)
                     and os.path.isfile(os.path.join(ROOT, f)))
     files += sorted("blog/" + f for f in os.listdir(os.path.join(ROOT, "blog"))
                     if f.endswith(".html"))
