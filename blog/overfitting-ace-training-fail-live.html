@@ -18,14 +18,14 @@
 <meta property="og:description" content="A model that memorises training data fails on new data, and simpler models often survive contact with reality better.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://naukrisala.in/blog/overfitting-ace-training-fail-live">
-<meta property="og:image" content="https://naukrisala.in/assets/courses/data-science-ai.jpg">
-<meta property="og:image:width" content="500">
-<meta property="og:image:height" content="750">
+<meta property="og:image" content="https://naukrisala.in/assets/blog/overfitting-ace-training-fail-live/featured-1200.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Overfitting: acing training, failing live | NaukriSala">
 <meta name="twitter:description" content="A model that memorises training data fails on new data, and simpler models often survive contact with reality better.">
-<meta name="twitter:image" content="https://naukrisala.in/assets/courses/data-science-ai.jpg">
+<meta name="twitter:image" content="https://naukrisala.in/assets/blog/overfitting-ace-training-fail-live/featured-1200.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
       "publisher": {
         "@id": "https://naukrisala.in/#organization"
       },
-      "image": "https://naukrisala.in/assets/courses/data-science-ai.jpg",
+      "image": "https://naukrisala.in/assets/blog/overfitting-ace-training-fail-live/featured-1200.webp",
       "datePublished": "2026-10-25"
     },
     {
@@ -117,6 +117,60 @@
         "@id": "https://naukrisala.in/#organization"
       },
       "description": "Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India. His work focuses on making complex career topics easier to understand through clear explanations, practical examples and direct connections between learning and current job opportunities."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/blog/overfitting-ace-training-fail-live#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is overfitting in machine learning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Overfitting happens when a model learns the noise in its training data along with the signal. It scores brilliantly on data it has seen and poorly on data it has not — the classic sign is a wide gap between training and test scores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you know a model is overfitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare the training score with the test score. A model at 99% in training and 62% on held-out data has memorised, not learned. A healthy model shows a small gap; a large gap is the giveaway."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between overfitting and underfitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Overfitting fits the training data too closely, including its noise, and fails on new data. Underfitting is the opposite: the model is too simple to capture even the training pattern, so it scores poorly everywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you fix an overfitted model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prefer a simpler model first and add complexity only when the simpler one clearly underfits. Collect more training data when possible, use cross-validation to judge on several held-out folds, and apply regularisation, which penalises large coefficients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does more training data fix overfitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, yes — memorisation is harder with more examples, so the model is forced to learn the pattern instead. But data alone does not fix a model that is far too complex for the problem; simpler models and regularisation still matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What overfitting questions come up in interviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Define overfitting and how you would detect it, explain the bias-variance trade-off, and say what you would do when training accuracy is far above test accuracy. Interviewers also ask why adding complexity usually makes it worse."
+          }
+        }
+      ]
     }
   ]
 }
@@ -162,10 +216,10 @@
       <h1>Overfitting: acing training, failing live</h1>
       <div class="post-meta"><span class="blog-read">1 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/overfitting-ace-training-fail-live">Copy link</button><a class="share-btn" href="https://wa.me/?text=Overfitting%3A+acing+training%2C+failing+live%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Foverfitting-ace-training-fail-live" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Overfitting%3A+acing+training%2C+failing+live&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Foverfitting-ace-training-fail-live" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Foverfitting-ace-training-fail-live" target="_blank" rel="noopener">LinkedIn</a></div></div>
       <p class="post-byline-compact"><span class="byline-seg">Written by <a href="../authors/abhigyan-rai">Abhigyan Rai</a></span> <span aria-hidden="true">·</span> <span class="byline-seg">Published <time class="byline-published" datetime="2026-10-25">25 October 2026</time></span> <span aria-hidden="true">·</span> <span class="byline-seg">Reviewed <time class="byline-reviewed" datetime="2026-12-02">2 December 2026</time></span></p>
-      <figure class="post-hero"><img src="../assets/courses/data-science-ai.jpg" width="500" height="750" alt="Overfitting: acing training, failing live" decoding="async"></figure>
-      <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>A model that memorises training data fails on new data, and simpler models often survive contact with reality better.</p><p class="summary-covers">In this article:</p><ul><li><a href="#ways-to-fight-overfitting">Ways to fight overfitting</a></li></ul></aside>
-      
-      <div class="post-body"><p>Overfitting happens when a model learns the noise in its training data along with the signal. It scores brilliantly on data it has seen and poorly on data it has not. The classic sign is a wide gap between training and test scores. Beginners often respond by adding complexity, which usually makes the problem worse.</p><h2 id="ways-to-fight-overfitting">Ways to fight overfitting</h2><ul><li>Collect more training data when possible, since memorisation is harder with more examples.</li><li>Prefer simpler models first, and add complexity only when the simpler model clearly underfits.</li><li>Use cross-validation to judge the model on several held-out folds instead of one lucky split.</li><li>Apply regularisation, which penalises large coefficients and keeps the model from bending to every data point.</li></ul><p>A model that is slightly worse in training but stable in testing is the better model. Judge by the test score, and be suspicious of perfection.</p></div>
+      <figure class="post-hero"><picture><source type="image/webp" srcset="../assets/blog/overfitting-ace-training-fail-live/featured-1200.webp 1200w, ../assets/blog/overfitting-ace-training-fail-live/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../assets/blog/overfitting-ace-training-fail-live/featured-1200.webp" srcset="../assets/blog/overfitting-ace-training-fail-live/featured-1200.webp 1200w, ../assets/blog/overfitting-ace-training-fail-live/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="Two curves diverging as training rises and live results fall flat" decoding="async"></picture></figure>
+      <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>A model that memorises training data fails on new data, and simpler models often survive contact with reality better.</p><p class="summary-covers">In this article:</p><ul><li><a href="#ways-to-fight-overfitting">Ways to fight overfitting</a></li><li><a href="#worked-example-99-in-training-62-live">Worked example: 99% in training, 62% live</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></aside>
+      <nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><ol><li class="toc-h2"><a href="#ways-to-fight-overfitting">Ways to fight overfitting</a></li><li class="toc-h2"><a href="#worked-example-99-in-training-62-live">Worked example: 99% in training, 62% live</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="toc-h3"><a href="#what-is-overfitting-in-machine-learning">What is overfitting in machine learning?</a></li><li class="toc-h3"><a href="#how-do-you-know-a-model-is-overfitting">How do you know a model is overfitting?</a></li><li class="toc-h3"><a href="#what-is-the-difference-between-overfitting-and-underfitting">What is the difference between overfitting and underfitting?</a></li><li class="toc-h3"><a href="#how-do-you-fix-an-overfitted-model">How do you fix an overfitted model?</a></li><li class="toc-h3"><a href="#does-more-training-data-fix-overfitting">Does more training data fix overfitting?</a></li><li class="toc-h3"><a href="#what-overfitting-questions-come-up-in-interviews">What overfitting questions come up in interviews?</a></li></ol></nav>
+      <div class="post-body"><p>Overfitting happens when a model learns the noise in its training data along with the signal. It scores brilliantly on data it has seen and poorly on data it has not. The classic sign is a wide gap between training and test scores. Beginners often respond by adding complexity, which usually makes the problem worse.</p><h2 id="ways-to-fight-overfitting">Ways to fight overfitting</h2><ul><li>Collect more training data when possible, since memorisation is harder with more examples.</li><li>Prefer simpler models first, and add complexity only when the simpler model clearly underfits.</li><li>Use cross-validation to judge the model on several held-out folds instead of one lucky split.</li><li>Apply regularisation, which penalises large coefficients and keeps the model from bending to every data point.</li></ul><p>A model that is slightly worse in training but stable in testing is the better model. Judge by the test score, and be suspicious of perfection.</p><h2 id="worked-example-99-in-training-62-live">Worked example: 99% in training, 62% live</h2><p>Illustrative scores from a first model. The training score looks like success; the test score says otherwise:</p><div class='table-wrap'><table><tr><th>Model</th><th>Training score</th><th>Test score</th><th>Verdict</th></tr><tr><td>Deep decision tree, no limits</td><td>99%</td><td>62%</td><td>Memorised — a 37-point gap.</td></tr><tr><td>Same tree, depth limited</td><td>84%</td><td>79%</td><td>Healthier — a 5-point gap.</td></tr><tr><td>Simpler model + cross-validation</td><td>81%</td><td>78%</td><td>Best — stable across folds.</td></tr></table></div><p>The beginner's instinct is to add complexity to close the gap. The numbers show the opposite: the simpler model loses 18 points in training and gains 16 in testing. Judge by the test score, and be suspicious of perfection — a model that scores 99% on training data has usually memorised it.</p><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-overfitting-in-machine-learning">What is overfitting in machine learning?</h3><p>Overfitting happens when a model learns the noise in its training data along with the signal. It scores brilliantly on data it has seen and poorly on data it has not — the classic sign is a wide gap between training and test scores.</p><h3 id="how-do-you-know-a-model-is-overfitting">How do you know a model is overfitting?</h3><p>Compare the training score with the test score. A model at 99% in training and 62% on held-out data has memorised, not learned. A healthy model shows a small gap; a large gap is the giveaway.</p><h3 id="what-is-the-difference-between-overfitting-and-underfitting">What is the difference between overfitting and underfitting?</h3><p>Overfitting fits the training data too closely, including its noise, and fails on new data. Underfitting is the opposite: the model is too simple to capture even the training pattern, so it scores poorly everywhere.</p><h3 id="how-do-you-fix-an-overfitted-model">How do you fix an overfitted model?</h3><p>Prefer a simpler model first and add complexity only when the simpler one clearly underfits. Collect more training data when possible, use cross-validation to judge on several held-out folds, and apply regularisation, which penalises large coefficients.</p><h3 id="does-more-training-data-fix-overfitting">Does more training data fix overfitting?</h3><p>Often, yes — memorisation is harder with more examples, so the model is forced to learn the pattern instead. But data alone does not fix a model that is far too complex for the problem; simpler models and regularisation still matter.</p><h3 id="what-overfitting-questions-come-up-in-interviews">What overfitting questions come up in interviews?</h3><p>Define overfitting and how you would detect it, explain the bias-variance trade-off, and say what you would do when training accuracy is far above test accuracy. Interviewers also ask why adding complexity usually makes it worse.</p></div>
       <section class="author-card" aria-label="About the author">
         <span class="author-monogram" aria-hidden="true">AR</span>
         <div class="author-card-body">

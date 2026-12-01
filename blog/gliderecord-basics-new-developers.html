@@ -18,14 +18,14 @@
 <meta property="og:description" content="GlideRecord is how code reads and writes platform data, and a few patterns cover most of what beginners need.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://naukrisala.in/blog/gliderecord-basics-new-developers">
-<meta property="og:image" content="https://naukrisala.in/assets/courses/servicenow.jpg">
-<meta property="og:image:width" content="500">
-<meta property="og:image:height" content="647">
+<meta property="og:image" content="https://naukrisala.in/assets/blog/gliderecord-basics-new-developers/featured-1200.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GlideRecord basics for new developers | NaukriSala">
 <meta name="twitter:description" content="GlideRecord is how code reads and writes platform data, and a few patterns cover most of what beginners need.">
-<meta name="twitter:image" content="https://naukrisala.in/assets/courses/servicenow.jpg">
+<meta name="twitter:image" content="https://naukrisala.in/assets/blog/gliderecord-basics-new-developers/featured-1200.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
       "publisher": {
         "@id": "https://naukrisala.in/#organization"
       },
-      "image": "https://naukrisala.in/assets/courses/servicenow.jpg",
+      "image": "https://naukrisala.in/assets/blog/gliderecord-basics-new-developers/featured-1200.webp",
       "datePublished": "2026-10-25"
     },
     {
@@ -117,6 +117,60 @@
         "@id": "https://naukrisala.in/#organization"
       },
       "description": "Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India. His work focuses on making complex career topics easier to understand through clear explanations, practical examples and direct connections between learning and current job opportunities."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/blog/gliderecord-basics-new-developers#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is GlideRecord in ServiceNow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GlideRecord is the server-side API that ServiceNow code uses to query, create, and update records. You create an object for a table, add conditions, run the query, and loop through the results. Most beginner scripts use only a handful of methods."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between GlideRecord get and query?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "get fetches one record by its system ID when you already know exactly which record you need. query runs a set of conditions and returns every matching record, which you then walk with next. Use get for one known record, query for a set."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you update a record with GlideRecord?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Query or get the record, set the field values, and call update. For a new record, create the object, call initialize, set the fields, and call insert. Always check you have the right record before calling update — there is no undo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why use setLimit in GlideRecord?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It caps how many records a query returns. While testing, a wrong condition without a limit can touch the whole table; with setLimit(10) a mistake touches ten records. It is the cheapest safety habit in ServiceNow scripting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can GlideRecord be used in client scripts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — GlideRecord is server-side only. Client scripts use GlideAjax to ask the server, or GlideRecord's client-side cousin GlideRecord in scoped apps is still server-side. Code that runs in the browser cannot query tables directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What GlideRecord questions come up in interviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write a query with conditions and a loop, explain the difference between get and query, say when you would use setLimit, and describe how you would update a record safely. Interviewers also ask what happens if you forget to call query."
+          }
+        }
+      ]
     }
   ]
 }
@@ -162,10 +216,18 @@
       <h1>GlideRecord basics for new developers</h1>
       <div class="post-meta"><span class="blog-read">1 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/gliderecord-basics-new-developers">Copy link</button><a class="share-btn" href="https://wa.me/?text=GlideRecord+basics+for+new+developers%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Fgliderecord-basics-new-developers" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=GlideRecord+basics+for+new+developers&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fgliderecord-basics-new-developers" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fgliderecord-basics-new-developers" target="_blank" rel="noopener">LinkedIn</a></div></div>
       <p class="post-byline-compact"><span class="byline-seg">Written by <a href="../authors/abhigyan-rai">Abhigyan Rai</a></span> <span aria-hidden="true">·</span> <span class="byline-seg">Published <time class="byline-published" datetime="2026-10-25">25 October 2026</time></span> <span aria-hidden="true">·</span> <span class="byline-seg">Reviewed <time class="byline-reviewed" datetime="2026-12-02">2 December 2026</time></span></p>
-      <figure class="post-hero"><img src="../assets/courses/servicenow.jpg" width="500" height="647" alt="GlideRecord basics for new developers" decoding="async"></figure>
-      <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>GlideRecord is how code reads and writes platform data, and a few patterns cover most of what beginners need.</p><p class="summary-covers">In this article:</p><ul><li><a href="#the-patterns-to-practise-first">The patterns to practise first</a></li></ul></aside>
-      
-      <div class="post-body"><p>GlideRecord is the server-side API that ServiceNow code uses to query, create, and update records. You create an object for a table, add conditions, run the query, and loop through results. Most beginner scripts use only a handful of methods, so learning those well matters more than memorising the full API.</p><h2 id="the-patterns-to-practise-first">The patterns to practise first</h2><ul><li>Query with addQuery and query, then loop with next, checking one record at a time instead of loading everything.</li><li>Use get to fetch a single record by its system ID when you already know exactly which record you need.</li><li>Set field values and call update for changes, or initialize a new record and call insert for creation.</li><li>Limit results with setLimit when testing, so a mistake touches a handful of records instead of the whole table.</li></ul><p>Practise in a personal developer instance, where mistakes cost nothing. Read the query back after every change until the pattern feels automatic.</p></div>
+      <figure class="post-hero"><picture><source type="image/webp" srcset="../assets/blog/gliderecord-basics-new-developers/featured-1200.webp 1200w, ../assets/blog/gliderecord-basics-new-developers/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../assets/blog/gliderecord-basics-new-developers/featured-1200.webp" srcset="../assets/blog/gliderecord-basics-new-developers/featured-1200.webp 1200w, ../assets/blog/gliderecord-basics-new-developers/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="Code block querying a table with result rows below it" decoding="async"></picture></figure>
+      <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>GlideRecord is how code reads and writes platform data, and a few patterns cover most of what beginners need.</p><p class="summary-covers">In this article:</p><ul><li><a href="#the-patterns-to-practise-first">The patterns to practise first</a></li><li><a href="#worked-example-finding-open-high-priority-incidents">Worked example: finding open high-priority incidents</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></aside>
+      <nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><ol><li class="toc-h2"><a href="#the-patterns-to-practise-first">The patterns to practise first</a></li><li class="toc-h2"><a href="#worked-example-finding-open-high-priority-incidents">Worked example: finding open high-priority incidents</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="toc-h3"><a href="#what-is-gliderecord-in-servicenow">What is GlideRecord in ServiceNow?</a></li><li class="toc-h3"><a href="#what-is-the-difference-between-gliderecord-get-and-query">What is the difference between GlideRecord get and query?</a></li><li class="toc-h3"><a href="#how-do-you-update-a-record-with-gliderecord">How do you update a record with GlideRecord?</a></li><li class="toc-h3"><a href="#why-use-setlimit-in-gliderecord">Why use setLimit in GlideRecord?</a></li><li class="toc-h3"><a href="#can-gliderecord-be-used-in-client-scripts">Can GlideRecord be used in client scripts?</a></li><li class="toc-h3"><a href="#what-gliderecord-questions-come-up-in-interviews">What GlideRecord questions come up in interviews?</a></li></ol></nav>
+      <div class="post-body"><p>GlideRecord is the server-side API that ServiceNow code uses to query, create, and update records. You create an object for a table, add conditions, run the query, and loop through results. Most beginner scripts use only a handful of methods, so learning those well matters more than memorising the full API.</p><h2 id="the-patterns-to-practise-first">The patterns to practise first</h2><ul><li>Query with addQuery and query, then loop with next, checking one record at a time instead of loading everything.</li><li>Use get to fetch a single record by its system ID when you already know exactly which record you need.</li><li>Set field values and call update for changes, or initialize a new record and call insert for creation.</li><li>Limit results with setLimit when testing, so a mistake touches a handful of records instead of the whole table.</li></ul><p>Practise in a personal developer instance, where mistakes cost nothing. Read the query back after every change until the pattern feels automatic.</p><h2 id="worked-example-finding-open-high-priority-incidents">Worked example: finding open high-priority incidents</h2><p>List the open priority-1 incidents, newest first, and print each number with its short description:</p><pre><code>var gr = new GlideRecord('incident');
+gr.addQuery('priority', '1');
+gr.addQuery('active', true);
+gr.orderByDesc('opened_at');
+gr.setLimit(10);
+gr.query();
+while (gr.next()) {
+    gs.info(gr.number + ' — ' + gr.short_description);
+}</code></pre><p>Every beginner pattern is here: <code>addQuery</code> narrows the set, <code>query</code> runs it, <code>next</code> walks one record at a time, and <code>setLimit(10)</code> caps the damage if the query is wrong. Drop the limit on a real table and a mistake returns thousands of rows; keep it while you are learning, and read the query back before you run it.</p><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-gliderecord-in-servicenow">What is GlideRecord in ServiceNow?</h3><p>GlideRecord is the server-side API that ServiceNow code uses to query, create, and update records. You create an object for a table, add conditions, run the query, and loop through the results. Most beginner scripts use only a handful of methods.</p><h3 id="what-is-the-difference-between-gliderecord-get-and-query">What is the difference between GlideRecord get and query?</h3><p>get fetches one record by its system ID when you already know exactly which record you need. query runs a set of conditions and returns every matching record, which you then walk with next. Use get for one known record, query for a set.</p><h3 id="how-do-you-update-a-record-with-gliderecord">How do you update a record with GlideRecord?</h3><p>Query or get the record, set the field values, and call update. For a new record, create the object, call initialize, set the fields, and call insert. Always check you have the right record before calling update — there is no undo.</p><h3 id="why-use-setlimit-in-gliderecord">Why use setLimit in GlideRecord?</h3><p>It caps how many records a query returns. While testing, a wrong condition without a limit can touch the whole table; with setLimit(10) a mistake touches ten records. It is the cheapest safety habit in ServiceNow scripting.</p><h3 id="can-gliderecord-be-used-in-client-scripts">Can GlideRecord be used in client scripts?</h3><p>No — GlideRecord is server-side only. Client scripts use GlideAjax to ask the server, or GlideRecord's client-side cousin GlideRecord in scoped apps is still server-side. Code that runs in the browser cannot query tables directly.</p><h3 id="what-gliderecord-questions-come-up-in-interviews">What GlideRecord questions come up in interviews?</h3><p>Write a query with conditions and a loop, explain the difference between get and query, say when you would use setLimit, and describe how you would update a record safely. Interviewers also ask what happens if you forget to call query.</p></div>
       <section class="author-card" aria-label="About the author">
         <span class="author-monogram" aria-hidden="true">AR</span>
         <div class="author-card-body">

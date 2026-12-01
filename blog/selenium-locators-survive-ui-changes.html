@@ -18,14 +18,14 @@
 <meta property="og:description" content="Stable locators use IDs and meaningful attributes, while fragile ones depend on layout that changes weekly.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://naukrisala.in/blog/selenium-locators-survive-ui-changes">
-<meta property="og:image" content="https://naukrisala.in/assets/courses/qa-testing.jpg">
-<meta property="og:image:width" content="500">
-<meta property="og:image:height" content="333">
+<meta property="og:image" content="https://naukrisala.in/assets/blog/selenium-locators-survive-ui-changes/featured-1200.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Selenium locators that survive UI changes | NaukriSala">
 <meta name="twitter:description" content="Stable locators use IDs and meaningful attributes, while fragile ones depend on layout that changes weekly.">
-<meta name="twitter:image" content="https://naukrisala.in/assets/courses/qa-testing.jpg">
+<meta name="twitter:image" content="https://naukrisala.in/assets/blog/selenium-locators-survive-ui-changes/featured-1200.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
       "publisher": {
         "@id": "https://naukrisala.in/#organization"
       },
-      "image": "https://naukrisala.in/assets/courses/qa-testing.jpg",
+      "image": "https://naukrisala.in/assets/blog/selenium-locators-survive-ui-changes/featured-1200.webp",
       "datePublished": "2026-10-25"
     },
     {
@@ -117,6 +117,60 @@
         "@id": "https://naukrisala.in/#organization"
       },
       "description": "Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India. His work focuses on making complex career topics easier to understand through clear explanations, practical examples and direct connections between learning and current job opportunities."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/blog/selenium-locators-survive-ui-changes#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a locator in Selenium?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A locator tells Selenium how to find a page element: by id, name, class, visible text, CSS selector, or XPath. The choice decides whether your tests survive the next redesign — locators based on stable identifiers survive, locators based on layout do not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Selenium locator is the most stable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A unique ID, when developers provide one — it exists precisely to identify the element. Meaningful attributes such as names and test-specific attributes come next and rarely change by accident. Long paths through the page structure are the weakest option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should you avoid XPath in Selenium?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolute XPath describes where an element sits in the page structure, so any layout change breaks it — and layout changes weekly. Short, attribute-based XPath is usable, but an ID or a CSS selector on a stable attribute is almost always the better choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between id and name locators?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both are stable attributes, but id must be unique on the page while name can repeat — several fields can share a name. When both exist, id is the safer pick because it can only ever match one element."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle elements with no stable locator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask developers to add one. An ID or a test-specific attribute costs them a minute and saves hours of flaky tests. If that is genuinely impossible, use visible text for buttons and links — and accept that a wording change will break it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Selenium locator questions come up in interviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rank locator strategies by stability, explain why absolute XPath is fragile, and say what you would do when no stable locator exists. Interviewers also ask how you would locate an element inside a list or a dynamic table."
+          }
+        }
+      ]
     }
   ]
 }
@@ -162,10 +216,13 @@
       <h1>Selenium locators that survive UI changes</h1>
       <div class="post-meta"><span class="blog-read">1 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/selenium-locators-survive-ui-changes">Copy link</button><a class="share-btn" href="https://wa.me/?text=Selenium+locators+that+survive+UI+changes%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Fselenium-locators-survive-ui-changes" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Selenium+locators+that+survive+UI+changes&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fselenium-locators-survive-ui-changes" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fselenium-locators-survive-ui-changes" target="_blank" rel="noopener">LinkedIn</a></div></div>
       <p class="post-byline-compact"><span class="byline-seg">Written by <a href="../authors/abhigyan-rai">Abhigyan Rai</a></span> <span aria-hidden="true">·</span> <span class="byline-seg">Published <time class="byline-published" datetime="2026-10-25">25 October 2026</time></span> <span aria-hidden="true">·</span> <span class="byline-seg">Reviewed <time class="byline-reviewed" datetime="2026-12-02">2 December 2026</time></span></p>
-      <figure class="post-hero"><img src="../assets/courses/qa-testing.jpg" width="500" height="333" alt="Selenium locators that survive UI changes" decoding="async"></figure>
-      <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>Stable locators use IDs and meaningful attributes, while fragile ones depend on layout that changes weekly.</p><p class="summary-covers">In this article:</p><ul><li><a href="#locator-choices-ranked-by-stability">Locator choices ranked by stability</a></li></ul></aside>
-      
-      <div class="post-body"><p>Selenium finds page elements through locators, and the choice of locator decides whether tests survive the next redesign. Locators based on page layout break whenever designers move things. Locators based on stable identifiers survive. The skill is picking the locator that is least likely to change for reasons unrelated to the feature under test.</p><h2 id="locator-choices-ranked-by-stability">Locator choices ranked by stability</h2><ul><li>Unique IDs are best, when developers provide them, since they exist precisely to identify the element.</li><li>Meaningful attributes, such as names and test-specific attributes, come next and rarely change by accident.</li><li>Visible text works for buttons and links, but breaks when wording changes, so use it sparingly.</li><li>Long paths through the page structure are the weakest option and should be a last resort.</li></ul><p>When no stable locator exists, ask developers to add one. Testability is a team responsibility, not a tester workaround.</p></div>
+      <figure class="post-hero"><picture><source type="image/webp" srcset="../assets/blog/selenium-locators-survive-ui-changes/featured-1200.webp 1200w, ../assets/blog/selenium-locators-survive-ui-changes/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../assets/blog/selenium-locators-survive-ui-changes/featured-1200.webp" srcset="../assets/blog/selenium-locators-survive-ui-changes/featured-1200.webp 1200w, ../assets/blog/selenium-locators-survive-ui-changes/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="Web page elements tagged with stable identifier labels" decoding="async"></picture></figure>
+      <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>Stable locators use IDs and meaningful attributes, while fragile ones depend on layout that changes weekly.</p><p class="summary-covers">In this article:</p><ul><li><a href="#locator-choices-ranked-by-stability">Locator choices ranked by stability</a></li><li><a href="#worked-example-the-same-login-button-four-locators">Worked example: the same login button, four locators</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></aside>
+      <nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><ol><li class="toc-h2"><a href="#locator-choices-ranked-by-stability">Locator choices ranked by stability</a></li><li class="toc-h2"><a href="#worked-example-the-same-login-button-four-locators">Worked example: the same login button, four locators</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="toc-h3"><a href="#what-is-a-locator-in-selenium">What is a locator in Selenium?</a></li><li class="toc-h3"><a href="#which-selenium-locator-is-the-most-stable">Which Selenium locator is the most stable?</a></li><li class="toc-h3"><a href="#why-should-you-avoid-xpath-in-selenium">Why should you avoid XPath in Selenium?</a></li><li class="toc-h3"><a href="#what-is-the-difference-between-id-and-name-locators">What is the difference between id and name locators?</a></li><li class="toc-h3"><a href="#how-do-you-handle-elements-with-no-stable-locator">How do you handle elements with no stable locator?</a></li><li class="toc-h3"><a href="#what-selenium-locator-questions-come-up-in-interviews">What Selenium locator questions come up in interviews?</a></li></ol></nav>
+      <div class="post-body"><p>Selenium finds page elements through locators, and the choice of locator decides whether tests survive the next redesign. Locators based on page layout break whenever designers move things. Locators based on stable identifiers survive. The skill is picking the locator that is least likely to change for reasons unrelated to the feature under test.</p><h2 id="locator-choices-ranked-by-stability">Locator choices ranked by stability</h2><ul><li>Unique IDs are best, when developers provide them, since they exist precisely to identify the element.</li><li>Meaningful attributes, such as names and test-specific attributes, come next and rarely change by accident.</li><li>Visible text works for buttons and links, but breaks when wording changes, so use it sparingly.</li><li>Long paths through the page structure are the weakest option and should be a last resort.</li></ul><p>When no stable locator exists, ask developers to add one. Testability is a team responsibility, not a tester workaround.</p><h2 id="worked-example-the-same-login-button-four-locators">Worked example: the same login button, four locators</h2><p>Four ways to find the sign-in button — and what breaks each one when the page is redesigned:</p><pre><code>driver.findElement(By.id("login-btn"));              // survives redesigns
+driver.findElement(By.name("password"));             // survives, if the name stays
+driver.findElement(By.linkText("Sign in"));          // breaks when wording changes
+driver.findElement(By.xpath("//div[3]/div[2]/button")); // breaks when layout moves</code></pre><p>The first locator names the element itself, so it survives anything except the feature changing. The last one describes where the button sits, so any layout change kills it — and layout changes weekly. When no stable locator exists, the fix is not a cleverer path: ask developers to add an ID. Testability is a team responsibility.</p><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-a-locator-in-selenium">What is a locator in Selenium?</h3><p>A locator tells Selenium how to find a page element: by id, name, class, visible text, CSS selector, or XPath. The choice decides whether your tests survive the next redesign — locators based on stable identifiers survive, locators based on layout do not.</p><h3 id="which-selenium-locator-is-the-most-stable">Which Selenium locator is the most stable?</h3><p>A unique ID, when developers provide one — it exists precisely to identify the element. Meaningful attributes such as names and test-specific attributes come next and rarely change by accident. Long paths through the page structure are the weakest option.</p><h3 id="why-should-you-avoid-xpath-in-selenium">Why should you avoid XPath in Selenium?</h3><p>Absolute XPath describes where an element sits in the page structure, so any layout change breaks it — and layout changes weekly. Short, attribute-based XPath is usable, but an ID or a CSS selector on a stable attribute is almost always the better choice.</p><h3 id="what-is-the-difference-between-id-and-name-locators">What is the difference between id and name locators?</h3><p>Both are stable attributes, but id must be unique on the page while name can repeat — several fields can share a name. When both exist, id is the safer pick because it can only ever match one element.</p><h3 id="how-do-you-handle-elements-with-no-stable-locator">How do you handle elements with no stable locator?</h3><p>Ask developers to add one. An ID or a test-specific attribute costs them a minute and saves hours of flaky tests. If that is genuinely impossible, use visible text for buttons and links — and accept that a wording change will break it.</p><h3 id="what-selenium-locator-questions-come-up-in-interviews">What Selenium locator questions come up in interviews?</h3><p>Rank locator strategies by stability, explain why absolute XPath is fragile, and say what you would do when no stable locator exists. Interviewers also ask how you would locate an element inside a list or a dynamic table.</p></div>
       <section class="author-card" aria-label="About the author">
         <span class="author-monogram" aria-hidden="true">AR</span>
         <div class="author-card-body">
