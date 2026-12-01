@@ -110,6 +110,17 @@ def aml_slugs(root):
     return [p["slug"] for p in posts if p.get("track") == "AML & KYC"]
 
 
+def in_scope_count(root):
+    """In-scope posts per the validator's own rule (AML & KYC cluster +
+    any post carrying a canonical image-record field). The count grows
+    as batches migrate posts — it must be derived, never hardcoded.
+    (Was hardcoded as 21 until the IMG batch migrated 14 more posts
+    to canonical records, 2 Dec 2026.)"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import validate_blog_image_records as vir
+    return sum(1 for p in load_posts(root) if vir.in_scope(p))
+
+
 def migrate_b(tmp, slug, credit=True, date="2026-11-30"):
     """Write the full 7-field canonical record onto one post."""
     posts = load_posts(tmp)
@@ -152,8 +163,10 @@ def main():
         rc, out = validate(tmp, "--all")
         ok &= check("Test 0 control passes on the valid state", rc == 0,
                     out[-500:])
-        ok &= check("Test 0 checks the 21 in-scope articles",
-                    "checked 21 in-scope articles" in out, out[-300:])
+        n_scope = in_scope_count(tmp)
+        ok &= check(f"Test 0 checks the {n_scope} in-scope articles",
+                    f"checked {n_scope} in-scope articles" in out,
+                    out[-300:])
 
         # 1a. Missing file: delete B's 1200w hero.
         t1 = build_temp()
