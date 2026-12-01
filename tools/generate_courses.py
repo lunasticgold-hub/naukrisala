@@ -288,7 +288,7 @@ def render_body(course, content, count):
     <div class="cta-row">
       <a class="btn btn-primary" href="contact?course={slug}">Enquire about this course <span class="arr">→</span></a>
       <a class="link-arrow" href="fees">How the fees work <span class="arr">→</span></a>
-      <a class="link-arrow" href="jobs?track={slug}">See live {esc(short)} openings <span class="arr">→</span></a>
+      <a class="link-arrow" href="jobs?track={slug}">Jobs board <span class="arr">→</span></a>
     </div>
   </div>
 </section>""")

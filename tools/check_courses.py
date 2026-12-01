@@ -126,12 +126,21 @@ def main():
             if f'"{c["slug"]}":' not in cmap.group(1):
                 errors.append(f"contact.html ?course= map missing {c['slug']}")
 
-    # jobs ?track= deep link must exist
-    for needle in ("trackParam", "syncTrackUrl",
-                   "new URLSearchParams(location.search).get('track')",
-                   "Show filters \\u25BE"):
+    # jobs ?track= deep link is the CTA-fix mechanism (deployed 2 Dec as
+    # fa4997b): jobs-links.js is the single shared mapping; the board
+    # initialises from the URL before first render, collapses controls on
+    # contextual arrival, syncs the URL and offers clear-filters. The
+    # course-pages project first built its own inline version of this and
+    # then REMOVED it during the rebase onto fa4997b — one mechanism only.
+    for needle in ("applyUrlToState", "syncUrl", "setControlsCollapsed",
+                   "clearFilters", "NSJobsLinks",
+                   "jobs-links.js?v=20261202a",
+                   "setControlsCollapsed(true)"):
         if needle not in jobs_html:
             errors.append(f"jobs.html: missing deep-link piece {needle!r}")
+    if "trackParam" in jobs_html or "syncTrackUrl" in jobs_html:
+        errors.append("jobs.html: removed duplicate deep-link code is back "
+                      "(trackParam/syncTrackUrl — jobs-links.js is canonical)")
 
     # --- per-page checks --------------------------------------------------
     titles, metas, canonicals, h1s = {}, {}, {}, {}
@@ -227,6 +236,10 @@ def main():
         elif f"See live {c['short_name']} openings" not in plain and \
                 slug != "aml-kyc":
             errors.append(f"{slug}: jobs link label wrong")
+        # Fees section carries the "Jobs board" label (same as the AML
+        # page, and the label tools/check_cta_links.py inventories).
+        if c.get("generated") and ">Jobs board <span" not in s:
+            errors.append(f"{slug}: missing 'Jobs board' link in fees section")
 
         # live openings count agrees with jobs.json
         om = re.search(r'data-openings="%s"><b>([\d,]+)</b>' % slug, s)
