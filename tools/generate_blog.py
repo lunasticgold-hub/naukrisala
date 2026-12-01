@@ -9,10 +9,12 @@ and hook errors all stop the build (see featured_image_for and the hook
 gate below). Full builds still regenerate everything.
 
 Editorial system (2026-11-30, upGrad-inspired, NaukriSala's own design):
-- Listing: editorial header, category pills (no counts), image cards
-  (one unique Canva illustration per article — never a shared track
-  photo), read time, progressive "Show more" (12 at a time; filters show
-  all matches).
+- Listing: editorial header, search bar ("Search Articles & More",
+  titles/topics/excerpts, exact-title matches first), category pills
+  (no counts), image cards (one unique Canva illustration per article —
+  never a shared track photo), read time, progressive loading in 12s:
+  two automatic batches on scroll, then a "Show more blogs" button;
+  ?page=N deep links + <noscript> page links for crawlers/no-JS.
 - Articles: breadcrumb, category + title + read time + share row, hero
   image, Quick Summary (excerpt + "In this article" from the real H2s),
   Table of Contents (only when 2+ headings — built from the article's
@@ -311,41 +313,260 @@ TRACK_HASH = {"AML & KYC": "aml-kyc", "ServiceNow": "servicenow",
               "Jobs & Placement": "jobs-placement"}
 BASE_URL = "https://naukrisala.in"
 
-LISTING_JS = """
+LISTING_JS = r"""
 var TRACK_BY_HASH = {"aml-kyc":"AML & KYC","servicenow":"ServiceNow","stom":"STOM","data-science-ai":"Data Science & AI","full-stack-python":"Full Stack Python","cloud-devops":"Cloud & DevOps","testing":"Testing","finance-operations":"Finance Operations","career-change":"Career Change","interviews-resume":"Interviews & Resume","jobs-placement":"Jobs & Placement"};
 var CARDS_PER_PAGE = 12;
 var currentFilter = 'all';
+var currentQuery = '';
+var currentQueryRaw = '';
 var shown = CARDS_PER_PAGE;
+var autoCycles = 0;
+var scrolled = false;
+var appending = false;
+var pubOrder = [];
+var grid = null;
+var sentinel = null;
+var observer = null;
+
+function nsNorm(s){
+  return (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+}
+
+function nsCardData(c){
+  if(!c._ns){
+    var t = c.querySelector('h2 a');
+    var p = c.querySelector('.blog-card-body p');
+    c._ns = {
+      title: nsNorm(t ? t.textContent : ''),
+      track: nsNorm(c.getAttribute('data-track') || ''),
+      excerpt: nsNorm(p ? p.textContent : '')
+    };
+  }
+  return c._ns;
+}
+
+function nsMatching(){
+  var list = pubOrder.filter(function(c){
+    return currentFilter === 'all' || c.getAttribute('data-track') === currentFilter;
+  });
+  if(!currentQuery) return list;
+  var scored = [];
+  list.forEach(function(c, i){
+    var d = nsCardData(c);
+    var tier = -1;
+    if(d.title === currentQuery) tier = 0;
+    else if(d.title.indexOf(currentQuery) !== -1) tier = 1;
+    else if(d.track.indexOf(currentQuery) !== -1) tier = 2;
+    else if(d.excerpt.indexOf(currentQuery) !== -1) tier = 3;
+    if(tier !== -1) scored.push({c: c, tier: tier, i: i});
+  });
+  scored.sort(function(a, b){ return (a.tier - b.tier) || (a.i - b.i); });
+  return scored.map(function(s){ return s.c; });
+}
+
+function nsVisibleCount(matching){
+  return Math.min(shown, matching.length);
+}
+
+function syncPageParam(){
+  try{
+    var matching = nsMatching();
+    var visible = nsVisibleCount(matching);
+    var page = Math.max(1, Math.ceil(visible / CARDS_PER_PAGE));
+    var params = new URLSearchParams();
+    if(currentQueryRaw) params.set('q', currentQueryRaw);
+    if(page > 1) params.set('page', String(page));
+    var qs = params.toString();
+    var url = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+    window.history.replaceState(null, '', url);
+  }catch(e){}
+}
+
+function armObserver(){
+  if(!sentinel) return;
+  if(observer) return;
+  if(!('IntersectionObserver' in window)){
+    autoCycles = 2;
+    return;
+  }
+  observer = new IntersectionObserver(function(entries){
+    for(var i = 0; i < entries.length; i++){
+      if(entries[i].isIntersecting) tryAutoLoad();
+    }
+  }, {rootMargin: '400px 0px 400px 0px'});
+  observer.observe(sentinel);
+}
+
+function disarmObserver(){
+  if(observer){ observer.disconnect(); observer = null; }
+}
+
+function tryAutoLoad(){
+  if(appending || !scrolled || autoCycles >= 2) return;
+  var matching = nsMatching();
+  if(shown >= matching.length) return;
+  appending = true;
+  autoCycles += 1;
+  shown = Math.min(shown + CARDS_PER_PAGE, matching.length);
+  scrolled = false;
+  renderBlog();
+  appending = false;
+}
+
+function loadMoreManual(){
+  if(appending) return;
+  var matching = nsMatching();
+  if(shown >= matching.length) return;
+  appending = true;
+  shown = Math.min(shown + CARDS_PER_PAGE, matching.length);
+  renderBlog();
+  appending = false;
+  var btn = document.getElementById('blogShowMore');
+  if(btn && btn.style.display !== 'none'){ try{ btn.focus({preventScroll: true}); }catch(e){ btn.focus(); } }
+}
+
 function renderBlog(){
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-card'));
-  var matching = cards.filter(function(c){return currentFilter === 'all' || c.getAttribute('data-track') === currentFilter;});
-  cards.forEach(function(c){c.classList.add('is-hidden');});
-  var limit = currentFilter === 'all' ? shown : matching.length;
-  matching.forEach(function(c, i){if(i < limit) c.classList.remove('is-hidden');});
+  var matching = nsMatching();
+  var total = matching.length;
+  var visible = nsVisibleCount(matching);
+  var order;
+  if(currentQuery){
+    var rest = pubOrder.filter(function(c){ return matching.indexOf(c) === -1; });
+    order = matching.concat(rest);
+  } else {
+    order = pubOrder;
+  }
+  order.forEach(function(c){ grid.appendChild(c); });
+  pubOrder.forEach(function(c){ c.classList.add('is-hidden'); });
+  matching.forEach(function(c, i){ if(i < visible) c.classList.remove('is-hidden'); });
   var count = document.getElementById('blogCount');
   if(count){
-    if(currentFilter === 'all'){
-      count.textContent = 'Showing ' + Math.min(limit, matching.length) + ' of ' + matching.length + ' articles';
+    var label;
+    if(total === 0){
+      label = 'No articles found';
+      if(currentQueryRaw) label += ' for \u201c' + currentQueryRaw + '\u201d';
+      if(currentFilter !== 'all') label += ' in ' + currentFilter;
     } else {
-      count.textContent = matching.length + (matching.length === 1 ? ' article' : ' articles') + ' in ' + currentFilter;
+      label = 'Showing ' + visible + ' of ' + total + (total === 1 ? ' article' : ' articles');
+      if(currentQueryRaw) label += ' for \u201c' + currentQueryRaw + '\u201d';
+      if(currentFilter !== 'all') label += ' in ' + currentFilter;
     }
+    count.textContent = label;
+  }
+  var empty = document.getElementById('blogEmpty');
+  if(empty){
+    empty.hidden = total !== 0;
+    var q = document.getElementById('blogEmptyQuery');
+    if(q) q.textContent = currentQueryRaw ? '\u201c' + currentQueryRaw + '\u201d' : '';
   }
   var btn = document.getElementById('blogShowMore');
-  if(btn){btn.style.display = (currentFilter === 'all' && matching.length > shown) ? '' : 'none';}
+  var moreRemain = total > visible;
+  var showBtn = moreRemain && autoCycles >= 2;
+  if(btn){
+    var hadFocus = (document.activeElement === btn);
+    btn.style.display = showBtn ? '' : 'none';
+    if(hadFocus && !showBtn){
+      var c2 = document.getElementById('blogCount');
+      if(c2) c2.focus();
+    }
+  }
+  if(moreRemain && autoCycles < 2){ armObserver(); } else { disarmObserver(); }
+  if(moreRemain && autoCycles < 2 && document.documentElement.scrollHeight <= window.innerHeight + 1){ scrolled = true; }
+  syncPageParam();
 }
-function applyFilter(t){
-  currentFilter = t;
+
+function resetView(){
   shown = CARDS_PER_PAGE;
-  document.querySelectorAll('.blog-filter').forEach(function(b){b.classList.toggle('active', b.getAttribute('data-track') === t);});
+  autoCycles = 0;
+  scrolled = false;
   renderBlog();
 }
+
+function applyFilter(t){
+  currentFilter = t;
+  document.querySelectorAll('.blog-filter').forEach(function(b){
+    var on = b.getAttribute('data-track') === t;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  resetView();
+}
+
+function applyQuery(raw){
+  currentQueryRaw = (raw || '').replace(/^\s+|\s+$/g, '');
+  currentQuery = nsNorm(raw);
+  resetView();
+}
+
+window.addEventListener('scroll', function(){
+  scrolled = true;
+  if(!sentinel || !observer) return;
+  var r = sentinel.getBoundingClientRect();
+  if(r.top < window.innerHeight + 400 && r.bottom > -400) tryAutoLoad();
+}, {passive: true});
 document.querySelectorAll('.blog-filter').forEach(function(btn){
   btn.addEventListener('click', function(){ applyFilter(btn.getAttribute('data-track')); });
 });
 var showMore = document.getElementById('blogShowMore');
-if(showMore){showMore.addEventListener('click', function(){shown += CARDS_PER_PAGE; renderBlog();});}
-var h = window.location.hash.replace('#','');
-if(TRACK_BY_HASH[h]){applyFilter(TRACK_BY_HASH[h]);} else {renderBlog();}
+if(showMore){ showMore.addEventListener('click', loadMoreManual); }
+var searchForm = document.getElementById('blogSearchForm');
+var searchInput = document.getElementById('blogSearchInput');
+if(searchInput){
+  searchInput.addEventListener('input', function(){ applyQuery(searchInput.value); });
+  searchInput.addEventListener('search', function(){ applyQuery(searchInput.value); });
+}
+if(searchForm){
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(searchInput) applyQuery(searchInput.value);
+  });
+}
+var clearSearch = document.getElementById('blogClearSearch');
+if(clearSearch){
+  clearSearch.addEventListener('click', function(){
+    if(searchInput){ searchInput.value = ''; }
+    applyQuery('');
+    if(searchInput) searchInput.focus();
+  });
+}
+var resetFilters = document.getElementById('blogResetFilters');
+if(resetFilters){
+  resetFilters.addEventListener('click', function(){
+    if(searchInput){ searchInput.value = ''; }
+    currentQuery = '';
+    currentQueryRaw = '';
+    applyFilter('all');
+    if(searchInput) searchInput.focus();
+  });
+}
+grid = document.querySelector('.blog-grid');
+sentinel = document.getElementById('blogSentinel');
+pubOrder = Array.prototype.slice.call(document.querySelectorAll('.blog-card'));
+(function initBlog(){
+  var page = 1;
+  var q = '';
+  try{
+    var params = new URLSearchParams(window.location.search);
+    var p = parseInt(params.get('page'), 10);
+    if(!isNaN(p) && p > 1) page = p;
+    q = params.get('q') || '';
+  }catch(e){}
+  var h = window.location.hash.replace('#', '');
+  if(TRACK_BY_HASH[h]){ currentFilter = TRACK_BY_HASH[h]; }
+  document.querySelectorAll('.blog-filter').forEach(function(b){
+    var on = b.getAttribute('data-track') === currentFilter;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if(q && searchInput){
+    searchInput.value = q;
+    currentQueryRaw = q.replace(/^\s+|\s+$/g, '');
+    currentQuery = nsNorm(q);
+  }
+  shown = CARDS_PER_PAGE * page;
+  autoCycles = Math.min(Math.max(page - 1, 0), 2);
+  renderBlog();
+})();
 """
 
 ARTICLE_JS = """
@@ -818,6 +1039,57 @@ def render_author_page():
     open("authors/abhigyan-rai", "w", encoding="utf-8").write(page)
     open("authors/abhigyan-rai.html", "w", encoding="utf-8").write(page)
 
+# ---------- blog listing: search + two-cycle loading ----------
+# Search bar + empty state + pagination links for the listing page only.
+# The search CSS lives inline here (listing-only styles, same precedent as
+# the fees page inline <style>): no versioned-stylesheet bump is needed,
+# and the 111 article pages are untouched.
+SEARCH_STYLE = """
+      <style>
+      .blog-search{position:relative;max-width:560px;margin:24px 0 0}
+      .blog-search-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+      .blog-search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:flex;color:var(--muted);pointer-events:none}
+      .blog-search-icon svg{width:18px;height:18px}
+      .blog-search input[type=search]{width:100%;height:48px;padding:0 58px 0 46px;font:500 15px var(--font-b);color:var(--ink);background:#F4F4F5;border:1px solid var(--line-soft);border-radius:999px;outline:none}
+      .blog-search input[type=search]::-webkit-search-cancel-button,.blog-search input[type=search]::-webkit-search-decoration{display:none}
+      .blog-search input[type=search]::placeholder{color:var(--muted)}
+      .blog-search input[type=search]:focus{border-color:var(--brand-blue);outline:2px solid var(--focus-color);outline-offset:2px;background:#fff}
+      .blog-search-go{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;border-radius:50%;background:var(--brand-blue);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+      .blog-search-go:hover{background:var(--brand-blue-hover)}
+      .blog-search-go:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
+      .blog-search-go svg{width:18px;height:18px}
+      .blog-empty{margin:8px 0 30px;padding:28px 24px;border:1px solid var(--line-soft);border-radius:12px;background:#fff;text-align:center}
+      .blog-empty p{font-size:16px;color:var(--ink2);margin:0 0 16px}
+      .blog-empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+      .blog-empty-btn{font:700 14px var(--font-b);color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
+      .blog-empty-btn:hover{border-color:var(--brand-blue);color:var(--brand-blue)}
+      #blogSentinel{height:1px}
+      .blog-pages{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
+      .blog-pages a{color:var(--brand-blue);font-weight:700;margin:0 4px;text-decoration:none}
+      .blog-pages a:hover{text-decoration:underline}
+      @media(max-width:600px){.blog-search{max-width:none}}
+      </style>
+"""
+
+SEARCH_FORM = """
+      <form class="blog-search" id="blogSearchForm" role="search" action="/blog" method="get">
+        <label class="blog-search-label" for="blogSearchInput">Search articles</label>
+        <span class="blog-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
+        <input type="search" id="blogSearchInput" name="q" placeholder="Search Articles &amp; More" autocomplete="off">
+        <button type="submit" class="blog-search-go" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </form>
+"""
+
+EMPTY_HTML = """
+      <div class="blog-empty" id="blogEmpty" hidden>
+        <p>No articles match <span id="blogEmptyQuery"></span>. Try a different search or reset the filters.</p>
+        <div class="blog-empty-actions">
+          <button type="button" class="blog-empty-btn" id="blogClearSearch">Clear search</button>
+          <button type="button" class="blog-empty-btn" id="blogResetFilters">Reset filters</button>
+        </div>
+      </div>
+"""
+
 # ---------- blog.html ----------
 nav, foot = chrome('')
 filters = (f'<button type="button" class="blog-filter active" data-track="all">All topics</button>' + ''.join(
@@ -875,6 +1147,9 @@ if ONLY:
     open('blog.html', 'w', encoding='utf-8').write(_listing)
 else:
     cards = '\n'.join(card_html(p) for p in POSTS)
+    # 12 = CARDS_PER_PAGE in LISTING_JS; one link per batch of the library.
+    page_links = ' '.join(f'<a href="?page={n}">{n}</a>'
+                          for n in range(1, (len(POSTS) + 11) // 12 + 1))
     blog_html = (head('Blog', 'Practical guides for the careers NaukriSala trains for — compliance, ServiceNow, data, cloud, and the job hunt itself.', 'blog', '') + nav + f"""
 <main id="main">
   <section class="section">
@@ -884,12 +1159,16 @@ else:
         <h1>Insights for your next career move.</h1>
         <p class="blog-lede">Practical knowledge, industry insights and career guidance to help you understand the roles you're working towards.</p>
       </div>
-      <p class="blog-count" id="blogCount"></p>
+{SEARCH_STYLE}{SEARCH_FORM}
+      <p class="blog-count" id="blogCount" role="status" aria-live="polite" tabindex="-1"></p>
       <div class="blog-filters">{filters}</div>
       <div class="blog-grid">
 {cards}
       </div>
-      <div class="show-more-wrap"><button type="button" class="show-more-btn" id="blogShowMore">Show more articles</button></div>
+      <div id="blogSentinel" aria-hidden="true"></div>
+{EMPTY_HTML}
+      <div class="show-more-wrap"><button type="button" class="show-more-btn" id="blogShowMore">Show more blogs</button></div>
+      <noscript><nav class="blog-pages" aria-label="Blog pages">Pages: {page_links}</nav></noscript>
     </div>
   </section>
 </main>
