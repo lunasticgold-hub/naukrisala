@@ -1046,7 +1046,9 @@ def render_author_page():
 # and the 111 article pages are untouched.
 SEARCH_STYLE = """
       <style>
-      .blog-search{position:relative;max-width:560px;margin:24px 0 0}
+      .blog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:32px}
+      .blog-top .blog-head{flex:1 1 auto;min-width:0}
+      .blog-search{position:relative;flex:0 0 380px;max-width:380px;margin:10px 0 0}
       .blog-search-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
       .blog-search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:flex;color:var(--muted);pointer-events:none}
       .blog-search-icon svg{width:18px;height:18px}
@@ -1067,7 +1069,7 @@ SEARCH_STYLE = """
       .blog-pages{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
       .blog-pages a{color:var(--brand-blue);font-weight:700;margin:0 4px;text-decoration:none}
       .blog-pages a:hover{text-decoration:underline}
-      @media(max-width:600px){.blog-search{max-width:none}}
+      @media(max-width:900px){.blog-top{flex-direction:column;gap:0}.blog-search{flex:none;width:100%;max-width:none;margin:20px 0 0}}
       </style>
 """
 
@@ -1154,12 +1156,13 @@ else:
 <main id="main">
   <section class="section">
     <div class="wrap">
+      <div class="blog-top">
       <div class="blog-head">
         <p class="eyebrow"><span class="dot"></span>Blog</p>
         <h1>Insights for your next career move.</h1>
         <p class="blog-lede">Practical knowledge, industry insights and career guidance to help you understand the roles you're working towards.</p>
       </div>
-{SEARCH_STYLE}{SEARCH_FORM}
+{SEARCH_STYLE}{SEARCH_FORM}      </div>
       <p class="blog-count" id="blogCount" role="status" aria-live="polite" tabindex="-1"></p>
       <div class="blog-filters">{filters}</div>
       <div class="blog-grid">
