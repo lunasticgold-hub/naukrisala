@@ -68,6 +68,8 @@
 .course-cta h3 em{font-style:normal;color:var(--brand-blue-text)}
 .course-cta p{font-size:14.5px;color:var(--ink2);line-height:1.6;max-width:520px}
 .course-cta .cc-open{font-family:var(--font-d);font-weight:800;color:var(--navy)}
+.course-cta a.cc-open{text-decoration:none}
+.course-cta a.cc-open:hover{text-decoration:underline;text-underline-offset:3px}
 .course-cta .cc-fee{font-size:13px;font-weight:700;color:var(--brand-blue-text);margin-top:10px}
 
 /* socrates quiz */

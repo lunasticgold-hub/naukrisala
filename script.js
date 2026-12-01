@@ -67,6 +67,12 @@ const COURSE_OPENINGS = {
   "sap-fico": 141, "web-dev": 230, "dotnet": 236, "dbi": 365
 };
 
+/* Course-card "N live openings" links (jobs-links.js is the canonical
+   mapping; the literal is the fallback if it failed to load). */
+function jobsHref(slug) {
+  if (window.NSJobsLinks) return NSJobsLinks.buildJobsUrl({track: slug});
+  return 'jobs?track=' + encodeURIComponent(slug);
+}
 function renderCourses() {
   const grid = document.getElementById("courseGrid");
   if (!grid) return;
@@ -94,7 +100,7 @@ function renderCourses() {
           <span class="c-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Online</span>
         </div>
         <p class="c-batch">${batch}</p>
-        ${openings ? `<p class="c-open-line"><span class="c-open" data-openings="${slug}"><b>${openings.toLocaleString('en-IN')}</b> live openings</span></p>` : ''}
+        ${openings ? `<p class="c-open-line"><a class="c-open" data-openings="${slug}" href="${jobsHref(slug)}"><b>${openings.toLocaleString('en-IN')}</b> live openings</a></p>` : ''}
         <div class="course-actions">
           <a class="btn btn-outline" href="${COURSE_PAGE[slug] || "/#demo"}">View Program</a>
           ${c.flagship ? '<a class="btn btn-primary" href="checkout/" data-course="' + c.name + '">Pay fees <span class="arr">→</span></a>' : ''}

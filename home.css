@@ -188,10 +188,10 @@
 .fact-row span{font-size:13.5px;color:var(--ink2)}
 .fact-row strong{font-family:var(--font-d);font-size:17px;font-weight:800;color:var(--navy);white-space:nowrap}
 .fact-row strong em{font-style:normal;color:var(--brand-blue-text)}
-.flag-side .fs-cta{margin-top:auto;padding-top:26px}
-.flag-side .fs-cta a{color:var(--brand-blue-text);font-weight:700;font-size:14.5px;text-decoration:none}
-.flag-side .fs-cta a:hover{text-decoration:underline;text-underline-offset:3px}
-.flag-side .fs-cta p{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.55}
+.flag-side .fs-cta{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.flag-side .fs-cta a:not(.btn){color:var(--brand-blue-text);font-weight:700;font-size:14.5px;text-decoration:none}
+.flag-side .fs-cta a:not(.btn):hover{text-decoration:underline;text-underline-offset:3px}
+.flag-side .fs-cta p{font-size:12.5px;color:var(--muted);margin-top:0;line-height:1.55}
 
 /* ---------- curriculum tabs ---------- */
 .curr{display:grid;grid-template-columns:340px 1fr;gap:22px;max-width:1080px;margin:0 auto;align-items:start}
@@ -350,10 +350,12 @@
 .c-meta svg{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 .c-mode{font-size:12.5px;font-weight:600;color:var(--muted)}
 .c-batch{font-size:13.5px;color:var(--ink2);margin-top:2px}
-.c-open-line{font-size:13px;margin-top:2px}
+.c-open-line{font-size:13px;margin-top:2px;position:relative;z-index:2}
 .c-open-line .c-open{font-size:12.5px}
 .c-open{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#0E5C31;background:var(--green-bg);border:1px solid rgba(23,138,76,.28);border-radius:999px;padding:5px 12px}
 .c-open b{font-family:var(--font-d);font-weight:800}
+.c-open-line a.c-open{text-decoration:none}
+.c-open-line a.c-open:hover{border-color:rgba(23,138,76,.55)}
 .c-dur{font-size:12.5px;font-weight:600;color:var(--muted)}
 .c-fee{font-size:13px;font-weight:600;color:var(--brand-blue-text);border-top:1px solid var(--line-soft);padding-top:12px}
 

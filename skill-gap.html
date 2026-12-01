@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="styles.css?v=20261130h">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
-<link rel="stylesheet" href="tools.css?v=20261130a">
+<link rel="stylesheet" href="tools.css?v=20261202a">
 
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
@@ -136,9 +136,9 @@
 
     <div class="course-cta" id="sgCourse"></div>
 
-    <p class="hint" style="margin-top:18px">Openings counts come from the live NaukriSala board. On the board, use the track filter chips at the top to see only your track's openings.</p>
+    <p class="hint" style="margin-top:18px">Openings counts come from the live NaukriSala board. The button below opens your track's openings, already filtered.</p>
     <div class="btn-row" style="margin-top:12px">
-      <a class="btn btn-dark" href="jobs">Browse the live jobs board <span class="arr">→</span></a>
+      <a class="btn btn-dark" id="sgJobsBtn" href="jobs">Browse the live jobs board <span class="arr">→</span></a>
       <a class="btn btn-outline" href="socrates">Practise interviews with Socrates</a>
     </div>
   </div>
@@ -221,6 +221,7 @@
 </footer>
 
 <script src="keywords.js"></script>
+<script src="jobs-links.js?v=20261202a"></script>
 <script>
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
@@ -256,6 +257,14 @@ function renderChecklist() {
 function updateResult() {
   const slug = $('sgTrack').value;
   const track = TRACKS.find(t => t.slug === slug);
+  /* The jobs-board button follows the selected track (jobs-links.js is
+     the canonical mapping; the literal is the fallback if it failed
+     to load). Before JS runs, href="jobs" — the unfiltered board. */
+  const jobsHref = window.NSJobsLinks
+    ? NSJobsLinks.buildJobsUrl({track: slug})
+    : 'jobs?track=' + encodeURIComponent(slug);
+  const jobsBtn = document.getElementById('sgJobsBtn');
+  if (jobsBtn) jobsBtn.href = jobsHref;
   const all = (SKILL_GROUPS[slug] || []).flatMap(g => g[1]);
   const known = [...document.querySelectorAll('.sg-box:checked')].map(b => b.value);
   const toLearn = all.filter(s => !known.includes(s));
@@ -277,7 +286,7 @@ function updateResult() {
   $('sgCourse').innerHTML = `
     <div class="cc-main">
       <h3>Learn the gap: the <em>${esc(track.label)}</em> course</h3>
-      <p>${n ? `<span class="cc-open">${n.toLocaleString('en-IN')} live openings</span> for this track are on the board right now. ` : ''}The course teaches the checklist above as a structured, mentor-led programme — 100% online.</p>
+      <p>${n ? `<a class="cc-open" href="${jobsHref}">${n.toLocaleString('en-IN')} live openings</a> for this track are on the board right now. ` : ''}The course teaches the checklist above as a structured, mentor-led programme — 100% online.</p>
       <p class="cc-fee">₹15,000 to start — rest after placement, from salary</p>
     </div>
     <div class="btn-row">

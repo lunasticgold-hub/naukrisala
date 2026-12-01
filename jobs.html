@@ -56,10 +56,16 @@
 @media(max-width:900px){.jobs-hero-grid{grid-template-columns:1fr}.jobs-hero-media{display:none}}
 .controls{position:sticky;top:72px;z-index:50;background:#fff;border-bottom:1px solid var(--line-soft);box-shadow:0 10px 26px rgba(11,21,41,.07);padding:14px 0}
 .controls-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.filter-toggle-row{display:flex;justify-content:flex-end}
+.filter-toggle-row{display:flex;justify-content:flex-end;gap:10px}
 .controls:not(.collapsed) .filter-toggle-row{margin-bottom:10px}
 .filter-toggle{font:700 12.5px var(--font-b);color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
 .filter-toggle:hover{border-color:var(--navy);color:var(--navy)}
+.filter-clear{font:700 12.5px var(--font-b);color:var(--brand-blue-text);background:var(--brand-blue-light);border:1px solid var(--brand-blue-border);border-radius:999px;padding:8px 14px;cursor:pointer}
+.filter-clear:hover{border-color:var(--brand-blue)}
+.filter-clear[hidden]{display:none}
+#listings{scroll-margin-top:140px}
+.loading{color:var(--muted);font-size:15px;padding:24px 0}
+.empty-clear{font:inherit;color:var(--brand-blue-text);font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .controls.collapsed #filterBody{display:none}
 .search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
 .search:focus-within{border-color:var(--brand-blue);outline:2px solid var(--focus-color);outline-offset:2px;background:#fff}
@@ -282,7 +288,7 @@
 
   <div class="controls">
     <div class="wrap">
-      <div class="filter-toggle-row"><button id="filterToggle" class="filter-toggle" type="button" aria-expanded="true" aria-controls="filterBody">Hide filters &#10005;</button></div>
+      <div class="filter-toggle-row"><button id="clearFilters" class="filter-clear" type="button" hidden>Clear filters &#10005;</button><button id="filterToggle" class="filter-toggle" type="button" aria-expanded="true" aria-controls="filterBody">Hide filters &#10005;</button></div>
       <div id="filterBody">
       <div class="controls-row">
         <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search role, company, or city…" autocomplete="off"></label>
@@ -310,7 +316,7 @@
         <p class="count" id="count" aria-live="polite">Loading jobs…</p>
         <p class="fine" id="updated"></p>
       </div>
-      <div class="job-grid" id="grid"></div>
+      <div class="job-grid" id="grid"><p class="loading">Loading jobs…</p></div>
       <div class="pager" id="pager"></div>
       <div class="src-note">
         <p class="fine">Listings aggregated from live India job postings. Applying happens on the employer's own site — NaukriSala never submits applications on your behalf. New batches of openings are added periodically.</p>
@@ -395,6 +401,7 @@
   </div>
 </footer>
 
+<script src="jobs-links.js?v=20261202a"></script>
 <script>
 const board = document.getElementById('board');
 /* Shared loading promises (M1 fix, 30 Nov 2026): jobsPromise used to be
@@ -483,6 +490,8 @@ const grid = document.getElementById('grid'),
       count = document.getElementById('count'),
       updated = document.getElementById('updated');
 let JOBS = [], active = 'all', activeLabel = 'All tracks', sortMode = 'new', typeF = 'all', locF = '', ageF = 0, page = 1;
+let liveLabels = {}, liveCities = {};
+const clearBtn = document.getElementById('clearFilters');
 const PER_PAGE = 50;
 
 /* Age label from the canonical posting date: calendar days between the
@@ -501,6 +510,62 @@ const rel = iso => {
 };
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const siteUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+
+/* Deep-link state (jobs-links.js): the board's URL is the single source
+   of truth for a shareable selection. syncUrl() runs at the end of every
+   render(), so copy, refresh and Back/Forward all preserve the selection. */
+function stateParams() {
+  return {track: active === 'all' ? null : active,
+          city: locF === '__pan' ? '__pan' : (locF || null),
+          q: q.value.trim() || null,
+          type: typeF === 'all' ? null : typeF,
+          age: ageF || null,
+          sort: sortMode === 'new' ? null : sortMode,
+          page: page > 1 ? page : null};
+}
+function syncUrl() {
+  if (!window.NSJobsLinks) return;
+  try { history.replaceState(null, '', location.pathname + NSJobsLinks.buildQuery(stateParams())); } catch (e) { /* file:// or old browser */ }
+}
+function syncControlsUI() {
+  chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.s === active));
+  document.querySelectorAll('#typeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.v === typeF));
+  document.querySelectorAll('#ageChips .chip').forEach(c => c.classList.toggle('active', Number(c.dataset.v) === ageF));
+  const locSel = document.getElementById('loc');
+  if (locSel) locSel.value = locF;
+  const sortSel = document.getElementById('sort');
+  if (sortSel) sortSel.value = sortMode;
+}
+function resetFilters() {
+  active = 'all'; activeLabel = 'All tracks'; locF = ''; q.value = '';
+  typeF = 'all'; ageF = 0; sortMode = 'new'; page = 1;
+  syncControlsUI();
+  render();
+}
+function updateClearBtn() {
+  if (!clearBtn) return;
+  clearBtn.hidden = !(active !== 'all' || locF !== '' || q.value.trim() !== '' || typeF !== 'all' || ageF !== 0);
+}
+/* Read the URL into state: unknown track/city values are dropped, never
+   invented. Returns true when the URL carries a real selection. */
+function applyUrlToState() {
+  const p = (window.NSJobsLinks ? NSJobsLinks.parseJobsUrl(location.search) : null) ||
+    {track: null, city: '', q: '', type: 'all', age: 0, sort: 'new', page: 1, contextual: false};
+  active = (p.track && liveLabels[p.track]) ? p.track : 'all';
+  activeLabel = active === 'all' ? 'All tracks' : liveLabels[active];
+  if (p.city) {
+    const c = liveCities[p.city.toLowerCase()];
+    locF = c || (p.city === '__pan' ? '__pan' : '');
+  } else locF = '';
+  q.value = p.q || '';
+  typeF = p.type || 'all';
+  ageF = p.age || 0;
+  sortMode = p.sort || 'new';
+  page = p.page || 1;
+  return p.contextual;
+}
+if (clearBtn) clearBtn.addEventListener('click', resetFilters);
+grid.addEventListener('click', e => { if (e.target.closest('.empty-clear')) resetFilters(); });
 
 function currentList() {
   /* Filter the COMPLETE dataset first, then sort the complete filtered
@@ -641,13 +706,15 @@ function render() {
         <span class="foot-links">${siteUrl(j.employer_website) ? `<a class="job-site" href="${esc(j.employer_website)}" target="_blank" rel="noopener nofollow">Company site ↗</a>` : ''}<a class="job-apply" href="${esc(j.direct_url || j.url)}" target="_blank" rel="noopener nofollow">Apply →</a></span>
       </div>
     </article>`).join('')
-    : '<p class="empty">No openings match those filters. Try widening the date range or clearing a filter.</p>';
+    : '<p class="empty">No openings match those filters. Try widening the date range or <button type="button" class="empty-clear">clearing all filters</button>.</p>';
   const pager = document.getElementById('pager');
   pager.innerHTML = total ? `<button type="button" id="pgPrev"${page <= 1 ? ' disabled' : ''}>\u2190 Previous</button><span>Showing ${start + 1}\u2013${Math.min(start + PER_PAGE, total)} of ${total} \u00b7 Page ${page} of ${pages}</span><button type="button" id="pgNext"${page >= pages ? ' disabled' : ''}>Next \u2192</button>` : '';
   const prev = document.getElementById('pgPrev');
   if (prev) prev.addEventListener('click', () => { page--; render(); document.getElementById('grid').scrollIntoView({behavior: 'smooth'}); });
   const next = document.getElementById('pgNext');
   if (next) next.addEventListener('click', () => { page++; render(); document.getElementById('grid').scrollIntoView({behavior: 'smooth'}); });
+  syncUrl();
+  updateClearBtn();
 }
 
 function chipRow(el, options, get, set, parse) {
@@ -665,10 +732,17 @@ function chipRow(el, options, get, set, parse) {
 boardReady.then(d => {
   JOBS = d.jobs;
   updated.textContent = 'Updated ' + d.fetched_at;
+  /* Live validation maps for deep links: a track/city only counts if it
+     exists in today's data. */
+  d.jobs.forEach(j => { if (!liveLabels[j.course]) liveLabels[j.course] = j.course_label; });
+  d.jobs.forEach(j => { if (j.city) liveCities[j.city.toLowerCase()] = j.city; });
+  /* Initialise from the URL BEFORE the first render, so a contextual
+     arrival lands on its filtered results — never the unfiltered board. */
+  const contextual = applyUrlToState();
   const labels = [['all', 'All tracks']];
   d.jobs.forEach(j => { if (!labels.find(l => l[0] === j.course)) labels.push([j.course, j.course_label]); });
   chips.innerHTML = labels.map(([s, l]) =>
-    `<button type="button" class="chip${s === 'all' ? ' active' : ''}" data-s="${s}">${esc(l)}</button>`).join('');
+    `<button type="button" class="chip${s === active ? ' active' : ''}" data-s="${s}">${esc(l)}</button>`).join('');
   chips.addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     active = b.dataset.s;
@@ -694,20 +768,47 @@ boardReady.then(d => {
       `<option value="${esc(c)}">${esc(c)} (${n})</option>`));
   locSel.insertAdjacentHTML('beforeend',
     `<option value="__pan">Pan-India — city not listed (${panN})</option>`);
+  locSel.value = locF;
+  document.getElementById('sort').value = sortMode;
   document.getElementById('sort').addEventListener('change', e => { sortMode = e.target.value; page = 1; render(); });
   locSel.addEventListener('change', e => { locF = e.target.value; page = 1; render(); });
   let searchTimer = null;
   q.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { page = 1; render(); }, 250); });
   render();
-}).catch(() => { count.textContent = 'Could not load jobs right now.'; });
+  /* Contextual arrival: controls start collapsed — results visible, the
+     scope in the count line, "Show filters" on the toggle — and the
+     results heading scrolls into view below the sticky header. */
+  if (contextual) {
+    setControlsCollapsed(true);
+    document.getElementById('listings').scrollIntoView({behavior: 'instant', block: 'start'});
+  }
+}).catch(() => {
+  count.textContent = 'Could not load jobs right now.';
+  grid.innerHTML = '<p class="empty">Could not load jobs right now — please check your connection and refresh the page.</p>';
+});
+
+/* Back/Forward between board states re-applies the URL (replaceState
+   keeps the history clean; this is the safety net for any same-document
+   entries). */
+window.addEventListener('popstate', () => {
+  if (!JOBS.length) return;
+  const contextual = applyUrlToState();
+  syncControlsUI();
+  setControlsCollapsed(contextual);
+  render();
+});
 }
 
 const filterToggle = document.getElementById('filterToggle'),
       controlsBar = document.querySelector('.controls');
-if (filterToggle && controlsBar) filterToggle.addEventListener('click', () => {
-  const collapsed = controlsBar.classList.toggle('collapsed');
+function setControlsCollapsed(collapsed) {
+  if (!filterToggle || !controlsBar) return;
+  controlsBar.classList.toggle('collapsed', collapsed);
   filterToggle.setAttribute('aria-expanded', String(!collapsed));
   filterToggle.innerHTML = collapsed ? 'Show filters \u25BE' : 'Hide filters \u2715';
+}
+if (filterToggle && controlsBar) filterToggle.addEventListener('click', () => {
+  setControlsCollapsed(!controlsBar.classList.contains('collapsed'));
 });
 document.getElementById('navToggle').addEventListener('click', () =>
   document.getElementById('navLinks').classList.toggle('open'));
