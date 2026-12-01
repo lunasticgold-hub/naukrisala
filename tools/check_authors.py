@@ -244,6 +244,35 @@ def main():
                       "Person must carry name/url/sameAs/jobTitle/"
                       "worksFor/description and no image")
 
+            # FAQPage: present exactly when the article visibly carries
+            # an FAQ section, with the same Q&As (restored after the
+            # 1 Dec cluster's FAQPage was found stripped by regeneration).
+            faq_sec = re.search(
+                r'<h2[^>]*>Frequently asked questions</h2>', html)
+            vis_faq = []
+            if faq_sec:
+                sect = html[faq_sec.end():]
+                nxt = re.search(r'<h2[^>]*>', sect)
+                if nxt:
+                    sect = sect[:nxt.start()]
+                for q, a in re.findall(
+                        r'<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>', sect, re.S):
+                    q, a = plain(q), plain(a)
+                    if q and a:
+                        vis_faq.append((q, a))
+            faqs = [n for n in graph if n.get("@type") == "FAQPage"]
+            check(results, f"{tag}: FAQPage matches visible FAQs",
+                  (len(faqs) == 1) == bool(vis_faq),
+                  f"{len(faqs)} FAQPage nodes for {len(vis_faq)} "
+                  f"visible Q&As")
+            if faqs and vis_faq:
+                got = [(q["name"], q["acceptedAnswer"]["text"])
+                       for q in faqs[0].get("mainEntity", [])]
+                check(results, f"{tag}: FAQPage Q&As match visible text",
+                      got == vis_faq,
+                      "FAQPage questions/answers must equal the "
+                      "visible FAQ section")
+
     # ---- 4. author page ----------------------------------------------
     apath = os.path.join(ROOT, "authors", "abhigyan-rai.html")
     check(results, "author page exists", os.path.exists(apath))

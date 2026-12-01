@@ -81,6 +81,7 @@
 
 /* --- article: compact byline --- */
 .post-byline-compact{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 26px}
+.post-byline-compact .byline-seg{white-space:nowrap}
 .post-byline-compact a{color:var(--brand-blue-text);font-weight:600;text-decoration:none}
 .post-byline-compact a:hover{text-decoration:underline}
 .post-byline-compact time{color:var(--ink);font-weight:600}

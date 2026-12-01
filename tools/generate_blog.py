@@ -503,7 +503,7 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None,
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}styles.css?v=20261130h">
 <link rel="stylesheet" href="{prefix}home.css?v=20261130b">
-<link rel="stylesheet" href="{prefix}blog.css?v=20261202a">
+<link rel="stylesheet" href="{prefix}blog.css?v=20261202b">
 <link rel="stylesheet" href="{prefix}contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
@@ -632,15 +632,18 @@ def dates_line(post):
     exact date anywhere."""
     pub = post.get("datePublished")
     if pub:
-        out = (f'Published <time class="byline-published" '
-               f'datetime="{pub}">{format_date(pub)}</time>')
+        out = (f'<span class="byline-seg">Published '
+               f'<time class="byline-published" '
+               f'datetime="{pub}">{format_date(pub)}</time></span>')
     else:
-        out = "Originally published in 2026"
+        out = ('<span class="byline-seg">Originally published in '
+               '2026</span>')
     upd = post.get("dateModified")
     if upd:
-        out += (f' <span aria-hidden="true">·</span> Updated '
+        out += (f' <span aria-hidden="true">·</span> '
+                f'<span class="byline-seg">Updated '
                 f'<time class="byline-updated" '
-                f'datetime="{upd}">{format_date(upd)}</time>')
+                f'datetime="{upd}">{format_date(upd)}</time></span>')
     return out
 
 
@@ -653,12 +656,14 @@ def byline_html(post):
     rev = post.get("dateReviewed")
     rev_html = ""
     if rev:
-        rev_html = (f' <span aria-hidden="true">·</span> Reviewed '
+        rev_html = (f' <span aria-hidden="true">·</span> '
+                    f'<span class="byline-seg">Reviewed '
                     f'<time class="byline-reviewed" datetime="{rev}">'
-                    f'{format_date(rev)}</time>')
-    return (f'<p class="post-byline-compact">Written by '
+                    f'{format_date(rev)}</time></span>')
+    return (f'<p class="post-byline-compact">'
+            f'<span class="byline-seg">Written by '
             f'<a href="../authors/abhigyan-rai">'
-            f'{html.escape(a["name"])}</a>'
+            f'{html.escape(a["name"])}</a></span>'
             f' <span aria-hidden="true">·</span> {dates_line(post)}'
             f'{rev_html}</p>')
 

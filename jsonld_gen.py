@@ -242,6 +242,39 @@ def build_faq(canonical, html):
             "mainEntity": items}
 
 
+def build_article_faq(canonical, html):
+    """FAQPage node for a blog article, parsed from the article's own
+    visible FAQ section: an <h2>Frequently asked questions</h2> followed
+    by <h3>Question</h3><p>Answer</p> pairs (the 16 AML/KYC cluster
+    articles carry these in their posts.js bodies). Schema and page
+    cannot drift apart: the questions/answers are the visible text.
+    Returns None when the article has no FAQ section — most articles
+    have none, and no FAQPage is invented for them."""
+    if not html:
+        return None
+    m = re.search(r'<h2[^>]*>Frequently asked questions</h2>', html)
+    if not m:
+        return None
+    section = html[m.end():]
+    nxt = re.search(r'<h2[^>]*>', section)
+    if nxt:
+        section = section[:nxt.start()]
+    items = []
+    seen = set()
+    for q, a in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>',
+                           section, re.S):
+        q, a = _text(q), _text(a)
+        if q and a and q not in seen:
+            seen.add(q)
+            items.append({"@type": "Question", "name": q,
+                          "acceptedAnswer": {"@type": "Answer",
+                                             "text": a}})
+    if not items:
+        return None
+    return {"@type": "FAQPage", "@id": canonical + "#faq",
+            "mainEntity": items}
+
+
 def build_graph(rel, title, desc, canonical, html=""):
     headline = re.sub(r"\s*\|\s*NaukriSala\s*$", "", title).strip() or title
     org = {"@type": "Organization", "@id": BASE + "/#organization",
@@ -291,6 +324,11 @@ def build_graph(rel, title, desc, canonical, html=""):
         if upd:
             page["dateModified"] = upd.group(1)
         graph.append(person_node())
+        # Blog FAQ sections (visible H2 + H3 Q&A pairs, cluster articles):
+        # schema only when the Q&As are visibly present, from the same text.
+        afaq = build_article_faq(canonical, html)
+        if afaq:
+            graph.append(afaq)
     if rel in COURSE_PAGES:
         course = build_course(rel, canonical, desc, html)
         if course:
