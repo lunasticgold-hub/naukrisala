@@ -427,6 +427,12 @@ def main():
         jobs = [j for j in jobs if j.get("id") not in flagged]
         print(f"removed {before - len(jobs)} admin-flagged jobs")
     fixed = ensure_unique_ids(jobs)
+    # Ids were rewritten just above (duplicate ids get a hash suffix), and
+    # id is the final tie-break of sort_key — so re-sort: without this, a
+    # rewritten id can land out of order against a neighbour tied on the
+    # same posted/discovered date, and validate_sort check 5 fails the run
+    # (1 Dec 2026: two 28 Nov jobs, refresh aborted, 453 new jobs lost).
+    jobs.sort(key=sort_key)
     d["jobs"] = jobs
     d["total"] = len(jobs)
     d["fetched_at"] = today
