@@ -42,6 +42,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from author_data import REVIEW_DISCLOSURE, today_ist
+
 REPO = Path(__file__).resolve().parent.parent
 
 
@@ -75,7 +78,11 @@ def body_from_plain_text(text):
 
 def build_js_object(post):
     """Render one post as a JS object literal (JSON strings are valid JS)."""
-    fields = ["slug", "title", "track", "read", "excerpt", "body",
+    fields = ["slug", "title", "track", "read",
+              "authorId", "reviewerId", "datePublished",
+              "publicationDateStatus", "dateModified", "dateReviewed",
+              "reviewType", "reviewDisclosure",
+              "excerpt", "body",
               "topic_family", "visual_concept", "featured_image"]
     parts = []
     for f in fields:
@@ -189,8 +196,22 @@ def main():
     if read < 1:
         raise SystemExit("--read must be 1 or more")
 
+    # Author/date fields for a new post. datePublished is today: in this
+    # repo's workflow the post goes live with the next deploy, and the
+    # audit's convention is the git commit date that first introduced the
+    # article — creation day and commit day are the same day. The
+    # generator never overwrites datePublished afterwards.
+    today = today_ist().isoformat()
     post = {"slug": args.slug, "title": args.title.strip(),
             "track": args.track, "read": read,
+            "authorId": "abhigyan-rai",
+            "reviewerId": "abhigyan-rai",
+            "datePublished": today,
+            "publicationDateStatus": "exact_verified",
+            "dateModified": None,
+            "dateReviewed": today,
+            "reviewType": "internal_author_review",
+            "reviewDisclosure": REVIEW_DISCLOSURE,
             "excerpt": args.excerpt.strip(), "body": body,
             "topic_family": args.topic_family.strip(),
             "visual_concept": args.visual_concept.strip(),

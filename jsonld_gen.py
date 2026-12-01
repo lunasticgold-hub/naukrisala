@@ -6,11 +6,13 @@ and canonical — nothing invented):
 - Organization + WebSite on every page (no sameAs: no verified social
   handles exist; no address/phone: none verified — the demo form's WhatsApp
   number is a placeholder and must never be published as contact info).
-- WebPage on main pages, Article on blog posts (no datePublished: posts
-  carry no publish date in their files, and the "10 Jan 2027" string in them
-  is the Batch 9 date, not a publish date — inventing one would be wrong).
-  Blog Articles also get a BreadcrumbList (parsed from the page's own
-  breadcrumb nav) and an image (the page's own og:image).
+- WebPage on main pages, Article on blog posts (author is the Person
+  Abhigyan Rai, linked to the author page by @id; datePublished and
+  dateModified are read back from the page's own visible byline <time>
+  elements, so schema and page cannot disagree — a year-only post has
+  no <time> and gets no exact date in schema). ProfilePage + Person on
+  authors/abhigyan-rai.html (Person from tools/authors.json, no image:
+  no approved photograph exists).
 - Course on the 5 course pages (name/duration/fees parsed from the page
   itself; no duration when the page states none). A CourseInstance
   startDate is added only when the page's own topbar names a batch for
@@ -53,6 +55,34 @@ ORG_DESC = ("NaukriSala is a placement-first training academy — 100% online.")
 # only; the org description is injected on every page, so stating a fee here
 # would assert it site-wide. Per-programme fees live on the programme pages.
 LOGO = BASE + "/assets/brand/ns-logo-blue.png"
+
+# Canonical author record (tools/authors.json). The Person node below is
+# built from it; the file must exist — a missing author record is a loud
+# failure, not a silent fallback to the Organisation.
+with open(os.path.join(ROOT, "tools", "authors.json"),
+          encoding="utf-8") as _f:
+    _AUTHORS = {a["id"]: a for a in json.load(_f)["authors"]}
+_AUTHOR = _AUTHORS["abhigyan-rai"]
+AUTHOR_PAGE_ID = "https://naukrisala.in/authors/abhigyan-rai#person"
+
+# Visible-byline dates: the byline renders from posts.js, so reading the
+# <time> elements back keeps schema and page in agreement by construction.
+BYLINE_PUB_RE = re.compile(
+    r'<time class="byline-published" datetime="([^"]+)">')
+BYLINE_UPD_RE = re.compile(
+    r'<time class="byline-updated" datetime="([^"]+)">')
+
+
+def person_node():
+    """The author as a schema.org Person. No image: no approved
+    photograph exists, and a fake portrait is never generated."""
+    return {"@type": "Person", "@id": AUTHOR_PAGE_ID,
+            "name": _AUTHOR["name"],
+            "url": BASE + "/authors/abhigyan-rai",
+            "sameAs": _AUTHOR["sameAs"],
+            "jobTitle": "Founder",
+            "worksFor": {"@id": BASE + "/#organization"},
+            "description": _AUTHOR["fullBio"]}
 
 START = "<!-- NS-JSONLD-START -->"
 END = "<!-- NS-JSONLD-END -->"
@@ -223,7 +253,7 @@ def build_graph(rel, title, desc, canonical, html=""):
     if rel.startswith("blog/"):
         page = {"@type": "Article", "headline": headline, "description": desc,
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
-                "author": {"@id": BASE + "/#organization"},
+                "author": {"@id": AUTHOR_PAGE_ID},
                 "publisher": {"@id": BASE + "/#organization"}}
     else:
         page = {"@type": "WebPage", "@id": canonical + "#webpage",
@@ -231,6 +261,18 @@ def build_graph(rel, title, desc, canonical, html=""):
                 "isPartOf": {"@id": BASE + "/#website"},
                 "about": {"@id": BASE + "/#organization"}}
     graph = [org, site, page]
+    if rel == "authors/abhigyan-rai.html":
+        # The author page gets ProfilePage + Person, not a generic
+        # WebPage: the Person is the page's main entity.
+        page = {"@type": "ProfilePage", "@id": canonical + "#profilepage",
+                "url": canonical, "name": headline, "description": desc,
+                "isPartOf": {"@id": BASE + "/#website"},
+                "mainEntity": {"@id": AUTHOR_PAGE_ID}}
+        graph = [org, site, page, person_node()]
+        crumbs = _breadcrumb_list(canonical, html)
+        if crumbs:
+            graph.append(crumbs)
+        return {"@context": "https://schema.org", "@graph": graph}
     if rel.startswith("blog/"):
         og = OG_IMAGE_RE.search(html or "")
         if og:
@@ -238,6 +280,17 @@ def build_graph(rel, title, desc, canonical, html=""):
         crumbs = _breadcrumb_list(canonical, html)
         if crumbs:
             graph.append(crumbs)
+        # Dates are read back from the page's own visible byline, never
+        # typed twice: the byline renders from posts.js, so schema and
+        # page agree by construction. A year-only post has no
+        # byline-published <time> and gets no datePublished here.
+        pub = BYLINE_PUB_RE.search(html or "")
+        if pub:
+            page["datePublished"] = pub.group(1)
+        upd = BYLINE_UPD_RE.search(html or "")
+        if upd:
+            page["dateModified"] = upd.group(1)
+        graph.append(person_node())
     if rel in COURSE_PAGES:
         course = build_course(rel, canonical, desc, html)
         if course:
@@ -261,6 +314,11 @@ def main():
                     and os.path.isfile(os.path.join(ROOT, f)))
     files += sorted("blog/" + f for f in os.listdir(os.path.join(ROOT, "blog"))
                     if f.endswith(".html"))
+    authors_dir = os.path.join(ROOT, "authors")
+    if os.path.isdir(authors_dir):
+        files += sorted("authors/" + f
+                        for f in os.listdir(authors_dir)
+                        if f.endswith(".html"))
     if ONLY:
         files = [f for f in files
                  if f.startswith("blog/") and f[5:-5] in ONLY]

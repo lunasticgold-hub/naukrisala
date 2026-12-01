@@ -25,11 +25,26 @@ if os.path.isdir(blog_dir):
     for name in sorted(os.listdir(blog_dir)):
         if name.endswith(".html") and os.path.isfile(os.path.join(blog_dir, name)):
             urls.append(f"{BASE}/blog/{name[:-5]}")
+authors_dir = os.path.join(ROOT, "authors")
+if os.path.isdir(authors_dir):
+    for name in sorted(os.listdir(authors_dir)):
+        if name.endswith(".html") and os.path.isfile(os.path.join(authors_dir, name)):
+            urls.append(f"{BASE}/authors/{name[:-5]}")
+
+# lastmod is emitted ONLY for the author page (2026-12-02, its real
+# creation date). Every other URL carries no lastmod — the sitemap never
+# had any, and fabricating one would be false history.
+LASTMOD = {f"{BASE}/authors/abhigyan-rai": "2026-12-02"}
 
 lines = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
-    lines.append(f"  <url><loc>{escape(u)}</loc></url>")
+    lm = LASTMOD.get(u)
+    if lm:
+        lines.append(f"  <url><loc>{escape(u)}</loc>"
+                     f"<lastmod>{lm}</lastmod></url>")
+    else:
+        lines.append(f"  <url><loc>{escape(u)}</loc></url>")
 lines.append("</urlset>")
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write("\n".join(lines) + "\n")

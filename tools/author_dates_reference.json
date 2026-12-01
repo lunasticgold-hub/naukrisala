@@ -1,0 +1,668 @@
+{
+  "accounts-payable-three-way-match": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "accounts-receivable-ageing-who-owes": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "adverse-media-checks-public-news": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-30",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "aml-interview-questions-judgement": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-30",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "applying-smartly-fewer-better-fit": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "aws-building-blocks-ec2-s3-iam": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "bank-reconciliations-statements-ledger": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "bpo-desk-into-compliance-role": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-29",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "bpo-to-compliance-mapping-skills": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "bug-reports-developers-act-on": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "building-rest-api-frontend-use": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "catalog-items-request-workflows": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "cdd-vs-edd-when-each-applies": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-30",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "change-enablement-checks-before-release": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "changing-fields-at-thirty-plan": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "choosing-between-two-career-paths": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "ci-cd-pipeline-commit-to-deploy": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "cleaning-messy-data-pandas": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "cloud-support-roles-day-to-day": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "customer-support-to-it-bridge": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "data-portfolio-project-shows-thinking": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "debugging-python-reading-tracebacks": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "deploying-small-python-app-setup": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "devops-interview-systems-thinking": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "django-vs-flask-first-project": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "docker-containers-without-jargon": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "evaluating-language-model-output": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "explaining-career-gap-honestly": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "explaining-failed-interview-usefully": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "finance-operations-interview-process-questions": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "first-flow-designer-workflow-no-code": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "first-ninety-days-learning-team": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "follow-up-emails-after-interview": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "full-stack-project-database-api-ui": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "fund-accounting-nav-daily-activity": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "gap-year-build-proof": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "gliderecord-basics-new-developers": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "group-discussions-contributing": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "hr-round-why-this-role-why-now": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "html-css-javascript-minimum-python-developer": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "iam-mistakes-beginner-cloud-incidents": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "incident-bridges-down-systems": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "incident-problem-change-itsm-tickets": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "invoice-exceptions-stall-payments": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "itil-practices-real-operations-jobs": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "kubernetes-pods-services-why-exist": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "kyc-documents-spotting-mismatch": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-30",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "manual-to-automation-skills-transfer": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "monitoring-alerts-signal-vs-noise": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "month-end-close-checklists": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "moving-cities-for-job-questions": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "no-degree-routes-operations-roles": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "offer-letters-clauses-before-sign": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "overfitting-ace-training-fail-live": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "payroll-inputs-data-right-before-payday": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "peps-family-members-screening": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-29",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "probation-periods-confirm-day-one": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "prompting-llm-context-constraints-examples": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "python-basics-carry-into-frameworks": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "qa-interview-questions-thinking": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "questions-to-ask-interviewer-real-job": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "rag-grounding-answers-own-documents": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "re-entering-work-after-break-routine": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "reading-an-sla-clearly": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "reading-cloud-bills-logs-costs": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "reading-job-description-what-it-hides": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "reconciliation-breaks-records-disagree": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "referrals-asking-without-awkward": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "regression-vs-classification-model-type": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "remote-job-listings-checking-real": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "resume-bullets-show-what-changed": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-30",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "resume-formatting-screening-software": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "salary-discussions-without-number-first": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "sanctions-screening-false-positives-cleared": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-30",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "sar-str-reports-useful-filing": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-29",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "selenium-locators-survive-ui-changes": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "service-desk-to-operations-engineer": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "service-transition-vs-operations": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "servicenow-admin-vs-developer": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "servicenow-certifications-practical-order": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "servicenow-interview-scenarios": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "shift-work-it-operations-nights": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "spreadsheet-work-to-data-analyst": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "sql-questions-data-interviews-practise": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "starting-fresh-after-graduation-no-experience": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "stop-applying-start-preparing": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "switching-careers-without-coding": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "technical-rounds-thinking-aloud": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "test-planning-release-coverage": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "tracking-applications-nothing-slips": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "train-test-split-false-confidence": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "transaction-monitoring-alerts-reading-scenario": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-30",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "treasury-basics-cash-positioning": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "two-offers-comparing-beyond-headline": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "update-sets-work-missing-instances": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "user-login-passwords-sessions-mistakes": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "using-jobs-board-filters-save-hours": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "what-kyc-analysts-check-new-account": {
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-11-30",
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "when-short-course-worth-it": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "writing-test-case-stranger-execute": {
+    "datePublished": "2026-10-25",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 7c7eebf \"Blog: 100 published posts + index page\" (twin birth + first posts.js appearance agree)"
+  },
+  "aml-kyc-career-path-progression": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "aml-kyc-resume-guide-freshers": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "aml-kyc-skills-required-india": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "aml-red-flags-practical-examples": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "aml-vs-kyc-vs-cdd-vs-edd": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "customer-risk-rating-explained": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "how-to-become-aml-kyc-analyst-india": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 28a3714 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "name-screening-false-positives-explained": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "sanctions-and-pep-screening-explained": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "what-does-a-kyc-analyst-do": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  },
+  "what-does-an-aml-analyst-do": {
+    "datePublished": "2026-11-30",
+    "dateModified": null,
+    "publicationDateStatus": "exact_verified",
+    "evidence": "git 09a85b7 (first posts.js + twin introduction); deployed live 1 Dec 2026 ~01:58 IST as origin/main 324adc8"
+  }
+}

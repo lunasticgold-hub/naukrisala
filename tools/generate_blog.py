@@ -44,6 +44,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from related import related_for_post, render_related
 from validate_blog_hooks import validate as validate_hooks
 from validate_blog_image_records import validate as validate_image_records
+from author_data import (AUTHOR_PAGE_DISCLOSURE, REVIEW_DISCLOSURE,
+                         REVIEW_STRIP_TEMPLATE,
+                         format_date, load_authors, load_reference,
+                         today_ist, validate_author_record, validate_post)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -107,6 +111,121 @@ if _img_errors:
     raise BuildError("image-record validation failed:\n" +
                      "\n".join(_img_errors))
 
+# Author system (2026-12-02): every post carries author/date fields in
+# posts.js; the byline, author card, author page and JSON-LD all render
+# from those fields, so they cannot disagree. Fail-closed: a post with a
+# missing author, a bad date or a changed publication date stops the
+# build instead of shipping wrong metadata. Validation runs over ALL
+# posts even in --only mode (it is cheap, and the frozen-reference check
+# protects every original publication date).
+AUTHORS = load_authors(ROOT)
+for _a in AUTHORS.values():
+    _ae = validate_author_record(_a)
+    if _ae:
+        raise BuildError("author record invalid:\n" + "\n".join(_ae))
+_AUTHOR_REF = load_reference(ROOT)
+_TODAY = today_ist()
+_author_errors = []
+for _p in POSTS:
+    _author_errors.extend(validate_post(_p, AUTHORS, _AUTHOR_REF, _TODAY))
+if _author_errors:
+    raise BuildError("author/date validation failed:\n" +
+                     "\n".join(_author_errors))
+AUTHOR = AUTHORS["abhigyan-rai"]
+
+
+def image_dimensions(path):
+    """True (width, height) of a JPEG or PNG file, stdlib only. Used so
+    legacy images are never described with the v2 1200x675 dimensions."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return (int.from_bytes(data[16:20], "big"),
+                int.from_bytes(data[20:24], "big"))
+    if data[:2] != b"\xff\xd8":
+        raise BuildError(f"Cannot read dimensions of {path}: not JPEG/PNG")
+    i = 2
+    while i < len(data) - 9:
+        if data[i] != 0xFF:
+            raise BuildError(f"Cannot read dimensions of {path}: bad JPEG")
+        while data[i + 1] == 0xFF:  # fill bytes
+            i += 1
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC2):  # SOF0 / SOF2: precision, h, w
+            return (int.from_bytes(data[i + 7:i + 9], "big"),
+                    int.from_bytes(data[i + 5:i + 7], "big"))
+        if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        seg_len = int.from_bytes(data[i + 2:i + 4], "big")
+        if seg_len < 2:
+            raise BuildError(f"Cannot read dimensions of {path}: bad JPEG")
+        i += 2 + seg_len
+    raise BuildError(f"Cannot read dimensions of {path}: no SOF marker")
+
+
+def legacy_image_for(post):
+    """Image for the 90 pre-cluster posts, which carry no per-article
+    featured_image. Their live pages already use a track/course photo;
+    reuse exactly that file and alt so regeneration does not change any
+    visible image. The live twin hero and the live listing card must
+    agree (same file, same alt) — if they don't, fail loudly instead of
+    guessing which one is right. There is no generic fallback photo: a
+    post whose live image cannot be established stops the build.
+    (Verified 2 Dec 2026: all 90 legacy posts agree on src and alt.)
+    variants=False: the single legacy file has no responsive variants,
+    so cards/heroes render it as a plain <img> with its TRUE dimensions
+    — never the v2 1200x675 / 800x450 numbers."""
+    twin = os.path.join(ROOT, "blog", post["slug"] + ".html")
+    if not os.path.exists(twin):
+        raise BuildError(
+            f"Article {post['slug']} has no featured_image and no twin "
+            "to read a legacy image from")
+    t = open(twin, encoding="utf-8").read()
+    hm = re.search(r'<figure class="post-hero">(.*?)</figure>', t, re.S)
+    if not hm:
+        raise BuildError(
+            f"Article {post['slug']} has no featured_image and no "
+            "post-hero in its twin")
+    himg = re.search(r'<img[^>]*>', hm.group(1))
+    if not himg:
+        raise BuildError(
+            f"Article {post['slug']} has no featured_image and no hero "
+            "img in its twin")
+    hsrc = re.search(r'src="([^"]+)"', himg.group(0))
+    halt = re.search(r'alt="([^"]*)"', himg.group(0))
+    if not hsrc or not halt or not halt.group(1).strip():
+        raise BuildError(
+            f"Article {post['slug']} has no featured_image and its twin "
+            "hero has no usable src/alt")
+    root_src = hsrc.group(1)
+    if root_src.startswith("../"):
+        root_src = root_src[3:]
+    # Cross-check the listing card (read before blog.html is rewritten
+    # by this run): the live card must show the same image and alt.
+    listing = open(os.path.join(ROOT, "blog.html"),
+                   encoding="utf-8").read()
+    card = None
+    for mm in CARD_RE.finditer(listing):
+        if f'href="blog/{post["slug"]}"' in mm.group(0):
+            card = mm.group(0)
+            break
+    if card is None:
+        raise BuildError(
+            f"Article {post['slug']} has no featured_image and no card "
+            "in blog.html to cross-check")
+    cimg = re.search(r'<img[^>]*>', card)
+    csrc = re.search(r'src="([^"]+)"', cimg.group(0)).group(1)
+    calt = re.search(r'alt="([^"]*)"', cimg.group(0)).group(1)
+    if csrc != root_src or calt != halt.group(1):
+        raise BuildError(
+            f"Article {post['slug']}: twin hero ({root_src}) and listing "
+            f"card ({csrc}) disagree — refusing to pick one")
+    w, h = image_dimensions(os.path.join(ROOT, root_src))
+    return {"master": root_src, "large": root_src, "medium": root_src,
+            "small": root_src, "alt": halt.group(1), "variants": False,
+            "width": w, "height": h}
+
 
 def featured_image_for(post):
     """Per-article featured image. Fail-closed: a post without one stops
@@ -114,11 +233,13 @@ def featured_image_for(post):
 
     v2 (30 Nov 2026): the alt text lives top-level as featured_image_alt
     (the brief's data model) and is injected here as img["alt"] so the
-    card/hero code below is unchanged."""
+    card/hero code below is unchanged.
+    Legacy (2 Dec 2026): the 90 pre-cluster posts carry no
+    featured_image; their image is read from the live pages
+    (legacy_image_for) — same file, same alt, nothing changed."""
     img = post.get("featured_image")
     if not isinstance(img, dict):
-        raise BuildError(
-            f"Article {post['slug']} has no unique featured image")
+        return legacy_image_for(post)
     for field in ("master", "large", "medium", "small"):
         if not img.get(field):
             raise BuildError(
@@ -130,7 +251,35 @@ def featured_image_for(post):
             "(describe the image in >= 4 words)")
     img = dict(img)
     img["alt"] = alt
+    # v2 featured images are built at 1200x675 (large) / 1600x900
+    # (master) with 480w/800w WebP variants.
+    img["variants"] = True
+    img["width"] = 1200
+    img["height"] = 675
     return img
+
+
+def card_image_html(img, prefix, href):
+    """The image half of a listing/library card. v2 posts get the
+    responsive WebP picture; legacy posts (variants=False) get a plain
+    <img> of the single live file with its TRUE dimensions — never the
+    v2 800x450 numbers, and never a srcset that points twice at one
+    file. The legacy alt is preserved verbatim from the live page."""
+    alt = html.escape(img["alt"])
+    if img.get("variants"):
+        small, medium = img["small"], img["medium"]
+        return (f'<a class="blog-card-img" href="{href}" tabindex="-1" '
+                f'aria-hidden="true"><picture><source type="image/webp" '
+                f'srcset="{prefix}{small} 480w, {prefix}{medium} 800w" '
+                f'sizes="(max-width: 600px) 100vw, 33vw"><img '
+                f'src="{prefix}{medium}" srcset="{prefix}{small} 480w, '
+                f'{prefix}{medium} 800w" sizes="(max-width: 600px) 100vw, '
+                f'33vw" width="800" height="450" alt="{alt}" loading="lazy" '
+                f'decoding="async"></picture></a>')
+    return (f'<a class="blog-card-img" href="{href}" tabindex="-1" '
+            f'aria-hidden="true"><img src="{prefix}{img["large"]}" '
+            f'width="{img["width"]}" height="{img["height"]}" alt="{alt}" '
+            f'loading="lazy" decoding="async"></a>')
 
 
 # NOTE (2026-11-30): TRACK_IMAGES is retired. The blog used one photo per
@@ -354,7 +503,7 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None,
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}styles.css?v=20261130h">
 <link rel="stylesheet" href="{prefix}home.css?v=20261130b">
-<link rel="stylesheet" href="{prefix}blog.css?v=20261201a">
+<link rel="stylesheet" href="{prefix}blog.css?v=20261202a">
 <link rel="stylesheet" href="{prefix}contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
@@ -416,19 +565,267 @@ def share_html(post):
             f'<a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener">LinkedIn</a>'
             f'</div>')
 
+# ---------- author system ----------
+# Reuse the footer's inline LinkedIn SVG (soc-li) — no new asset.
+LINKEDIN_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" '
+                'aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569'
+                'c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 '
+                '2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 '
+                '3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 '
+                '7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 '
+                '2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 '
+                '2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z'
+                'M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 '
+                '24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 '
+                '.774 23.2 0 22.225 0z"/></svg>')
+
+EDITORIAL_POINTS = [
+    "Use clear language, so a reader new to a role can follow every guide.",
+    "Focus on practical career decisions, not theory for its own sake.",
+    "Explain job roles and workplace skills as they actually work.",
+    "Connect learning with current job-market requirements.",
+    "Separate verified facts from general guidance.",
+    "Avoid job guarantees and unsupported claims.",
+    "Review time-sensitive material when content is updated.",
+]
+
+AUTHOR_LIB_JS = """
+(function(){
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.author-filter'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.author-lib-grid .author-lib-card'));
+  var count = document.getElementById('authorLibCount');
+  function applyFilter(track){
+    var shown = 0;
+    cards.forEach(function(c){
+      var match = track === 'all' || c.getAttribute('data-track') === track;
+      c.classList.toggle('is-hidden', !match);
+      if(match) shown += 1;
+    });
+    buttons.forEach(function(b){
+      var active = b.getAttribute('data-track') === track;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if(count){ count.textContent = shown + (shown === 1 ? ' article' : ' articles'); }
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-track')); });
+  });
+  applyFilter('all');
+})();
+"""
+
+
+def linkedin_button(author):
+    """LinkedIn button: the footer's inline SVG + visible text label.
+    External link: target _blank, rel noopener, accessible label."""
+    return (f'<a class="author-linkedin" href="'
+            f'{html.escape(author["linkedinUrl"])}" target="_blank" '
+            f'rel="noopener" aria-label="{html.escape(author["name"])} on '
+            f'LinkedIn">{LINKEDIN_SVG}<span>LinkedIn</span></a>')
+
+
+def dates_line(post):
+    """'Published 25 October 2026 · Updated 30 November 2026' — semantic
+    <time> elements (with classes, so jsonld_gen.py can read the same
+    values back for the schema). Year-only posts get plain text and no
+    exact date anywhere."""
+    pub = post.get("datePublished")
+    if pub:
+        out = (f'Published <time class="byline-published" '
+               f'datetime="{pub}">{format_date(pub)}</time>')
+    else:
+        out = "Originally published in 2026"
+    upd = post.get("dateModified")
+    if upd:
+        out += (f' <span aria-hidden="true">·</span> Updated '
+                f'<time class="byline-updated" '
+                f'datetime="{upd}">{format_date(upd)}</time>')
+    return out
+
+
+def byline_html(post):
+    """Compact byline under the H1: author (linked), genuine publication
+    date or 'Originally published in 2026', updated date when the article
+    was meaningfully changed, review date. Read time lives in .post-meta
+    already and is not duplicated here."""
+    a = AUTHORS[post["authorId"]]
+    rev = post.get("dateReviewed")
+    rev_html = ""
+    if rev:
+        rev_html = (f' <span aria-hidden="true">·</span> Reviewed '
+                    f'<time class="byline-reviewed" datetime="{rev}">'
+                    f'{format_date(rev)}</time>')
+    return (f'<p class="post-byline-compact">Written by '
+            f'<a href="../authors/abhigyan-rai">'
+            f'{html.escape(a["name"])}</a>'
+            f' <span aria-hidden="true">·</span> {dates_line(post)}'
+            f'{rev_html}</p>')
+
+
+def author_card_html(post):
+    """Author card + internal-review strip. Replaces the old organisation
+    .post-byline block (one bio block per page). The AR monogram is
+    decorative (aria-hidden). The review strip uses the brief's exact
+    wording plus the disclosure sentence."""
+    a = AUTHORS[post["authorId"]]
+    rev = post.get("dateReviewed")
+    strip = REVIEW_STRIP_TEMPLATE.format(name=a["name"],
+                                         reviewed=format_date(rev))
+    strip = strip.replace(
+        format_date(rev),
+        f'<time datetime="{rev}">{format_date(rev)}</time>', 1)
+    lines = [
+        '<section class="author-card" aria-label="About the author">',
+        '  <span class="author-monogram" aria-hidden="true">AR</span>',
+        '  <div class="author-card-body">',
+        f'    <p class="author-card-name">{html.escape(a["name"])}</p>',
+        f'    <p class="author-card-role">{html.escape(a["role"])}</p>',
+        f'    <p class="author-card-bio">{html.escape(a["shortBio"])}</p>',
+        f'    <p class="author-card-topics">Writes about: '
+        f'<a href="../blog#{TRACK_HASH[post["track"]]}">'
+        f'{html.escape(post["track"])}</a></p>',
+        '    <div class="author-card-actions">',
+        '      <a class="author-card-profile" '
+        'href="../authors/abhigyan-rai">View author profile '
+        '<span aria-hidden="true">&rarr;</span></a>',
+        f'      {linkedin_button(a)}',
+        '    </div>',
+        '  </div>',
+        '</section>',
+        '<div class="author-review-strip">',
+        f'  <p>{strip}</p>',
+        f'  <p>{html.escape(REVIEW_DISCLOSURE)}</p>',
+        '</div>',
+    ]
+    return "\n".join("      " + ln if ln else ln for ln in lines)
+
+
+def author_library_card(p):
+    """One author-page library card: the article's own featured image,
+    topic, title, excerpt, publication/updated dates, read time, link.
+    Same card skeleton as the blog listing, so the two cannot drift."""
+    img = featured_image_for(p)
+    return f'''<article class="blog-card author-lib-card" data-track="{html.escape(p["track"])}">
+        {card_image_html(img, "../", "../blog/" + p["slug"])}
+        <div class="blog-card-body">
+          <span class="blog-tag">{html.escape(p["track"])}</span>
+          <h2><a href="../blog/{p["slug"]}">{html.escape(p["title"])}</a></h2>
+          <p>{html.escape(p["excerpt"])}</p>
+          <p class="author-lib-dates">{dates_line(p)}</p>
+          <div class="blog-card-meta"><span class="blog-read">{p["read"]} min read</span><a class="blog-more" href="../blog/{p["slug"]}">Read article &rarr;</a></div>
+        </div>
+      </article>'''
+
+
+def featured_posts(posts):
+    """Featured articles: the 3 most recently meaningfully updated
+    (dateModified desc, slug asc for determinism). Falls back to the
+    newest publications when nothing carries a modification date."""
+    by_slug = sorted(posts, key=lambda p: p["slug"])
+    by_stamp = sorted(
+        by_slug,
+        key=lambda p: p.get("dateModified") or p.get("datePublished") or "",
+        reverse=True)
+    return by_stamp[:3]
+
+
+def render_author_page():
+    """The canonical author page. Article count, topic list, featured
+    articles and the full library are all computed from posts.js — never
+    hard-coded, never maintained by hand. Full builds only (--only skips
+    it: it derives from every post)."""
+    a = AUTHOR
+    total = len(POSTS)
+    topics = sorted({p["track"] for p in POSTS})
+    topic_links = ", ".join(
+        f'<a href="../blog#{TRACK_HASH[t]}">{html.escape(t)}</a>'
+        for t in topics)
+    feat_cards = "\n".join(author_library_card(p)
+                           for p in featured_posts(POSTS))
+    lib_cards = "\n".join(author_library_card(p) for p in POSTS)
+    filters = ('<button type="button" class="blog-filter author-filter '
+               'active" data-track="all" aria-pressed="true">All topics'
+               '</button>' + "".join(
+                   f'<button type="button" class="blog-filter author-filter"'
+                   f' data-track="{html.escape(t)}" aria-pressed="false">'
+                   f'{html.escape(t)}</button>' for t in TRACKS))
+    points = "".join(f"<li>{html.escape(x)}</li>"
+                     for x in EDITORIAL_POINTS)
+    nav_a, foot_a = chrome('../')
+    page = head(f"{a['name']} — Founder of NaukriSala", a["fullBio"],
+                "authors/abhigyan-rai", '../', og_type="profile") + nav_a + f"""
+<main id="main">
+  <section class="section">
+    <div class="wrap author-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a><span aria-hidden="true">&rsaquo;</span>
+        <a href="../blog">Blog</a><span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Abhigyan Rai</span>
+      </nav>
+      <section class="author-hero" aria-labelledby="author-name">
+        <span class="author-monogram author-monogram-lg" aria-hidden="true">AR</span>
+        <div class="author-hero-body">
+          <h1 id="author-name">{html.escape(a["name"])}</h1>
+          <p class="author-hero-role">{html.escape(a["role"])}</p>
+          <p class="author-hero-bio">{html.escape(a["fullBio"])}</p>
+          <p class="author-hero-stats"><strong>{total} articles</strong> &middot; <strong>{len(topics)} topics</strong></p>
+          <p class="author-hero-topics">Writes about: {topic_links}</p>
+          {linkedin_button(a)}
+        </div>
+      </section>
+      <section class="author-section" aria-labelledby="author-approach">
+        <h2 id="author-approach">How Abhigyan writes</h2>
+        <p>Abhigyan writes the guides on this blog himself, and each one is internally reviewed by him. His working principles:</p>
+        <ul class="author-approach-list">{points}</ul>
+        <p>These are the principles Abhigyan follows when writing and reviewing his own articles. They describe how he writes — they are not an independent editorial policy.</p>
+        <p class="author-disclosure">{html.escape(AUTHOR_PAGE_DISCLOSURE)}</p>
+      </section>
+      <section class="author-section" aria-labelledby="author-featured">
+        <h2 id="author-featured">Featured articles</h2>
+        <p class="author-section-sub">Recently updated guides, chosen by latest meaningful update.</p>
+        <div class="blog-grid author-featured-grid">
+{feat_cards}
+        </div>
+      </section>
+      <section class="author-section" aria-labelledby="author-library">
+        <h2 id="author-library">All articles by Abhigyan Rai</h2>
+        <p class="author-lib-count" id="authorLibCount">{total} articles</p>
+        <div class="blog-filters author-filters" role="group" aria-label="Filter articles by topic">{filters}</div>
+        <div class="blog-grid author-lib-grid">
+{lib_cards}
+        </div>
+      </section>
+      <div class="post-cta">
+        <p><strong>Your next step.</strong> Want structured training for your next move? Browse all 15 NaukriSala programmes and pick the track that fits.</p>
+        <a class="btn btn-primary" href="../courses">All courses <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+""" + foot_a + f"""
+<script>{AUTHOR_LIB_JS}</script>
+</body>
+</html>
+"""
+    os.makedirs("authors", exist_ok=True)
+    open("authors/abhigyan-rai", "w", encoding="utf-8").write(page)
+    open("authors/abhigyan-rai.html", "w", encoding="utf-8").write(page)
+
 # ---------- blog.html ----------
 nav, foot = chrome('')
 filters = (f'<button type="button" class="blog-filter active" data-track="all">All topics</button>' + ''.join(
     f'<button type="button" class="blog-filter" data-track="{html.escape(t)}">{html.escape(t)}</button>' for t in TRACKS))
 def card_html(p):
     """One listing card. The image is the article's own featured image:
-    responsive WebP (480w small / 800w medium), explicit dimensions so the
-    card never shifts, descriptive alt (never the title)."""
+    responsive WebP (480w small / 800w medium) for v2 posts, the single
+    live file with true dimensions for legacy posts (see
+    card_image_html); descriptive alt (never the title) for v2 posts —
+    legacy alts are preserved verbatim from the live page."""
     img = featured_image_for(p)
-    alt = html.escape(img["alt"])
-    small, medium = img["small"], img["medium"]
     return f'''      <article class="blog-card" data-track="{html.escape(p["track"])}">
-        <a class="blog-card-img" href="blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="{small} 480w, {medium} 800w" sizes="(max-width: 600px) 100vw, 33vw"><img src="{medium}" srcset="{small} 480w, {medium} 800w" sizes="(max-width: 600px) 100vw, 33vw" width="800" height="450" alt="{alt}" loading="lazy" decoding="async"></picture></a>
+        {card_image_html(img, "", "blog/" + p["slug"])}
         <div class="blog-card-body">
           <span class="blog-tag">{html.escape(p["track"])}</span>
           <h2><a href="blog/{p["slug"]}">{html.escape(p["title"])}</a></h2>
@@ -512,6 +909,12 @@ for p in POSTS:
     body, headings = add_heading_ids(p['body'])
     img = featured_image_for(p)
     hero_alt = html.escape(img["alt"])
+    if img.get("variants"):
+        hero = (f'<figure class="post-hero"><picture><source type="image/webp" srcset="../{img["large"]} 1200w, ../{img["master"]} 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../{img["large"]}" srcset="../{img["large"]} 1200w, ../{img["master"]} 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="{hero_alt}" decoding="async"></picture></figure>')
+    else:
+        # Legacy single file: plain <img> with its TRUE dimensions, as
+        # the live page already had it — no invented srcset, no 1200x675.
+        hero = (f'<figure class="post-hero"><img src="../{img["large"]}" width="{img["width"]}" height="{img["height"]}" alt="{hero_alt}" decoding="async"></figure>')
     cta_label, cta_href = TRACK_COURSE[p['track']]
     # Per-post CTA anchor (posts.js "course_cta") when present, for the
     # track's own course page only — never overrides a non-course CTA
@@ -531,7 +934,7 @@ for p in POSTS:
     page = head(p['title'], p['excerpt'], f"blog/{p['slug']}", '../',
                 og_type='article',
                 og_image=f"{BASE_URL}/{img['large']}",
-                og_width=1200, og_height=675) + nav2 + f"""
+                og_width=img["width"], og_height=img["height"]) + nav2 + f"""
 <main id="main">
   <section class="section">
     <div class="wrap post-wrap">
@@ -544,18 +947,13 @@ for p in POSTS:
       <p class="eyebrow"><span class="dot"></span>{html.escape(p['track'])}</p>
       <h1>{html.escape(p['title'])}</h1>
       <div class="post-meta"><span class="blog-read">{p['read']} min read</span>{share_html(p)}</div>
-      <figure class="post-hero"><picture><source type="image/webp" srcset="../{img['large']} 1200w, ../{img['master']} 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../{img['large']}" srcset="../{img['large']} 1200w, ../{img['master']} 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="{hero_alt}" decoding="async"></picture></figure>
+      {byline_html(p)}
+      {hero}
       {summary_html(p, headings)}
       {toc_html(headings)}
       <div class="post-body">{body}</div>
+{author_card_html(p)}
 {related_html}
-      <div class="post-byline">
-        <img src="../assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
-        <div>
-          <p class="byline-name">NaukriSala</p>
-          <p class="byline-text">NaukriSala is a placement-first training academy — 100% online. Our guides explain the roles we train for, in plain language.</p>
-        </div>
-      </div>
       <div class="post-cta">
         <p><strong>Your next step.</strong> {cta_line}</p>
         <a class="btn btn-primary" href="../{cta_href}">{html.escape(cta_label)} <span class="arr">&rarr;</span></a>
@@ -578,6 +976,12 @@ for p in POSTS:
     # JSON-LD block), then jsonld_gen.py refreshes the schema. Pipeline:
     # generate_blog.py -> sync_blog_twins.py -> apply_related.py -> jsonld_gen.py
     open(f"blog/{p['slug']}", 'w', encoding='utf-8').write(page)
+
+# ---------- author page ----------
+# Full builds only: the page derives from every post, so a --only batch
+# must not regenerate it from a partial set.
+if not ONLY:
+    render_author_page()
 print('generated blog.html +', len(TARGETS) if ONLY else len(POSTS),
       'post pages (extensionless; twins via sync_blog_twins.py)'
       + (' — --only: ' + ', '.join(sorted(ONLY)) if ONLY else ''))
