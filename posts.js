@@ -508,7 +508,7 @@ const NS_POSTS = [
     imageAlt: "Three linked tickets \u2014 incident, problem and change \u2014 on one ITSM board",
     imageConcept: "Three ticket cards linked in a chain on a board, from outage to cause to fix",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/incident-problem-change-itsm-tickets/featured-1600.webp",
       large: "assets/blog/incident-problem-change-itsm-tickets/featured-1200.webp",
@@ -906,7 +906,7 @@ const NS_POSTS = [
     imageAlt: "Two model answers side by side with a checklist marking facts",
     imageConcept: "Two model answer panels side by side, one checked green, one flagged amber",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/evaluating-language-model-output/featured-1600.webp",
       large: "assets/blog/evaluating-language-model-output/featured-1200.webp",
@@ -1064,7 +1064,7 @@ const NS_POSTS = [
     imageAlt: "Python traceback on screen with the key error line highlighted",
     imageConcept: "A code window showing a traceback with the final error line highlighted in red",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/debugging-python-reading-tracebacks/featured-1600.webp",
       large: "assets/blog/debugging-python-reading-tracebacks/featured-1200.webp",
@@ -1126,7 +1126,7 @@ const NS_POSTS = [
     imageAlt: "Three building blocks for compute, storage and access, stacked like bricks",
     imageConcept: "Three stacked building blocks carrying a server, a storage box and a key",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/aws-building-blocks-ec2-s3-iam/featured-1600.webp",
       large: "assets/blog/aws-building-blocks-ec2-s3-iam/featured-1200.webp",
@@ -1188,7 +1188,7 @@ const NS_POSTS = [
     imageAlt: "Pipeline of stages from commit to deploy with a green check at the end",
     imageConcept: "Four pipeline stage chips linked by arrows from commit to deploy, ending in a green check",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/ci-cd-pipeline-commit-to-deploy/featured-1600.webp",
       large: "assets/blog/ci-cd-pipeline-commit-to-deploy/featured-1200.webp",
@@ -1362,7 +1362,7 @@ const NS_POSTS = [
     imageAlt: "Bug report with reproduction steps and attached evidence on a desk",
     imageConcept: "A bug report sheet with step rows and an attached evidence snapshot, a magnifier beside it",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/bug-reports-developers-act-on/featured-1600.webp",
       large: "assets/blog/bug-reports-developers-act-on/featured-1200.webp",
@@ -1456,7 +1456,7 @@ const NS_POSTS = [
     imageAlt: "Three documents \u2014 invoice, order and receipt \u2014 aligning on matching lines",
     imageConcept: "Three overlapping documents with their matching lines aligned, checked green",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/accounts-payable-three-way-match/featured-1600.webp",
       large: "assets/blog/accounts-payable-three-way-match/featured-1200.webp",
@@ -1630,7 +1630,7 @@ const NS_POSTS = [
     imageAlt: "Signpost with three arrows pointing toward different career paths",
     imageConcept: "A signpost with three arrow boards pointing in different directions, marking non-coding career paths",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/switching-careers-without-coding/featured-1600.webp",
       large: "assets/blog/switching-careers-without-coding/featured-1200.webp",
@@ -1692,7 +1692,7 @@ const NS_POSTS = [
     imageAlt: "Annotated timeline with three milestones marking a career gap explained plainly",
     imageConcept: "An annotated horizontal timeline with three nodes, each with a small note card, marking a career gap explained plainly",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/explaining-career-gap-honestly/featured-1600.webp",
       large: "assets/blog/explaining-career-gap-honestly/featured-1200.webp",
@@ -1738,7 +1738,7 @@ const NS_POSTS = [
     imageAlt: "Open portfolio folder showing a finished first project with a check mark",
     imageConcept: "An open portfolio folder with a finished first project page showing a bar chart, marked with a green check",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/starting-fresh-after-graduation-no-experience/featured-1600.webp",
       large: "assets/blog/starting-fresh-after-graduation-no-experience/featured-1200.webp",
@@ -1784,7 +1784,7 @@ const NS_POSTS = [
     imageAlt: "Professional in their thirties at a desk with a written plan and a new-path signpost",
     imageConcept: "A professional at a desk with a written plan beside a signpost pointing to a new path",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/changing-fields-at-thirty-plan/featured-1600.webp",
       large: "assets/blog/changing-fields-at-thirty-plan/featured-1200.webp",
@@ -1830,7 +1830,7 @@ const NS_POSTS = [
     imageAlt: "An open door with three steps leading toward it, picturing routes into operations roles",
     imageConcept: "An open door with three steps leading up to it, marking routes into operations work",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/no-degree-routes-operations-roles/featured-1600.webp",
       large: "assets/blog/no-degree-routes-operations-roles/featured-1200.webp",
@@ -1972,7 +1972,7 @@ const NS_POSTS = [
     imageAlt: "Resume bullet rewritten from duty to result, before and after",
     imageConcept: "A resume sheet showing a duty line struck through and rewritten as a result, with a green check",
     imageCredit: "Local PIL composite illustration \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/resume-bullets-show-what-changed/featured-1600.webp",
       large: "assets/blog/resume-bullets-show-what-changed/featured-1200.webp",
@@ -2034,7 +2034,7 @@ const NS_POSTS = [
     imageAlt: "Candidate thinking aloud at a whiteboard during a technical round",
     imageConcept: "A candidate thinking aloud at a whiteboard, gesturing at a simple diagram",
     imageCredit: "Muse AI illustration, composited locally with PIL \u2014 NaukriSala original illustration",
-    imageGeneratedAt: "2026-12-02",
+    imageGeneratedAt: "2026-12-01",
     featured_image: {
       master: "assets/blog/technical-rounds-thinking-aloud/featured-1600.webp",
       large: "assets/blog/technical-rounds-thinking-aloud/featured-1200.webp",
