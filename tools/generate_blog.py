@@ -16,8 +16,7 @@ Editorial system (2026-11-30, upGrad-inspired, NaukriSala's own design):
   two automatic batches on scroll, then a "Show more blogs" button;
   ?page=N deep links + <noscript> page links for crawlers/no-JS.
 - Articles: breadcrumb, category + title + read time + share row, hero
-  image, Quick Summary (excerpt + "In this article" from the real H2s),
-  Table of Contents (only when 2+ headings — built from the article's
+  image, Table of Contents (only when 2+ headings — built from the article's
   actual H2/H3s with injected anchor IDs), long-form body, byline,
   track-relevant CTA, "Keep exploring" (tools/related.py), post footer.
 - No author names, dates or view counts anywhere: posts.js carries none,
@@ -841,7 +840,7 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None,
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}styles.css?v=20261130h">
 <link rel="stylesheet" href="{prefix}home.css?v=20261202a">
-<link rel="stylesheet" href="{prefix}blog.css?v=20261202c">
+<link rel="stylesheet" href="{prefix}blog.css?v=20261202d">
 <link rel="stylesheet" href="{prefix}contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
@@ -868,17 +867,6 @@ def add_heading_ids(body):
         headings.append((level, text, hid))
         return f'<h{level} id="{hid}">{text}</h{level}>'
     return re.sub(r'<h([23])>([^<]+)</h\1>', repl, body), headings
-
-def summary_html(post, headings):
-    """Quick Summary: the excerpt plus 'In this article' from the real H2s."""
-    h2s = [(t, i) for lvl, t, i in headings if lvl == '2']
-    items = ''.join(
-        f'<li><a href="#{i}">{html.escape(t)}</a></li>' for t, i in h2s)
-    covers = (f'<p class="summary-covers">In this article:</p><ul>{items}</ul>'
-              if items else '')
-    return (f'<aside class="summary-box" aria-label="Quick summary">'
-            f'<p class="summary-label">Quick summary</p>'
-            f'<p>{html.escape(post["excerpt"])}</p>{covers}</aside>')
 
 def _contents_items(headings):
     return ''.join(
@@ -1435,7 +1423,6 @@ for p in POSTS:
       <div class="post-meta"><span class="blog-read">{p['read']} min read</span>{share_html(p)}</div>
       {byline_html(p)}
       {hero}
-      {summary_html(p, headings)}
     </div>
     <div class="wrap post-layout-wrap">
       <div class="{layout_class}">

@@ -48,8 +48,6 @@
 .post-hero{margin:0 0 30px;border-radius:12px;overflow:hidden}
 .post-hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 
-/* --- article: quick summary --- */
-
 /* --- article: body extras (tables, code, takeaways) --- */
 .post-body h3{font-size:19px;margin:26px 0 10px}
 .post-body table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 18px}
