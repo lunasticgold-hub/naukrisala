@@ -32,6 +32,18 @@
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <link rel="stylesheet" href="tools.css?v=20261202a">
 
+<style>
+/* Tool FAQ: answers are visible without JavaScript (panels are collapsed
+   by script only, never by CSS) — same pattern as course pages. */
+.tool-faq .faq-a{max-height:none;overflow:visible}
+.tool-faq .faq-item.open .faq-a{max-height:none}
+.tool-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .tool-faq .faq-q .plus{transition:none}
+  .tool-faq .faq-a{transition:none}
+}
+</style>
+
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">
 {
@@ -66,6 +78,68 @@
       "about": {
         "@id": "https://naukrisala.in/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/socrates#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Socrates round?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 20-question timed interview practice round for your track: 30 minutes, one question at a time. Your answer locks the moment you choose it, and the full scorecard with explanations waits at the end, like a real debrief."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I practise a mock interview for a specific role, like a data analyst or .NET developer interview?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Only the AML and KYC track has a dedicated question bank so far. For every other track, including data analyst, machine learning engineer, Power BI, SAP FICO, ServiceNow, QA, web developer, Workday and .NET developer, the round uses a general bank of aptitude, workplace and HR questions. The dedicated banks for those tracks are coming soon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kinds of questions are in the general round?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aptitude questions such as percentages, averages and number series, basic Excel questions, and workplace and HR judgement questions, for example how to answer why you should be hired or what to do when you cannot answer a technical question."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change my answer or go back to a question?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Once you tap an answer it locks, just like a real interview room. Explanations for every question arrive with your scorecard at the end."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do the difficulty levels work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Beginner, Intermediate or Advanced before you start. The round draws 20 questions from the bank, favouring the level you picked. If the timer runs out, unanswered questions count as missed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are these real interview questions from companies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The questions are original practice questions written by NaukriSala, not copied from any company's real interviews. Use the round to find your gaps; the scorecard explanations are the study material."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Socrates free, and is my score saved anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it is free, and the round runs in your browser. There is no account and nothing is uploaded; your scorecard is shown on the page at the end of the round."
+          }
+        }
+      ]
     }
   ]
 }
@@ -165,6 +239,44 @@
       </div>
     </section>
   </div>
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions about Socrates.</h2>
+    </div>
+    <div class="faq tool-faq" id="toolFaq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">What is a Socrates round?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>A 20-question timed interview practice round for your track: 30 minutes, one question at a time. Your answer locks the moment you choose it, and the full scorecard with explanations waits at the end, like a real debrief.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="true" aria-controls="faq-a2">Can I practise a mock interview for a specific role, like a data analyst or .NET developer interview?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>Not yet. Only the AML and KYC track has a dedicated question bank so far. For every other track, including data analyst, machine learning engineer, Power BI, SAP FICO, ServiceNow, QA, web developer, Workday and .NET developer, the round uses a general bank of aptitude, workplace and HR questions. The dedicated banks for those tracks are coming soon.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="true" aria-controls="faq-a3">What kinds of questions are in the general round?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Aptitude questions such as percentages, averages and number series, basic Excel questions, and workplace and HR judgement questions, for example how to answer why you should be hired or what to do when you cannot answer a technical question.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">Can I change my answer or go back to a question?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>No. Once you tap an answer it locks, just like a real interview room. Explanations for every question arrive with your scorecard at the end.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">How do the difficulty levels work?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Choose Beginner, Intermediate or Advanced before you start. The round draws 20 questions from the bank, favouring the level you picked. If the timer runs out, unanswered questions count as missed.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q6" aria-expanded="true" aria-controls="faq-a6">Are these real interview questions from companies?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>No. The questions are original practice questions written by NaukriSala, not copied from any company's real interviews. Use the round to find your gaps; the scorecard explanations are the study material.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q7" aria-expanded="true" aria-controls="faq-a7">Is Socrates free, and is my score saved anywhere?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>Yes, it is free, and the round runs in your browser. There is no account and nothing is uploaded; your scorecard is shown on the page at the end of the round.</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+
       <div class="wrap">
       <section class="related" aria-label="Related pages">
       <h2 class="related-label">Keep exploring</h2>
@@ -386,6 +498,32 @@ $('cardRetake').addEventListener('click', startRound);
 
 document.getElementById('navToggle').addEventListener('click', () =>
   document.getElementById('navLinks').classList.toggle('open'));
+</script>
+<script>
+/* Tool FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('toolFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
 </script>
 <script src="contact-float.js?v=20261123c"></script>
 

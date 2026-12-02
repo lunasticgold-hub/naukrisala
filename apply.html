@@ -169,6 +169,15 @@ main{background:var(--bg2);padding-bottom:70px}
 .q-badge.open{background:rgba(50,82,164,.12);color:var(--brand-blue-text)}
 .q-badge.done{background:rgba(34,179,88,.14);color:var(--good)}
 .q-badge.skip{background:#f1f1f1;color:var(--muted)}
+/* Tool FAQ: answers are visible without JavaScript (panels are collapsed
+   by script only, never by CSS) — same pattern as course pages. */
+.tool-faq .faq-a{max-height:none;overflow:visible}
+.tool-faq .faq-item.open .faq-a{max-height:none}
+.tool-faq .faq-a p{max-width:680px}
+@media(prefers-reduced-motion:reduce){
+  .tool-faq .faq-q .plus{transition:none}
+  .tool-faq .faq-a{transition:none}
+}
 </style>
 
 <!-- NS-JSONLD-START -->
@@ -205,6 +214,68 @@ main{background:var(--bg2);padding-bottom:70px}
       "about": {
         "@id": "https://naukrisala.in/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/apply#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the Apply Assistant do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It matches a live job opening against your profile, rebuilds your resume around that job, and drafts screening answers for it. You review everything, then apply on the employer's own site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I tailor my resume for a specific role, like a .NET developer or data analyst job?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Pick any live opening on the NaukriSala jobs board and the Assistant rebuilds your resume for that job, using the keywords in that listing. That covers .NET developer, data analyst, machine learning engineer, Power BI developer, SAP FICO consultant, ServiceNow developer, QA engineer, web developer, Workday consultant and other roles on the board."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I need to fill in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your profile once: name, contact details, target role, skills, experience and education. Then pick a job from the live board. There is no CV file to upload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my profile sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your profile is saved in this browser only and is never sent anywhere. The job list is read from the public NaukriSala board."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I get at the end?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A keyword match score, a tailored resume in a single-column ATS-friendly format, and drafted screening answers. You can download the resume as a .docx file, print it or save it as a PDF, or copy it as text."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Apply Assistant apply for jobs on my behalf?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nothing is ever submitted automatically. You review the tailored resume and the draft answers, and the final Apply click is yours, on the employer's own site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I do about a keyword that is missing from my profile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only tick it if it is genuinely true for you. Unticked keywords are worth learning: they are exactly what that employer screens for, and the Skill Gap Planner can turn them into a study list."
+          }
+        }
+      ]
     }
   ]
 }
@@ -355,6 +426,44 @@ main{background:var(--bg2);padding-bottom:70px}
     </section>
 
   </div>
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions about the Apply Assistant.</h2>
+    </div>
+    <div class="faq tool-faq" id="toolFaq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">What does the Apply Assistant do?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>It matches a live job opening against your profile, rebuilds your resume around that job, and drafts screening answers for it. You review everything, then apply on the employer's own site.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="true" aria-controls="faq-a2">Can I tailor my resume for a specific role, like a .NET developer or data analyst job?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>Yes. Pick any live opening on the NaukriSala jobs board and the Assistant rebuilds your resume for that job, using the keywords in that listing. That covers .NET developer, data analyst, machine learning engineer, Power BI developer, SAP FICO consultant, ServiceNow developer, QA engineer, web developer, Workday consultant and other roles on the board.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="true" aria-controls="faq-a3">What do I need to fill in?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Your profile once: name, contact details, target role, skills, experience and education. Then pick a job from the live board. There is no CV file to upload.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">Is my profile sent anywhere?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>No. Your profile is saved in this browser only and is never sent anywhere. The job list is read from the public NaukriSala board.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">What do I get at the end?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>A keyword match score, a tailored resume in a single-column ATS-friendly format, and drafted screening answers. You can download the resume as a .docx file, print it or save it as a PDF, or copy it as text.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q6" aria-expanded="true" aria-controls="faq-a6">Does the Apply Assistant apply for jobs on my behalf?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>No. Nothing is ever submitted automatically. You review the tailored resume and the draft answers, and the final Apply click is yours, on the employer's own site.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faq-q7" aria-expanded="true" aria-controls="faq-a7">What should I do about a keyword that is missing from my profile?<span class="plus">+</span></button>
+          <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>Only tick it if it is genuinely true for you. Unticked keywords are worth learning: they are exactly what that employer screens for, and the Skill Gap Planner can turn them into a study list.</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+
       <div class="wrap">
       <section class="related" aria-label="Related pages">
       <h2 class="related-label">Keep exploring</h2>
@@ -1123,6 +1232,32 @@ $('printBtn').addEventListener('click', () => {
 });
 $('docxBtn').addEventListener('click', downloadDocx);
 $('copyResumeBtn').addEventListener('click', e => { if (analysis) copyText(resumeText(analysis.p), e.currentTarget); });
+</script>
+<script>
+/* Tool FAQ: answers are visible in the HTML with no JavaScript.
+   With JavaScript, panels start collapsed and toggle on click. */
+(function () {
+  var faq = document.getElementById('toolFaq');
+  if (!faq) return;
+  var items = faq.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      items.forEach(function (other) {
+        var b = other.querySelector('.faq-q');
+        var p = other.querySelector('.faq-a');
+        if (b && p) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+      });
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
 </script>
 <script src="contact-float.js?v=20261123c"></script>
 
