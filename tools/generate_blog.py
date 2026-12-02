@@ -335,16 +335,17 @@ def topic_url(track, prefix=""):
 # Apps Script wiring. See
 # ~/workspace/naukrisala-blog-upgrade-audit/counselling-integration.md.
 # COUNSELLING_FORM_EMBED_URL is the single configuration point. It must
-# be the form's respondent link + ?embedded=true. Set to the TEST form
-# while verifying, then to the PRODUCTION form — never submit test data
-# to the production form (the Forms API cannot delete responses).
+# be the form's respondent link + ?embedded=true. Switched to the
+# PRODUCTION form 2026-12-02 after the TEST-form verification passed —
+# never submit test data to the production form (the Forms API cannot
+# delete responses).
 COUNSELLING_FORM_EMBED_URL = (
     "https://docs.google.com/forms/d/e/"
-    "1FAIpQLSczYuuM6waY8tx5EKjAWBY9ZYkaASUn6Cg2-eDO0Ln8ubL6bA/viewform"
-    "?embedded=true")  # TEST form — switch to production after verification
+    "1FAIpQLSdrZ7qfSdkIUVP-SwQeTiMhMzCpG1C9w2haWiz3ZC4XuVYDHw/viewform"
+    "?embedded=true")  # PRODUCTION form — test verification passed 2026-12-02
 COUNSELLING_FORM_RESPONDENT_URL = (
     "https://docs.google.com/forms/d/e/"
-    "1FAIpQLSczYuuM6waY8tx5EKjAWBY9ZYkaASUn6Cg2-eDO0Ln8ubL6bA/viewform")
+    "1FAIpQLSdrZ7qfSdkIUVP-SwQeTiMhMzCpG1C9w2haWiz3ZC4XuVYDHw/viewform")
 
 LISTING_JS = r"""
 var TRACK_BY_HASH = {"aml-kyc":"AML & KYC","servicenow":"ServiceNow","stom":"STOM","data-science-ai":"Data Science & AI","full-stack-python":"Full Stack Python","cloud-devops":"Cloud & DevOps","testing":"Testing","finance-operations":"Finance Operations","career-change":"Career Change","interviews-resume":"Interviews & Resume","jobs-placement":"Jobs & Placement"};

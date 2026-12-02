@@ -14,8 +14,9 @@ Verifies the generated blog across ALL 111 articles:
   article-specific canonical share URLs; no formResponse/entry.* anywhere
   (no PII in URLs)
 - exactly ONE counselling section + ONE embedded Google Form per
-  article; the intro is verbatim; the embedded form is the test or the
-  production form's respondent link; the form's graduation-year / role /
+  article; the intro is verbatim; the embedded form is the PRODUCTION
+  form's respondent link (test verification passed 2026-12-02 — the
+  TEST form must no longer appear); the form's graduation-year / role /
   program / consent values are pinned to the exact accepted lists
   (read from the form JSONs)
 - no duplicate id= attributes anywhere on an article page
@@ -126,7 +127,7 @@ def form_options(form_json):
 # ---------- form values (source of truth) ----------
 # The embedded Google Form carries the questions; the check pins the
 # form's accepted values to the exact lists, and pins the embedded
-# iframe to the test or the production form's respondent link.
+# iframe to the PRODUCTION form's respondent link only.
 test_json = os.path.join(FORM_DIR, "test-form.json")
 prod_json = os.path.join(FORM_DIR, "production-form.json")
 if not (os.path.exists(test_json) and os.path.exists(prod_json)):
@@ -312,8 +313,9 @@ for p in POSTS:
     check(tag + ": counselling intro verbatim", INTRO in page.text)
     if frames:
         src = frames[0].get("src", "")
-        check(tag + ": embed points at the test or production form",
-              src in EMBED_URLS, "src=" + src)
+        check(tag + ": embed points at the PRODUCTION form",
+              src == PROD_FORM["responderUri"] + "?embedded=true",
+              "src=" + src)
         embed_seen.add(EMBED_URLS.get(src, src))
     # related: topic links use valid slugs; titles carry the marker
     rel = re.search(r'<section class="related".*?</section>', raw, re.S)
