@@ -15,8 +15,10 @@ articles A and B are the first two AML & KYC slugs (both image-ready).
 Tests:
   0. Control — the unmutated temp copy passes --all (0 errors). A
      failing control means the test setup is broken, not the gate. It
-     also proves the ~90 older posts outside the cluster are NOT failed
-     over (scope: AML & KYC + new-field posts only).
+     also proves the posts outside the scope are NOT failed over
+     (scope: AML & KYC + new-field posts only). The in-scope count is
+     computed from the repo, not hardcoded: it was 21 before the IMG-B
+     batch migrated 62 more posts to canonical records (2 Dec 2026).
   1. Missing image — (a) delete B's 1200w hero file: validator fails
      naming B; (b) drop featured_image from B: validator fails naming B.
      No track-image fallback is published in either case.
@@ -159,7 +161,10 @@ def main():
         print(f"test articles: A={a} B={b} (AML cluster: {len(slugs)} posts)")
 
         # 0. Control: unmutated copy passes --all (scope proof included:
-        # the ~90 older posts outside the cluster must not fail it).
+        # the posts outside the scope must not fail it). The in-scope
+        # count is computed from the repo with the validator's own
+        # scope rule — it grows as more posts migrate to canonical
+        # records (21 before IMG-B, 83 after).
         rc, out = validate(tmp, "--all")
         ok &= check("Test 0 control passes on the valid state", rc == 0,
                     out[-500:])

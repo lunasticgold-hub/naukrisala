@@ -18,14 +18,14 @@
 <meta property="og:description" content="Work moves between instances in update sets, and most losses come from working outside the set or skipping a step.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://naukrisala.in/blog/update-sets-work-missing-instances">
-<meta property="og:image" content="https://naukrisala.in/assets/courses/servicenow.jpg">
-<meta property="og:image:width" content="500">
-<meta property="og:image:height" content="647">
+<meta property="og:image" content="https://naukrisala.in/assets/blog/update-sets-work-missing-instances/featured-1200.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Update sets: why work goes missing | NaukriSala">
 <meta name="twitter:description" content="Work moves between instances in update sets, and most losses come from working outside the set or skipping a step.">
-<meta name="twitter:image" content="https://naukrisala.in/assets/courses/servicenow.jpg">
+<meta name="twitter:image" content="https://naukrisala.in/assets/blog/update-sets-work-missing-instances/featured-1200.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
       "publisher": {
         "@id": "https://naukrisala.in/#organization"
       },
-      "image": "https://naukrisala.in/assets/courses/servicenow.jpg",
+      "image": "https://naukrisala.in/assets/blog/update-sets-work-missing-instances/featured-1200.webp",
       "datePublished": "2026-10-25"
     },
     {
@@ -162,7 +162,7 @@
       <h1>Update sets: why work goes missing</h1>
       <div class="post-meta"><span class="blog-read">1 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/update-sets-work-missing-instances">Copy link</button><a class="share-btn" href="https://wa.me/?text=Update+sets%3A+why+work+goes+missing%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Fupdate-sets-work-missing-instances" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Update+sets%3A+why+work+goes+missing&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fupdate-sets-work-missing-instances" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fupdate-sets-work-missing-instances" target="_blank" rel="noopener">LinkedIn</a></div></div>
       <p class="post-byline-compact"><span class="byline-seg">Written by <a href="../authors/abhigyan-rai">Abhigyan Rai</a></span> <span aria-hidden="true">·</span> <span class="byline-seg">Published <time class="byline-published" datetime="2026-10-25">25 October 2026</time></span> <span aria-hidden="true">·</span> <span class="byline-seg">Reviewed <time class="byline-reviewed" datetime="2026-12-02">2 December 2026</time></span></p>
-      <figure class="post-hero"><img src="../assets/courses/servicenow.jpg" width="500" height="647" alt="Update sets: why work goes missing" decoding="async"></figure>
+      <figure class="post-hero"><picture><source type="image/webp" srcset="../assets/blog/update-sets-work-missing-instances/featured-1200.webp 1200w, ../assets/blog/update-sets-work-missing-instances/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../assets/blog/update-sets-work-missing-instances/featured-1200.webp" srcset="../assets/blog/update-sets-work-missing-instances/featured-1200.webp 1200w, ../assets/blog/update-sets-work-missing-instances/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="Two server boxes with a missing puzzle piece between them, showing update sets and work going missing" decoding="async"></picture></figure>
       <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>Work moves between instances in update sets, and most losses come from working outside the set or skipping a step.</p><p class="summary-covers">In this article:</p><ul><li><a href="#avoiding-the-common-losses">Avoiding the common losses</a></li></ul></aside>
       
       <div class="post-body"><p>ServiceNow instances are separate environments: development, test, and production. Work moves between them in update sets, which capture configuration changes. When work goes missing, the cause is almost always process, not the platform. Someone edited outside the active update set, or the set was moved in the wrong order, or a change was never captured at all.</p><h2 id="avoiding-the-common-losses">Avoiding the common losses</h2><ul><li>Check that the right update set is current before making any change, every single time.</li><li>Move sets in order through each instance, and preview before committing, so conflicts show up early.</li><li>Keep data changes, such as reference records, separate from configuration, since they travel differently.</li><li>After moving a set, verify the change in the target instance instead of assuming the move worked.</li></ul><p>Teams that treat update sets as a checklist, not an afterthought, lose far less work. Write the steps down once, and follow them the same way every time.</p></div>

@@ -18,14 +18,14 @@
 <meta property="og:description" content="Kubernetes exists because running many containers by hand breaks down, and its core objects each solve one part of that.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://naukrisala.in/blog/kubernetes-pods-services-why-exist">
-<meta property="og:image" content="https://naukrisala.in/assets/courses/web-dev.jpg">
-<meta property="og:image:width" content="500">
-<meta property="og:image:height" content="333">
+<meta property="og:image" content="https://naukrisala.in/assets/blog/kubernetes-pods-services-why-exist/featured-1200.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kubernetes: pods, services, and why | NaukriSala">
 <meta name="twitter:description" content="Kubernetes exists because running many containers by hand breaks down, and its core objects each solve one part of that.">
-<meta name="twitter:image" content="https://naukrisala.in/assets/courses/web-dev.jpg">
+<meta name="twitter:image" content="https://naukrisala.in/assets/blog/kubernetes-pods-services-why-exist/featured-1200.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
       "publisher": {
         "@id": "https://naukrisala.in/#organization"
       },
-      "image": "https://naukrisala.in/assets/courses/web-dev.jpg",
+      "image": "https://naukrisala.in/assets/blog/kubernetes-pods-services-why-exist/featured-1200.webp",
       "datePublished": "2026-10-25"
     },
     {
@@ -162,7 +162,7 @@
       <h1>Kubernetes: pods, services, and why</h1>
       <div class="post-meta"><span class="blog-read">1 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/kubernetes-pods-services-why-exist">Copy link</button><a class="share-btn" href="https://wa.me/?text=Kubernetes%3A+pods%2C+services%2C+and+why%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Fkubernetes-pods-services-why-exist" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Kubernetes%3A+pods%2C+services%2C+and+why&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fkubernetes-pods-services-why-exist" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fkubernetes-pods-services-why-exist" target="_blank" rel="noopener">LinkedIn</a></div></div>
       <p class="post-byline-compact"><span class="byline-seg">Written by <a href="../authors/abhigyan-rai">Abhigyan Rai</a></span> <span aria-hidden="true">·</span> <span class="byline-seg">Published <time class="byline-published" datetime="2026-10-25">25 October 2026</time></span> <span aria-hidden="true">·</span> <span class="byline-seg">Reviewed <time class="byline-reviewed" datetime="2026-12-02">2 December 2026</time></span></p>
-      <figure class="post-hero"><img src="../assets/courses/web-dev.jpg" width="500" height="333" alt="Kubernetes: pods, services, and why" decoding="async"></figure>
+      <figure class="post-hero"><picture><source type="image/webp" srcset="../assets/blog/kubernetes-pods-services-why-exist/featured-1200.webp 1200w, ../assets/blog/kubernetes-pods-services-why-exist/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../assets/blog/kubernetes-pods-services-why-exist/featured-1200.webp" srcset="../assets/blog/kubernetes-pods-services-why-exist/featured-1200.webp 1200w, ../assets/blog/kubernetes-pods-services-why-exist/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="A central hub node linked to four small pod boxes, showing Kubernetes pods and services" decoding="async"></picture></figure>
       <aside class="summary-box" aria-label="Quick summary"><p class="summary-label">Quick summary</p><p>Kubernetes exists because running many containers by hand breaks down, and its core objects each solve one part of that.</p><p class="summary-covers">In this article:</p><ul><li><a href="#the-core-objects-simply">The core objects, simply</a></li></ul></aside>
       
       <div class="post-body"><p>Running a handful of containers by hand is manageable. Running hundreds across many machines is not: containers crash, machines fill up, and traffic needs routing to whichever copy is healthy. Kubernetes automates that work. It watches the desired state you declare and keeps reality matching it, restarting failed containers and spreading load.</p><h2 id="the-core-objects-simply">The core objects, simply</h2><ul><li>Pods are the smallest unit: one or more containers that share storage and network and run together.</li><li>Deployments declare how many copies of a pod should run, and replace them when they fail or update.</li><li>Services give a stable address to a changing set of pods, so callers never track individual containers.</li><li>ConfigMaps and secrets hold settings outside the container image, so the same image runs anywhere.</li></ul><p>Learn these four objects before touching anything advanced. Most real clusters use them for the majority of workloads.</p></div>
