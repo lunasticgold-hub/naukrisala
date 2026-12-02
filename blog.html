@@ -32,6 +32,45 @@
 <link rel="stylesheet" href="blog.css?v=20261202b">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
+<!-- NS-JSONLD-START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://naukrisala.in/#organization",
+      "name": "NaukriSala",
+      "url": "https://naukrisala.in/",
+      "description": "NaukriSala is a placement-first training academy — 100% online.",
+      "logo": "https://naukrisala.in/assets/brand/ns-logo-blue.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://naukrisala.in/#website",
+      "url": "https://naukrisala.in/",
+      "name": "NaukriSala",
+      "publisher": {
+        "@id": "https://naukrisala.in/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://naukrisala.in/blog#webpage",
+      "url": "https://naukrisala.in/blog",
+      "name": "Blog",
+      "description": "Practical guides for the careers NaukriSala trains for — compliance, ServiceNow, data, cloud, and the job hunt itself.",
+      "isPartOf": {
+        "@id": "https://naukrisala.in/#website"
+      },
+      "about": {
+        "@id": "https://naukrisala.in/#organization"
+      }
+    }
+  ]
+}
+</script>
+<!-- NS-JSONLD-END -->
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
