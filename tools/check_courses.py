@@ -241,6 +241,25 @@ def main():
         if c.get("generated") and ">Jobs board <span" not in s:
             errors.append(f"{slug}: missing 'Jobs board' link in fees section")
 
+        # native counselling form (tools/counselling.py, block variant):
+        # exactly one section, this course preselected, no Google embed.
+        if s.count('<section class="counselling counselling-block"') != 1:
+            errors.append(f"{slug}: counselling section != 1")
+        if "counselling.css?v=20261202a" not in s:
+            errors.append(f"{slug}: missing counselling.css")
+        if "counselling.js?v=20261202a" not in s:
+            errors.append(f"{slug}: missing counselling.js")
+        if "docs.google.com" in s:
+            errors.append(f"{slug}: Google embed still present")
+        if (f'value="{htmlmod.escape(c["name"])}" selected' not in s):
+            errors.append(f"{slug}: program not preselected to "
+                          f"{c['name']!r}")
+        if "Request free counselling" not in s:
+            errors.append(f"{slug}: missing counselling submit button")
+        if ("Tell us about your goals and the course "
+                "you\u2019re considering." not in plain):
+            errors.append(f"{slug}: counselling intro wrong")
+
         # live openings count agrees with jobs.json
         om = re.search(r'data-openings="%s"><b>([\d,]+)</b>' % slug, s)
         if not om:

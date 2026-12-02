@@ -384,6 +384,7 @@ def main():
     print(f"jobs.json fetched_at={fetched_at} "
           f"({sum(counts.values())} jobs across {len(counts)} tracks)")
 
+    from counselling import counselling_html
     from related import PAGE_RELATED, render_related
 
     errors = []
@@ -428,10 +429,14 @@ def main():
                           render_jsonld(course, content, meta))
         out = out.replace("%%BODY%%", render_body(course, content, count))
         out = out.replace("%%FAQ%%", render_faq(course, content))
+        out = out.replace("%%COUNSELLING%%",
+                          counselling_html("", program=course["name"],
+                                           variant="block"))
         out = out.replace("%%RELATED%%", related)
         leftover = [t for t in ("%%TITLE%%", "%%META_DESCRIPTION%%",
                                 "%%CANONICAL%%", "%%JSON_LD%%", "%%BODY%%",
-                                "%%FAQ%%", "%%RELATED%%") if t in out]
+                                "%%FAQ%%", "%%COUNSELLING%%",
+                                "%%RELATED%%") if t in out]
         if leftover:
             errors.append(f"{slug}: unreplaced tokens {leftover}")
             continue

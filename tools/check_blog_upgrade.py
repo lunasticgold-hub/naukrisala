@@ -8,22 +8,27 @@ Verifies the generated blog across ALL 111 articles:
   data-track; the author-page 'Writes about' links use the same convention
 - article pages: eyebrow + breadcrumb track links use ?topic=; the
   contents panel (desktop sidebar + mobile <details>) exists exactly when
-  the article has >= 2 headings; every contents link resolves to a real,
+  the article has >= 1 heading (2026-12-02 TOC audit: 76 of 111
+  articles have exactly one H2); every contents link resolves to a real,
   unique heading id
 - reading-progress bar present; share-end row present with 5 actions and
   article-specific canonical share URLs; no formResponse/entry.* anywhere
-  (no PII in URLs)
-- exactly ONE counselling section + ONE embedded Google Form per
-  article; the intro is verbatim; the embedded form is the PRODUCTION
-  form's respondent link (test verification passed 2026-12-02 — the
-  TEST form must no longer appear); the form's graduation-year / role /
-  program / consent values are pinned to the exact accepted lists
-  (read from the form JSONs)
+  (no PII in URLs) and no docs.google.com anywhere
+- exactly ONE native counselling section per article (tools/counselling.py
+  component — no Google iframe); the intro is verbatim; the form has the
+  7 required fields with the graduation-year / role / program / consent
+  values pinned to the exact accepted lists (read from the form JSONs);
+  the form's data-endpoint matches COUNSELLING_ENDPOINT (empty on
+  staging until the Apps Script web app is deployed — see
+  tools/counselling-apps-script/DEPLOY.md); byline carries the
+  "Get free career counselling" jump link
+- no duplicate id= attributes anywhere on an article page
 - no duplicate id= attributes anywhere on an article page
 
 Run from the repo root: python3 tools/check_blog_upgrade.py
 Exit 0 when every check passes.
 """
+import html
 import json
 import os
 import re
@@ -34,6 +39,8 @@ from urllib.parse import quote_plus
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from counselling import COUNSELLING_ENDPOINT  # noqa: E402
 FORM_DIR = os.path.expanduser(
     "~/workspace/naukrisala-counselling-form")
 BASE_URL = "https://naukrisala.in"
@@ -54,8 +61,8 @@ TRACK_HASH = {"AML & KYC": "aml-kyc", "ServiceNow": "servicenow",
               "Interviews & Resume": "interviews-resume",
               "Jobs & Placement": "jobs-placement"}
 
-INTRO = ("Tell us which career path you're considering so the "
-         "NaukriSala team can follow up.")
+INTRO = ("Tell us about your goals and the course "
+         "you\u2019re considering.")
 
 results = []
 
@@ -125,9 +132,12 @@ def form_options(form_json):
 
 
 # ---------- form values (source of truth) ----------
-# The embedded Google Form carries the questions; the check pins the
-# form's accepted values to the exact lists, and pins the embedded
-# iframe to the PRODUCTION form's respondent link only.
+# The native form carries the same 7 required questions as the Google
+# Form; the check pins the native form's accepted values to the exact
+# lists read from the form JSONs, and pins data-endpoint to the single
+# config point in tools/counselling.py (empty on staging until the
+# Apps Script web app is deployed — see
+# tools/counselling-apps-script/DEPLOY.md).
 test_json = os.path.join(FORM_DIR, "test-form.json")
 prod_json = os.path.join(FORM_DIR, "production-form.json")
 if not (os.path.exists(test_json) and os.path.exists(prod_json)):
@@ -164,10 +174,18 @@ check("form: program values are exact",
 check("form: consent is the exact sentence",
       CONSENT == ["I agree to be contacted by NaukriSala about career "
                   "guidance."], str(CONSENT))
-EMBED_URLS = {
-    TEST_FORM["responderUri"] + "?embedded=true": "TEST",
-    PROD_FORM["responderUri"] + "?embedded=true": "PRODUCTION",
-}
+
+
+def select_options(raw, select_id):
+    """Unescaped <option value> list of one native-form <select>."""
+    m = re.search(r'<select[^>]*id="%s"[^>]*>(.*?)</select>' % select_id,
+                  raw, re.S)
+    if not m:
+        return None
+    return [html.unescape(v) for v in
+            re.findall(r'<option value="([^"]*)"', m.group(1))
+            if v]
+
 
 # ---------- listing (blog.html) ----------
 listing = parse("blog.html")
@@ -230,11 +248,22 @@ check("author page: 'Writes about' links use ?topic=", not bad,
 css = open("blog.css", encoding="utf-8").read()
 for token in [".title-link", "a.blog-tag", ".post-contents",
               ".reading-progress", ".share-end", ".counselling",
-              ".post-contents-mobile"]:
+              ".post-contents-mobile", ".byline-counselling"]:
     check(f"blog.css: has {token}", token in css)
+check("blog.css: no iframe embed styles remain",
+      ".counselling-frame" not in css, "stale .counselling-frame")
+ccss = open("counselling.css", encoding="utf-8").read()
+for token in [".counselling-grid", ".field-error", ".phone-row",
+              ".field-consent", ".counselling-submit",
+              ".counselling-sticky"]:
+    check(f"counselling.css: has {token}", token in ccss)
+cjs = open("counselling.js", encoding="utf-8").read()
+for token in ["counsellingForm", "submissionId", "crypto.randomUUID",
+              "data-endpoint"]:
+    check(f"counselling.js: has {token}", token in cjs)
 
 # ---------- article pages ----------
-embed_seen = set()
+endpoint_seen = set()
 for p in POSTS:
     tag = "article " + p["slug"]
     page = parse(f"blog/{p['slug']}.html")
@@ -266,8 +295,8 @@ for p in POSTS:
           (side is not None) == (mob is not None)
           and side_ids == mob_ids,
           f"side={bool(side)} mobile={bool(mob)}")
-    check(tag + ": contents panel iff >= 2 headings",
-          (side is not None) == (len(side_ids) >= 2),
+    check(tag + ": contents panel iff >= 1 heading",
+          (side is not None) == (len(side_ids) >= 1),
           f"panel={bool(side)} headings={len(side_ids)}")
     check(tag + ": guidance link iff contents panel",
           ("Ask for career guidance" in raw) == (side is not None))
@@ -299,24 +328,54 @@ for p in POSTS:
           len(more) == 1
           and more[0].get("data-share-title") == p["title"],
           "the native share sheet needs the title")
-    check(tag + ": no formResponse/entry.* (PII stays out of URLs)",
-          "formResponse" not in raw and "entry." not in raw)
-    # counselling: exactly one section + one embedded form, verbatim intro
+    check(tag + ": no formResponse/entry.*/docs.google.com "
+          "(PII stays out of URLs, no Google embed)",
+          "formResponse" not in raw and "entry." not in raw
+          and "docs.google.com" not in raw)
+    # counselling: exactly one native section, no iframe, verbatim
+    # intro, 7 required fields with the pinned option lists, consent
+    # sentence + privacy link, submit button, byline jump link.
     n_sec = sum(1 for c, i in page.sections
-                if c == "counselling" and i == "counselling")
+                if "counselling" in c.split() and i == "counselling")
     check(tag + ": exactly one counselling section", n_sec == 1,
           f"found {n_sec}")
-    frames = [f for f in page.iframes
-              if "counselling-frame" in f.get("class", "")]
-    check(tag + ": exactly one embedded counselling form",
-          len(frames) == 1, f"found {len(frames)}")
+    check(tag + ": no iframes on the article",
+          len(page.iframes) == 0, f"found {len(page.iframes)}")
+    m_ep = re.search(r'<form[^>]*id="counsellingForm"[^>]*data-endpoint="([^"]*)"',
+                     raw)
+    check(tag + ": native form with data-endpoint",
+          m_ep is not None, "no #counsellingForm[data-endpoint]")
+    if m_ep:
+        endpoint_seen.add(m_ep.group(1) or "(empty — staging)")
+        check(tag + ": data-endpoint is the single config point",
+              m_ep.group(1) == COUNSELLING_ENDPOINT,
+              "endpoint=" + m_ep.group(1))
     check(tag + ": counselling intro verbatim", INTRO in page.text)
-    if frames:
-        src = frames[0].get("src", "")
-        check(tag + ": embed points at the PRODUCTION form",
-              src == PROD_FORM["responderUri"] + "?embedded=true",
-              "src=" + src)
-        embed_seen.add(EMBED_URLS.get(src, src))
+    def field_required(fid):
+        m = re.search(r'<(?:input|select)[^>]*id="%s"[^>]*>' % fid, raw)
+        return bool(m) and "required" in m.group(0)
+    fields_ok = all(field_required(fid) for fid in
+                    ("cf-name", "cf-email", "cf-mobile", "cf-gradyear",
+                     "cf-role", "cf-program", "cf-consent"))
+    check(tag + ": 7 required counselling fields", fields_ok,
+          "missing/optional field")
+    check(tag + ": grad-year options match the form",
+          select_options(raw, "cf-gradyear") == GRAD,
+          str(select_options(raw, "cf-gradyear")))
+    check(tag + ": role options match the form",
+          select_options(raw, "cf-role") == ROLE,
+          str(select_options(raw, "cf-role")))
+    check(tag + ": program options match the form",
+          select_options(raw, "cf-program") == PROG,
+          str(select_options(raw, "cf-program")))
+    check(tag + ": consent sentence + privacy link",
+          "I agree to be contacted by NaukriSala about career "
+          "guidance." in page.text
+          and '../privacy' in raw)
+    check(tag + ": submit button reads 'Request free counselling'",
+          "Request free counselling" in raw)
+    check(tag + ": byline counselling jump link",
+          'class="byline-counselling" href="#counselling"' in raw)
     # related: topic links use valid slugs; titles carry the marker
     rel = re.search(r'<section class="related".*?</section>', raw, re.S)
     if rel:
@@ -337,6 +396,10 @@ for p in POSTS:
 passed = sum(1 for _, ok, _ in results if ok)
 failed = [(t, w) for t, ok, w in results if not ok]
 print(f"\n{passed} passed, {len(failed)} failed")
-if embed_seen:
-    print("counselling embed form(s) seen: " + ", ".join(sorted(embed_seen)))
+if endpoint_seen:
+    print("counselling data-endpoint(s) seen: "
+          + ", ".join(sorted(endpoint_seen)))
+print("COUNSELLING_ENDPOINT wired: "
+      + ("yes" if COUNSELLING_ENDPOINT else "no (staging — deploy the "
+         "Apps Script first, see tools/counselling-apps-script/DEPLOY.md)"))
 sys.exit(1 if failed else 0)

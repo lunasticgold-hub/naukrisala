@@ -1,0 +1,56 @@
+/* ============ NAUKRISALA — native career-counselling form ============
+   Shared by blog articles (right sidebar) and course pages (in-flow
+   block). Loaded after styles.css / home.css / blog.css; all tokens come
+   from styles.css :root. One white surface, quiet border, brand blue
+   #3252A4. No gradients, no glass, no heavy shadows. */
+
+/* --- section shell: single white surface, works in a sidebar or in flow --- */
+.counselling{background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:22px 22px 20px}
+.counselling h2{font-size:20px;line-height:1.3;margin:0 0 8px}
+.counselling-intro{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0 0 18px}
+.counselling-status{border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.6;margin:0 0 18px}
+.counselling-status[hidden]{display:none}
+.counselling-status.success{background:#E8F5E9;border:1px solid var(--good);color:#1B5E20}
+.counselling-status.error{background:#FDECEA;border:1px solid var(--bad);color:#7A1F1A}
+
+/* --- fields: persistent labels, stacked in the sidebar --- */
+.counselling-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font:600 14px var(--font-b);color:var(--ink)}
+.required-mark{color:var(--bad)}
+.field input,.field select{font:500 15px var(--font-b);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%}
+.field input:focus,.field select:focus{border-color:var(--brand-blue);outline:2px solid var(--focus-color);outline-offset:1px}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--bad)}
+.field-error{font-size:13.5px;color:var(--bad);margin:0}
+.field-error[hidden]{display:none}
+.phone-row{display:flex;gap:8px}
+.phone-row select{flex:0 0 132px}
+.phone-row input{flex:1;min-width:0}
+.field-consent{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.field-consent input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--brand-blue)}
+.field-consent input:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
+.field-consent label{flex:1;font-weight:500}
+.field-consent label a{color:var(--brand-blue-text)}
+.field-consent .field-error{flex-basis:100%}
+.counselling-submit{width:100%;text-align:center;justify-content:center}
+.counselling-submit:disabled{opacity:.65;cursor:wait}
+.counselling-note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+
+/* --- block variant (course pages): two-column field grid on wide screens --- */
+@media(min-width:700px){
+  .counselling-block .counselling-grid{grid-template-columns:1fr 1fr;gap:16px 18px}
+  .counselling-block .field-consent{grid-column:1/-1}
+}
+.counselling-block{max-width:680px}
+
+/* --- sidebar variant (blog articles): the section itself is the sticky
+   element. .counselling-sticky is added by counselling.js ONLY when the
+   whole form fits within the viewport (measured on load + resize); on
+   shorter screens the class stays off and the form scrolls with the page
+   so the submit button stays reachable. --- */
+@media(min-width:1280px){
+  .counselling-sidebar.counselling-sticky{position:sticky;top:96px}
+}
+@media (prefers-reduced-motion: reduce){
+  .counselling-submit{transition:none}
+}

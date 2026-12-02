@@ -49,6 +49,17 @@ from author_data import (AUTHOR_PAGE_DISCLOSURE, REVIEW_DISCLOSURE,
                          REVIEW_STRIP_TEMPLATE,
                          format_date, load_authors, load_reference,
                          today_ist, validate_author_record, validate_post)
+# Native counselling form (2026-12-02): the shared component in
+# tools/counselling.py — one fragment + counselling.css + counselling.js
+# used by the blog and course generators alike. It REPLACES the embedded
+# Google Form iframe (which showed Google's UI inside a 1350px frame
+# with its own scrollbar). The Google Form is still the response
+# destination: the form posts to an Apps Script web app (see
+# tools/counselling-apps-script/) that creates exactly one Form
+# response server-side. The old embed constants are gone; the endpoint
+# lives in tools/counselling.py (COUNSELLING_ENDPOINT, the single
+# config point) — empty until the script is deployed (TEST first).
+from counselling import counselling_html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -321,30 +332,13 @@ def topic_url(track, prefix=""):
     slug = TRACK_HASH[track]
     return f"{prefix}blog?topic={slug}" if prefix else f"?topic={slug}"
 
-# Counselling form (brief §6/§7): the official embedded Google Form.
-# Route history (2026-12-02): the custom branded form + Apps Script
-# endpoint was built first, but the `hatch_gws_cli script` service is
-# blocked by the CLI wrapper's policy ("unsupported gws top-level command
-# for hatch_gws_cli: script"; the bare gws binary silently returns empty)
-# and the formResponse POST route cannot confirm acceptance from the
-# browser, so it cannot be the success path. The sanctioned fallback is
-# the official embed below — the form's own confirmation is shown inside
-# the frame. The custom-form implementation is preserved at
-# ~/workspace/naukrisala-blog-upgrade-audit/reference/ for a future
-# Apps Script wiring. See
-# ~/workspace/naukrisala-blog-upgrade-audit/counselling-integration.md.
-# COUNSELLING_FORM_EMBED_URL is the single configuration point. It must
-# be the form's respondent link + ?embedded=true. Switched to the
-# PRODUCTION form 2026-12-02 after the TEST-form verification passed —
-# never submit test data to the production form (the Forms API cannot
-# delete responses).
-COUNSELLING_FORM_EMBED_URL = (
-    "https://docs.google.com/forms/d/e/"
-    "1FAIpQLSdrZ7qfSdkIUVP-SwQeTiMhMzCpG1C9w2haWiz3ZC4XuVYDHw/viewform"
-    "?embedded=true")  # PRODUCTION form — test verification passed 2026-12-02
-COUNSELLING_FORM_RESPONDENT_URL = (
-    "https://docs.google.com/forms/d/e/"
-    "1FAIpQLSdrZ7qfSdkIUVP-SwQeTiMhMzCpG1C9w2haWiz3ZC4XuVYDHw/viewform")
+# Counselling form: the native component (tools/counselling.py). The
+# iframe embed it replaces is documented in
+# ~/workspace/naukrisala-blog-upgrade-audit/counselling-integration.md
+# (route history: formResponse POST cannot confirm acceptance, and the
+# Apps Script CLI route was blocked in the sandbox — the script is now
+# deployed by hand from the browser, see
+# tools/counselling-apps-script/DEPLOY.md).
 
 LISTING_JS = r"""
 var TRACK_BY_HASH = {"aml-kyc":"AML & KYC","servicenow":"ServiceNow","stom":"STOM","data-science-ai":"Data Science & AI","full-stack-python":"Full Stack Python","cloud-devops":"Cloud & DevOps","testing":"Testing","finance-operations":"Finance Operations","career-change":"Career Change","interviews-resume":"Interviews & Resume","jobs-placement":"Jobs & Placement"};
@@ -803,12 +797,15 @@ def chrome(prefix):
     return nav, foot
 
 def head(title, desc, canon, prefix, og_type="website", og_image=None,
-         og_width=None, og_height=None):
+         og_width=None, og_height=None, extra_css=()):
     img = og_image or f"{BASE_URL}/assets/brand/ns-logo-blue.png"
     og_dims = ""
     if og_width and og_height:
         og_dims = (f'\n<meta property="og:image:width" content="{og_width}">'
                    f'\n<meta property="og:image:height" content="{og_height}">')
+    extra_links = "".join(
+        f'\n<link rel="stylesheet" href="{prefix}{href}">'
+        for href in extra_css)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -840,7 +837,7 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None,
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}styles.css?v=20261130h">
 <link rel="stylesheet" href="{prefix}home.css?v=20261202a">
-<link rel="stylesheet" href="{prefix}blog.css?v=20261202d">
+<link rel="stylesheet" href="{prefix}blog.css?v=20261202e">{extra_links}
 <link rel="stylesheet" href="{prefix}contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
@@ -875,10 +872,16 @@ def _contents_items(headings):
         for lvl, text, hid in headings)
 
 def contents_html(headings):
-    """Desktop Contents panel (brief §3): sticky sidebar nav + the
-    'Ask for career guidance' link beneath it. Omitted when the article
-    has fewer than two useful sections — same threshold as the old TOC."""
-    if len(headings) < 2:
+    """Desktop Contents panel: sticky sidebar nav + the 'Ask for career
+    guidance' link beneath it. Generated from the article body's actual
+    H2/H3s (see add_heading_ids). Shown whenever the article has at
+    least one section — the 2026-12-02 TOC audit found 76 of 111
+    articles have exactly one H2 (thin legacy posts, ~144 words) and
+    the old >= 2 threshold hid Contents from all of them; a one-entry
+    panel still navigates honestly and keeps the 3-column layout
+    consistent. No sections at all (0 headings) is the only exception
+    — no sections are ever invented."""
+    if len(headings) < 1:
         return ''
     return (f'<aside class="post-contents" aria-label="Contents">'
             f'<nav class="post-contents-nav" aria-label="Contents">'
@@ -889,9 +892,11 @@ def contents_html(headings):
             f'</aside>')
 
 def contents_mobile_html(headings):
-    """Mobile Contents control (brief §3): a native <details> above the
-    article body, same heading list as the sidebar. Omitted with it."""
-    if len(headings) < 2:
+    """Mobile Contents control: a native <details> above the article
+    body, same heading list as the sidebar. Omitted with it (0
+    headings only — see contents_html). <details>/<summary> is
+    keyboard-accessible by default and announces its expanded state."""
+    if len(headings) < 1:
         return ''
     return (f'<details class="post-contents-mobile">'
             f'<summary>Contents</summary>'
@@ -951,23 +956,6 @@ def share_end_html(post):
             f'<button type="button" class="share-action" data-share-url="{url}" aria-label="Copy article link">{COPY_SVG}<span class="share-action-label">Copy link</span></button>'
             f'<button type="button" class="share-action" data-share-more data-share-url="{url}" data-share-title="{title}" aria-label="More sharing options">{SHARE_SVG}<span class="share-action-label">More</span></button>'
             f'</div></section>')
-
-def counselling_html(post):
-    """Career-counselling section (brief §6/§7): the official embedded
-    Google Form in the styled section. The form itself carries the 7
-    required questions (name, email, mobile, graduation year, role,
-    program, consent) with the exact accepted values — see
-    ~/workspace/naukrisala-counselling-form/form-details.md. Google
-    enforces the required fields and shows its own confirmation inside
-    the frame; the blog cannot style the form's internals or read its
-    state, which is the documented limitation of this route. The 'open
-    in a new tab' link is there for readers whose iframe is blocked."""
-    return (f'<section class="counselling" id="counselling" aria-labelledby="counsellingTitle">'
-            f'<h2 id="counsellingTitle">Get Free Career Counselling</h2>'
-            f"<p class=\"counselling-intro\">Tell us which career path you're considering so the NaukriSala team can follow up.</p>"
-            f'<iframe class="counselling-frame" src="{html.escape(COUNSELLING_FORM_EMBED_URL, quote=True)}" title="Get Free Career Counselling form" loading="lazy" frameborder="0" marginheight="0" marginwidth="0">Loading&hellip;</iframe>'
-            f'<p class="counselling-open">Form not loading? <a href="{html.escape(COUNSELLING_FORM_RESPONDENT_URL, quote=True)}" target="_blank" rel="noopener">Open the counselling form in a new tab</a>.</p>'
-            f'</section>')
 
 # ---------- author system ----------
 # Reuse the footer's inline LinkedIn SVG (soc-li) — no new asset.
@@ -1069,7 +1057,10 @@ def byline_html(post):
             f'<a href="../authors/abhigyan-rai">'
             f'{html.escape(a["name"])}</a></span>'
             f' <span aria-hidden="true">·</span> {dates_line(post)}'
-            f'{rev_html}</p>')
+            f'{rev_html}'
+            f' <span aria-hidden="true">·</span> '
+            f'<a class="byline-counselling" href="#counselling">'
+            f'Get free career counselling</a></p>')
 
 
 def author_card_html(post):
@@ -1401,13 +1392,14 @@ for p in POSTS:
     else:
         cta_line = ("Want structured training for your next move? Browse all "
                     "15 NaukriSala programmes and pick the track that fits.")
-    has_contents = len(headings) >= 2
+    has_contents = len(headings) >= 1
     layout_class = ("post-layout" if has_contents
                     else "post-layout post-layout-single")
     page = head(p['title'], p['excerpt'], f"blog/{p['slug']}", '../',
                 og_type='article',
                 og_image=f"{BASE_URL}/{img['large']}",
-                og_width=img["width"], og_height=img["height"]) + nav2 + f"""
+                og_width=img["width"], og_height=img["height"],
+                extra_css=("counselling.css?v=20261202a",)) + nav2 + f"""
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-fill"></div></div>
 <main id="main">
   <section class="section">
@@ -1432,7 +1424,6 @@ for p in POSTS:
           <div class="post-body">{body}</div>
 {author_card_html(p)}
 {share_end_html(p)}
-{counselling_html(p)}
 {related_html}
           <div class="post-cta">
             <p><strong>Your next step.</strong> {cta_line}</p>
@@ -1443,12 +1434,14 @@ for p in POSTS:
             <a class="btn btn-primary" href="../#demo">Book a free demo <span class="arr">→</span></a>
           </div>
         </div>
+{counselling_html("../", variant="sidebar")}
       </div>
     </div>
   </section>
 </main>
 
 """ + foot2 + f"""
+<script src="../counselling.js?v=20261202a"></script>
 <script>{ARTICLE_JS}</script>
 </body>
 </html>

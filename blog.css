@@ -156,12 +156,22 @@ a.blog-tag:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px
 .eyebrow[href]{text-decoration:none}
 .eyebrow[href]:hover{background:rgba(50,82,164,.22)}
 
-/* --- contents panel: two-column reading layout (wide) --- */
-.post-layout-wrap{max-width:1120px}
-.post-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+/* --- contents panel: three-column reading layout (wide) ---
+   Contents left, article centre, counselling form right. The two
+   sidebars are grid items in the same row as .post-main, so their
+   headings align with the start of the article body. Below 1280px the
+   three columns no longer fit: the layout collapses to one column,
+   Contents becomes the <details> disclosure above the article, and the
+   SAME form node moves into normal flow after the article (pure CSS
+   grid placement — no second copy, no JS node-moving, typed input
+   survives a resize). */
+.post-layout-wrap{max-width:1300px}
+.post-layout{display:grid;grid-template-columns:208px minmax(0,1fr) 312px;gap:36px;align-items:start}
 .post-layout-single{display:block}
 .post-layout-single .post-main{max-width:760px;margin:0 auto}
+.post-layout-single .counselling{max-width:760px;margin:34px auto 0}
 .post-layout .post-main{max-width:660px;min-width:0}
+.post-layout>.counselling{margin:0;min-width:0}
 .post-contents{position:sticky;top:96px}
 .post-contents-nav{border:1px solid var(--line-soft);border-radius:12px;padding:18px 0;background:#fff}
 .post-contents-label{font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;padding:0 20px}
@@ -187,18 +197,20 @@ a.blog-tag:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px
 .share-action:hover{border-color:var(--brand-blue);color:var(--brand-blue)}
 .share-action.copied{border-color:var(--good);color:var(--good)}
 
-/* --- counselling form (embedded Google Form) --- */
-.counselling{background:var(--brand-blue-subtle);border:1px solid var(--line-soft);border-radius:12px;padding:26px 26px 24px;margin:34px 0 0}
-.counselling h2{font-size:22px;margin:0 0 8px}
-.counselling-intro{font-size:15.5px;line-height:1.65;color:var(--ink2);margin:0 0 20px}
-.counselling-frame{display:block;width:100%;height:1350px;border:0;border-radius:8px;background:#fff}
-.counselling-open{font-size:13.5px;color:var(--muted);margin:12px 0 0}
-.counselling-open a{color:var(--brand-blue-text)}
+/* --- anchor jumps land below the sticky nav + progress bar --- */
+.post-body h2[id],.post-body h3[id]{scroll-margin-top:96px}
 
-@media(max-width:1023px){
+/* --- compact counselling link beside the byline --- */
+.byline-counselling{display:inline-block;font:700 13px var(--font-b);color:var(--brand-blue-text);background:var(--brand-blue-subtle);border:1px solid var(--brand-blue-border);border-radius:999px;padding:4px 12px;text-decoration:none;white-space:nowrap}
+.byline-counselling:hover{background:var(--brand-blue-light);text-decoration:none}
+
+/* --- counselling form: native component, styles in counselling.css --- */
+
+@media(max-width:1279px){
   .post-layout{display:block}
   .post-contents{display:none}
   .post-layout .post-main{max-width:760px;margin:0 auto}
+  .post-layout>.counselling{max-width:760px;margin:34px auto 0}
   .post-contents-mobile{display:block;border:1px solid var(--line-soft);border-radius:12px;background:#fff;margin:0 0 24px}
   .post-contents-mobile summary{font:700 15px var(--font-b);color:var(--ink);padding:14px 18px;cursor:pointer;list-style:none}
   .post-contents-mobile summary::-webkit-details-marker{display:none}
@@ -211,7 +223,6 @@ a.blog-tag:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px
   .post-contents-mobile li.contents-h3 a{padding-left:34px;font-size:14px}
 }
 @media(max-width:600px){
-  .counselling{padding:20px}
   .share-end{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion: reduce){
