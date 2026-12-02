@@ -110,6 +110,17 @@ def aml_slugs(root):
     return [p["slug"] for p in posts if p.get("track") == "AML & KYC"]
 
 
+def in_scope_count(root):
+    """In-scope posts per the validator's own rule (AML & KYC cluster +
+    any post carrying a canonical image-record field). The count grows
+    as batches migrate posts — it must be derived, never hardcoded.
+    (Was hardcoded as 21 until the IMG batch migrated 14 more posts
+    to canonical records, 2 Dec 2026.)"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import validate_blog_image_records as vir
+    return sum(1 for p in load_posts(root) if vir.in_scope(p))
+
+
 def migrate_b(tmp, slug, credit=True, date="2026-11-30"):
     """Write the full 7-field canonical record onto one post."""
     posts = load_posts(tmp)
@@ -152,16 +163,7 @@ def main():
         rc, out = validate(tmp, "--all")
         ok &= check("Test 0 control passes on the valid state", rc == 0,
                     out[-500:])
-        # In-scope = AML & KYC cluster + any post carrying a new
-        # image-record field. Batch 4 adds 14 such posts, so the count
-        # grows past the original 21 — compute it, do not hardcode it.
-        new_fields = ("heroImage", "heroImageSrcset", "ogImage",
-                      "imageAlt", "imageConcept", "imageCredit",
-                      "imageGeneratedAt")
-        n_scope = sum(1 for p in load_posts(tmp)
-                      if p.get("track") == "AML & KYC"
-                      or any(p.get(f) not in (None, "")
-                             for f in new_fields))
+        n_scope = in_scope_count(tmp)
         ok &= check(f"Test 0 checks the {n_scope} in-scope articles",
                     f"checked {n_scope} in-scope articles" in out,
                     out[-300:])
