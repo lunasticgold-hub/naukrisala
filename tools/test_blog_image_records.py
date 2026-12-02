@@ -152,8 +152,19 @@ def main():
         rc, out = validate(tmp, "--all")
         ok &= check("Test 0 control passes on the valid state", rc == 0,
                     out[-500:])
-        ok &= check("Test 0 checks the 21 in-scope articles",
-                    "checked 21 in-scope articles" in out, out[-300:])
+        # In-scope = AML & KYC cluster + any post carrying a new
+        # image-record field. Batch 4 adds 14 such posts, so the count
+        # grows past the original 21 — compute it, do not hardcode it.
+        new_fields = ("heroImage", "heroImageSrcset", "ogImage",
+                      "imageAlt", "imageConcept", "imageCredit",
+                      "imageGeneratedAt")
+        n_scope = sum(1 for p in load_posts(tmp)
+                      if p.get("track") == "AML & KYC"
+                      or any(p.get(f) not in (None, "")
+                             for f in new_fields))
+        ok &= check(f"Test 0 checks the {n_scope} in-scope articles",
+                    f"checked {n_scope} in-scope articles" in out,
+                    out[-300:])
 
         # 1a. Missing file: delete B's 1200w hero.
         t1 = build_temp()
