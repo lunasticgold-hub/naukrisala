@@ -4,9 +4,12 @@
 Verifies, against jobs.json as the single source of truth:
   1. Every static count fallback matches jobs.json (via sync_job_counts.py --check).
   2. No stale snapshot figure survives in any HTML/JS file.
-  3. Learner stories are hidden pending Q14 verification: no public proof
-     module shows them, every record in placements.js carries an evidence
-     status, and the proof stats show placement tracks instead.
+  3. Learner stories are LIVE from 3 Dec 2026 on the owner's order:
+     strips visible on the homepage + all course pages, #stories visible
+     on track-record; every record in placements.js still carries an
+     evidence status, none marked verified (Q14 still open), and every
+     public stories module carries the 'not independently verified'
+    disclaimer.
   4. The homepage bar sections reconcile with the board total
      (track bars + other tracks + General + Android == total;
       city bars + residual == total; source rows sum == total;
@@ -89,8 +92,10 @@ def main():
                 if re.search(pat, text):
                     fail(f"{rel}: stale figure {pat.strip('>')} still present as a count")
 
-    # 3. learner stories hidden pending Q14 verification (30 Nov 2026).
-    #    No public proof module may show them; every record carries a status.
+    # 3. learner stories LIVE from 3 Dec 2026 on the owner's order.
+    #    Strips visible on homepage + course pages, #stories visible on
+    #    track-record; every record carries a status, none verified
+    #    (Q14 still open), and every public module carries the disclaimer.
     pl = read("placements.js")
     stories = len(re.findall(r'"name":', pl))
     statuses = re.findall(r'"status": "([^"]+)"', pl)
@@ -105,27 +110,34 @@ def main():
     n_pending = statuses.count("evidence pending")
     n_unsupported = statuses.count("unsupported")
     if n_verified:
-        fail(f"placements.js: {n_verified} stories marked verified — a public module may only show verified stories")
+        fail(f"placements.js: {n_verified} stories marked verified with Q14 still open — no verification evidence exists")
     for rel in ("index.html", "track-record.html"):
         text = read(rel)
         if "learner stories published" in text:
-            fail(f"{rel}: 'learner stories published' stat still present — stories are hidden pending Q14")
+            fail(f"{rel}: 'learner stories published' stat still present — stories are live, not published-as-verified")
         if not re.search(r'<strong>15</strong><span>placement tracks</span>', text):
             fail(f"{rel}: '15 placement tracks' proof stat not found")
     if re.search(r'<b>\d+</b><span>learner stories</span>', read("index.html")):
         fail("index.html: edge-proof 'learner stories' stat still present")
     if not re.search(r'<b>15</b><span>placement tracks</span>', read("index.html")):
         fail("index.html: edge-proof '15 placement tracks' stat not found")
-    if 'id="stories" hidden' not in read("track-record.html"):
-        fail('track-record.html: #stories section is not hidden')
-    for rel in ("index.html", "course-aml-kyc.html", "course-data-science-ai.html",
-                "course-full-stack-python.html", "course-servicenow.html", "course-stom.html"):
+    if 'id="stories" hidden' in read("track-record.html"):
+        fail('track-record.html: #stories section is still hidden')
+    if "not independently verified" not in read("track-record.html"):
+        fail("track-record.html: 'not independently verified' disclaimer missing from #stories")
+    for rel in ("index.html",) + tuple(f"course-{s}.html" for s in (
+            "aml-kyc", "data-analyst", "data-science-ai", "dbi", "dotnet",
+            "full-stack-python", "ib-operations", "java-fullstack",
+            "power-bi", "qa-testing", "sap-fico", "servicenow", "stom",
+            "web-development", "workday")):
         text = read(rel)
         m = re.search(r'<section[^>]*pl-strip[^>]*>', text)
         if not m:
             fail(f"{rel}: placements strip section not found")
-        elif "hidden" not in m.group(0):
-            fail(f"{rel}: placements strip section is not hidden")
+        elif "hidden" in m.group(0):
+            fail(f"{rel}: placements strip section is still hidden")
+        if "not independently verified" not in text:
+            fail(f"{rel}: 'not independently verified' disclaimer missing from placements strip")
 
     # 4. homepage bar sections reconcile with the total
     idx = read("index.html")
@@ -259,7 +271,7 @@ def main():
             print("  -", f)
         sys.exit(1)
     print(f"OK — all count-consistency tests pass (board {total:,}, AML {aml:,}, "
-          f"{stories} stories hidden pending Q14 "
+          f"{stories} stories live from 3 Dec 2026 on owner's order "
           f"({n_verified} verified, {n_pending} evidence pending, {n_unsupported} unsupported), "
           f"{len(companies):,} companies, {len(banned)} stale figures absent, "
           f"{n_emp} employers in the strip)")
