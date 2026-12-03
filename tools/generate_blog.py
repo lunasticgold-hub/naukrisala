@@ -1130,6 +1130,17 @@ def featured_posts(posts):
     return by_stamp[:3]
 
 
+# Meta description for the author page. The full approved bio (447 chars)
+# is far too long for a search snippet, so the page's meta/OG/Twitter
+# description and the ProfilePage schema description use this shortened
+# form - the bio's own first sentence plus its opening claim, no new
+# wording. The full bio stays verbatim as the visible hero bio and as
+# the Person schema description (both gate-enforced in check_authors.py).
+AUTHOR_PAGE_META = ("Abhigyan Rai is the founder of NaukriSala, an online "
+                    "placement-focused career academy. He writes practical "
+                    "career guidance.")
+
+
 def render_author_page():
     """The canonical author page. Article count, topic list, featured
     articles and the full library are all computed from posts.js — never
@@ -1153,7 +1164,7 @@ def render_author_page():
     points = "".join(f"<li>{html.escape(x)}</li>"
                      for x in EDITORIAL_POINTS)
     nav_a, foot_a = chrome('../')
-    page = head(f"{a['name']} — Founder of NaukriSala", a["fullBio"],
+    page = head(f"{a['name']} — Founder of NaukriSala", AUTHOR_PAGE_META,
                 "authors/abhigyan-rai", '../', og_type="profile") + nav_a + f"""
 <main id="main">
   <section class="section">
