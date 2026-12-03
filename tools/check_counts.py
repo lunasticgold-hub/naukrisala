@@ -7,9 +7,9 @@ Verifies, against jobs.json as the single source of truth:
   3. Learner stories are LIVE from 3 Dec 2026 on the owner's order:
      strips visible on the homepage + all course pages, #stories visible
      on track-record; every record in placements.js still carries an
-     evidence status, none marked verified (Q14 still open), and every
-     public stories module carries the 'not independently verified'
-    disclaimer.
+     evidence status, none marked verified (Q14 still open). The
+     'not independently verified' label was removed on the owner's
+     order the same day, so this check no longer requires it.
   4. The homepage bar sections reconcile with the board total
      (track bars + other tracks + General + Android == total;
       city bars + residual == total; source rows sum == total;
@@ -95,7 +95,8 @@ def main():
     # 3. learner stories LIVE from 3 Dec 2026 on the owner's order.
     #    Strips visible on homepage + course pages, #stories visible on
     #    track-record; every record carries a status, none verified
-    #    (Q14 still open), and every public module carries the disclaimer.
+    #    (Q14 still open). The disclaimer label was removed on the
+    #    owner's order the same day, so it is not asserted here.
     pl = read("placements.js")
     stories = len(re.findall(r'"name":', pl))
     statuses = re.findall(r'"status": "([^"]+)"', pl)
@@ -123,8 +124,6 @@ def main():
         fail("index.html: edge-proof '15 placement tracks' stat not found")
     if 'id="stories" hidden' in read("track-record.html"):
         fail('track-record.html: #stories section is still hidden')
-    if "not independently verified" not in read("track-record.html"):
-        fail("track-record.html: 'not independently verified' disclaimer missing from #stories")
     for rel in ("index.html",) + tuple(f"course-{s}.html" for s in (
             "aml-kyc", "data-analyst", "data-science-ai", "dbi", "dotnet",
             "full-stack-python", "ib-operations", "java-fullstack",
@@ -136,8 +135,6 @@ def main():
             fail(f"{rel}: placements strip section not found")
         elif "hidden" in m.group(0):
             fail(f"{rel}: placements strip section is still hidden")
-        if "not independently verified" not in text:
-            fail(f"{rel}: 'not independently verified' disclaimer missing from placements strip")
 
     # 4. homepage bar sections reconcile with the total
     idx = read("index.html")
