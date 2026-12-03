@@ -19,30 +19,32 @@
  *   /exec URL into COUNSELLING_ENDPOINT in tools/counselling.py.
  *
  * CONFIG: this copy is wired to the TEST form. To switch to
- * production, change FORM_ID + QUESTION_IDS to the production values
- * (see ~/workspace/naukrisala-counselling-form/form-details.md) and
- * deploy a NEW version of the same web app — never submit test data
- * to the production form (the Forms API cannot delete responses).
+ * production, change FORM_ID to the production value (see
+ * ~/workspace/naukrisala-counselling-form/form-details.md) and deploy
+ * a NEW version of the same web app — never submit test data to the
+ * production form (the Forms API cannot delete responses).
  */
 
 // --- config: TEST form (wired first; see DEPLOY.md) ---
 var FORM_ID = '1V7rL7PvE4DnTgyoSqi8CiEo4BDUnAH6NB3VcXBOat-I';
-var QUESTION_IDS = {
-  name: '6f8763b7',
-  email: '1de2774e',
-  mobile: '34971c7f',
-  gradYear: '61af8de3',
-  role: '40723cd8',
-  program: '1eec95d8',
-  consent: '48d6c28a'
-};
-// --- production values (use ONLY after the TEST verification passes) ---
+// --- production value (use ONLY after the TEST verification passes) ---
 // var FORM_ID = '1pqz_kOn0YvdmX34PASup2CAKnoK4rybPbDzsC9tbuuI';
-// var QUESTION_IDS = {
-//   name: '3b5f1171', email: '15f5c066', mobile: '2ce786ce',
-//   gradYear: '587175dc', role: '3752bc77', program: '2bf09b1b',
-//   consent: '0f9a2394'
-// };
+
+// Questions are looked up by exact title. Do NOT use the Forms API
+// questionIds here: they are hex strings (e.g. '6f8763b7') and
+// FormApp.getItemById() needs an integer item id — passing one throws
+// "Cannot convert '6f8763b7' to int" and no response is created
+// (found by the browser test on 2026-12-02). Titles are identical in
+// the TEST and production forms, so only FORM_ID switches.
+var TITLES = {
+  name: 'Full name',
+  email: 'Email address',
+  mobile: 'Mobile number',
+  gradYear: 'Graduation year',
+  role: 'Current role or career stage',
+  program: 'Program of interest',
+  consent: 'Contact consent'
+};
 
 var CONSENT_TEXT = 'I agree to be contacted by NaukriSala about career guidance.';
 var GRAD_YEARS = ["I'm currently a student", '2026', '2027', '2028',
@@ -95,6 +97,27 @@ function validate(data) {
   return null;
 }
 
+function itemByTitle(form, title) {
+  var items = form.getItems();
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].getTitle() === title) return items[i];
+  }
+  return null;
+}
+
+// Build the response for a dropdown/radio question. There is NO
+// asChoiceItem() in FormApp — dropdowns are ListItems, radios are
+// MultipleChoiceItems. (Using asChoiceItem threw
+// "gradYearItem.asChoiceItem is not a function" on 2026-12-02.)
+function choiceResponse(item, value) {
+  var type = item.getType();
+  if (type === FormApp.ItemType.LIST)
+    return item.asListItem().createResponse(value);
+  if (type === FormApp.ItemType.MULTIPLE_CHOICE)
+    return item.asMultipleChoiceItem().createResponse(value);
+  throw new Error('Question is not a choice question.');
+}
+
 function doPost(e) {
   var data;
   try {
@@ -114,28 +137,29 @@ function doPost(e) {
   }
   try {
     var form = FormApp.openById(FORM_ID);
+    var nameItem = itemByTitle(form, TITLES.name);
+    var emailItem = itemByTitle(form, TITLES.email);
+    var mobileItem = itemByTitle(form, TITLES.mobile);
+    var gradYearItem = itemByTitle(form, TITLES.gradYear);
+    var roleItem = itemByTitle(form, TITLES.role);
+    var programItem = itemByTitle(form, TITLES.program);
+    var consentItem = itemByTitle(form, TITLES.consent);
+    if (!nameItem || !emailItem || !mobileItem || !gradYearItem ||
+        !roleItem || !programItem || !consentItem) {
+      throw new Error('A question is missing from the form.');
+    }
     var response = form.createResponse();
     response.withItemResponse(
-      form.getItemById(QUESTION_IDS.name).asTextItem()
-        .createResponse(data.name.trim()));
+      nameItem.asTextItem().createResponse(data.name.trim()));
     response.withItemResponse(
-      form.getItemById(QUESTION_IDS.email).asTextItem()
-        .createResponse(data.email.trim()));
+      emailItem.asTextItem().createResponse(data.email.trim()));
     response.withItemResponse(
-      form.getItemById(QUESTION_IDS.mobile).asTextItem()
-        .createResponse(data.mobile.trim()));
+      mobileItem.asTextItem().createResponse(data.mobile.trim()));
+    response.withItemResponse(choiceResponse(gradYearItem, data.gradYear));
+    response.withItemResponse(choiceResponse(roleItem, data.role));
+    response.withItemResponse(choiceResponse(programItem, data.program));
     response.withItemResponse(
-      form.getItemById(QUESTION_IDS.gradYear).asChoiceItem()
-        .createResponse(data.gradYear));
-    response.withItemResponse(
-      form.getItemById(QUESTION_IDS.role).asChoiceItem()
-        .createResponse(data.role));
-    response.withItemResponse(
-      form.getItemById(QUESTION_IDS.program).asChoiceItem()
-        .createResponse(data.program));
-    response.withItemResponse(
-      form.getItemById(QUESTION_IDS.consent).asCheckboxItem()
-        .createResponse([CONSENT_TEXT]));
+      consentItem.asCheckboxItem().createResponse([CONSENT_TEXT]));
     response.submit();
     props.setProperty(key, new Date().toISOString());
     return jsonOut({ ok: true });

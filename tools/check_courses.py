@@ -245,9 +245,9 @@ def main():
         # exactly one section, this course preselected, no Google embed.
         if s.count('<section class="counselling counselling-block"') != 1:
             errors.append(f"{slug}: counselling section != 1")
-        if "counselling.css?v=20261202a" not in s:
+        if "counselling.css?v=20261203a" not in s:
             errors.append(f"{slug}: missing counselling.css")
-        if "counselling.js?v=20261202a" not in s:
+        if "counselling.js?v=20261203a" not in s:
             errors.append(f"{slug}: missing counselling.js")
         if "docs.google.com" in s:
             errors.append(f"{slug}: Google embed still present")
