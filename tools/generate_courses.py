@@ -385,6 +385,7 @@ def main():
           f"({sum(counts.values())} jobs across {len(counts)} tracks)")
 
     from counselling import counselling_html
+    from popup_leads import popup_html
     from related import PAGE_RELATED, render_related
 
     errors = []
@@ -432,10 +433,11 @@ def main():
         out = out.replace("%%COUNSELLING%%",
                           counselling_html("", program=course["name"],
                                            variant="block"))
+        out = out.replace("%%POPUP%%", popup_html(course["name"]))
         out = out.replace("%%RELATED%%", related)
         leftover = [t for t in ("%%TITLE%%", "%%META_DESCRIPTION%%",
                                 "%%CANONICAL%%", "%%JSON_LD%%", "%%BODY%%",
-                                "%%FAQ%%", "%%COUNSELLING%%",
+                                "%%FAQ%%", "%%COUNSELLING%%", "%%POPUP%%",
                                 "%%RELATED%%") if t in out]
         if leftover:
             errors.append(f"{slug}: unreplaced tokens {leftover}")

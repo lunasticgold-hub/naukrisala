@@ -1,0 +1,171 @@
+/* Course-page lead-capture popup (2026-12-04).
+ *
+ * Trigger: ~4 seconds after the page opens, once per session
+ * (sessionStorage), only on course pages (the markup is only
+ * included there). Close button, click-outside, and Escape dismiss.
+ *
+ * Submit flow: client validation -> POST JSON to the Apps Script web
+ * app in data-endpoint (the single config point, set in
+ * tools/popup_leads.py) -> the script creates exactly ONE Google
+ * Form response server-side and returns {ok:true} -> branded inline
+ * confirmation. An opaque or failed response is never treated as
+ * success: entries are preserved and the submit button (the retry
+ * action) is re-enabled. Double-clicks are blocked by the `sending`
+ * flag + a disabled button; retries after a lost response cannot
+ * duplicate, because the Apps Script dedupes on submissionId.
+ *
+ * Course and page URL are auto-captured: course from the overlay's
+ * data-course attribute (set per page by the generator), page URL
+ * from location.href. No PII is ever put in a URL, an analytics
+ * event, or a log.
+ */
+(function () {
+  var overlay = document.getElementById('popupLeads');
+  if (!overlay) return;
+  var form = document.getElementById('popupLeadsForm');
+  var status = document.getElementById('popupLeadsStatus');
+  var submit = document.getElementById('popupLeadsSubmit');
+  var success = document.getElementById('popupLeadsSuccess');
+  var closeBtn = document.getElementById('popupLeadsClose');
+  var successClose = document.getElementById('popupLeadsSuccessClose');
+  if (!form || !status || !submit || !closeBtn) return;
+
+  var SESSION_KEY = 'ns-popup-leads';
+  var DELAY_MS = 4000;
+  var sending = false;
+  var lastFocus = null;
+
+  function seen() {
+    try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markSeen() {
+    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+  }
+
+  function showStatus(msg, kind) {
+    status.hidden = false;
+    status.textContent = msg;
+    status.className = 'popup-leads-status' + (kind ? ' ' + kind : '');
+  }
+  function setError(id, msg) {
+    var err = document.getElementById(id + '-error');
+    var input = document.getElementById(id);
+    if (err) { err.hidden = false; err.textContent = msg; }
+    if (input) { input.setAttribute('aria-invalid', 'true'); }
+  }
+  function clearError(id) {
+    var err = document.getElementById(id + '-error');
+    var input = document.getElementById(id);
+    if (err) { err.hidden = true; err.textContent = ''; }
+    if (input) { input.removeAttribute('aria-invalid'); }
+  }
+
+  function openPopup() {
+    if (seen()) return;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    markSeen();
+    var first = document.getElementById('pl-name');
+    if (first) first.focus();
+  }
+  function closePopup() {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  if (!seen()) {
+    setTimeout(openPopup, DELAY_MS);
+  }
+  closeBtn.addEventListener('click', closePopup);
+  if (successClose) successClose.addEventListener('click', closePopup);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closePopup();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) closePopup();
+  });
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.replace(/^\s+|\s+$/g, '') : '';
+  }
+
+  function validate() {
+    var ok = true;
+    var name = val('pl-name');
+    var email = val('pl-email');
+    var phoneRaw = val('pl-phone').replace(/[^0-9]/g, '');
+    var job = val('pl-job');
+    var grad = val('pl-gradyear');
+    var company = val('pl-company');
+    ['pl-name', 'pl-email', 'pl-phone', 'pl-job', 'pl-gradyear', 'pl-company'].forEach(clearError);
+    if (name.length < 2) { setError('pl-name', 'Please enter your name.'); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('pl-email', 'Please enter a valid email address.'); ok = false; }
+    if (!/^[6-9]\d{9}$/.test(phoneRaw)) { setError('pl-phone', 'Please enter a valid 10-digit mobile number.'); ok = false; }
+    if (job.length < 2) { setError('pl-job', 'Please enter your job title.'); ok = false; }
+    if (!grad) { setError('pl-gradyear', 'Please select your graduation year.'); ok = false; }
+    if (company.length < 2) { setError('pl-company', 'Please enter your company.'); ok = false; }
+    return ok ? { name: name, email: email, phone: '+91 ' + phoneRaw, jobTitle: job, gradYear: grad, company: company } : null;
+  }
+
+  function submissionId() {
+    try {
+      if (window.crypto && crypto.randomUUID) return 'ns-popup-' + crypto.randomUUID();
+    } catch (e) {}
+    return 'ns-popup-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var values = validate();
+    if (!values) {
+      showStatus('Please fix the highlighted fields and try again.', 'error');
+      var bad = form.querySelector('[aria-invalid="true"]');
+      if (bad) { bad.focus(); }
+      return;
+    }
+    var endpoint = overlay.getAttribute('data-endpoint') || '';
+    if (!endpoint) {
+      showStatus('We could not reach the advisor service right now. Your details are still in the form. Please try again in a moment.', 'error');
+      return;
+    }
+    var course = overlay.getAttribute('data-course') || '';
+    sending = true;
+    submit.disabled = true;
+    submit.textContent = 'Sending\u2026';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = null;
+    if (ctrl) { timer = setTimeout(function () { ctrl.abort(); }, 15000); }
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        name: values.name, email: values.email, phone: values.phone,
+        jobTitle: values.jobTitle, gradYear: values.gradYear,
+        company: values.company, course: course,
+        pageUrl: window.location.href, submissionId: submissionId()
+      })
+    };
+    if (ctrl) { opts.signal = ctrl.signal; }
+    fetch(endpoint, opts).then(function (resp) {
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.json();
+    }).then(function (data) {
+      if (!data || !data.ok) throw new Error('not accepted');
+      form.hidden = true;
+      status.hidden = true;
+      success.hidden = false;
+      if (successClose) successClose.focus();
+    }).catch(function () {
+      showStatus('We could not send your request right now. Your details are still in the form. Please try again.', 'error');
+      submit.disabled = false;
+      submit.innerHTML = 'REQUEST A CALL <span class="arr" aria-hidden="true">&rarr;</span>';
+    }).finally(function () {
+      sending = false;
+      if (timer) clearTimeout(timer);
+    });
+  });
+})();

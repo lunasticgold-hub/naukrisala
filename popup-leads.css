@@ -1,0 +1,123 @@
+/* Course-page lead-capture popup (2026-12-04).
+   Two-panel modal: dark premium left panel, white form panel.
+   Brand blue #3252A4, Folded N mark, Plus Jakarta Sans headings,
+   Inter body. Shown by popup-leads.js only on course pages.
+   The overlay is hidden by default ([hidden]); it never blocks the
+   page when hidden and it is not in the layout flow. */
+
+.popup-leads-overlay[hidden]{display:none}
+.popup-leads-overlay{
+  position:fixed;inset:0;z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;overflow-y:auto;
+  background:rgba(16,13,10,.62);
+  animation:popupLeadsFade .25s ease;
+}
+.popup-leads-modal{
+  position:relative;width:min(880px,100%);
+  background:#fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 64px rgba(16,13,10,.35);
+  display:grid;grid-template-columns:5fr 7fr;
+  animation:popupLeadsPop .28s ease;
+}
+@keyframes popupLeadsFade{from{opacity:0}to{opacity:1}}
+@keyframes popupLeadsPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .popup-leads-overlay,.popup-leads-modal{animation:none}
+}
+
+.popup-leads-close{
+  position:absolute;top:12px;right:12px;z-index:2;
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--line-soft,#E3E6EE);
+  background:rgba(255,255,255,.94);color:var(--ink,#212121);
+  font-size:22px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.popup-leads-close:hover{background:#fff}
+
+/* Left panel: dark premium. */
+.popup-leads-left{
+  background:#121A2E;color:#fff;
+  padding:36px 32px;
+  display:flex;flex-direction:column;justify-content:center;gap:16px;
+}
+.popup-leads-pill{
+  align-self:flex-start;
+  font:600 11px var(--font-b);letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.88);
+  border:1px solid rgba(255,255,255,.38);border-radius:999px;
+  padding:6px 12px;
+}
+.popup-leads-left h2{
+  margin:0;font:800 30px/1.15 var(--font-d);letter-spacing:-.01em;color:#fff;
+}
+.popup-leads-sub{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
+.popup-leads-visual{
+  position:relative;height:140px;margin-top:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.popup-leads-glow{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(50,82,164,.55),rgba(50,82,164,0) 70%);
+}
+.popup-leads-mark{position:relative;z-index:1;width:110px;height:auto}
+
+/* Right panel: form. Labels match the counselling form restyle
+   (12px uppercase, letter-spacing, ink2). */
+.popup-leads-right{background:#fff;padding:28px 32px 24px}
+.popup-leads-form-title{margin:0 0 18px;font:700 22px var(--font-d);color:var(--ink)}
+.popup-leads-form .field{margin-bottom:14px}
+.popup-leads-form label{
+  display:block;margin-bottom:6px;
+  font:600 12px var(--font-b);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink2);
+}
+.popup-leads-form .required-mark{color:#C0392B}
+.popup-leads-form input,
+.popup-leads-form select{
+  width:100%;box-sizing:border-box;
+  border:1px solid #D8DCE6;border-radius:8px;
+  padding:12px 14px;font:400 15px var(--font-b);color:var(--ink);
+  background:#fff;
+}
+.popup-leads-form input:focus,
+.popup-leads-form select:focus{
+  border-color:var(--brand-blue);
+  outline:2px solid rgba(50,82,164,.25);outline-offset:0;
+}
+.popup-leads-form input[aria-invalid="true"],
+.popup-leads-form select[aria-invalid="true"]{border-color:#C0392B}
+.popup-leads-form .phone-row{display:flex;gap:8px}
+.popup-leads-form .phone-cc{
+  display:inline-flex;align-items:center;flex:0 0 auto;
+  padding:0 14px;border:1px solid #D8DCE6;border-radius:8px;
+  background:var(--brand-blue-subtle);font:600 15px var(--font-b);color:var(--ink);
+}
+.popup-leads-form .phone-row input{flex:1;min-width:0}
+.popup-leads-form .field-error{margin:6px 0 0;font-size:13px;color:#C0392B}
+.popup-leads-form .field-error[hidden]{display:none}
+.popup-leads-submit{width:100%;justify-content:center;margin-top:6px}
+.popup-leads-note{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.popup-leads-note a{color:var(--brand-blue-text);text-decoration:underline}
+.popup-leads-status{
+  margin:0 0 14px;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.5;
+}
+.popup-leads-status[hidden]{display:none}
+.popup-leads-status.error{background:#FDECEA;color:#7A1F1A;border:1px solid #F5C6C2}
+.popup-leads-status.success{background:#E6F4EA;color:#137333;border:1px solid #A3D9B1}
+.popup-leads-success[hidden]{display:none}
+.popup-leads-success{text-align:center;padding:24px 0}
+.popup-leads-success-title{margin:0 0 8px;font:700 20px var(--font-d);color:var(--ink)}
+.popup-leads-success-text{margin:0;font-size:15px;line-height:1.6;color:var(--ink2)}
+.popup-leads-success-close{margin-top:18px}
+
+/* Mobile: single column, compact left panel, no large visual. */
+@media (max-width:720px){
+  .popup-leads-modal{grid-template-columns:1fr;max-height:92vh;overflow-y:auto}
+  .popup-leads-left{padding:24px 24px 20px}
+  .popup-leads-left h2{font-size:24px}
+  .popup-leads-visual{display:none}
+  .popup-leads-right{padding:22px 24px}
+  .popup-leads-form-title{font-size:20px}
+}
