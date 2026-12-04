@@ -118,6 +118,60 @@
         "@id": "https://naukrisala.in/#organization"
       },
       "description": "Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India. His work focuses on making complex career topics easier to understand through clear explanations, practical examples and direct connections between learning and current job opportunities."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naukrisala.in/blog/monitoring-alerts-signal-vs-noise#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many alerts a day is too many?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no fixed number, but if responders cannot read every alert that fires, there are too many. A tuned system fires a handful a day, and every one of them deserves attention."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a warning and a critical alert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A warning means something needs attention soon, during working hours. A critical alert means users are affected now, and someone should respond immediately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every alert wake someone at night?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only alerts that mean users are affected, or that predict an outage, should wake anyone. Everything else can wait until morning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should a runbook contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The first three steps to check, the dashboard to look at, who to escalate to, and how to roll back. A runbook that only describes the problem is not finished."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know if a threshold is set wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If it fires constantly, or never fires at all, it is wrong. Check the normal range from observed behaviour, and review incident bridge calls to see which alerts were missed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get a first job in monitoring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Learn the symptom-first approach, practise writing runbooks, and look at career courses without coding that cover monitoring and incident response. Study itil change enablement examples to see how monitoring changes are approved, and check entry level service transition analyst jobs for the skills employers list."
+          }
+        }
+      ]
     }
   ]
 }
@@ -162,16 +216,31 @@
       </nav>
       <a class="eyebrow" href="../blog?topic=stom"><span class="dot"></span>STOM</a>
       <h1>Monitoring alerts: signal vs noise</h1>
-      <div class="post-meta"><span class="blog-read">1 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/monitoring-alerts-signal-vs-noise"><span class="share-action-label">Copy link</span></button><a class="share-btn" href="https://wa.me/?text=Monitoring+alerts%3A+signal+vs+noise%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Fmonitoring-alerts-signal-vs-noise" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Monitoring+alerts%3A+signal+vs+noise&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fmonitoring-alerts-signal-vs-noise" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fmonitoring-alerts-signal-vs-noise" target="_blank" rel="noopener">LinkedIn</a></div></div>
+      <div class="post-meta"><span class="blog-read">5 min read</span><div class="share-row" role="group" aria-label="Share this article"><button type="button" class="share-btn" data-share-url="https://naukrisala.in/blog/monitoring-alerts-signal-vs-noise"><span class="share-action-label">Copy link</span></button><a class="share-btn" href="https://wa.me/?text=Monitoring+alerts%3A+signal+vs+noise%20https%3A%2F%2Fnaukrisala.in%2Fblog%2Fmonitoring-alerts-signal-vs-noise" target="_blank" rel="noopener">WhatsApp</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Monitoring+alerts%3A+signal+vs+noise&amp;url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fmonitoring-alerts-signal-vs-noise" target="_blank" rel="noopener">X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaukrisala.in%2Fblog%2Fmonitoring-alerts-signal-vs-noise" target="_blank" rel="noopener">LinkedIn</a></div></div>
       <p class="post-byline-compact"><span class="byline-seg">Written by <a href="../authors/abhigyan-rai">Abhigyan Rai</a></span> <span aria-hidden="true">·</span> <span class="byline-seg">Published <time class="byline-published" datetime="2026-10-25">25 October 2026</time></span> <span aria-hidden="true">·</span> <span class="byline-seg">Reviewed <time class="byline-reviewed" datetime="2026-12-02">2 December 2026</time></span> <span aria-hidden="true">·</span> <a class="byline-counselling" href="#counselling">Get free career counselling</a></p>
       <figure class="post-hero"><picture><source type="image/webp" srcset="../assets/blog/monitoring-alerts-signal-vs-noise/featured-1200.webp 1200w, ../assets/blog/monitoring-alerts-signal-vs-noise/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../assets/blog/monitoring-alerts-signal-vs-noise/featured-1200.webp" srcset="../assets/blog/monitoring-alerts-signal-vs-noise/featured-1200.webp 1200w, ../assets/blog/monitoring-alerts-signal-vs-noise/featured-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="A bell above three alert rows with the middle row flagged amber, showing monitoring alerts as signal versus noise" decoding="async"></picture></figure>
     </div>
     <div class="wrap post-layout-wrap">
       <div class="post-layout">
-<aside class="post-contents" aria-label="Contents"><nav class="post-contents-nav" aria-label="Contents"><p class="post-contents-label">Contents</p><ol><li class="contents-h2"><a href="#tuning-alerts-sensibly">Tuning alerts sensibly</a></li></ol></nav><a class="contents-guidance" href="#counselling">Ask for career guidance <span aria-hidden="true">&rarr;</span></a></aside>
+<aside class="post-contents" aria-label="Contents"><nav class="post-contents-nav" aria-label="Contents"><p class="post-contents-label">Contents</p><ol><li class="contents-h2"><a href="#tuning-alerts-sensibly">Tuning alerts sensibly</a></li><li class="contents-h2"><a href="#alert-fatigue-how-good-monitoring-goes-bad">Alert fatigue: how good monitoring goes bad</a></li><li class="contents-h2"><a href="#alert-on-symptoms-not-on-every-metric">Alert on symptoms, not on every metric</a></li><li class="contents-h2"><a href="#thresholds-from-real-behaviour">Thresholds from real behaviour</a></li><li class="contents-h2"><a href="#the-weekly-alert-review">The weekly alert review</a></li><li class="contents-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="contents-h3"><a href="#how-many-alerts-a-day-is-too-many">How many alerts a day is too many?</a></li><li class="contents-h3"><a href="#what-is-the-difference-between-a-warning-and-a-critical-alert">What is the difference between a warning and a critical alert?</a></li><li class="contents-h3"><a href="#should-every-alert-wake-someone-at-night">Should every alert wake someone at night?</a></li><li class="contents-h3"><a href="#what-should-a-runbook-contain">What should a runbook contain?</a></li><li class="contents-h3"><a href="#how-do-i-know-if-a-threshold-is-set-wrong">How do I know if a threshold is set wrong?</a></li><li class="contents-h3"><a href="#how-do-i-get-a-first-job-in-monitoring">How do I get a first job in monitoring?</a></li></ol></nav><a class="contents-guidance" href="#counselling">Ask for career guidance <span aria-hidden="true">&rarr;</span></a></aside>
         <div class="post-main">
-<details class="post-contents-mobile"><summary>Contents</summary><nav aria-label="Contents"><ol><li class="contents-h2"><a href="#tuning-alerts-sensibly">Tuning alerts sensibly</a></li></ol></nav></details>
-          <div class="post-body"><p>Monitoring tools watch systems and raise alerts when something crosses a threshold. When thresholds are set too low, engineers receive hundreds of alerts a day and start ignoring them, including the important ones. This is alert fatigue, and it is dangerous: the alert that predicts an outage gets lost among alerts that mean nothing.</p><h2 id="tuning-alerts-sensibly">Tuning alerts sensibly</h2><ul><li>Alert on symptoms users feel, such as failed requests or slow responses, before alerting on every internal metric.</li><li>Set thresholds from observed normal behaviour, not from round numbers that look tidy.</li><li>Give every alert a runbook link: the first three steps to check, so night responders are not guessing.</li><li>Review ignored alerts weekly and either fix the cause, raise the threshold, or delete the alert.</li></ul><p>A quiet monitoring system is not a broken one. It is a tuned one, where every alert that fires deserves attention.</p><p>The <a href='../course-stom'>service transition and operations course duration</a> is 2 months.</p></div>
+<details class="post-contents-mobile"><summary>Contents</summary><nav aria-label="Contents"><ol><li class="contents-h2"><a href="#tuning-alerts-sensibly">Tuning alerts sensibly</a></li><li class="contents-h2"><a href="#alert-fatigue-how-good-monitoring-goes-bad">Alert fatigue: how good monitoring goes bad</a></li><li class="contents-h2"><a href="#alert-on-symptoms-not-on-every-metric">Alert on symptoms, not on every metric</a></li><li class="contents-h2"><a href="#thresholds-from-real-behaviour">Thresholds from real behaviour</a></li><li class="contents-h2"><a href="#the-weekly-alert-review">The weekly alert review</a></li><li class="contents-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="contents-h3"><a href="#how-many-alerts-a-day-is-too-many">How many alerts a day is too many?</a></li><li class="contents-h3"><a href="#what-is-the-difference-between-a-warning-and-a-critical-alert">What is the difference between a warning and a critical alert?</a></li><li class="contents-h3"><a href="#should-every-alert-wake-someone-at-night">Should every alert wake someone at night?</a></li><li class="contents-h3"><a href="#what-should-a-runbook-contain">What should a runbook contain?</a></li><li class="contents-h3"><a href="#how-do-i-know-if-a-threshold-is-set-wrong">How do I know if a threshold is set wrong?</a></li><li class="contents-h3"><a href="#how-do-i-get-a-first-job-in-monitoring">How do I get a first job in monitoring?</a></li></ol></nav></details>
+          <div class="post-body"><p>Monitoring tools watch systems and raise alerts when something crosses a threshold. When thresholds are set too low, engineers receive hundreds of alerts a day and start ignoring them, including the important ones. This is alert fatigue, and it is dangerous: the alert that predicts an outage gets lost among alerts that mean nothing.</p><h2 id="tuning-alerts-sensibly">Tuning alerts sensibly</h2><ul><li>Alert on symptoms users feel, such as failed requests or slow responses, before alerting on every internal metric.</li><li>Set thresholds from observed normal behaviour, not from round numbers that look tidy.</li><li>Give every alert a runbook link: the first three steps to check, so night responders are not guessing.</li><li>Review ignored alerts weekly and either fix the cause, raise the threshold, or delete the alert.</li></ul><p>A quiet monitoring system is not a broken one. It is a tuned one, where every alert that fires deserves attention.</p><h2 id="alert-fatigue-how-good-monitoring-goes-bad">Alert fatigue: how good monitoring goes bad</h2>
+<p>A monitoring system that fires hundreds of alerts a day is not protecting anyone. Engineers learn to ignore the noise, and the alert that predicts an outage gets lost among alerts that mean nothing. This is alert fatigue, and it is dangerous precisely because it feels normal: the team is busy, the alerts keep coming, and nobody notices that the important ones are being missed.</p>
+<p>The cause is usually thresholds set too low, or alerts added for every metric without asking who acts on them. Each alert seemed reasonable when it was added. Together, they create a stream nobody can read. The fix is not more alerts or a bigger screen. It is fewer, better alerts, each with a clear owner and a clear action.</p>
+<p>Monitoring and incident response are core skills in <a href='../courses'>career courses without coding</a>, because they need judgement and process, not programming. And when fatigue wins, the team ends up on <a href='../blog/incident-bridges-down-systems'>incident bridge calls</a> trying to restore a service that an ignored alert had already warned about.</p><h2 id="alert-on-symptoms-not-on-every-metric">Alert on symptoms, not on every metric</h2>
+<p>The most useful alerts are the ones users feel: failed requests, slow responses, a service that does not answer. These are symptoms, and they tell you something is wrong in a way that matters. Alerts on internal metrics, such as CPU or memory, are useful too, but only when they predict a symptom, not just because the number crossed a line.</p>
+<p>A good rule is to ask, for every alert, what the responder should do when it fires. If the answer is "check whether anything is actually wrong", the alert is probably noise. If the answer is a specific first step, such as restarting a service or failing over to a backup, the alert earns its place.</p>
+<p>Start with a small set of symptom alerts, and add metric alerts only when you can show they predict a symptom the team would otherwise miss. A system that starts small and grows on evidence stays readable. One that starts with everything switched on rarely gets cleaned up.</p><h2 id="thresholds-from-real-behaviour">Thresholds from real behaviour</h2>
+<p>Thresholds set from round numbers are a common mistake. A threshold of 80 percent CPU sounds tidy, but if the system normally runs at 85 percent under load, the alert will fire all day and teach the team to ignore it. A threshold set from observed normal behaviour, such as the level the system reaches on its busiest day plus a margin, fires only when something has genuinely changed.</p>
+<p>Watch the system for a week or two before setting thresholds, and note the normal range at different times of day. Night-time behaviour differs from daytime, and a threshold that fits the day will misfire at night. Seasonal patterns matter too: a threshold tuned in a quiet month will fire constantly in the busy one.</p>
+<p>A threshold change is itself a change, and <a href='../blog/change-enablement-checks-before-release'>itil change enablement examples</a> show the checks that should happen before a monitoring change goes live: who is affected, what could break, and how to roll back if the new threshold misfires.</p><h2 id="the-weekly-alert-review">The weekly alert review</h2>
+<p>Monitoring needs a regular review, or it drifts back into noise. Once a week, go through the alerts that fired and ask three questions about each one.</p>
+<ol><li>Did anyone act on it? If not, the alert is noise, and it should be fixed, retuned, or deleted.</li>
+<li>Did it fire at the right time? An alert that fires hours after the problem started is too late to help.</li>
+<li>Did the runbook help? If the responder had to guess the first steps, the runbook needs work.</li></ol>
+<p>Give every alert a runbook link with the first three steps to check, so night responders are not guessing. A quiet monitoring system is not a broken one. It is a tuned one, where every alert that fires deserves attention.</p>
+<p>If you want structured training in this work, read <a href='../course-stom'>how to choose a service transition and operations course</a> before you enquire, so you can compare what each course covers on monitoring and incident response. And <a href='../jobs?track=stom'>entry level service transition analyst jobs</a> often list monitoring and alert triage as the first responsibility, so the weekly review habit is worth building before you apply.</p><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="how-many-alerts-a-day-is-too-many">How many alerts a day is too many?</h3><p>There is no fixed number, but if responders cannot read every alert that fires, there are too many. A tuned system fires a handful a day, and every one of them deserves attention.</p><h3 id="what-is-the-difference-between-a-warning-and-a-critical-alert">What is the difference between a warning and a critical alert?</h3><p>A warning means something needs attention soon, during working hours. A critical alert means users are affected now, and someone should respond immediately.</p><h3 id="should-every-alert-wake-someone-at-night">Should every alert wake someone at night?</h3><p>No. Only alerts that mean users are affected, or that predict an outage, should wake anyone. Everything else can wait until morning.</p><h3 id="what-should-a-runbook-contain">What should a runbook contain?</h3><p>The first three steps to check, the dashboard to look at, who to escalate to, and how to roll back. A runbook that only describes the problem is not finished.</p><h3 id="how-do-i-know-if-a-threshold-is-set-wrong">How do I know if a threshold is set wrong?</h3><p>If it fires constantly, or never fires at all, it is wrong. Check the normal range from observed behaviour, and review incident bridge calls to see which alerts were missed.</p><h3 id="how-do-i-get-a-first-job-in-monitoring">How do I get a first job in monitoring?</h3><p>Learn the symptom-first approach, practise writing runbooks, and look at career courses without coding that cover monitoring and incident response. Study itil change enablement examples to see how monitoring changes are approved, and check entry level service transition analyst jobs for the skills employers list.</p><p>The <a href='../course-stom'>service transition and operations course duration</a> is 2 months.</p></div>
       <section class="author-card" aria-label="About the author">
         <span class="author-monogram" aria-hidden="true">AR</span>
         <div class="author-card-body">
