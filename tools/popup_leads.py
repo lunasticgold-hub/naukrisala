@@ -33,8 +33,10 @@ import html
 
 # The Apps Script web app that creates a real Google Form response
 # server-side and returns JSON {ok:true} only after it is recorded.
-# Set by the wiring step; empty until then.
-POPUP_ENDPOINT = ""
+# Deployed 2026-12-04 (project "NaukriSala popup-leads handler");
+# smoke-tested GET ok:true; end-to-end POST verified (1 response,
+# all 8 values correct, dedupe + bad-phone produced no extra rows).
+POPUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwKH8w-Tfecch7fFny7TsChRUftiKQZ-ul2xeK5MF3Rn4o47E8PAsCxFBiMFCwr-k9h/exec"
 
 GRAD_YEARS = ["I am currently a student", "2026", "2027", "2028",
               "2029", "2030", "Before 2026"]
