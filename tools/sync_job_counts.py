@@ -183,7 +183,7 @@ def set_data_openings(text, rel, by_course, required=True):
 
     Covers both shapes on the site: the <span> track cards on index.html
     (inner is exactly "<b>N</b> live openings") and the <p class="lede-sm">
-    count sentence on the 5 course pages (inner is "<b>N</b> live openings
+    count sentence on the 15 course pages (inner is "<b>N</b> live openings
     on the NaukriSala jobs board for this track."). Only the number inside
     <b> is replaced, so the surrounding sentence is never rewritten.
     An element with no <b> number fails loudly instead of being skipped.
@@ -213,6 +213,45 @@ def set_data_openings(text, rel, by_course, required=True):
             fail(f"{rel}: no data-openings elements found")
     elif new_text != text:
         CHANGES.append(f"{rel}: data-openings fallbacks refreshed ({n} elements)")
+    return new_text
+
+
+def set_fact_row_openings(text, rel, by_course, required=True):
+    """Refresh the <em> number in the "Live openings" fact-row.
+
+    The 14 generated course pages carry the track count twice: the
+    <p data-openings> lede sentence (handled by set_data_openings) and
+    the facts-box row '<span>Live openings</span><strong><em>N</em>'.
+    The fact-row was never synced, so the 4 repaired pages showed a
+    stale facts-box number beside a current lede (e.g. Data Science
+    512 vs 527 on 4 Dec 2026) while the 10 newer pages were stale in
+    both places. The slug comes from the page's own data-openings
+    attribute, so the row can never be matched to the wrong track.
+    A page with no fact-row (course-aml-kyc.html, hand-edited) is a
+    no-op. A fact-row with no <em> number, or no data-openings slug
+    to key it to, fails loudly instead of being skipped.
+    """
+    row_pat = re.compile(
+        r'(<span>Live openings</span><strong><em>)([\d,]+)(</em>)')
+    if not row_pat.search(text):
+        if required:
+            fail(f"{rel}: no 'Live openings' fact-row found")
+        return text
+    slug_m = re.search(r'data-openings="([^"]+)"', text)
+    if not slug_m:
+        fail(f"{rel}: fact-row present but no data-openings slug to key it to")
+        return text
+    n = by_course.get(slug_m.group(1))
+    if n is None:
+        fail(f"{rel}: data-openings slug {slug_m.group(1)!r} has no jobs.json count")
+        return text
+    new_text, nb = row_pat.subn(
+        lambda m: m.group(1) + fmt(n) + m.group(3), text, count=1)
+    if nb == 0:
+        fail(f"{rel}: 'Live openings' fact-row has no <em> number to refresh")
+        return text
+    if new_text != text:
+        CHANGES.append(f"{rel}: fact-row openings -> {fmt(n)}")
     return new_text
 
 
@@ -723,6 +762,7 @@ def sync_simple(c, rel):
     text = set_span_text(text, rel, "data-live-total", fmt(c["total"]), "data-live-total", required=False)
     text = set_span_text(text, rel, "data-live-aml", fmt(c["aml"]), "data-live-aml", required=False)
     text = set_data_openings(text, rel, c["by_course"], required=False)
+    text = set_fact_row_openings(text, rel, c["by_course"], required=False)
     text = set_counted_date(text, rel, c["date"], required=False)
     return text
 
@@ -762,13 +802,21 @@ def main():
     files["index.html"] = sync_employer_strip(c, files["index.html"])
     files["index.html"] = sync_emp_js(c, files["index.html"])
     files["jobs.html"] = sync_jobs(c, read("jobs.html"))
-    # courses + how-it-works + all 5 course pages (their <p data-openings>
-    # count sentences are covered by set_data_openings since 30 Nov 2026;
-    # before that the tool only matched <span>, so the course-page ledes
-    # silently kept the previous day's number)
+    # courses + how-it-works + all 15 course pages (their <p data-openings>
+    # count sentences are covered by set_data_openings since 30 Nov 2026,
+    # and their "Live openings" fact-rows by set_fact_row_openings since
+    # 4 Dec 2026 — before that the tool only matched <span>, so the
+    # course-page ledes silently kept the previous day's number, and the
+    # fact-rows were never synced at all, so the 4 repaired pages showed
+    # a stale facts-box number beside a current lede)
     for rel in ("courses.html", "how-it-works.html", "course-aml-kyc.html",
                 "course-data-science-ai.html", "course-full-stack-python.html",
-                "course-servicenow.html", "course-stom.html"):
+                "course-servicenow.html", "course-stom.html",
+                "course-power-bi.html", "course-data-analyst.html",
+                "course-workday.html", "course-java-fullstack.html",
+                "course-qa-testing.html", "course-ib-operations.html",
+                "course-sap-fico.html", "course-web-development.html",
+                "course-dotnet.html", "course-dbi.html"):
         try:
             files[rel] = sync_simple(c, rel)
         except FileNotFoundError:

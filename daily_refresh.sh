@@ -117,12 +117,12 @@ rm -f "$ALERT_FILE"
 V=$(date +%Y%m%d%H%M)
 sed -i "s|jobs.json?v=[0-9]*[a-z]*|jobs.json?v=${V}|" jobs.html
 
-if git diff --quiet jobs.json jobs.html index.html courses.html how-it-works.html course-aml-kyc.html script.js skill-gap.html naukrisala-vs-career-cracker.html; then
+if git diff --quiet jobs.json jobs.html index.html courses.html how-it-works.html course-aml-kyc.html course-data-science-ai.html course-full-stack-python.html course-servicenow.html course-stom.html course-power-bi.html course-data-analyst.html course-workday.html course-java-fullstack.html course-qa-testing.html course-ib-operations.html course-sap-fico.html course-web-development.html course-dotnet.html course-dbi.html script.js skill-gap.html naukrisala-vs-career-cracker.html; then
   echo "no changes to push"
   exit 0
 fi
 
-git add jobs.json jobs.html index.html courses.html how-it-works.html course-aml-kyc.html script.js skill-gap.html naukrisala-vs-career-cracker.html ats_boards.json ats_boards2.json enterprise_boards.json aml_boards.json browser_boards.json career_pages.json fetch_remoteok.py fetch_muse.py \
+git add jobs.json jobs.html index.html courses.html how-it-works.html course-aml-kyc.html course-data-science-ai.html course-full-stack-python.html course-servicenow.html course-stom.html course-power-bi.html course-data-analyst.html course-workday.html course-java-fullstack.html course-qa-testing.html course-ib-operations.html course-sap-fico.html course-web-development.html course-dotnet.html course-dbi.html script.js skill-gap.html naukrisala-vs-career-cracker.html ats_boards.json ats_boards2.json enterprise_boards.json aml_boards.json browser_boards.json career_pages.json fetch_remoteok.py fetch_muse.py \
         jsearch_usage.json serpapi_usage.json 2>/dev/null
 N=$(python3 -c "import json; print(json.load(open('jobs.json'))['total'])")
 AML=$(python3 -c "
