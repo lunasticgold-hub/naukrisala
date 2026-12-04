@@ -48,7 +48,7 @@ import html
 # all 8 values correct, dedupe + bad-phone produced no extra rows).
 # NOTE: the script is redeployed after the 2026-12-05 Company removal;
 # POPUP_ENDPOINT is updated to the new /exec URL when that lands.
-POPUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxSCJbHxOl7tEu0p1gaWXQKcjJudboWIGTvifpLHQqC7pIgOV4jb7YSZR8kJZ3OMTX_/exec"
+POPUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxi_19gil99GmgX1uL3GlLpClVKBgzSP97sNABsPQd3GAXn-2F-HwrPcXOVV4ZbSTY2/exec"
 
 GRAD_YEARS = ["I am currently a student", "2026", "2027", "2028",
               "2029", "2030", "Before 2026"]
