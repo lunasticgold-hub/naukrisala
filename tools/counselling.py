@@ -45,6 +45,28 @@ PROGRAMS = [
     ".NET Developer", "Database & Business Intelligence",
     "I'm not sure yet",
 ]
+# Display labels for the program picker. The option VALUE must stay a
+# PROGRAMS value (the Google Form's accepted value, submitted verbatim);
+# the LABEL is what the visitor reads. Only STOM differs: the em dash in
+# its value is load-bearing (Google rejects anything else), while the
+# public-facing label uses a colon, like the rest of the site.
+PROGRAM_LABELS = {
+    "STOM — Service Transition & Ops": "STOM: Service Transition & Ops",
+}
+
+
+def program_value_for_display(display_name):
+    """Counselling form value for a display name (courses.json name).
+
+    The catalogue/display name and the Google Form value agree for every
+    course except STOM, whose value keeps its em dash. Unknown names pass
+    through unchanged so a future course fails loudly in counselling_html
+    instead of silently submitting a wrong value.
+    """
+    for value, label in PROGRAM_LABELS.items():
+        if display_name == label:
+            return value
+    return display_name
 COUNTRIES = [
     ("+91", "India (+91)"), ("+1", "USA / Canada (+1)"),
     ("+44", "UK (+44)"), ("+61", "Australia (+61)"),
@@ -56,12 +78,13 @@ CONSENT_TEXT = ("I agree to be contacted by NaukriSala about career "
                 "guidance.")
 
 
-def _options(values, selected=None):
+def _options(values, selected=None, labels=None):
     out = []
     for v in values:
         sel = ' selected' if v == selected else ''
+        label = labels.get(v, v) if labels else v
         out.append(f'<option value="{html.escape(v, quote=True)}"{sel}>'
-                   f'{html.escape(v)}</option>')
+                   f'{html.escape(label)}</option>')
     return "".join(out)
 
 
@@ -84,7 +107,8 @@ def counselling_html(prefix="", program=None, variant="sidebar"):
                          f"{program!r}")
     grad_options = _options(GRAD_YEARS)
     role_options = _options(ROLES)
-    prog_options = _options(PROGRAMS, selected=program)
+    prog_options = _options(PROGRAMS, selected=program,
+                              labels=PROGRAM_LABELS)
     cc_options = "".join(
         f'<option value="{html.escape(v, quote=True)}"'
         f'{" selected" if v == "+91" else ""}>{html.escape(label)}</option>'

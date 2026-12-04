@@ -24,6 +24,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from counselling import program_value_for_display
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://naukrisala.in"
@@ -251,9 +252,10 @@ def main():
             errors.append(f"{slug}: missing counselling.js")
         if "docs.google.com" in s:
             errors.append(f"{slug}: Google embed still present")
-        if (f'value="{htmlmod.escape(c["name"])}" selected' not in s):
+        want_value = program_value_for_display(c["name"])
+        if (f'value="{htmlmod.escape(want_value)}" selected' not in s):
             errors.append(f"{slug}: program not preselected to "
-                          f"{c['name']!r}")
+                          f"{want_value!r}")
         if "Request free counselling" not in s:
             errors.append(f"{slug}: missing counselling submit button")
         if ("Tell us about your goals and the course "

@@ -144,7 +144,7 @@ def main():
         fail(f"index.html: expected 2 .bars blocks, found {len(bars_blocks)}")
     else:
         track_vals = [num(v) for v in re.findall(r'<span class="bar-val">([\d,]+)</span>', bars_blocks[0])]
-        m = re.search(r'Plus 7 more tracks — [^—]+ — with ([\d,]+) openings between them\. '
+        m = re.search(r'Plus 7 more tracks: [^<]+?, with ([\d,]+) openings between them\. '
                       r'A further ([\d,]+) openings aren\'t mapped to one track, and '
                       r'([\d,]+) are Android roles\.', idx)
         if not m:
@@ -171,8 +171,8 @@ def main():
     if not src_vals:
         fail("index.html: no source rows found")
     # donut legend
-    m = re.search(r'<b>([\d,]+) openings</b> — AML &amp; KYC Analyst roles</span></li>\s*'
-                  r'<li><span class="sw" style="background:#011845"></span><span><b>([\d,]+) openings</b> — everything else on the board</span></li>\s*'
+    m = re.search(r'<b>([\d,]+) openings</b>: AML &amp; KYC Analyst roles</span></li>\s*'
+                  r'<li><span class="sw" style="background:#011845"></span><span><b>([\d,]+) openings</b>: everything else on the board</span></li>\s*'
                   r'<li><span class="sw" style="background:#fff;border:1px solid var\(--line\)"></span><span><b>([\d,]+) total</b>',
                   idx)
     if not m:

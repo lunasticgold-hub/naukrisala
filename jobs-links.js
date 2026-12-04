@@ -20,7 +20,7 @@
     'aml-kyc': 'AML & KYC Analyst',
     'data-science-ai': 'Data Science & AI Engineering',
     'servicenow': 'ServiceNow Developer',
-    'stom': 'STOM — Service Transition & Ops',
+    'stom': 'STOM: Service Transition & Ops',
     'python-fullstack': 'Full Stack Python',
     'java-fullstack': 'Full Stack Java Developer',
     'qa-testing': 'Software Testing (QA)',

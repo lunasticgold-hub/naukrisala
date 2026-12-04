@@ -11,17 +11,17 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skill Gap Planner — NaukriSala AI Tools</title>
+<title>Skill Gap Planner | NaukriSala AI Tools</title>
 <meta name="description" content="Pick a target track, tick the skills you have, and get your readiness score, the skills left to learn, live openings and the matching NaukriSala course.">
 <link rel="canonical" href="https://naukrisala.in/skill-gap">
-<meta property="og:title" content="Skill Gap Planner — NaukriSala AI Tools">
+<meta property="og:title" content="Skill Gap Planner | NaukriSala AI Tools">
 <meta property="og:description" content="Pick a target track, tick the skills you have, and get your readiness score, the skills left to learn, live openings and the matching NaukriSala course.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naukrisala.in/skill-gap">
 <meta property="og:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Skill Gap Planner — NaukriSala AI Tools">
+<meta name="twitter:title" content="Skill Gap Planner | NaukriSala AI Tools">
 <meta name="twitter:description" content="Pick a target track, tick the skills you have, and get your readiness score, the skills left to learn, live openings and the matching NaukriSala course.">
 <meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@
       "@id": "https://naukrisala.in/#organization",
       "name": "NaukriSala",
       "url": "https://naukrisala.in/",
-      "description": "NaukriSala is a placement-first training academy — 100% online.",
+      "description": "NaukriSala is a placement-first training academy, 100% online.",
       "logo": "https://naukrisala.in/assets/brand/ns-logo-blue.png"
     },
     {
@@ -70,7 +70,7 @@
       "@type": "WebPage",
       "@id": "https://naukrisala.in/skill-gap#webpage",
       "url": "https://naukrisala.in/skill-gap",
-      "name": "Skill Gap Planner — NaukriSala AI Tools",
+      "name": "Skill Gap Planner | NaukriSala AI Tools",
       "description": "Pick a target track, tick the skills you have, and get your readiness score, the skills left to learn, live openings and the matching NaukriSala course.",
       "isPartOf": {
         "@id": "https://naukrisala.in/#website"
@@ -179,13 +179,13 @@
   <div class="wrap">
     <section class="tpanel">
       <h2>1 · Your target track</h2>
-      <p class="sub">The checklists come from the same skill dictionary our Apply Assistant uses against real job descriptions — these are the skills the roles actually screen for.</p>
+      <p class="sub">The checklists come from the same skill dictionary our Apply Assistant uses against real job descriptions. These are the skills the roles actually screen for.</p>
       <div class="field" style="max-width:460px"><label for="sgTrack">Target track</label><select id="sgTrack"></select></div>
     </section>
 
     <section class="tpanel">
       <h2>2 · Tick what you genuinely know</h2>
-      <p class="sub">Be strict with yourself — tick a skill only if you could answer interview questions on it today. An honest gap list is a study plan; an inflated one is a surprise waiting in the interview.</p>
+      <p class="sub">Be strict with yourself. Tick a skill only if you could answer interview questions on it today. An honest gap list is a study plan; an inflated one is a surprise waiting in the interview.</p>
       <div id="sgGroups"></div>
     </section>
 
@@ -359,7 +359,7 @@ function updateResult() {
   const track = TRACKS.find(t => t.slug === slug);
   /* The jobs-board button follows the selected track (jobs-links.js is
      the canonical mapping; the literal is the fallback if it failed
-     to load). Before JS runs, href="jobs" — the unfiltered board. */
+     to load). Before JS runs, href="jobs": the unfiltered board. */
   const jobsHref = window.NSJobsLinks
     ? NSJobsLinks.buildJobsUrl({track: slug})
     : 'jobs?track=' + encodeURIComponent(slug);
@@ -372,22 +372,22 @@ function updateResult() {
   $('sgPct').textContent = pct + '%';
   $('sgRing').style.background = 'conic-gradient(var(--brand-blue) 0 ' + pct + '%, rgba(33,33,33,.08) ' + pct + '% 100%)';
   $('sgSummary').textContent = 'You have ' + known.length + ' of ' + all.length + ' ' + track.label + ' skills ticked. ' +
-    (toLearn.length ? toLearn.length + ' to go — that is a finishable list, not a mountain.' : 'Nothing left on this checklist.');
-  const v = pct >= 80 ? ['Nearly job-ready', 'Your remaining list is short. Polish interview answers for the ticked skills and start applying — the board has live roles for this track today.']
-    : pct >= 50 ? ['Halfway there', 'You have the base. The list below is your syllabus — work it top to bottom and this number moves fast.']
+    (toLearn.length ? toLearn.length + ' to go. That is a finishable list, not a mountain.' : 'Nothing left on this checklist.');
+  const v = pct >= 80 ? ['Nearly job-ready', 'Your remaining list is short. Polish interview answers for the ticked skills and start applying. The board has live roles for this track today.']
+    : pct >= 50 ? ['Halfway there', 'You have the base. The list below is your syllabus: work it top to bottom and this number moves fast.']
     : pct >= 25 ? ['A real start', 'Foundations are forming. The missing skills are exactly what the matching course teaches, in order.']
-    : ['Starting point mapped', 'Good news: the whole path is now visible. Nobody starts at 100% — they start with a list exactly like this one.'];
+    : ['Starting point mapped', 'Good news: the whole path is now visible. Nobody starts at 100%. They start with a list exactly like this one.'];
   $('sgVerdict').textContent = v[0];
   $('sgVerdictSub').textContent = v[1];
   $('sgLearn').innerHTML = toLearn.length ? toLearn.map(s => `
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg><span><b>${esc(s)}</b></span></li>`).join('')
-    : '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Checklist complete</b> — now prove it in a Socrates round and tailor your resume.</span></li>';
+    : '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Checklist complete</b>: now prove it in a Socrates round and tailor your resume.</span></li>';
   const n = openingsFor(slug);
   $('sgCourse').innerHTML = `
     <div class="cc-main">
       <h3>Learn the gap: the <em>${esc(track.label)}</em> course</h3>
-      <p>${n ? `<a class="cc-open" href="${jobsHref}">${n.toLocaleString('en-IN')} live openings</a> for this track are on the board right now. ` : ''}The course teaches the checklist above as a structured, mentor-led programme — 100% online.</p>
-      <p class="cc-fee">₹15,000 to start — rest after placement, from salary</p>
+      <p>${n ? `<a class="cc-open" href="${jobsHref}">${n.toLocaleString('en-IN')} live openings</a> for this track are on the board right now. ` : ''}The course teaches the checklist above as a structured, mentor-led programme, 100% online.</p>
+      <p class="cc-fee">₹15,000 to start: rest after placement, from salary</p>
     </div>
     <div class="btn-row">
       <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>

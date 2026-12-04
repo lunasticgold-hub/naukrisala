@@ -64,7 +64,7 @@
       var now = performance.now();
       if (!last) last = now;
       var dt = now - last; last = now;
-      if (dt > 250) dt = 250; // tab was hidden/throttled — no big jump
+      if (dt > 250) dt = 250; // tab was hidden/throttled: no big jump
       pos += (dt / 1000) * speed; // slow drift, right to left
       if (pos >= setWidth) pos -= setWidth;
       fromTick = true;

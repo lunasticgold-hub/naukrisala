@@ -49,7 +49,7 @@ BASE = next((a.rstrip("/") for a in sys.argv[1:]
 # Without it, every page is (re)injected — idempotent, but wider than a
 # batch deploy needs.
 
-ORG_DESC = ("NaukriSala is a placement-first training academy — 100% online.")
+ORG_DESC = ("NaukriSala is a placement-first training academy, 100% online.")
 # NOTE: no fee figure here. The ₹15,000 onboarding is confirmed for AML & KYC
 # only; the org description is injected on every page, so stating a fee here
 # would assert it site-wide. Per-programme fees live on the programme pages.

@@ -175,7 +175,7 @@ def render_body(course, content, count):
       <div class="fact-row"><span>Live openings</span><strong><em>{count:,}</em> on the jobs board</strong></div>
       <div class="fact-row"><span>Status</span><strong>{esc(course["status"])}</strong></div>
     </div>
-    <p class="lede-sm" style="margin-top:14px">Fees, batch dates, class timings and certificate details are confirmed when you enquire — the onboarding fee is collected only after the free demo.</p>
+    <p class="lede-sm" style="margin-top:14px">Fees, batch dates, class timings and certificate details are confirmed when you enquire. The onboarding fee is collected only after the free demo.</p>
   </div>
 </section>""")
     paras = "".join(f"\n    <p class=\"lede-sm\">{esc(p)}</p>"
@@ -235,7 +235,7 @@ def render_body(course, content, count):
     </div>
     <ul class="mod-list">{skills}
     </ul>
-    <p class="skill-note" style="margin-top:14px">These are the skills the work uses in the industry — not a graded NaukriSala syllabus. The full course syllabus is shared in the free demo class.</p>
+    <p class="skill-note" style="margin-top:14px">These are the skills the work uses in the industry, not a graded NaukriSala syllabus. The full course syllabus is shared in the free demo class.</p>
   </div>
 </section>""")
     roles = "".join(
@@ -267,7 +267,7 @@ def render_body(course, content, count):
 </section>""")
     out = content["outlook"]
     src = out["source"]
-    src_line = (f"Source: {src['name']}, {src['year']} — {src['what']}"
+    src_line = (f"Source: {src['name']}, {src['year']}: {src['what']}"
                 if src.get("name") else "")
     parts.append(f"""<section class="section">
   <div class="wrap">
@@ -296,7 +296,7 @@ def render_body(course, content, count):
   <div class="wrap">
     <div class="sec-head">
       <h2>See if this track fits you.</h2>
-      <p class="lede-sm">Book a free demo class — demo classes run 2–7 Jan 2027.</p>
+      <p class="lede-sm">Book a free demo class. Demo classes run 2–7 Jan 2027.</p>
     </div>
     <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
   </div>
@@ -333,7 +333,7 @@ def render_jsonld(course, content, meta):
     graph = [
         {"@type": "Organization", "@id": f"{SITE}/#organization",
          "name": "NaukriSala", "url": f"{SITE}/",
-         "description": "NaukriSala is a placement-first training academy — 100% online.",
+         "description": "NaukriSala is a placement-first training academy, 100% online.",
          "logo": f"{SITE}/assets/brand/ns-logo-blue.png"},
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/",
          "name": "NaukriSala",
@@ -384,7 +384,7 @@ def main():
     print(f"jobs.json fetched_at={fetched_at} "
           f"({sum(counts.values())} jobs across {len(counts)} tracks)")
 
-    from counselling import counselling_html
+    from counselling import counselling_html, program_value_for_display
     from popup_leads import popup_html
     from related import PAGE_RELATED, render_related
 
@@ -431,8 +431,10 @@ def main():
         out = out.replace("%%BODY%%", render_body(course, content, count))
         out = out.replace("%%FAQ%%", render_faq(course, content))
         out = out.replace("%%COUNSELLING%%",
-                          counselling_html("", program=course["name"],
-                                           variant="block"))
+                          counselling_html(
+                              "", program=program_value_for_display(
+                                  course["name"]),
+                              variant="block"))
         out = out.replace("%%POPUP%%", popup_html(course["name"]))
         out = out.replace("%%RELATED%%", related)
         leftover = [t for t in ("%%TITLE%%", "%%META_DESCRIPTION%%",

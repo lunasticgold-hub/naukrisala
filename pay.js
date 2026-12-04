@@ -35,7 +35,7 @@
   function showResult(data) {
     result.innerHTML =
       "<h3>Payment successful</h3>" +
-      "<p>Your onboarding fee is paid and your seat is confirmed. Keep your Payment ID safe — it is your receipt.</p>" +
+      "<p>Your onboarding fee is paid and your seat is confirmed. Keep your Payment ID safe. It is your receipt.</p>" +
       "<div class=\"pay-details\">" +
       "<div><span>Payment ID</span><strong>" + esc(data.payment_id) + "</strong></div>" +
       "<div><span>Order ID</span><strong>" + esc(data.order_id) + "</strong></div>" +
@@ -108,14 +108,14 @@
       amount: order.amount,
       currency: order.currency,
       name: "NaukriSala",
-      description: "Onboarding fee — one-time",
+      description: "One-time onboarding fee",
       order_id: order.order_id,
       prefill: { name: name, email: email, contact: phone },
       theme: { color: "#3252A4" },
       modal: {
         ondismiss: function () {
           setBusy(false);
-          showMsg("Payment cancelled — nothing was charged. You can try again when ready.", false);
+          showMsg("Payment cancelled. Nothing was charged. You can try again when ready.", false);
         },
       },
       handler: async function (resp) {
@@ -135,7 +135,7 @@
           }
         } catch (err) {
           setBusy(false);
-          showMsg("We could not verify this payment. If money left your account, message us on WhatsApp with the Payment ID and we will check it — do not pay again yet.", true);
+          showMsg("We could not verify this payment. If money left your account, message us on WhatsApp with the Payment ID and we will check it. Do not pay again yet.", true);
         }
       },
     });

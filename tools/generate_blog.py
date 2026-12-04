@@ -1164,7 +1164,7 @@ def render_author_page():
     points = "".join(f"<li>{html.escape(x)}</li>"
                      for x in EDITORIAL_POINTS)
     nav_a, foot_a = chrome('../')
-    page = head(f"{a['name']} — Founder of NaukriSala", AUTHOR_PAGE_META,
+    page = head(f"{a['name']}, Founder of NaukriSala", AUTHOR_PAGE_META,
                 "authors/abhigyan-rai", '../', og_type="profile") + nav_a + f"""
 <main id="main">
   <section class="section">
@@ -1189,7 +1189,7 @@ def render_author_page():
         <h2 id="author-approach">How Abhigyan writes</h2>
         <p>Abhigyan writes the guides on this blog himself, and each one is internally reviewed by him. His working principles:</p>
         <ul class="author-approach-list">{points}</ul>
-        <p>These are the principles Abhigyan follows when writing and reviewing his own articles. They describe how he writes — they are not an independent editorial policy.</p>
+        <p>These are the principles Abhigyan follows when writing and reviewing his own articles. They describe how he writes. They are not an independent editorial policy.</p>
         <p class="author-disclosure">{html.escape(AUTHOR_PAGE_DISCLOSURE)}</p>
       </section>
       <section class="author-section" aria-labelledby="author-featured">
@@ -1337,7 +1337,7 @@ else:
     # 12 = CARDS_PER_PAGE in LISTING_JS; one link per batch of the library.
     page_links = ' '.join(f'<a href="?page={n}">{n}</a>'
                           for n in range(1, (len(POSTS) + 11) // 12 + 1))
-    blog_html = (head('Blog', 'Practical guides for the careers NaukriSala trains for — compliance, ServiceNow, data, cloud, and the job hunt itself.', 'blog', '') + nav + f"""
+    blog_html = (head('Blog', 'Practical guides for the careers NaukriSala trains for: compliance, ServiceNow, data, cloud, and the job hunt itself.', 'blog', '') + nav + f"""
 <main id="main">
   <section class="section">
     <div class="wrap">

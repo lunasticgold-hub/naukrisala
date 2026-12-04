@@ -5,7 +5,7 @@ const COURSES = [
   { name: "AML & KYC Analyst", tag: "Financial crime compliance · any graduate", dur: "45 days", pay: "TBA", flagship: true,  status: "Batch 9 · Begins 10 Jan", img: "assets/courses/aml-kyc.jpg" },
   { name: "ServiceNow Developer", tag: "Best for freshers & IT support", dur: "3 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/servicenow.jpg" },
   { name: "Data Science & AI Engineering", tag: "Python, ML, GenAI, LLMs, MLOps", dur: "4 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-science-ai.jpg" },
-  { name: "STOM — Service Transition & Ops", tag: "Best for non-coders & career switchers", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/stom.jpg" },
+  { name: "STOM: Service Transition & Ops", tag: "Best for non-coders & career switchers", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/stom.jpg" },
   { name: "Power BI Developer", tag: "BI & analytics · dashboards + DAX", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/power-bi.jpg" },
   { name: "Data Analyst", tag: "Best for freshers & aspiring analysts", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-analyst.jpg" },
   { name: "Workday Consultant", tag: "Best for HR & operations professionals", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/workday.jpg" },
@@ -26,7 +26,7 @@ const COURSE_SLUGS = {
   "AML & KYC Analyst": "aml-kyc",
   "ServiceNow Developer": "servicenow",
   "Data Science & AI Engineering": "data-science-ai",
-  "STOM — Service Transition & Ops": "stom",
+  "STOM: Service Transition & Ops": "stom",
   "Power BI Developer": "power-bi",
   "Data Analyst": "data-analyst",
   "Workday Consultant": "workday",
@@ -97,7 +97,7 @@ function renderCourses() {
     <div class="course${c.flagship ? " flagship" : ""} reveal">
       <a class="course-link" href="${COURSE_PAGE[slug] || "/#demo"}" aria-label="View ${c.name} programme"></a>
       <div class="course-photo">
-        <img src="${c.img}" alt="${c.name} — NaukriSala" loading="lazy">
+        <img src="${c.img}" alt="${c.name} | NaukriSala" loading="lazy">
         <span class="course-status">${c.status}</span>
         ${c.flagship ? '<span class="course-flag">Flagship</span>' : ''}
       </div>
@@ -138,7 +138,7 @@ const COURSE_DOMAINS = [
   { name: "Finance & Compliance", courses: ["AML & KYC Analyst", "Investment Banking Operations", "SAP FICO (S/4HANA Finance)"] },
   { name: "Data & AI", courses: ["Data Science & AI Engineering", "Data Analyst", "Power BI Developer", "Database & Business Intelligence"] },
   { name: "Software Development", courses: ["Full Stack Python", "Full Stack Java Developer", "Web Development", ".NET Developer", "Software Testing (QA)"] },
-  { name: "Enterprise Apps & Ops", courses: ["ServiceNow Developer", "STOM — Service Transition & Ops", "Workday Consultant"] },
+  { name: "Enterprise Apps & Ops", courses: ["ServiceNow Developer", "STOM: Service Transition & Ops", "Workday Consultant"] },
 ];
 
 // One-line facts about a course for the dropdown: duration (only when

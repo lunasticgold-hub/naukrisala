@@ -6,8 +6,8 @@ window.NS_PLACEMENTS = [
   "track": "STOM",
   "placed": "placed in 9 weeks",
   "jump": "2.6x salary jump",
-  "before": "₹7.8 LPA — Support Team Lead",
-  "after": "₹20.4 LPA — Service Delivery Manager",
+  "before": "₹7.8 LPA as Support Team Lead",
+  "after": "₹20.4 LPA as Service Delivery Manager",
   "status": "evidence pending"
  },
  {
@@ -16,8 +16,8 @@ window.NS_PLACEMENTS = [
   "track": "ServiceNow",
   "placed": "placed in 7 weeks",
   "jump": "3.4x salary jump",
-  "before": "₹5.4 LPA — System Administrator",
-  "after": "₹18.5 LPA — ServiceNow Consultant",
+  "before": "₹5.4 LPA as System Administrator",
+  "after": "₹18.5 LPA as ServiceNow Consultant",
   "status": "evidence pending"
  },
  {
@@ -26,8 +26,8 @@ window.NS_PLACEMENTS = [
   "track": "AML & KYC",
   "placed": "placed in 45 days",
   "jump": "3.2x salary jump",
-  "before": "₹3.5 LPA — BPO Executive",
-  "after": "₹11.2 LPA — KYC Compliance Analyst",
+  "before": "₹3.5 LPA as BPO Executive",
+  "after": "₹11.2 LPA as KYC Compliance Analyst",
   "status": "evidence pending"
  },
  {
@@ -36,8 +36,8 @@ window.NS_PLACEMENTS = [
   "track": "Data Science",
   "placed": "placed in 10 weeks",
   "jump": "2.3x salary jump",
-  "before": "₹6.5 LPA — Software Engineer",
-  "after": "₹14.8 LPA — Data Science Engineer",
+  "before": "₹6.5 LPA as Software Engineer",
+  "after": "₹14.8 LPA as Data Science Engineer",
   "status": "evidence pending"
  },
  {
@@ -46,8 +46,8 @@ window.NS_PLACEMENTS = [
   "track": "Cloud Computing",
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.8 LPA — IT Support Engineer",
-  "after": "₹12 LPA — Cloud Engineer",
+  "before": "₹4.8 LPA as IT Support Engineer",
+  "after": "₹12 LPA as Cloud Engineer",
   "status": "evidence pending"
  },
  {
@@ -56,8 +56,8 @@ window.NS_PLACEMENTS = [
   "track": "Cybersecurity",
   "placed": "placed in 10 weeks",
   "jump": "2.6x salary jump",
-  "before": "₹4.5 LPA — Desktop Support Analyst",
-  "after": "₹11.7 LPA — Security Analyst",
+  "before": "₹4.5 LPA as Desktop Support Analyst",
+  "after": "₹11.7 LPA as Security Analyst",
   "status": "evidence pending"
  },
  {
@@ -66,8 +66,8 @@ window.NS_PLACEMENTS = [
   "track": "Data Analytics",
   "placed": "placed in 6 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹3.6 LPA — MIS Executive",
-  "after": "₹9 LPA — Data Analyst",
+  "before": "₹3.6 LPA as MIS Executive",
+  "after": "₹9 LPA as Data Analyst",
   "status": "evidence pending"
  },
  {
@@ -76,8 +76,8 @@ window.NS_PLACEMENTS = [
   "track": "DevOps",
   "placed": "placed in 12 weeks",
   "jump": "2.8x salary jump",
-  "before": "₹5 LPA — Junior System Engineer",
-  "after": "₹14 LPA — DevOps Engineer",
+  "before": "₹5 LPA as Junior System Engineer",
+  "after": "₹14 LPA as DevOps Engineer",
   "status": "evidence pending"
  },
  {
@@ -86,8 +86,8 @@ window.NS_PLACEMENTS = [
   "track": "AWS Cloud",
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.2 LPA — Technical Support Associate",
-  "after": "₹10.5 LPA — AWS Cloud Engineer",
+  "before": "₹4.2 LPA as Technical Support Associate",
+  "after": "₹10.5 LPA as AWS Cloud Engineer",
   "status": "evidence pending"
  },
  {
@@ -96,8 +96,8 @@ window.NS_PLACEMENTS = [
   "track": "Software Testing",
   "placed": "placed in 5 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹3.8 LPA — Manual Tester",
-  "after": "₹9.5 LPA — Automation Test Engineer",
+  "before": "₹3.8 LPA as Manual Tester",
+  "after": "₹9.5 LPA as Automation Test Engineer",
   "status": "evidence pending"
  },
  {
@@ -106,8 +106,8 @@ window.NS_PLACEMENTS = [
   "track": "Python Development",
   "placed": "placed in 11 weeks",
   "jump": "2.8x salary jump",
-  "before": "₹4.5 LPA — Technical Associate",
-  "after": "₹12.6 LPA — Python Developer",
+  "before": "₹4.5 LPA as Technical Associate",
+  "after": "₹12.6 LPA as Python Developer",
   "status": "evidence pending"
  },
  {
@@ -116,8 +116,8 @@ window.NS_PLACEMENTS = [
   "track": "IT Service Management",
   "placed": "placed in 6 weeks",
   "jump": "2.6x salary jump",
-  "before": "₹4.2 LPA — Helpdesk Analyst",
-  "after": "₹10.9 LPA — ITSM Consultant",
+  "before": "₹4.2 LPA as Helpdesk Analyst",
+  "after": "₹10.9 LPA as ITSM Consultant",
   "status": "evidence pending"
  },
  {
@@ -126,8 +126,8 @@ window.NS_PLACEMENTS = [
   "track": "AML Investigations",
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.2 LPA — Banking Associate",
-  "after": "₹10.5 LPA — AML Investigator",
+  "before": "₹4.2 LPA as Banking Associate",
+  "after": "₹10.5 LPA as AML Investigator",
   "status": "evidence pending"
  },
  {
@@ -136,8 +136,8 @@ window.NS_PLACEMENTS = [
   "track": "Transaction Monitoring",
   "placed": "placed in 6 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹3.6 LPA — Customer Service Executive",
-  "after": "₹9 LPA — Transaction Monitoring Analyst",
+  "before": "₹3.6 LPA as Customer Service Executive",
+  "after": "₹9 LPA as Transaction Monitoring Analyst",
   "status": "evidence pending"
  },
  {
@@ -146,8 +146,8 @@ window.NS_PLACEMENTS = [
   "track": "Financial Crime Compliance",
   "placed": "placed in 10 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.8 LPA — Operations Associate",
-  "after": "₹12 LPA — Financial Crime Analyst",
+  "before": "₹4.8 LPA as Operations Associate",
+  "after": "₹12 LPA as Financial Crime Analyst",
   "status": "evidence pending"
  },
  {
@@ -156,8 +156,8 @@ window.NS_PLACEMENTS = [
   "track": "Sanctions Screening",
   "placed": "placed in 7 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹3.9 LPA — Back Office Executive",
-  "after": "₹9.8 LPA — Sanctions Compliance Analyst",
+  "before": "₹3.9 LPA as Back Office Executive",
+  "after": "₹9.8 LPA as Sanctions Compliance Analyst",
   "status": "evidence pending"
  },
  {
@@ -166,8 +166,8 @@ window.NS_PLACEMENTS = [
   "track": "KYC Remediation",
   "placed": "placed in 5 weeks",
   "jump": "2.3x salary jump",
-  "before": "₹4.1 LPA — KYC Associate",
-  "after": "₹9.4 LPA — Senior KYC Analyst",
+  "before": "₹4.1 LPA as KYC Associate",
+  "after": "₹9.4 LPA as Senior KYC Analyst",
   "status": "evidence pending"
  },
  {
@@ -176,8 +176,8 @@ window.NS_PLACEMENTS = [
   "track": "Fraud Analytics",
   "placed": "placed in 9 weeks",
   "jump": "2.6x salary jump",
-  "before": "₹4.5 LPA — Banking Operations Executive",
-  "after": "₹11.7 LPA — Fraud Risk Analyst",
+  "before": "₹4.5 LPA as Banking Operations Executive",
+  "after": "₹11.7 LPA as Fraud Risk Analyst",
   "status": "evidence pending"
  },
  {
@@ -186,8 +186,8 @@ window.NS_PLACEMENTS = [
   "track": "Risk Management",
   "placed": "placed in 12 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.8 LPA — Loan Processing Associate",
-  "after": "₹12 LPA — Credit Risk Analyst",
+  "before": "₹4.8 LPA as Loan Processing Associate",
+  "after": "₹12 LPA as Credit Risk Analyst",
   "status": "evidence pending"
  },
  {
@@ -196,8 +196,8 @@ window.NS_PLACEMENTS = [
   "track": "Investment Operations",
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.2 LPA — Process Associate",
-  "after": "₹10.5 LPA — Investment Operations Analyst",
+  "before": "₹4.2 LPA as Process Associate",
+  "after": "₹10.5 LPA as Investment Operations Analyst",
   "status": "evidence pending"
  },
  {
@@ -206,8 +206,8 @@ window.NS_PLACEMENTS = [
   "track": "Regulatory Compliance",
   "placed": "placed in 7 weeks",
   "jump": "2.6x salary jump",
-  "before": "₹3.6 LPA — Documentation Executive",
-  "after": "₹9.4 LPA — Compliance Specialist",
+  "before": "₹3.6 LPA as Documentation Executive",
+  "after": "₹9.4 LPA as Compliance Specialist",
   "status": "evidence pending"
  },
  {
@@ -216,8 +216,8 @@ window.NS_PLACEMENTS = [
   "track": "Financial Analysis",
   "placed": "placed in 9 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.2 LPA — Accounts Executive",
-  "after": "₹10.5 LPA — Financial Analyst",
+  "before": "₹4.2 LPA as Accounts Executive",
+  "after": "₹10.5 LPA as Financial Analyst",
   "status": "evidence pending"
  },
  {
@@ -226,8 +226,8 @@ window.NS_PLACEMENTS = [
   "track": "FP&A",
   "placed": "placed in 12 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.8 LPA — Junior Accountant",
-  "after": "₹12 LPA — FP&A Analyst",
+  "before": "₹4.8 LPA as Junior Accountant",
+  "after": "₹12 LPA as FP&A Analyst",
   "status": "evidence pending"
  },
  {
@@ -236,8 +236,8 @@ window.NS_PLACEMENTS = [
   "track": "Equity Research",
   "placed": "placed in 10 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹5.4 LPA — Finance Associate",
-  "after": "₹13.5 LPA — Equity Research Associate",
+  "before": "₹5.4 LPA as Finance Associate",
+  "after": "₹13.5 LPA as Equity Research Associate",
   "status": "evidence pending"
  },
  {
@@ -246,8 +246,8 @@ window.NS_PLACEMENTS = [
   "track": "Reconciliation",
   "placed": "placed in 6 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹3.6 LPA — Finance Operations Associate",
-  "after": "₹8.6 LPA — Reconciliation Analyst",
+  "before": "₹3.6 LPA as Finance Operations Associate",
+  "after": "₹8.6 LPA as Reconciliation Analyst",
   "status": "evidence pending"
  },
  {
@@ -256,8 +256,8 @@ window.NS_PLACEMENTS = [
   "track": "Payroll",
   "placed": "placed in 5 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹3.2 LPA — HR & Payroll Executive",
-  "after": "₹7.7 LPA — Payroll Specialist",
+  "before": "₹3.2 LPA as HR & Payroll Executive",
+  "after": "₹7.7 LPA as Payroll Specialist",
   "status": "evidence pending"
  },
  {
@@ -266,8 +266,8 @@ window.NS_PLACEMENTS = [
   "track": "Taxation",
   "placed": "placed in 8 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹4.5 LPA — Tax Associate",
-  "after": "₹10.8 LPA — Tax Analyst",
+  "before": "₹4.5 LPA as Tax Associate",
+  "after": "₹10.8 LPA as Tax Analyst",
   "status": "evidence pending"
  },
  {
@@ -276,8 +276,8 @@ window.NS_PLACEMENTS = [
   "track": "Accounts Payable",
   "placed": "placed in 7 weeks",
   "jump": "2.3x salary jump",
-  "before": "₹3.8 LPA — AP Executive",
-  "after": "₹8.7 LPA — Senior AP Analyst",
+  "before": "₹3.8 LPA as AP Executive",
+  "after": "₹8.7 LPA as Senior AP Analyst",
   "status": "evidence pending"
  },
  {
@@ -286,8 +286,8 @@ window.NS_PLACEMENTS = [
   "track": "Accounts Receivable",
   "placed": "placed in 6 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹3.5 LPA — AR Associate",
-  "after": "₹8.4 LPA — AR Specialist",
+  "before": "₹3.5 LPA as AR Associate",
+  "after": "₹8.4 LPA as AR Specialist",
   "status": "evidence pending"
  },
  {
@@ -296,8 +296,8 @@ window.NS_PLACEMENTS = [
   "track": "Treasury Operations",
   "placed": "placed in 11 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹4.8 LPA — Finance Executive",
-  "after": "₹11.5 LPA — Treasury Analyst",
+  "before": "₹4.8 LPA as Finance Executive",
+  "after": "₹11.5 LPA as Treasury Analyst",
   "status": "evidence pending"
  },
  {
@@ -306,8 +306,8 @@ window.NS_PLACEMENTS = [
   "track": "Fund Accounting",
   "placed": "placed in 9 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹4.2 LPA — Process Associate",
-  "after": "₹10.1 LPA — Fund Accountant",
+  "before": "₹4.2 LPA as Process Associate",
+  "after": "₹10.1 LPA as Fund Accountant",
   "status": "evidence pending"
  },
  {
@@ -316,8 +316,8 @@ window.NS_PLACEMENTS = [
   "track": "AML & KYC Operations",
   "placed": "placed in 7 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹3.8 LPA — BPO Executive",
-  "after": "₹9.5 LPA — AML/KYC Analyst",
+  "before": "₹3.8 LPA as BPO Executive",
+  "after": "₹9.5 LPA as AML/KYC Analyst",
   "status": "evidence pending"
  },
  {
@@ -326,8 +326,8 @@ window.NS_PLACEMENTS = [
   "track": "AML Operations",
   "placed": "placed in 6 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹3.6 LPA — Process Associate",
-  "after": "₹9 LPA — AML Analyst",
+  "before": "₹3.6 LPA as Process Associate",
+  "after": "₹9 LPA as AML Analyst",
   "status": "evidence pending"
  },
  {
@@ -336,8 +336,8 @@ window.NS_PLACEMENTS = [
   "track": "KYC & Customer Due Diligence",
   "placed": "placed in 8 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹4.2 LPA — Customer Service Associate",
-  "after": "₹10 LPA — CDD Analyst",
+  "before": "₹4.2 LPA as Customer Service Associate",
+  "after": "₹10 LPA as CDD Analyst",
   "status": "evidence pending"
  },
  {
@@ -346,8 +346,8 @@ window.NS_PLACEMENTS = [
   "track": "Enhanced Due Diligence",
   "placed": "placed in 9 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.8 LPA — KYC Executive",
-  "after": "₹12 LPA — EDD Analyst",
+  "before": "₹4.8 LPA as KYC Executive",
+  "after": "₹12 LPA as EDD Analyst",
   "status": "evidence pending"
  },
  {
@@ -356,8 +356,8 @@ window.NS_PLACEMENTS = [
   "track": "Transaction Monitoring",
   "placed": "placed in 7 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹3.8 LPA — BPO Associate",
-  "after": "₹9.5 LPA — Transaction Monitoring Analyst",
+  "before": "₹3.8 LPA as BPO Associate",
+  "after": "₹9.5 LPA as Transaction Monitoring Analyst",
   "status": "evidence pending"
  },
  {
@@ -366,8 +366,8 @@ window.NS_PLACEMENTS = [
   "track": "Sanctions Compliance",
   "placed": "placed in 10 weeks",
   "jump": "2.3x salary jump",
-  "before": "₹5.2 LPA — Banking Operations Associate",
-  "after": "₹12 LPA — Sanctions Screening Analyst",
+  "before": "₹5.2 LPA as Banking Operations Associate",
+  "after": "₹12 LPA as Sanctions Screening Analyst",
   "status": "evidence pending"
  },
  {
@@ -376,8 +376,8 @@ window.NS_PLACEMENTS = [
   "track": "Financial Crime Investigations",
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4 LPA — Operations Executive",
-  "after": "₹10 LPA — Financial Crime Analyst",
+  "before": "₹4 LPA as Operations Executive",
+  "after": "₹10 LPA as Financial Crime Analyst",
   "status": "evidence pending"
  },
  {
@@ -386,8 +386,8 @@ window.NS_PLACEMENTS = [
   "track": "AML Quality Control",
   "placed": "placed in 5 weeks",
   "jump": "2.2x salary jump",
-  "before": "₹4.5 LPA — KYC Associate",
-  "after": "₹9.9 LPA — AML Quality Analyst",
+  "before": "₹4.5 LPA as KYC Associate",
+  "after": "₹9.9 LPA as AML Quality Analyst",
   "status": "evidence pending"
  },
  {
@@ -396,8 +396,8 @@ window.NS_PLACEMENTS = [
   "track": "Customer Onboarding",
   "placed": "placed in 6 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹3.4 LPA — Customer Support Executive",
-  "after": "₹8.2 LPA — KYC Onboarding Specialist",
+  "before": "₹3.4 LPA as Customer Support Executive",
+  "after": "₹8.2 LPA as KYC Onboarding Specialist",
   "status": "evidence pending"
  },
  {
@@ -406,8 +406,8 @@ window.NS_PLACEMENTS = [
   "track": "PEP Screening",
   "placed": "placed in 9 weeks",
   "jump": "2.3x salary jump",
-  "before": "₹4.8 LPA — Banking Process Associate",
-  "after": "₹11 LPA — PEP Screening Analyst",
+  "before": "₹4.8 LPA as Banking Process Associate",
+  "after": "₹11 LPA as PEP Screening Analyst",
   "status": "evidence pending"
  },
  {
@@ -416,8 +416,8 @@ window.NS_PLACEMENTS = [
   "track": "KYC Remediation",
   "placed": "placed in 7 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹3.6 LPA — Documentation Executive",
-  "after": "₹9 LPA — KYC Remediation Analyst",
+  "before": "₹3.6 LPA as Documentation Executive",
+  "after": "₹9 LPA as KYC Remediation Analyst",
   "status": "evidence pending"
  },
  {
@@ -426,8 +426,8 @@ window.NS_PLACEMENTS = [
   "track": "Fraud & AML Monitoring",
   "placed": "placed in 11 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹5 LPA — Customer Operations Analyst",
-  "after": "₹12 LPA — Fraud Monitoring Analyst",
+  "before": "₹5 LPA as Customer Operations Analyst",
+  "after": "₹12 LPA as Fraud Monitoring Analyst",
   "status": "evidence pending"
  },
  {
@@ -436,8 +436,8 @@ window.NS_PLACEMENTS = [
   "track": "Corporate KYC",
   "placed": "placed in 6 weeks",
   "jump": "2.4x salary jump",
-  "before": "₹4.2 LPA — Banking Associate",
-  "after": "₹10 LPA — Corporate KYC Analyst",
+  "before": "₹4.2 LPA as Banking Associate",
+  "after": "₹10 LPA as Corporate KYC Analyst",
   "status": "evidence pending"
  },
  {
@@ -446,8 +446,8 @@ window.NS_PLACEMENTS = [
   "track": "AML Case Investigation",
   "placed": "placed in 8 weeks",
   "jump": "2.5x salary jump",
-  "before": "₹4.4 LPA — Process Executive",
-  "after": "₹11 LPA — AML Investigation Analyst",
+  "before": "₹4.4 LPA as Process Executive",
+  "after": "₹11 LPA as AML Investigation Analyst",
   "status": "evidence pending"
  },
  {
@@ -456,8 +456,8 @@ window.NS_PLACEMENTS = [
   "track": "Regulatory Compliance",
   "placed": "placed in 10 weeks",
   "jump": "2.3x salary jump",
-  "before": "₹5.2 LPA — Operations Analyst",
-  "after": "₹12 LPA — Compliance Analyst",
+  "before": "₹5.2 LPA as Operations Analyst",
+  "after": "₹12 LPA as Compliance Analyst",
   "status": "evidence pending"
  }
 ];

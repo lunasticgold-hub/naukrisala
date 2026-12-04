@@ -60,7 +60,7 @@ const TRACKS = [
   { slug: 'aml-kyc', label: 'AML & KYC Analyst' },
   { slug: 'servicenow', label: 'ServiceNow Developer' },
   { slug: 'data-science-ai', label: 'Data Science & AI Engineering' },
-  { slug: 'stom', label: 'STOM — Service Transition & Ops' },
+  { slug: 'stom', label: 'STOM: Service Transition & Ops' },
   { slug: 'power-bi', label: 'Power BI Developer' },
   { slug: 'data-analyst', label: 'Data Analyst' },
   { slug: 'workday', label: 'Workday Consultant' },

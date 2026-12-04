@@ -89,7 +89,7 @@
     }
     var endpoint = form.getAttribute('data-endpoint') || '';
     if (!endpoint) {
-      showStatus('We could not reach the counselling service right now. Your details are still in the form — please try again in a moment.', 'error');
+      showStatus('We could not reach the counselling service right now. Your details are still in the form. Please try again in a moment.', 'error');
       return;
     }
     sending = true;
@@ -114,11 +114,11 @@
     }).then(function (data) {
       if (!data || !data.ok) throw new Error('not accepted');
       form.hidden = true;
-      showStatus('Thank you — your request is in. The NaukriSala team will follow up with you by email or phone.', 'success');
+      showStatus('Thank you. Your request is in. The NaukriSala team will follow up with you by email or phone.', 'success');
       status.focus();
       fitSidebar();
     }).catch(function () {
-      showStatus('We could not send your request right now. Your details are still in the form — press \u201cRequest free counselling\u201d to try again.', 'error');
+      showStatus('We could not send your request right now. Your details are still in the form. Press \u201cRequest free counselling\u201d to try again.', 'error');
       sending = false;
       submit.disabled = false;
       submit.textContent = 'Request free counselling';

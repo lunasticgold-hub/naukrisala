@@ -128,7 +128,7 @@ def main():
     ap.add_argument("--image-source", default="Canva",
                     help="asset source, e.g. Canva")
     ap.add_argument("--image-licence", required=True,
-                    help="e.g. Canva Pro licence — AI-generated illustration")
+                    help="e.g. Canva Pro licence, AI-generated illustration")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--root", default=str(REPO))
     args = ap.parse_args()

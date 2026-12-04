@@ -318,7 +318,7 @@ def sync_index(c, text):
         text = new_text
     # track note
     pat = re.compile(r'<p class="chart-note">Plus 7 more tracks[^<]*</p>')
-    note = (f'<p class="chart-note">Plus 7 more tracks — {rest_names} — with '
+    note = (f'<p class="chart-note">Plus 7 more tracks: {rest_names}, with '
             f'{fmt(rest_sum)} openings between them. A further '
             f'{fmt(c["general"])} openings aren\'t mapped to one track, and '
             f'{fmt(c["android"])} are Android roles.</p>')
@@ -335,15 +335,15 @@ def sync_index(c, text):
     text = replace(rel, text, pat,
                    lambda m: m.group(1) + f"{pct:.1f}%" + m.group(2),
                    "donut centre %")
-    pat = re.compile(r'(<li><span class="sw" style="background:#3252A4"></span><span><b>)[\d,]+ openings(</b> — AML &amp; KYC Analyst roles</span></li>)')
+    pat = re.compile(r'(<li><span class="sw" style="background:#3252A4"></span><span><b>)[\d,]+ openings(</b>: AML &amp; KYC Analyst roles</span></li>)')
     text = replace(rel, text, pat,
                    lambda m: m.group(1) + f"{fmt(aml)} openings" + m.group(2),
                    "donut legend AML")
-    pat = re.compile(r'(<li><span class="sw" style="background:#011845"></span><span><b>)[\d,]+ openings(</b> — everything else on the board</span></li>)')
+    pat = re.compile(r'(<li><span class="sw" style="background:#011845"></span><span><b>)[\d,]+ openings(</b>: everything else on the board</span></li>)')
     text = replace(rel, text, pat,
                    lambda m: m.group(1) + f"{fmt(total - aml)} openings" + m.group(2),
                    "donut legend rest")
-    pat = re.compile(r'(<li><span class="sw" style="background:#fff;border:1px solid var\(--line\)"></span><span><b>)[\d,]+ total(</b> — )[^<]*(</span></li>)')
+    pat = re.compile(r'(<li><span class="sw" style="background:#fff;border:1px solid var\(--line\)"></span><span><b>)[\d,]+ total(</b>: )[^<]*(</span></li>)')
     text = replace(rel, text, pat,
                    lambda m: m.group(1) + f"{fmt(total)} total" + m.group(2)
                    + f"counted {c['date']}" + m.group(3),
@@ -367,7 +367,7 @@ def sync_index(c, text):
     pat = re.compile(r'<p class="chart-note">[\d,]+ further openings are[^<]*</p>')
     note = (f'<p class="chart-note">{fmt(residual)} further openings are in other '
             f'cities, are remote, or don\'t name a single city. Training is 100% '
-            f'online — the jobs go where you are.</p>')
+            f'online. The jobs go where you are.</p>')
     text = replace(rel, text, pat, lambda m: note, "city note")
     # 6. source rows (all groups, by count desc)
     groups = []
@@ -399,10 +399,12 @@ def sync_index(c, text):
                               "browser-boards+aml-boards+career-pages; API boards exact; "
                               "RemoteOK and Muse are own groups -->"),
                    "source mapping comment")
-    # 7. board lede: "today's board" -> dated
-    pat = re.compile(r"every number below is counted from (today'?s board|the board on <span data-counted-date>[^<]*</span>)\.")
+    # 7. board lede: "today's board" -> dated. The lede starts a new
+    # sentence after the em-dash removal ("training for. Every number
+    # below..."), so match either case and keep the original capital.
+    pat = re.compile(r"([Ee])very number below is counted from (today'?s board|the board on <span data-counted-date>[^<]*</span>)\.")
     text = replace(rel, text, pat,
-                   lambda m: ("every number below is counted from the board on "
+                   lambda m: (f"{m.group(1)}very number below is counted from the board on "
                               f"<span data-counted-date>{c['date']}</span>."),
                    "board lede date")
     return text
