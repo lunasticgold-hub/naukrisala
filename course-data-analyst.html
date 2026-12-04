@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="stylesheet" href="home.css?v=20261202a">
 <link rel="stylesheet" href="counselling.css?v=20261203a">
-<link rel="stylesheet" href="popup-leads.css?v=20261204a">
+<link rel="stylesheet" href="popup-leads.css?v=20261205a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <style>
 /* Course page only: breadcrumb (same treatment as blog.css .crumbs),
@@ -588,16 +588,8 @@
 <div class="popup-leads-overlay" id="popupLeads" hidden role="dialog" aria-modal="true" aria-labelledby="popupLeadsTitle" data-course="Data Analyst" data-endpoint="https://script.google.com/macros/s/AKfycbwKH8w-Tfecch7fFny7TsChRUftiKQZ-ul2xeK5MF3Rn4o47E8PAsCxFBiMFCwr-k9h/exec">
   <div class="popup-leads-modal">
     <button type="button" class="popup-leads-close" id="popupLeadsClose" aria-label="Close">&times;</button>
-    <div class="popup-leads-left">
-      <span class="popup-leads-pill">Free career guidance</span>
-      <h2 id="popupLeadsTitle">Find the Right Course for You</h2>
-      <p class="popup-leads-sub">Practical, placement-first training with mentors who work in the industry.</p>
-      <div class="popup-leads-visual" aria-hidden="true">
-        <img class="popup-leads-mark" src="assets/brand/ns-logo-cream.png" alt="">
-        <span class="popup-leads-glow"></span>
-      </div>
-    </div>
     <div class="popup-leads-right">
+      <h2 class="popup-leads-heading" id="popupLeadsTitle">Find the Right Course for You</h2>
       <h3 class="popup-leads-form-title">Talk to Our Advisor</h3>
       <p class="popup-leads-status" id="popupLeadsStatus" role="status" aria-live="polite" tabindex="-1" hidden></p>
       <form class="popup-leads-form" id="popupLeadsForm" novalidate>
@@ -606,7 +598,6 @@
         <div class="field"><label for="pl-phone">Phone number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><span class="phone-cc" aria-hidden="true">+91</span><input id="pl-phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="pl-phone-error" placeholder="98765 43210"></div><p class="field-error" id="pl-phone-error" hidden></p></div>
         <div class="field"><label for="pl-job">Job title <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-job" name="jobTitle" type="text" required autocomplete="organization-title" aria-describedby="pl-job-error" placeholder="Your current job title"><p class="field-error" id="pl-job-error" hidden></p></div>
         <div class="field"><label for="pl-gradyear">Graduation year <span class="required-mark" aria-hidden="true">*</span></label><select id="pl-gradyear" name="gradYear" required aria-describedby="pl-gradyear-error"><option value="" selected>Select graduation year</option><option value="I am currently a student">I am currently a student</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="Before 2026">Before 2026</option></select><p class="field-error" id="pl-gradyear-error" hidden></p></div>
-        <div class="field"><label for="pl-company">Company <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-company" name="company" type="text" required autocomplete="organization" aria-describedby="pl-company-error" placeholder="Your current company"><p class="field-error" id="pl-company-error" hidden></p></div>
         <button type="submit" class="btn btn-primary popup-leads-submit" id="popupLeadsSubmit">REQUEST A CALL <span class="arr" aria-hidden="true">&rarr;</span></button>
         <p class="popup-leads-note">By submitting this form, you agree to our <a href="terms">Terms of Service</a> &amp; <a href="privacy">Privacy Policy</a> and to be contacted by us via Call/Email/WhatsApp/SMS.</p>
       </form>
@@ -618,6 +609,6 @@
     </div>
   </div>
 </div>
-<script src="popup-leads.js?v=20261204a"></script>
+<script src="popup-leads.js?v=20261205a"></script>
 </body>
 </html>

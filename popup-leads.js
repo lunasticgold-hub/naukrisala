@@ -1,8 +1,12 @@
-/* Course-page lead-capture popup (2026-12-04).
+/* Lead-capture popup (2026-12-04, v4 2026-12-05).
  *
- * Trigger: ~4 seconds after the page opens, once per session
- * (sessionStorage), only on course pages (the markup is only
- * included there). Close button, click-outside, and Escape dismiss.
+ * Single white panel, 5 fields (Company removed 2026-12-05).
+ * Triggers, once per session (sessionStorage):
+ *   - course pages (default): ~4 seconds after the page opens.
+ *   - homepage (data-trigger="home" on the overlay): 30 seconds on
+ *     the page OR scrolled past ~50%, whichever comes first.
+ * Close button, click-outside, and Escape dismiss. The markup is
+ * only included on course pages + the homepage.
  *
  * Submit flow: client validation -> POST JSON to the Apps Script web
  * app in data-endpoint (the single config point, set in
@@ -15,9 +19,9 @@
  * duplicate, because the Apps Script dedupes on submissionId.
  *
  * Course and page URL are auto-captured: course from the overlay's
- * data-course attribute (set per page by the generator), page URL
- * from location.href. No PII is ever put in a URL, an analytics
- * event, or a log.
+ * data-course attribute (set per page by the generator; "Homepage"
+ * on the homepage), page URL from location.href. No PII is ever put
+ * in a URL, an analytics event, or a log.
  */
 (function () {
   var overlay = document.getElementById('popupLeads');
@@ -32,6 +36,8 @@
 
   var SESSION_KEY = 'ns-popup-leads';
   var DELAY_MS = 4000;
+  var HOME_DELAY_MS = 30000;
+  var HOME_SCROLL_FRACTION = 0.5;
   var sending = false;
   var lastFocus = null;
 
@@ -76,7 +82,23 @@
   }
 
   if (!seen()) {
-    setTimeout(openPopup, DELAY_MS);
+    if (overlay.getAttribute('data-trigger') === 'home') {
+      // Homepage: 30s on the page OR scrolled past ~50%,
+      // whichever comes first. Either path cancels the other.
+      var homeTimer = setTimeout(openPopup, HOME_DELAY_MS);
+      var onHomeScroll = function () {
+        var doc = document.documentElement;
+        var past = (window.scrollY || window.pageYOffset || 0) + window.innerHeight;
+        if (past >= doc.scrollHeight * HOME_SCROLL_FRACTION) {
+          clearTimeout(homeTimer);
+          window.removeEventListener('scroll', onHomeScroll);
+          openPopup();
+        }
+      };
+      window.addEventListener('scroll', onHomeScroll, { passive: true });
+    } else {
+      setTimeout(openPopup, DELAY_MS);
+    }
   }
   closeBtn.addEventListener('click', closePopup);
   if (successClose) successClose.addEventListener('click', closePopup);
@@ -99,15 +121,13 @@
     var phoneRaw = val('pl-phone').replace(/[^0-9]/g, '');
     var job = val('pl-job');
     var grad = val('pl-gradyear');
-    var company = val('pl-company');
-    ['pl-name', 'pl-email', 'pl-phone', 'pl-job', 'pl-gradyear', 'pl-company'].forEach(clearError);
+    ['pl-name', 'pl-email', 'pl-phone', 'pl-job', 'pl-gradyear'].forEach(clearError);
     if (name.length < 2) { setError('pl-name', 'Please enter your name.'); ok = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('pl-email', 'Please enter a valid email address.'); ok = false; }
     if (!/^[6-9]\d{9}$/.test(phoneRaw)) { setError('pl-phone', 'Please enter a valid 10-digit mobile number.'); ok = false; }
     if (job.length < 2) { setError('pl-job', 'Please enter your job title.'); ok = false; }
     if (!grad) { setError('pl-gradyear', 'Please select your graduation year.'); ok = false; }
-    if (company.length < 2) { setError('pl-company', 'Please enter your company.'); ok = false; }
-    return ok ? { name: name, email: email, phone: '+91 ' + phoneRaw, jobTitle: job, gradYear: grad, company: company } : null;
+    return ok ? { name: name, email: email, phone: '+91 ' + phoneRaw, jobTitle: job, gradYear: grad } : null;
   }
 
   function submissionId() {
@@ -145,7 +165,7 @@
       body: JSON.stringify({
         name: values.name, email: values.email, phone: values.phone,
         jobTitle: values.jobTitle, gradYear: values.gradYear,
-        company: values.company, course: course,
+        course: course,
         pageUrl: window.location.href, submissionId: submissionId()
       })
     };
