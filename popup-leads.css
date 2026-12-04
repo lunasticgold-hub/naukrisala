@@ -1,9 +1,10 @@
-/* Course-page lead-capture popup (2026-12-04).
-   Two-panel modal: dark premium left panel, white form panel.
-   Brand blue #3252A4, Folded N mark, Plus Jakarta Sans headings,
-   Inter body. Shown by popup-leads.js only on course pages.
-   The overlay is hidden by default ([hidden]); it never blocks the
-   page when hidden and it is not in the layout flow. */
+/* Course-page + homepage lead-capture popup (2026-12-04, v4 2026-12-05).
+   SINGLE white panel (~520px): main heading, subheading, 5-field
+   form. No left panel, no logo. Brand blue #3252A4, Plus Jakarta
+   Sans headings, Inter body. Shown by popup-leads.js only on course
+   pages + the homepage. The overlay is hidden by default ([hidden]);
+   it never blocks the page when hidden and it is not in the layout
+   flow. */
 
 .popup-leads-overlay[hidden]{display:none}
 .popup-leads-overlay{
@@ -14,10 +15,9 @@
   animation:popupLeadsFade .25s ease;
 }
 .popup-leads-modal{
-  position:relative;width:min(880px,100%);
+  position:relative;width:min(520px,100%);
   background:#fff;border-radius:18px;overflow:hidden;
   box-shadow:0 24px 64px rgba(16,13,10,.35);
-  display:grid;grid-template-columns:5fr 7fr;
   animation:popupLeadsPop .28s ease;
 }
 @keyframes popupLeadsFade{from{opacity:0}to{opacity:1}}
@@ -36,37 +36,11 @@
 }
 .popup-leads-close:hover{background:#fff}
 
-/* Left panel: dark premium. */
-.popup-leads-left{
-  background:#121A2E;color:#fff;
-  padding:36px 32px;
-  display:flex;flex-direction:column;justify-content:center;gap:16px;
-}
-.popup-leads-pill{
-  align-self:flex-start;
-  font:600 11px var(--font-b);letter-spacing:.12em;text-transform:uppercase;
-  color:rgba(255,255,255,.88);
-  border:1px solid rgba(255,255,255,.38);border-radius:999px;
-  padding:6px 12px;
-}
-.popup-leads-left h2{
-  margin:0;font:800 30px/1.15 var(--font-d);letter-spacing:-.01em;color:#fff;
-}
-.popup-leads-sub{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
-.popup-leads-visual{
-  position:relative;height:140px;margin-top:8px;
-  display:flex;align-items:center;justify-content:center;
-}
-.popup-leads-glow{
-  position:absolute;width:220px;height:220px;border-radius:50%;
-  background:radial-gradient(circle,rgba(50,82,164,.55),rgba(50,82,164,0) 70%);
-}
-.popup-leads-mark{position:relative;z-index:1;width:110px;height:auto}
-
-/* Right panel: form. Labels match the counselling form restyle
-   (12px uppercase, letter-spacing, ink2). */
+/* White panel: headings + form. Labels match the counselling form
+   restyle (12px uppercase, letter-spacing, ink2). */
 .popup-leads-right{background:#fff;padding:28px 32px 24px}
-.popup-leads-form-title{margin:0 0 18px;font:700 22px var(--font-d);color:var(--ink)}
+.popup-leads-heading{margin:0 0 6px;font:800 26px/1.2 var(--font-d);letter-spacing:-.01em;color:var(--ink)}
+.popup-leads-form-title{margin:0 0 18px;font:700 18px var(--font-d);color:var(--brand-blue-text,#3252A4)}
 .popup-leads-form .field{margin-bottom:14px}
 .popup-leads-form label{
   display:block;margin-bottom:6px;
@@ -112,12 +86,11 @@
 .popup-leads-success-text{margin:0;font-size:15px;line-height:1.6;color:var(--ink2)}
 .popup-leads-success-close{margin-top:18px}
 
-/* Mobile: single column, compact left panel, no large visual. */
+/* Mobile: compact padding, scrollable if the form is taller than
+   the viewport. */
 @media (max-width:720px){
-  .popup-leads-modal{grid-template-columns:1fr;max-height:92vh;overflow-y:auto}
-  .popup-leads-left{padding:24px 24px 20px}
-  .popup-leads-left h2{font-size:24px}
-  .popup-leads-visual{display:none}
+  .popup-leads-modal{max-height:92vh;overflow-y:auto}
   .popup-leads-right{padding:22px 24px}
-  .popup-leads-form-title{font-size:20px}
+  .popup-leads-heading{font-size:22px}
+  .popup-leads-form-title{font-size:17px}
 }

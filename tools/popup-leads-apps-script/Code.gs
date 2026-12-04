@@ -1,7 +1,7 @@
 /**
  * NaukriSala course-popup lead handler.
  *
- * Receives the course-page popup's JSON POST, validates all 6 fields
+ * Receives the course-page popup's JSON POST, validates all 5 fields
  * server-side, and creates EXACTLY ONE response in the designated
  * Google Form via the Forms service (FormApp). Returns JSON
  * {ok:true} ONLY after the response is recorded. An opaque browser
@@ -12,13 +12,13 @@
  * Properties for it before creating a response and stores it after, so
  * a retry after a lost response cannot create a duplicate.
  *
- * DEPLOYMENT (browser, by the site owner — see DEPLOY.md):
+ * DEPLOYMENT (browser, by the site owner - see DEPLOY.md):
  *   script.google.com -> New project -> paste this file -> deploy as
  *   web app (Execute as: Me, Who has access: Anyone) -> copy the
  *   /exec URL into POPUP_ENDPOINT in tools/popup_leads.py.
  *
  * CONFIG: this copy is wired to the popup-leads form created
- * 2026-12-04 ("NaukriSala — Course Popup Leads",
+ * 2026-12-04 ("NaukriSala - Course Popup Leads",
  * formId 1dvB5-XeH_i7d3k-VXIb0G0WxGwCtvHrErYBSbQa8jU0).
  * There is no separate TEST form for this flow: verify with a
  * clearly-marked test submission (phone +91 9876543210, email
@@ -31,7 +31,7 @@ var FORM_ID = '1dvB5-XeH_i7d3k-VXIb0G0WxGwCtvHrErYBSbQa8jU0';
 
 // Questions are looked up by exact title. Do NOT use the Forms API
 // questionIds here: they are hex strings (e.g. '6f8763b7') and
-// FormApp.getItemById() needs an integer item id — passing one throws
+// FormApp.getItemById() needs an integer item id - passing one throws
 // "Cannot convert '6f8763b7' to int" and no response is created
 // (found by the browser test on 2026-12-02). Titles are identical in
 // the form, so only FORM_ID would ever change.
@@ -41,7 +41,6 @@ var TITLES = {
   phone: 'Phone number',
   jobTitle: 'Job title',
   gradYear: 'Graduation year',
-  company: 'Company',
   course: 'Course',
   pageUrl: 'Page URL'
 };
@@ -77,9 +76,6 @@ function validate(data) {
     return 'Job title is required.';
   if (GRAD_YEARS.indexOf(data.gradYear) === -1)
     return 'Graduation year is not an accepted value.';
-  if (typeof data.company !== 'string' ||
-      data.company.replace(/^\s+|\s+$/g, '').length < 2)
-    return 'Company is required.';
   if (typeof data.course !== 'string' ||
       data.course.replace(/^\s+|\s+$/g, '').length < 2)
     return 'Course is required.';
@@ -101,7 +97,7 @@ function itemByTitle(form, title) {
 }
 
 // Build the response for a dropdown/radio question. There is NO
-// asChoiceItem() in FormApp — dropdowns are ListItems, radios are
+// asChoiceItem() in FormApp - dropdowns are ListItems, radios are
 // MultipleChoiceItems. (Using asChoiceItem threw
 // "gradYearItem.asChoiceItem is not a function" on 2026-12-02.)
 function choiceResponse(item, value) {
@@ -137,11 +133,10 @@ function doPost(e) {
     var phoneItem = itemByTitle(form, TITLES.phone);
     var jobTitleItem = itemByTitle(form, TITLES.jobTitle);
     var gradYearItem = itemByTitle(form, TITLES.gradYear);
-    var companyItem = itemByTitle(form, TITLES.company);
     var courseItem = itemByTitle(form, TITLES.course);
     var pageUrlItem = itemByTitle(form, TITLES.pageUrl);
     if (!nameItem || !emailItem || !phoneItem || !jobTitleItem ||
-        !gradYearItem || !companyItem || !courseItem || !pageUrlItem) {
+        !gradYearItem || !courseItem || !pageUrlItem) {
       throw new Error('A question is missing from the form.');
     }
     var response = form.createResponse();
@@ -155,8 +150,6 @@ function doPost(e) {
       jobTitleItem.asTextItem().createResponse(data.jobTitle.trim()));
     response.withItemResponse(choiceResponse(gradYearItem, data.gradYear));
     response.withItemResponse(
-      companyItem.asTextItem().createResponse(data.company.trim()));
-    response.withItemResponse(
       courseItem.asTextItem().createResponse(data.course.trim()));
     response.withItemResponse(
       pageUrlItem.asTextItem().createResponse(data.pageUrl.trim()));
@@ -169,7 +162,7 @@ function doPost(e) {
 }
 
 function doGet() {
-  // Health check only — creates no response.
+  // Health check only - creates no response.
   return jsonOut({ ok: true, service: 'naukrisala-popup-leads',
                    form: FORM_ID });
 }
