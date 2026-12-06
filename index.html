@@ -111,7 +111,7 @@
         <div class="hero-search-wrap">
           <form class="hero-search" id="heroSearch" action="courses" method="get" role="search" autocomplete="off">
             <svg class="hero-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="heroSearchInput" type="search" placeholder="Search courses — try 'AML &amp; KYC' or 'Data Science'" aria-label="Search courses" aria-expanded="false" aria-controls="heroSearchResults">
+            <input id="heroSearchInput" type="search" placeholder="Search courses: try 'AML &amp; KYC' or 'Data Science'" aria-label="Search courses" aria-expanded="false" aria-controls="heroSearchResults">
             <button class="hero-search-go" type="submit" aria-label="Search courses"><span aria-hidden="true">→</span></button>
           </form>
           <div class="hero-search-results" id="heroSearchResults" hidden></div>
@@ -178,7 +178,7 @@
     function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function render(list, label) {
       if (!list.length) {
-        box.innerHTML = '<p class="hs-empty">No course matches that — <a href="courses">see all 15 courses →</a></p>';
+        box.innerHTML = '<p class="hs-empty">No course matches that, <a href="courses">see all 15 courses →</a></p>';
       } else {
         box.innerHTML = '<p class="hs-label">' + esc(label) + '</p>' + list.map(function (c) {
           return '<a class="hs-item" href="' + c.page + '"><span class="hs-name">' + esc(c.name) + '</span><span class="hs-meta">' + esc(c.meta) + '</span></a>';
@@ -1616,7 +1616,7 @@
     <div>
       <span class="eyebrow"><span class="dot"></span>Free demo · 2–7 Jan 2027</span>
       <h2>Sit in on a <em>live class</em> first.</h2>
-      <p class="lede-sm">Join a free demo class 2–7 Jan 2027 — live online, from anywhere in India. Ask anything, then decide. No card, no commitment.</p>
+      <p class="lede-sm">Join a free demo class 2–7 Jan 2027, live online, from anywhere in India. Ask anything, then decide. No card, no commitment.</p>
       <p class="lede-sm">AML &amp; KYC Batch 9 begins 10 Jan 2027. Your demo seat takes 30 seconds to book.</p>
     </div>
     <div class="demo-card">
