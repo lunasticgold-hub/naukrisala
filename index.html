@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="styles.css?v=20261130h">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
-<link rel="stylesheet" href="home.css?v=20261206a">
+<link rel="stylesheet" href="home.css?v=20261206b">
 <link rel="stylesheet" href="popup-leads.css?v=20261205a">
 
 <!-- NS-JSONLD-START -->
@@ -103,32 +103,36 @@
 
 <main id="main">
 
-  <!-- HERO — upGrad-style: video background, centred headline, search + track chips -->
+  <!-- HERO — split layout: copy on solid navy (left), 16:9 video card (right) -->
   <section class="hero hero-video">
-    <video class="hero-video-bg" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/poster-montage-v6.jpg" aria-hidden="true" tabindex="-1">
-      <source src="assets/naukrisala-hero-montage-v6.webm" type="video/webm">
-      <source src="assets/naukrisala-hero-montage-v6.mp4" type="video/mp4">
-    </video>
-    <div class="wrap hero-video-inner">
-      <h1>Get placed first.<br><em>Pay from your salary.</em></h1>
-      <div class="hero-search-wrap">
-        <form class="hero-search" id="heroSearch" action="courses" method="get" role="search" autocomplete="off">
-          <svg class="hero-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="heroSearchInput" type="search" placeholder="Search courses — try 'AML &amp; KYC' or 'Data Science'" aria-label="Search courses" aria-expanded="false" aria-controls="heroSearchResults">
-          <button class="hero-search-go" type="submit" aria-label="Search courses"><span aria-hidden="true">→</span></button>
-        </form>
-        <div class="hero-search-results" id="heroSearchResults" hidden></div>
+    <div class="wrap hero-split">
+      <div class="hero-split-copy">
+        <h1>Get placed first.<br><em>Pay from your salary.</em></h1>
+        <div class="hero-search-wrap">
+          <form class="hero-search" id="heroSearch" action="courses" method="get" role="search" autocomplete="off">
+            <svg class="hero-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="heroSearchInput" type="search" placeholder="Search courses — try 'AML &amp; KYC' or 'Data Science'" aria-label="Search courses" aria-expanded="false" aria-controls="heroSearchResults">
+            <button class="hero-search-go" type="submit" aria-label="Search courses"><span aria-hidden="true">→</span></button>
+          </form>
+          <div class="hero-search-results" id="heroSearchResults" hidden></div>
+        </div>
+        <div class="hero-track-chips" aria-label="Popular courses">
+          <a href="course-aml-kyc">AML &amp; KYC</a>
+          <a href="course-data-science-ai">Data Science &amp; AI</a>
+          <a href="course-servicenow">ServiceNow</a>
+          <a href="course-stom">STOM</a>
+          <a href="course-full-stack-python">Full Stack Python</a>
+          <a href="course-power-bi">Power BI</a>
+          <a href="course-data-analyst">Data Analyst</a>
+          <a href="course-workday">Workday</a>
+          <a href="course-qa-testing">QA Testing</a>
+        </div>
       </div>
-      <div class="hero-track-chips" aria-label="Popular courses">
-        <a href="course-aml-kyc">AML &amp; KYC</a>
-        <a href="course-data-science-ai">Data Science &amp; AI</a>
-        <a href="course-servicenow">ServiceNow</a>
-        <a href="course-stom">STOM</a>
-        <a href="course-full-stack-python">Full Stack Python</a>
-        <a href="course-power-bi">Power BI</a>
-        <a href="course-data-analyst">Data Analyst</a>
-        <a href="course-workday">Workday</a>
-        <a href="course-qa-testing">QA Testing</a>
+      <div class="hero-video-card">
+        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/poster-montage-v6.jpg" aria-hidden="true" tabindex="-1">
+          <source src="assets/naukrisala-hero-montage-v6.webm" type="video/webm">
+          <source src="assets/naukrisala-hero-montage-v6.mp4" type="video/mp4">
+        </video>
       </div>
     </div>
   </section>
