@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="home.css?v=20261206c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
 <!-- NS-JSONLD-START -->
@@ -103,8 +103,17 @@
 <main id="main">
 
 <style>
+/* upGrad-style page rhythm: token spacing, 16px card radius, soft shadow.
+   Overrides home.css 12px radii — this page's own style block wins. */
+.tools-hero .sec-head{margin-bottom:var(--sec-gap)}
 .tools-h1{font-family:var(--font-d);font-size:clamp(34px,4.8vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.08;max-width:18ch;margin:0 0 16px;color:var(--ink)}
-.tools-lede{font-size:17px;line-height:1.65;color:var(--ink2);max-width:62ch;margin:0 0 44px}
+.tools-lede{font-size:17px;line-height:1.65;color:var(--ink2);max-width:62ch;margin:0}
+.aa-mock{border-radius:var(--r)}
+.aa-out{border-radius:var(--r)}
+.soc-opt{border-radius:var(--r-sm)}
+.aa-grid .lede-sm{margin-bottom:var(--sp-3)}
+.aa-grid .lede-sm+.lede-sm{margin-bottom:var(--sp-4)}
+.aa-grid .fine{margin-top:var(--sp-2)}
 .td-list{border-top:1px solid var(--line)}
 .td-row{display:grid;grid-template-columns:48px minmax(0,1.15fr) minmax(0,1fr) 150px;gap:28px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .td-row:hover .td-name,.td-row:hover .td-go{color:var(--navy)}
@@ -142,9 +151,11 @@
 
 <section class="section tools-hero" id="tools">
     <div class="wrap">
-      <p class="eyebrow"><span class="dot"></span>Free tools · No sign-up</p>
-      <h1 class="tools-h1">Tools that make your next job move <em>easier.</em></h1>
-      <p class="tools-lede">Prepare your application, evaluate your resume, practise interviews and identify your skill gaps. Four practical tools, free to use and entirely in your browser.</p>
+      <div class="sec-head">
+        <p class="eyebrow"><span class="dot"></span>Free tools · No sign-up</p>
+        <h1 class="tools-h1">Tools that make your next job move <em>easier.</em></h1>
+        <p class="tools-lede">Prepare your application, evaluate your resume, practise interviews and identify your skill gaps. Four practical tools, free to use and entirely in your browser.</p>
+      </div>
       <div class="td-list">
         <a class="td-row reveal" href="apply">
           <span class="td-num" aria-hidden="true">01</span>
@@ -206,10 +217,10 @@
       <div>
         <p class="eyebrow"><span class="dot"></span>Free tool · Live now</p>
         <h2>Meet your <em>Apply Assistant.</em></h2>
-        <p class="lede-sm" style="margin-bottom:22px">Pick any opening on the board and the Assistant reads it, checks your resume against the keywords the job actually asks for, and rebuilds your resume around them: matched skills first, your best experience on top.</p>
-        <p class="lede-sm" style="margin-bottom:30px">Missing a keyword? It shows you exactly which ones, and only adds the ones you confirm are true. Then it drafts your screening answers and hands you a clean, ATS-friendly resume file.</p>
+        <p class="lede-sm">Pick any opening on the board and the Assistant reads it, checks your resume against the keywords the job actually asks for, and rebuilds your resume around them: matched skills first, your best experience on top.</p>
+        <p class="lede-sm">Missing a keyword? It shows you exactly which ones, and only adds the ones you confirm are true. Then it drafts your screening answers and hands you a clean, ATS-friendly resume file.</p>
         <a class="btn btn-dark" href="apply">Try the Apply Assistant <span class="arr">→</span></a>
-        <p class="fine" style="margin-top:16px">Free to use, no sign-up. Your profile stays in your browser. Nothing is uploaded.</p>
+        <p class="fine">Free to use, no sign-up. Your profile stays in your browser. Nothing is uploaded.</p>
       </div>
       <div class="aa-mock reveal">
         <div class="aa-win"><i></i><i></i><i></i><span>Inside the Apply Assistant</span></div>
@@ -259,10 +270,10 @@
       <div>
         <p class="eyebrow"><span class="dot"></span>Free tool · Live now</p>
         <h2>Know your <em>resume score.</em></h2>
-        <p class="lede-sm" style="margin-bottom:22px">Paste your resume and pick your target track. You get a score out of 100, the exact checks behind it, and a fix list in the order that matters, before an employer&apos;s screening software ever sees it.</p>
-        <p class="lede-sm" style="margin-bottom:30px">It checks contact basics, structure, skill keywords, quantified impact and ATS hygiene. Then tells you exactly what to fix first.</p>
+        <p class="lede-sm">Paste your resume and pick your target track. You get a score out of 100, the exact checks behind it, and a fix list in the order that matters, before an employer&apos;s screening software ever sees it.</p>
+        <p class="lede-sm">It checks contact basics, structure, skill keywords, quantified impact and ATS hygiene. Then tells you exactly what to fix first.</p>
         <a class="btn btn-dark" href="resume-evaluator">Try the Resume Evaluator <span class="arr">→</span></a>
-        <p class="fine" style="margin-top:16px">Free to use, no sign-up. Your resume stays in your browser. Nothing is uploaded.</p>
+        <p class="fine">Free to use, no sign-up. Your resume stays in your browser. Nothing is uploaded.</p>
       </div>
       <div class="aa-mock reveal">
         <div class="aa-win"><i></i><i></i><i></i><span>Inside the Resume Evaluator</span></div>
@@ -301,10 +312,10 @@
       <div>
         <p class="eyebrow"><span class="dot"></span>Free tool · Live now</p>
         <h2>Practise the <em>real interview.</em></h2>
-        <p class="lede-sm" style="margin-bottom:22px">Socrates runs a 20-question timed round for your track, fundamentals, workplace scenarios and judgement calls. Answers lock as you go; the full scorecard with explanations waits at the end, like a real debrief.</p>
-        <p class="lede-sm" style="margin-bottom:30px">Twenty questions, thirty minutes, one question at a time. The questions are original NaukriSala practice material, not copied from any company&apos;s real interviews.</p>
+        <p class="lede-sm">Socrates runs a 20-question timed round for your track, fundamentals, workplace scenarios and judgement calls. Answers lock as you go; the full scorecard with explanations waits at the end, like a real debrief.</p>
+        <p class="lede-sm">Twenty questions, thirty minutes, one question at a time. The questions are original NaukriSala practice material, not copied from any company&apos;s real interviews.</p>
         <a class="btn btn-dark" href="socrates">Try the Interview Coach <span class="arr">→</span></a>
-        <p class="fine" style="margin-top:16px">Free to use, no sign-up. Nothing you type is uploaded.</p>
+        <p class="fine">Free to use, no sign-up. Nothing you type is uploaded.</p>
       </div>
       <div class="aa-mock reveal">
         <div class="aa-win"><i></i><i></i><i></i><span>Inside Socrates · Interview Coach</span></div>
@@ -330,10 +341,10 @@
       <div>
         <p class="eyebrow"><span class="dot"></span>Free tool · Live now</p>
         <h2>See exactly <em>what you&apos;re missing.</em></h2>
-        <p class="lede-sm" style="margin-bottom:22px">Pick your target track and honestly tick the skills you already have. The Planner computes your readiness, lists precisely what&apos;s missing, and matches you to the course and the live openings for that track.</p>
-        <p class="lede-sm" style="margin-bottom:30px">Be strict with yourself. Tick a skill only if you could answer interview questions on it today. An honest gap list is a study plan; an inflated one is a surprise waiting in the interview.</p>
+        <p class="lede-sm">Pick your target track and honestly tick the skills you already have. The Planner computes your readiness, lists precisely what&apos;s missing, and matches you to the course and the live openings for that track.</p>
+        <p class="lede-sm">Be strict with yourself. Tick a skill only if you could answer interview questions on it today. An honest gap list is a study plan; an inflated one is a surprise waiting in the interview.</p>
         <a class="btn btn-dark" href="skill-gap">Try the Skill Gap Planner <span class="arr">→</span></a>
-        <p class="fine" style="margin-top:16px">Free to use, no sign-up. Nothing you type is uploaded.</p>
+        <p class="fine">Free to use, no sign-up. Nothing you type is uploaded.</p>
       </div>
       <div class="aa-mock reveal">
         <div class="aa-win"><i></i><i></i><i></i><span>Inside the Skill Gap Planner</span></div>

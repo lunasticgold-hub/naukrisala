@@ -15,7 +15,7 @@
 
 /* --- cards with images --- */
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.blog-card{background:#fff;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s ease}
+.blog-card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s ease}
 .blog-card:hover{border-color:var(--brand-blue)}
 .blog-card-img{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--paper-2)}
 .blog-card-img img{width:100%;height:100%;object-fit:cover;display:block}

@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="home.css?v=20261206c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
 <!-- NS-JSONLD-START -->
@@ -74,19 +74,21 @@
 </head>
 
 <style>
-.ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
-.ct-card{background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:26px 24px}
-.ct-ic{width:48px;height:48px;border-radius:12px;background:var(--brand-blue-light);color:var(--brand-blue-text);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+/* upGrad-style page rhythm: token spacing, 16px card radius, soft shadow. */
+.ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2);margin-bottom:var(--sp-5)}
+.ct-card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);padding:26px 24px;box-shadow:var(--shadow-sm);transition:box-shadow .22s ease}
+.ct-card:hover{box-shadow:var(--shadow-md)}
+.ct-ic{width:48px;height:48px;border-radius:var(--r-sm);background:var(--brand-blue-light);color:var(--brand-blue-text);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .ct-ic svg{width:24px;height:24px}
 .ct-card h2{font-family:var(--font-d);font-size:18px;font-weight:800;margin-bottom:6px}
 .ct-card p{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px}
-.ct-form{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:12px;padding:30px;margin-bottom:40px}
+.ct-form{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:var(--r);padding:30px;margin-bottom:var(--sp-5);box-shadow:var(--shadow-sm)}
 .ct-form h2{font-family:var(--font-d);font-size:20px;font-weight:800;margin-bottom:6px}
 .ct-form-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:22px}
-.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
 .ct-field{margin-bottom:14px}
 .ct-field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-.ct-field input,.ct-field select,.ct-field textarea{width:100%;font:inherit;font-size:14.5px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.ct-field input,.ct-field select,.ct-field textarea{width:100%;font:inherit;font-size:14.5px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--ink)}
 .ct-field textarea{min-height:110px;resize:vertical}
 .ct-note{font-size:13px;color:var(--muted);margin-top:14px}
 .ct-info{border-top:1px solid var(--line-soft);padding-top:22px}
@@ -126,9 +128,11 @@
 
 <section class="section" id="contact">
     <div class="wrap">
-      <p class="eyebrow"><span class="dot"></span>Contact</p>
-      <h1>Talk to us.</h1>
-      <p class="lede-sm" style="margin-bottom:34px">Questions about a course, fees, or your application? Call, WhatsApp, or send a message: a real person replies.</p>
+      <div class="sec-head">
+        <p class="eyebrow"><span class="dot"></span>Contact</p>
+        <h1 class="page-headline">Talk to us.</h1>
+        <p class="lede-sm">Questions about a course, fees, or your application? Call, WhatsApp, or send a message: a real person replies.</p>
+      </div>
       <div class="ct-grid">
         <div class="ct-card">
           <div class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>

@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="home.css?v=20261206c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
 <style>
@@ -42,6 +42,18 @@
   .course-faq .faq-q .plus{transition:none}
   .course-faq .faq-a{transition:none}
 }
+/* upGrad-style page rhythm: token spacing, 16px card radius, soft shadow.
+   Overrides home.css 12px radii — this page's own style block wins. */
+.persona{border-radius:var(--r)}
+.per-ic{border-radius:var(--r-sm)}
+.flagship{border-radius:var(--r);box-shadow:var(--shadow-md)}
+#courses .sec-head.sub{margin-bottom:var(--sp-4)}
+#courses .sec-head.sub h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.sec-head-c{margin-bottom:var(--sec-gap)}
+.curr-tab{border-radius:var(--r)}
+.curr-panel{border-radius:var(--r)}
+.mentor-band{border-radius:var(--r)}
+.mentor-band .p-ic{border-radius:var(--r-sm)}
 </style>
 
 <!-- NS-JSONLD-START -->
@@ -237,8 +249,8 @@
         </div>
       </div>
 
-      <div class="sec-head" style="margin-bottom:34px">
-        <h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">All 15 career tracks</h2>
+      <div class="sec-head sub">
+        <h2>All 15 career tracks</h2>
         <p class="lede-sm" style="margin-bottom:0">One flagship now, fourteen more opening as batches fill. Joining from Bhubaneswar? See <a href="placement-courses-bhubaneswar">placement courses in Bhubaneswar</a>. The same live online batches, from home.</p>
       </div>
       <div class="course-grid" id="courseGrid"></div>
@@ -317,6 +329,7 @@
   <section class="section" id="faq">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>FAQ</p>
       <h2>Questions about our courses.</h2>
     </div>
     <div class="faq course-faq" id="courseFaq">

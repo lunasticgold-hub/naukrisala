@@ -135,6 +135,13 @@ def check_content(course, content, post_slugs):
     return errors
 
 
+def sec_head(h2, eyebrow):
+    """upGrad-style section header: small uppercase eyebrow + bold H2."""
+    return (f'<div class="sec-head">\n      '
+            f'<p class="eyebrow"><span class="dot"></span>{eyebrow}</p>\n'
+            f'      <h2>{h2}</h2>\n    </div>')
+
+
 def render_body(course, content, count):
     name = course["name"]
     short = course["short_name"]
@@ -156,7 +163,7 @@ def render_body(course, content, count):
     <p class="course-hero-meta">{esc(hero_meta)}</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="contact?course={slug}">Enquire about this course <span class="arr">→</span></a>
-      <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
+      <a class="btn btn-outline" href="./#demo">Book free demo <span class="arr">→</span></a>
       <a class="link-arrow" href="jobs?track={slug}">See live {esc(short)} openings <span class="arr">→</span></a>
       <a class="link-arrow" href="courses">All courses <span class="arr">→</span></a>
     </div>
@@ -165,9 +172,7 @@ def render_body(course, content, count):
     dur_row = esc(dur) if dur else "Shared when you enquire"
     parts.append(f"""<section class="section">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Course facts.</h2>
-    </div>
+    {sec_head('Course facts.', 'At a glance')}
     <div class="facts-box">
       <div class="fact-row"><span>Format</span><strong>Live online</strong></div>
       <div class="fact-row"><span>Duration</span><strong>{dur_row}</strong></div>
@@ -182,17 +187,13 @@ def render_body(course, content, count):
                     for p in content["overview"])
     parts.append(f"""<section class="section section-soft">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>What is this field?</h2>
-    </div>{paras}
+    {sec_head('What is this field?', 'The field')}{paras}
   </div>
 </section>""")
     task = content["task_example"]
     parts.append(f"""<section class="section">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>One task you will do.</h2>
-    </div>
+    {sec_head('One task you will do.', 'Hands-on')}
     <div class="task-callout">
       <h3>{esc(task["title"])}</h3>
       <p>{esc(task["text"])}</p>
@@ -201,18 +202,14 @@ def render_body(course, content, count):
 </section>""")
     parts.append(f"""<section class="section section-soft">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Who this is for.</h2>
-    </div>
+    {sec_head('Who this is for.', 'Audience')}
     <p class="lede-sm">{esc(content["audience"])}</p>
   </div>
 </section>""")
     pre = content["prerequisites"]
     parts.append(f"""<section class="section">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Prerequisites.</h2>
-    </div>
+    {sec_head('Prerequisites.', 'Before you start')}
     <div class="prereq-grid">
       <div>
         <h3>Required</h3>
@@ -230,9 +227,7 @@ def render_body(course, content, count):
         for s in content["skills_field"])
     parts.append(f"""<section class="section section-soft">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Skills used in this field.</h2>
-    </div>
+    {sec_head('Skills used in this field.', 'Skills')}
     <ul class="mod-list">{skills}
     </ul>
     <p class="skill-note" style="margin-top:14px">These are the skills the work uses in the industry, not a graded NaukriSala syllabus. The full course syllabus is shared in the free demo class.</p>
@@ -245,9 +240,7 @@ def render_body(course, content, count):
         for r in content["roles"])
     parts.append(f"""<section class="section">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Roles you can target.</h2>
-    </div>
+    {sec_head('Roles you can target.', 'Careers')}
     <ul class="role-list">{roles}
     </ul>
   </div>
@@ -258,9 +251,7 @@ def render_body(course, content, count):
         for c in content["choose_vs"])
     parts.append(f"""<section class="section section-soft">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Choosing between similar courses.</h2>
-    </div>
+    {sec_head('Choosing between similar courses.', 'Compare')}
     <ul class="choose-list">{choose}
     </ul>
   </div>
@@ -271,18 +262,14 @@ def render_body(course, content, count):
                 if src.get("name") else "")
     parts.append(f"""<section class="section">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Career outlook.</h2>
-    </div>
+    {sec_head('Career outlook.', 'Outlook')}
     <p class="lede-sm">{esc(out["text"])}</p>
     <p class="outlook-src">{esc(src_line)}</p>
   </div>
 </section>""")
     parts.append(f"""<section class="section section-soft">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Fees &amp; openings.</h2>
-    </div>
+    {sec_head('Fees &amp; openings.', 'Fees')}
     <p class="lede-sm">Fees, batch dates, class timings and certificate details are confirmed when you enquire. Nothing is charged before the free demo.</p>
     <p class="lede-sm" data-openings="{slug}"><b>{count:,}</b> live openings on the NaukriSala jobs board for this track.</p>
     <div class="cta-row">
@@ -295,6 +282,7 @@ def render_body(course, content, count):
     parts.append(f"""<section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Next step</p>
       <h2>See if this track fits you.</h2>
       <p class="lede-sm">Book a free demo class. Demo classes run 2–7 Jan 2027.</p>
     </div>
@@ -313,9 +301,7 @@ def render_faq(course, content):
         </div>""")
     return f"""<section class="section" id="faq">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Questions about the {esc(course["short_name"])} course.</h2>
-    </div>
+    {sec_head(f'Questions about the {esc(course["short_name"])} course.', 'FAQ')}
     <div class="faq course-faq" id="courseFaq">
 {chr(10).join(items)}
     </div>

@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="home.css?v=20261206c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
 <style>
@@ -42,6 +42,15 @@
   .course-faq .faq-q .plus{transition:none}
   .course-faq .faq-a{transition:none}
 }
+/* upGrad-style page rhythm: token spacing, 16px card radius, soft shadow.
+   Overrides home.css 12px radii — this page's own style block wins. */
+.sec-head-c{margin-bottom:var(--sec-gap)}
+.per-ic{border-radius:var(--r-sm)}
+.pipe-step{border-radius:var(--r)}
+.pipe-step .p-ic{border-radius:var(--r-sm)}
+.pipe-step:hover{box-shadow:var(--shadow-md)}
+#after .btn{margin-top:var(--sp-4)}
+#faq .sec-head p.lede-sm{margin-bottom:0}
 </style>
 
 <!-- NS-JSONLD-START -->
@@ -295,13 +304,14 @@
         <li><span class="ns-n">2</span><p><b>We confirm on WhatsApp.</b> One message with your demo time and joining link. No spam, ever.</p></li>
         <li><span class="ns-n">3</span><p><b>Attend live online.</b> Meet the trainer, sit in on a real class, ask anything.</p></li>
       </ul>
-      <a class="btn btn-primary" href="./#demo" style="margin-top:30px">Book my free demo <span class="arr">→</span></a>
+      <a class="btn btn-primary" href="./#demo">Book my free demo <span class="arr">→</span></a>
     </div>
   <section class="section" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <p>For <a href="course-aml-kyc">AML KYC training and placement</a>, the course includes mock interviews, with interviews arranged via the HR network.</p>
+      <p class="eyebrow"><span class="dot"></span>FAQ</p>
       <h2>Questions about how it works.</h2>
+      <p class="lede-sm">For <a href="course-aml-kyc">AML KYC training and placement</a>, the course includes mock interviews, with interviews arranged via the HR network.</p>
     </div>
     <div class="faq course-faq" id="courseFaq">
         <div class="faq-item">

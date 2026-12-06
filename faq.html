@@ -27,10 +27,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="home.css?v=20261206c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
+
+<style>
+/* upGrad-style page rhythm: token spacing, 16px card radius, soft shadow.
+   Overrides home.css 12px radii — this page's own style block wins. */
+.faq-grid>div:first-child .lede-sm{margin-bottom:var(--sp-4)}
+.online-card{border-radius:var(--r);box-shadow:var(--shadow-sm);margin-top:var(--sp-4)}
+.online-card .p-ic{border-radius:var(--r-sm)}
+</style>
 
 <!-- NS-JSONLD-START -->
 <script type="application/ld+json">

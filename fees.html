@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="home.css?v=20261206c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
 <style>
@@ -42,6 +42,14 @@
   .course-faq .faq-q .plus{transition:none}
   .course-faq .faq-a{transition:none}
 }
+/* upGrad-style page rhythm: token spacing, 16px card radius, soft shadow. */
+#fees .sec-head{margin-bottom:var(--sec-gap)}
+.feeflow{margin-bottom:var(--sp-3)}
+.ff-step{box-shadow:var(--shadow-sm)}
+.ff-step:hover{box-shadow:var(--shadow-md)}
+.fee-table{box-shadow:var(--shadow-sm)}
+.pay-box{box-shadow:var(--shadow-sm)}
+#faq .sec-head p.lede-sm{margin-bottom:0}
 </style>
 
 <!-- NS-JSONLD-START -->
@@ -170,9 +178,11 @@
 
 <section class="section section-soft" id="fees">
     <div class="wrap">
-      <p class="eyebrow"><span class="dot"></span>Fees</p>
-      <h1 class="page-headline">₹15,000 to start. <em>The rest only after you're placed.</em></h1>
-      <p class="lede-sm">Plain words, no fine-print traps.</p>
+      <div class="sec-head">
+        <p class="eyebrow"><span class="dot"></span>Fees</p>
+        <h1 class="page-headline">₹15,000 to start. <em>The rest only after you're placed.</em></h1>
+        <p class="lede-sm">Plain words, no fine-print traps.</p>
+      </div>
       <div class="feeflow">
         <div class="ff-step reveal">
           <span class="mono">Step 1 · To begin</span>
@@ -246,8 +256,9 @@
   <section class="section" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <p>The <a href="course-aml-kyc">AML KYC course fees in India</a> are ₹15,000 onboarding, with the rest after placement.</p>
+      <p class="eyebrow"><span class="dot"></span>FAQ</p>
       <h2>Questions about fees.</h2>
+      <p class="lede-sm">The <a href="course-aml-kyc">AML KYC course fees in India</a> are ₹15,000 onboarding, with the rest after placement.</p>
     </div>
     <div class="faq course-faq" id="courseFaq">
         <div class="faq-item">

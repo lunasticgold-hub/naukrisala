@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="home.css?v=20261206c">
 <link rel="stylesheet" href="counselling.css?v=20261203a">
 <link rel="stylesheet" href="popup-leads.css?v=20261205a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
@@ -37,12 +37,15 @@
 /* Course page only: breadcrumb (same treatment as blog.css .crumbs),
    module descriptions, and a FAQ accordion whose answers are visible
    without JavaScript (panels are collapsed by script only, never by CSS). */
-.crumbs{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:var(--sp-3);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:var(--brand-blue)}
 .crumbs [aria-current]{color:var(--ink);font-weight:600}
 .mod-list li strong{display:block;font:700 16px var(--font-d);letter-spacing:-.01em;margin-bottom:6px}
 .mod-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6;font-weight:400}
+/* upGrad-style cards: 16px radius + soft shadow, token padding (mirrors
+   the course template's override of the 12px rule in styles.css). */
+.mod-list li{border-radius:var(--r);box-shadow:var(--shadow-sm);padding:var(--sp-2) var(--sp-3)}
 .course-faq .faq-a{max-height:none;overflow:visible}
 .course-faq .faq-item.open .faq-a{max-height:none}
 .course-faq .faq-a p{max-width:680px}
@@ -239,6 +242,7 @@
 <section class="section" id="syllabus">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Curriculum</p>
       <h2>What you’ll learn, module by module.</h2>
     </div>
     <ul class="mod-list"><li><strong>Foundations of AML &amp; financial crime</strong><p>What money laundering is, how financial crime works, and why firms check a customer, identity, address, purpose and risk, before doing business with them.</p></li><li><strong>KYC &amp; customer onboarding</strong><p>What analysts check in a new account, how to spot a mismatch in KYC documents early, and what a complete file looks like. One a second analyst can pick up cold and reach the same conclusion from.</p></li><li><strong>Screening: sanctions, PEPs &amp; adverse media</strong><p>How sanctions screening works, why fuzzy matching flags so many names, how to clear a false positive properly, when a PEP&rsquo;s family members count, and how to judge an adverse-media hit before recording it.</p></li><li><strong>Transaction monitoring &amp; investigations</strong><p>How to read a transaction monitoring alert, work through it in a sensible order, recognise the patterns worth a second look, and write down the decision.</p></li><li><strong>Reporting: SAR, STR &amp; regulatory ops</strong><p>What a strong SAR or STR filing contains, what not to put in a filing, and the checklist to run before you submit it.</p></li><li><strong>Placement capstone</strong><p>The closing stage of the programme, bringing the modules together as you prepare for interviews.</p></li></ul>
@@ -248,6 +252,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Audience</p>
       <h2>Who this course is for.</h2>
     </div>
     <p class="lede-sm">Any graduate, from any stream. The course is built for beginners with no prior compliance experience. You learn the analyst&rsquo;s work from the first check, not from theory alone. If you are changing careers, the same starting point applies: the work is taught from the ground up.</p>
@@ -257,6 +262,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Before you start</p>
       <h2>Prerequisites.</h2>
     </div>
     <p class="lede-sm">A degree in any stream. That is the only stated requirement: no prior compliance experience and no coding background are needed.</p>
@@ -266,6 +272,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Skills</p>
       <h2>Skills you will develop.</h2>
     </div>
     <ul class="mod-list"><li><strong>Checking a new account</strong><p>Verify identity, address, purpose and risk, and record each check so a second analyst can follow your reasoning from the file alone.</p></li><li><strong>Deciding when CDD or EDD applies</strong><p>Judge which level of checking a customer needs, and what to ask for, including source of funds and source of wealth, when the risk is higher.</p></li><li><strong>Screening names</strong><p>Screen against sanctions lists, PEPs and adverse media, and clear false positives with a note that holds up in review.</p></li><li><strong>Reading transaction alerts</strong><p>Work through a monitoring alert in a sensible order, recognise the patterns worth a second look, and write down the decision.</p></li><li><strong>Writing SAR and STR reports</strong><p>Draft a filing that helps the reader act: what to include, what to leave out, and the checks to run before submitting.</p></li><li><strong>Answering interview scenarios</strong><p>Talk through analyst judgement calls the way interviewers assess them, with reasons, not rehearsed lines.</p></li></ul>
@@ -275,6 +282,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Hands-on</p>
       <h2>Practical exercises and artefacts.</h2>
     </div>
     <p class="lede-sm">Each module is taught through practical analyst scenarios. The guides below show the kind of work involved: the same checks, decisions and write-ups you will practise:</p>
@@ -285,6 +293,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>How it works</p>
       <h2>Learning format &amp; methodology.</h2>
     </div>
     <p class="lede-sm">The course runs for 45 days, 30 days of teaching followed by 15 days of interview preparation, with a 1-hour live class every day. It is fully online, so you can join from anywhere in India. Classes are taught live, through real analyst scenarios.</p>
@@ -294,6 +303,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>After the course</p>
       <h2>Placement assistance.</h2>
     </div>
     <p class="lede-sm">Interviews are arranged for you through NaukriSala&rsquo;s hiring network, and the remainder of the fee is paid only after you are placed, in instalments from your salary. Placement assistance is not a guarantee of employment, and no placement rate is stated here.</p>
@@ -303,6 +313,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Fees</p>
       <h2>Fees.</h2>
     </div>
     <p class="lede-sm">₹15,000 onboarding to start. The rest is paid only after you&rsquo;re placed, in instalments from your salary. No total fee is stated on this page.</p>
@@ -315,6 +326,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Live openings</p>
       <h2>Fees &amp; openings</h2>
     </div>
     <p class="lede-sm">₹15,000 to start. The rest is paid only after you&rsquo;re placed, in installments from your salary.</p>
@@ -330,6 +342,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Next step</p>
       <h2>See if this track fits you.</h2>
       <p class="lede-sm">Book a free demo class: demo classes 2–7 Jan.</p>
     </div>
@@ -353,6 +366,7 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>FAQ</p>
       <p><a href="blog/peps-family-members-screening">Politically exposed person screening</a> is covered in our guide.</p>
       <p>For <a href="blog/sanctions-screening-false-positives-cleared">Sanctions screening analyst workflow</a>, see our guide.</p>
       <h2>Questions about the AML &amp; KYC course.</h2>

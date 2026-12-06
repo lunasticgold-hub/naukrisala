@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
-<link rel="stylesheet" href="home.css?v=20261202a">
-<link rel="stylesheet" href="blog.css?v=20261202e">
+<link rel="stylesheet" href="styles.css?v=20261206a">
+<link rel="stylesheet" href="home.css?v=20261206c">
+<link rel="stylesheet" href="blog.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <!-- NS-JSONLD-START -->
@@ -109,8 +109,16 @@
       </div>
 
       <style>
-      .blog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:32px}
+      .blog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-4)}
       .blog-top .blog-head{flex:1 1 auto;min-width:0}
+      /* upGrad-style listing rhythm: token spacing, 16px card radius, soft
+         shadow. Overrides blog.css 12px card radius — this page's own
+         style block wins. */
+      .blog-count{margin-top:0}
+      .blog-filters{margin:var(--sp-2) 0 var(--sp-4)}
+      .blog-grid{gap:var(--sp-3)}
+      .blog-card{border-radius:var(--r);box-shadow:var(--shadow-sm)}
+      .blog-card:hover{box-shadow:var(--shadow-md);border-color:var(--brand-blue)}
       .blog-search{position:relative;flex:0 0 380px;max-width:380px;margin:10px 0 0}
       .blog-search-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
       .blog-search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:flex;color:var(--muted);pointer-events:none}
@@ -123,7 +131,7 @@
       .blog-search-go:hover{background:var(--brand-blue-hover)}
       .blog-search-go:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
       .blog-search-go svg{width:18px;height:18px}
-      .blog-empty{margin:8px 0 30px;padding:28px 24px;border:1px solid var(--line-soft);border-radius:12px;background:#fff;text-align:center}
+      .blog-empty{margin:8px 0 30px;padding:28px 24px;border:1px solid var(--line-soft);border-radius:var(--r);background:#fff;text-align:center}
       .blog-empty p{font-size:16px;color:var(--ink2);margin:0 0 16px}
       .blog-empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
       .blog-empty-btn{font:700 14px var(--font-b);color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}

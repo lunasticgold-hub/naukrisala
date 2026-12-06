@@ -1,9 +1,10 @@
-/* ============ NAUKRISALA — HOMEPAGE (Phase 3: Scaler anatomy) ============
-   Light, predominantly white/off-white page. White nav + navy announcement
-   bar, light hero with booking-form card, light stats row, white cards
-   (12px radius, thin #E4E4E4 borders, hover-only shadows), tabbed
-   curriculum. Dark reserved for: announcement bar, AI-tools band,
-   final CTA, footer. Tokens live in styles.css :root. Homepage only. */
+/* ============ NAUKRISALA — HOMEPAGE (upGrad-style, Dec 2026) ============
+   Clean white page, generous whitespace. Eyebrow + bold H2 + short lede
+   per section; white cards, 16px radius, soft shadow; pill CTAs; navy
+   bands (edge steps, demo, final CTA) for rhythm. Tokens in styles.css.
+   NOTE: home.css is loaded by most pages (courses, how-it-works, ai-tools,
+   fees, faq, jobs, blog...), so rules here also style those pages — do not
+   remove a rule just because the homepage no longer uses it. */
 
 :root{
   --cream:#FAFAF9;
@@ -25,33 +26,22 @@
 .link-arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .link-arrow:hover .arr{transform:translateX(4px)}
 
-/* ---------- hero (LIGHT) ---------- */
-.hero{background:radial-gradient(760px 420px at 92% -12%,rgba(50,82,164,.13),rgba(50,82,164,0) 60%),var(--paper-2);color:var(--ink);padding:58px 0 64px;overflow:visible}
-.hero-grid{align-items:start}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-blue-text);background:rgba(50,82,164,.13);border:1px solid rgba(50,82,164,.4);padding:8px 15px;border-radius:999px;margin-bottom:24px}
-.hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--brand-blue);flex:none}
-.hero h1{font-size:clamp(2.8rem,5vw,3.4rem);line-height:1.07;letter-spacing:-.03em;color:var(--navy);margin-bottom:20px}
-.hero .lede{color:var(--ink2);max-width:540px}
-.hero .lede strong{color:var(--ink)}
-.hero-ticks{list-style:none;display:flex;flex-direction:column;gap:13px;margin:28px 0 32px}
-.hero-ticks li{display:flex;gap:11px;font-size:15.5px;color:var(--ink2);line-height:1.5}
-.hero-ticks li svg{width:20px;height:20px;flex:none;color:var(--brand-blue-text);margin-top:2px}
-.hero-ticks li b{color:var(--ink);font-weight:700}
-.hero-ctas{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+/* NOTE: the old light-hero rules (.hero light gradient, .hero-grid,
+   .hero-eyebrow, .hero-ticks, .hero-ctas, .hero-form-col, .hero-trust)
+   were removed 2026-12-06 — the split video hero replaced them and no
+   page uses them (verified by repo-wide grep). The demo-card below
+   belongs to #demo, not the hero. */
 
 /* booking form card */
-.hero-form-col{min-width:0}
 .demo-card{background:#fff;border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow-md);padding:32px 32px 26px}
 .demo-card h2{font-family:var(--font-d);font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-bottom:6px}
 .demo-card-sub{font-size:14px;color:var(--muted);margin-bottom:22px}
 .demo-card-sub strong{color:var(--ink)}
 .hero .demo-form{background:none;border:none;box-shadow:none;border-radius:0;padding:0;gap:16px}
-.hero-trust{margin-top:16px;text-align:center;font-size:13.5px;color:var(--muted)}
-.hero-trust strong{font-family:var(--font-d);font-weight:800;color:var(--navy)}
 
 /* live board strip — wide band under the hero */
 .board-strip{margin-top:54px}
-.board-card{position:relative;background:#fff;color:var(--ink);border:1px solid var(--line-soft);border-radius:12px;box-shadow:var(--shadow-md);padding:24px 28px 20px;overflow:hidden;display:grid;grid-template-columns:290px 1fr;grid-template-areas:"head head" "count jobs" "sub jobs" "foot jobs";column-gap:34px}
+.board-card{position:relative;background:#fff;color:var(--ink);border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow-md);padding:24px 28px 20px;overflow:hidden;display:grid;grid-template-columns:290px 1fr;grid-template-areas:"head head" "count jobs" "sub jobs" "foot jobs";column-gap:34px}
 .board-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--brand-blue)}
 .bc-head{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
 .bc-title{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;font-size:15.5px;letter-spacing:-.01em;color:var(--navy)}
@@ -105,7 +95,8 @@
 
 /* ---------- infographic charts ---------- */
 .charts-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:18px}
-.chart-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:30px 30px 26px;min-width:0}
+.chart-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:30px 30px 26px;min-width:0;transition:transform .25s ease,box-shadow .25s ease}
+.chart-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
 .chart-card h3{font-family:var(--font-d);font-size:19px;font-weight:800;letter-spacing:-.015em;margin-bottom:4px}
 .chart-card .csub{font-size:13.5px;color:var(--muted);margin-bottom:22px}
 .bars{display:flex;flex-direction:column;gap:13px}
@@ -137,7 +128,7 @@
 /* ---------- pipeline ---------- */
 .pipe-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .pipe-step{position:relative;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:26px 22px;min-width:0}
-.pipe-step .p-ic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--brand-blue-on-dark);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.pipe-step .p-ic{width:46px;height:46px;border-radius:var(--r-sm);background:var(--navy);color:var(--brand-blue-on-dark);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .pipe-step .p-ic svg{width:24px;height:24px}
 .pipe-step .p-n{position:absolute;top:20px;right:20px;font-family:var(--font-d);font-size:13px;font-weight:800;color:var(--brand-blue-text)}
 .pipe-step h3{font-family:var(--font-d);font-size:16.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:7px;line-height:1.25}
@@ -147,9 +138,9 @@
 
 /* ---------- personas ---------- */
 .persona-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
-.persona{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:32px 28px;min-width:0;transition:box-shadow .22s ease}
-.persona:hover{box-shadow:var(--shadow-md)}
-.per-ic{width:50px;height:50px;border-radius:12px;background:var(--brand-blue-light);color:var(--brand-blue-text);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.persona{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:32px 28px;min-width:0;transition:transform .25s ease,box-shadow .25s ease}
+.persona:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.per-ic{width:50px;height:50px;border-radius:var(--r-sm);background:var(--brand-blue-light);color:var(--brand-blue-text);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .per-ic svg{width:26px;height:26px}
 .persona h2{font-family:var(--font-d);font-size:21px;font-weight:800;letter-spacing:-.015em;margin-bottom:6px}
 .persona .who{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.55}
@@ -159,7 +150,7 @@
 .gains li b{color:var(--ink);font-weight:600}
 
 /* ---------- flagship course (light feature card) ---------- */
-.flagship{background:#fff;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:18px;color:var(--ink)}
+.flagship{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:18px;color:var(--ink)}
 .flag-grid{display:grid;grid-template-columns:1.12fr .88fr;min-width:0}
 .flag-main{padding:42px 44px;min-width:0}
 .flag-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
@@ -196,7 +187,7 @@
 /* ---------- curriculum tabs ---------- */
 .curr{display:grid;grid-template-columns:340px 1fr;gap:22px;max-width:1080px;margin:0 auto;align-items:start}
 .curr-tabs{display:flex;flex-direction:column;gap:8px}
-.curr-tab{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;cursor:pointer;font-family:var(--font-b);transition:border-color .15s ease,background .15s ease}
+.curr-tab{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);padding:16px 18px;cursor:pointer;font-family:var(--font-b);transition:border-color .15s ease,background .15s ease}
 .curr-tab:hover{border-color:var(--line)}
 .curr-tab:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
 .curr-tab.is-active{background:var(--brand-blue-light);border:1px solid var(--brand-blue-border);border-left:4px solid var(--brand-blue)}
@@ -204,22 +195,22 @@
 .ct-body{min-width:0}
 .ct-t{display:block;font-family:var(--font-d);font-weight:700;font-size:15.5px;color:var(--ink);line-height:1.32}
 .ct-m{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.curr-panel{background:#fff;border:1px solid var(--line-soft);border-radius:12px;box-shadow:var(--shadow-sm);padding:34px 36px;min-width:0}
+.curr-panel{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:34px 36px;min-width:0}
 .curr-panel[hidden]{display:none}
 .cp-meta{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-blue-text);margin-bottom:10px}
 .curr-panel h3{font-family:var(--font-d);font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-bottom:10px;line-height:1.2}
 .cp-out{font-size:16px;color:var(--ink2);line-height:1.6;margin-bottom:24px;max-width:560px}
 .cp-tlabel{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .cp-topics{display:flex;flex-wrap:wrap;gap:8px}
-.mentor-band{max-width:1080px;margin:22px auto 0;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:12px;padding:26px 30px;display:flex;gap:20px;align-items:center;color:var(--ink)}
-.mentor-band .p-ic{width:50px;height:50px;border-radius:12px;background:rgba(50,82,164,.16);color:var(--brand-blue-text);display:flex;align-items:center;justify-content:center;flex:none}
+.mentor-band{max-width:1080px;margin:22px auto 0;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:var(--r);padding:26px 30px;display:flex;gap:20px;align-items:center;color:var(--ink)}
+.mentor-band .p-ic{width:50px;height:50px;border-radius:var(--r-sm);background:rgba(50,82,164,.16);color:var(--brand-blue-text);display:flex;align-items:center;justify-content:center;flex:none}
 .mentor-band .p-ic svg{width:27px;height:27px}
 .mentor-band h3{font-family:var(--font-d);font-size:18.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px;color:var(--navy)}
 .mentor-band p{font-size:14.5px;color:var(--ink2);line-height:1.6}
 
 /* ---------- apply assistant product visual ---------- */
 .aa-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:54px;align-items:center}
-.aa-mock{background:#fff;border:1px solid var(--line-soft);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;min-width:0}
+.aa-mock{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow:hidden;min-width:0}
 .aa-win{display:flex;align-items:center;gap:8px;background:var(--navy);padding:13px 18px}
 .aa-win i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.25)}
 .aa-win i:first-child{background:var(--brand-blue)}
@@ -242,7 +233,7 @@
 .kw-ok{background:var(--green-bg);color:#0E5C31;border:1px solid rgba(23,138,76,.3)}
 .kw-add{background:var(--brand-blue-light);color:var(--brand-blue-text);border:1px solid var(--brand-blue-border)}
 .kw-miss{background:#fff;color:var(--muted);border:1px dashed var(--line)}
-.aa-out{display:flex;align-items:center;gap:12px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:12px;padding:13px 16px;margin-top:6px}
+.aa-out{display:flex;align-items:center;gap:12px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:var(--r);padding:13px 16px;margin-top:6px}
 .aa-out svg{width:20px;height:20px;color:var(--navy);flex:none}
 .aa-out p{font-size:13.5px;color:var(--ink2);line-height:1.45}
 .aa-out p b{color:var(--ink)}
@@ -254,11 +245,11 @@
 .tools-band .sec-head-c .lede-sm{color:var(--text-on-navy)}
 .tools-band .eyebrow{color:var(--brand-blue-on-dark)}
 .ait-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:16px}
-.ait-card{display:flex;flex-direction:column;gap:11px;background:var(--navy);border:1px solid var(--line-on-navy);border-radius:12px;padding:28px 26px;text-decoration:none;color:#fff;min-width:0;transition:transform .22s ease,border-color .22s ease}
+.ait-card{display:flex;flex-direction:column;gap:11px;background:var(--navy);border:1px solid var(--line-on-navy);border-radius:var(--r);padding:28px 26px;text-decoration:none;color:#fff;min-width:0;transition:transform .22s ease,border-color .22s ease}
 .ait-card:hover{transform:translateY(-4px);border-color:var(--brand-blue-border)}
 /* focus on navy surfaces uses the light outline (brand blue on navy is 2.36:1) */
 .ait-card:focus-visible,.final-cta .btn:focus-visible,.edge-step :focus-visible{outline-color:var(--focus-color-on-dark)}
-.ait-ic{width:50px;height:50px;border-radius:12px;background:rgba(50,82,164,.15);color:var(--brand-blue);display:flex;align-items:center;justify-content:center}
+.ait-ic{width:50px;height:50px;border-radius:var(--r-sm);background:rgba(50,82,164,.15);color:var(--brand-blue);display:flex;align-items:center;justify-content:center}
 .ait-ic svg{width:26px;height:26px}
 .ait-card h2{font-family:var(--font-d);font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
 .ait-card p{font-size:14px;color:var(--text-on-navy);line-height:1.6;flex:1}
@@ -303,7 +294,7 @@
 
 /* ---------- how-it-works icons ---------- */
 #how .step-n{width:auto;height:auto;border-radius:0;background:none;color:var(--brand-blue-text);font-size:12.5px;letter-spacing:.14em;display:block;margin-bottom:14px}
-.sic{width:48px;height:48px;border-radius:12px;background:var(--navy);color:var(--brand-blue-on-dark);display:flex;align-items:center;justify-content:center}
+.sic{width:48px;height:48px;border-radius:var(--r-sm);background:var(--navy);color:var(--brand-blue-on-dark);display:flex;align-items:center;justify-content:center}
 .sic svg{width:25px;height:25px}
 
 /* ---------- fee flow + transparency ---------- */
@@ -325,8 +316,8 @@
 
 
 /* ---------- faq side card + after-you-book steps ---------- */
-.online-card{margin-top:30px;background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:28px;color:var(--ink);box-shadow:var(--shadow-sm)}
-.online-card .p-ic{width:46px;height:46px;border-radius:12px;background:rgba(50,82,164,.16);color:var(--brand-blue-text);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.online-card{margin-top:30px;background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);padding:28px;color:var(--ink);box-shadow:var(--shadow-sm)}
+.online-card .p-ic{width:46px;height:46px;border-radius:var(--r-sm);background:rgba(50,82,164,.16);color:var(--brand-blue-text);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
 .online-card .p-ic svg{width:24px;height:24px}
 .online-card h2{font-family:var(--font-d);font-size:18.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:7px;color:var(--navy)}
 .online-card p{font-size:14.5px;color:var(--ink2);line-height:1.6}
@@ -338,10 +329,19 @@
 .next-steps p b{color:var(--ink)}
 
 /* ---------- final cta (navy band, brand-blue button) ---------- */
-.final-cta{background:var(--navy);color:#fff;padding:76px 0;text-align:center}
+.final-cta{background:var(--navy);color:#fff;padding:var(--sec-pad) 0;text-align:center}
 .final-cta h2{margin-bottom:12px;color:#fff}
 .final-cta h2 em{color:var(--brand-blue-on-dark)}
 .final-cta p{font-size:16.5px;font-weight:500;color:var(--text-on-navy);max-width:560px;margin:0 auto 28px}
+
+/* ---------- blog cards (homepage): soft shadow + hover lift, matching .course ---------- */
+.blog-card{box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+
+/* ---------- demo section (#demo): align grid gap + lede rhythm with the section system ---------- */
+.demo-sec-home .demo-grid{gap:var(--sec-gap)}
+.demo-sec-home .lede-sm{margin-bottom:14px}
+.demo-sec-home .lede-sm:last-child{margin-bottom:0}
 
 /* ---------- course cards (rich, Phase 2) ---------- */
 .c-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -382,8 +382,6 @@
   .curr-panel{padding:26px 22px}
 }
 @media(max-width:680px){
-  .hero{padding:42px 0 46px}
-  .hero h1{font-size:clamp(2.35rem,11.5vw,2.8rem)}
   .demo-card{padding:26px 22px 22px}
   .board-strip{margin-top:38px}
   .board-card{padding:20px 18px 16px}
@@ -409,7 +407,7 @@
 }
 
 /* ---------- AI-era live stats (added 2026-10-25) ---------- */
-.ai-stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:30px}
+.ai-stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:var(--sp-4)}
 .ai-stats div b{display:block;font-family:var(--font-d);font-size:22px;font-weight:800;color:var(--navy)}
 .ai-stats div b span{font-size:22px}
 .ai-stats div span{font-size:13.5px;color:var(--muted)}
@@ -422,16 +420,16 @@
 .partner-strip span.more{color:var(--ink2);border-style:dashed}
 
 #testimonials{padding-bottom:56px}
+#testimonials .sec-head{justify-content:center;text-align:center;margin:0 auto var(--sec-gap)}
+#testimonials .cta-row{justify-content:center}
 
 
 #testimonials .wrap{max-width:none;padding:0 16px}
 
-@media(max-width:680px){.hero-eyebrow{font-size:11px;letter-spacing:.1em}}
-
 /* ============ "What gives us an edge?" — 4-step journey (Nov 2026) ============ */
 .edge-sec{background:#fff}
 .edge-steps{display:flex;flex-direction:column;gap:28px;margin-top:36px}
-.edge-step{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:var(--navy);border-radius:24px;padding:48px 52px;color:#fff;overflow:hidden}
+.edge-step{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:var(--navy);border-radius:var(--r);padding:48px 52px;color:#fff;overflow:hidden}
 .edge-kicker{margin:0 0 14px}
 .edge-num{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 12px/1 var(--font-b,Arial,sans-serif);letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
 .edge-step h3{font-size:34px;line-height:1.15;margin:0 0 8px;color:#fff}
@@ -442,8 +440,8 @@
 .edge-stats span{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:4px}
 .edge-step .link-arrow{color:#fff;font-weight:700}
 .edge-step .link-arrow:hover{color:var(--text-on-navy)}
-.edge-visual{position:relative;min-height:340px;border-radius:18px;background:radial-gradient(420px 260px at 70% 20%,rgba(50,82,164,.55),transparent 70%),linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
-.edge-card{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:14px;padding:13px 16px;box-shadow:0 16px 34px rgba(0,0,0,.35);max-width:250px}
+.edge-visual{position:relative;min-height:340px;border-radius:var(--r);background:radial-gradient(420px 260px at 70% 20%,rgba(50,82,164,.55),transparent 70%),linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
+.edge-card{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:var(--r);padding:13px 16px;box-shadow:0 16px 34px rgba(0,0,0,.35);max-width:250px}
 .edge-card b{display:block;font-size:14.5px;color:var(--navy);line-height:1.3}
 .edge-card small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;line-height:1.4}
 .ec-ic{width:38px;height:38px;flex:none;border-radius:10px;background:var(--brand-blue);color:#fff;display:flex;align-items:center;justify-content:center}
@@ -454,7 +452,7 @@
 .edge-step:nth-child(even) .ec-1{top:30px;right:26px;left:auto}
 .edge-step:nth-child(even) .ec-2{top:138px;left:16px;right:auto}
 .edge-step:nth-child(even) .ec-3{bottom:30px;right:52px;left:auto}
-.edge-proof{display:flex;justify-content:space-between;gap:24px;margin-top:36px;background:var(--brand-blue-subtle);border-radius:18px;padding:28px 36px;text-align:center}
+.edge-proof{display:flex;justify-content:space-between;gap:24px;margin-top:36px;background:var(--brand-blue-subtle);border-radius:var(--r);padding:28px 36px;text-align:center}
 .edge-proof b{display:block;font-size:30px;color:var(--navy);line-height:1.15}
 .edge-proof span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}
 @media(max-width:900px){
@@ -475,22 +473,16 @@
   .edge-step:nth-child(even) .ec-3{right:28px}
 }
 
-/* ============ upGrad-style pill header + video hero (homepage only, Dec 2026) ============ */
-/* Floating pill header: the sticky .nav wrapper stays transparent; the pill
-   itself is the white rounded bar. Topbar above it scrolls away. */
-.nav-pill{position:sticky;top:12px;z-index:100;background:transparent;border:0;box-shadow:none}
-.nav-pill-inner{background:#fff;border:1px solid var(--line-soft);border-radius:999px;box-shadow:0 10px 32px rgba(11,21,41,.14);height:64px;padding:0 8px 0 20px}
-@media(max-width:1020px){
-  .nav-pill .nav-links{left:12px;right:12px;top:calc(100% + 10px);border-radius:16px}
-}
-@media(max-width:680px){
-  .nav-pill{top:8px}
-  .nav-pill-inner{height:60px;padding:0 6px 0 14px}
-}
+/* ============ upGrad-style split video hero (homepage only, Dec 2026) ============ */
+/* NOTE: the .nav-pill / .nav-pill-inner rules were removed 2026-12-06 —
+   styles.css .nav / .nav-inner is the floating pill now (identical
+   values, verified); only index.html used those classes. */
+/* Very small screens: mark only, so "Book free demo" fits on one line.
+   (Kept from the old .nav-pill 480px rule — the only override styles.css
+   did not already duplicate.) */
 @media(max-width:480px){
-  /* Very small screens: mark only, so "Book free demo" fits on one line. */
-  .nav-pill .brand-word{display:none}
-  .nav-pill .nav-cta .btn{white-space:nowrap}
+  .nav .brand-word{display:none}
+  .nav .nav-cta .btn{white-space:nowrap}
 }
 
 /* Split hero: copy on solid navy (left), 16:9 video card (right). */

@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130h">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="home.css?v=20261206c">
 <link rel="stylesheet" href="counselling.css?v=20261203a">
 <link rel="stylesheet" href="popup-leads.css?v=20261205a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
@@ -37,7 +37,7 @@
 /* Course page only: breadcrumb (same treatment as blog.css .crumbs),
    module descriptions, and a FAQ accordion whose answers are visible
    without JavaScript (panels are collapsed by script only, never by CSS). */
-.crumbs{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:var(--sp-3);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:var(--brand-blue)}
 .crumbs [aria-current]{color:var(--ink);font-weight:600}
@@ -52,19 +52,25 @@
 }
 
 /* Course template (generated pages): facts box, task callout, roles list,
-   choose-vs list, prerequisites grid. All colours reuse the site tokens. */
-.facts-box{border:1px solid var(--line-soft);border-radius:14px;padding:6px 20px;background:var(--card);max-width:680px}
+   choose-vs list, prerequisites grid. All colours reuse the site tokens.
+   Cards use the upGrad-style token language: 16px radius (var(--r)),
+   soft shadow (var(--shadow-sm)), token padding. These rules sit after
+   the linked stylesheets, so they win over the 12px card rules in
+   styles.css — course pages only. .choose-list stays a divider list
+   (not a card) by design. */
+.mod-list li{border-radius:var(--r);box-shadow:var(--shadow-sm);padding:var(--sp-2) var(--sp-3)}
+.facts-box{border:1px solid var(--line-soft);border-radius:var(--r);padding:var(--sp-1) var(--sp-3);background:var(--card);max-width:680px;box-shadow:var(--shadow-sm)}
 .facts-box .fact-row{border-top:1px solid var(--line-soft)}
 .facts-box .fact-row:first-child{border-top:0}
 /* .fact-row strong is white-space:nowrap in home.css; the facts-box values
    ("Shared when you enquire", "Any graduate · Basic English") are wider
    than a 320px row, so let them wrap inside the box. */
 .facts-box .fact-row strong{white-space:normal}
-.task-callout{border:1px solid var(--brand-blue-border);border-left:4px solid var(--brand-blue);border-radius:12px;background:var(--brand-blue-subtle);padding:18px 20px;max-width:680px}
+.task-callout{border:1px solid var(--brand-blue-border);border-left:4px solid var(--brand-blue);border-radius:var(--r);background:var(--brand-blue-subtle);padding:var(--sp-2) var(--sp-3);max-width:680px;box-shadow:var(--shadow-sm)}
 .task-callout h3{margin:0 0 8px;font:700 16px var(--font-d)}
 .task-callout p{margin:0;color:var(--ink2);font-size:15px;line-height:1.65}
 .role-list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.role-list li{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.role-list li{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:var(--sp-2) var(--sp-3);box-shadow:var(--shadow-sm)}
 .role-list li strong{display:block;font:700 16px var(--font-d);margin-bottom:6px}
 .role-list li p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
 .role-badge{display:inline-block;font:700 11.5px var(--font-b);letter-spacing:.04em;text-transform:uppercase;color:var(--brand-blue-text);background:var(--brand-blue-light);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
@@ -77,7 +83,7 @@
 .outlook-src{font-size:13.5px;color:var(--muted);max-width:680px}
 .skill-note{font-size:13.5px;color:var(--muted);max-width:680px}
 .prereq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px}
-.prereq-grid>div{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.prereq-grid>div{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:var(--sp-2) var(--sp-3);box-shadow:var(--shadow-sm)}
 .prereq-grid h3{margin:0 0 8px;font:700 15px var(--font-d)}
 .prereq-grid p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
 @media(max-width:700px){.prereq-grid{grid-template-columns:1fr}}
@@ -250,7 +256,7 @@
     <p class="course-hero-meta">Fully online · Live classes · Open for enquiries</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="contact?course=python-fullstack">Enquire about this course <span class="arr">→</span></a>
-      <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
+      <a class="btn btn-outline" href="./#demo">Book free demo <span class="arr">→</span></a>
       <a class="link-arrow" href="jobs?track=python-fullstack">See live Full Stack Python openings <span class="arr">→</span></a>
       <a class="link-arrow" href="courses">All courses <span class="arr">→</span></a>
     </div>
@@ -260,6 +266,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>At a glance</p>
       <h2>Course facts.</h2>
     </div>
     <div class="facts-box">
@@ -276,6 +283,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>The field</p>
       <h2>What is this field?</h2>
     </div>
     <p class="lede-sm">A web app has three parts. The front end is what users see and click. The back end is the server code that handles requests, checks logins and applies the rules. The database is where the data lives. A full-stack developer can work on all three, which is why small teams and startups value the skill.</p>
@@ -286,6 +294,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Hands-on</p>
       <h2>One task you will do.</h2>
     </div>
     <div class="task-callout">
@@ -298,6 +307,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Audience</p>
       <h2>Who this is for.</h2>
     </div>
     <p class="lede-sm">Coding aspirants starting a full-stack Python career.</p>
@@ -307,6 +317,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Before you start</p>
       <h2>Prerequisites.</h2>
     </div>
     <div class="prereq-grid">
@@ -325,6 +336,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Skills</p>
       <h2>Skills used in this field.</h2>
     </div>
     <ul class="mod-list">
@@ -342,6 +354,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Careers</p>
       <h2>Roles you can target.</h2>
     </div>
     <ul class="role-list">
@@ -357,6 +370,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Compare</p>
       <h2>Choosing between similar courses.</h2>
     </div>
     <ul class="choose-list">
@@ -370,16 +384,18 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Outlook</p>
       <h2>Career outlook.</h2>
     </div>
     <p class="lede-sm">Almost every business needs a web app: a store, a booking page, a dashboard, a customer portal. Python is one of the most common languages for building the server side of those apps, and it is also the language of data work, which keeps options open later. The jobs board showed 520 openings for this track on 5 December 2026. That is today&#x27;s board, not a forecast of future demand.</p>
-    <p class="outlook-src">Source: World Economic Forum, Future of Jobs Report 2025, 2025. Software and application developers are among the fastest-growing roles to 2030, and among the roles adding the most jobs in absolute numbers.</p>
+    <p class="outlook-src">Source: World Economic Forum, Future of Jobs Report 2025, 2025: Software and application developers are among the fastest-growing roles to 2030, and among the roles adding the most jobs in absolute numbers.</p>
   </div>
 </section>
 
 <section class="section section-soft">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Fees</p>
       <h2>Fees &amp; openings.</h2>
     </div>
     <p class="lede-sm">Fees, batch dates, class timings and certificate details are confirmed when you enquire. Nothing is charged before the free demo.</p>
@@ -395,6 +411,7 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>Next step</p>
       <h2>See if this track fits you.</h2>
       <p class="lede-sm">Book a free demo class. Demo classes run 2–7 Jan 2027.</p>
     </div>
@@ -419,6 +436,7 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><span class="dot"></span>FAQ</p>
       <p>The <a href="course-java-fullstack">Java full stack course in India</a> runs fully online, with live classes.</p>
       <p><a href="course-dotnet">How to choose a ASP.NET Core course</a>? Start by enquiring about the course.</p>
       <h2>Questions about the Full Stack Python course.</h2>
@@ -452,24 +470,24 @@
 
 <div class="wrap">
       <section class="related" aria-label="Related pages">
-      <h2 class="related-label">Keep exploring</h2>
-      <div class="related-group">
-      <h3 class="related-group-label">Guides</h3>
-      <ul class="related-list">
-      <li><a href="blog/python-basics-carry-into-frameworks"><span class="title-link">Python basics that carry into frameworks</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="blog/django-vs-flask-first-project"><span class="title-link">Django vs Flask for your first project</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="blog/building-rest-api-frontend-use"><span class="title-link">Building a REST API a frontend can use</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      </div>
-      <div class="related-group">
-      <h3 class="related-group-label">Courses &amp; enrolment</h3>
-      <ul class="related-list">
-      <li><a href="jobs"><span class="title-link">Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="courses"><span class="title-link">All courses</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="fees"><span class="title-link">Fees &amp; enrolment</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      </div>
-      </section>
+<h2 class="related-label">Keep exploring</h2>
+<div class="related-group">
+<h3 class="related-group-label">Guides</h3>
+<ul class="related-list">
+<li><a href="blog/python-basics-carry-into-frameworks"><span class="title-link">Python basics that carry into frameworks</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="blog/django-vs-flask-first-project"><span class="title-link">Django vs Flask for your first project</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="blog/building-rest-api-frontend-use"><span class="title-link">Building a REST API a frontend can use</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3 class="related-group-label">Courses &amp; enrolment</h3>
+<ul class="related-list">
+<li><a href="jobs"><span class="title-link">Jobs board</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="courses"><span class="title-link">All courses</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="fees"><span class="title-link">Fees &amp; enrolment</span><span class="related-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+</section>
                                                 </div>
 </main>
 
