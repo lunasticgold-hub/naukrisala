@@ -291,11 +291,20 @@ body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:78px}
    footer links stay visible and clickable (padding lifts when the bar is closed) */
 body:has(.sticky-cta:not([hidden])){padding-bottom:64px}
 @media (max-width:680px){
-  .sticky-cta{padding:12px 14px;gap:10px}
-  .sticky-cta p{font-size:13.5px}
-  .sticky-cta-btn{margin-left:0}
-  body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:106px}
-  body:has(.sticky-cta:not([hidden])){padding-bottom:110px}
+  /* One line on phones: the phone number is hidden (still in the footer and
+     on the contact page); the demo button is the primary action. */
+  .sticky-cta-phone{display:none}
+  .sticky-cta{padding:10px 12px;gap:8px}
+  .sticky-cta p{font-size:14px;white-space:nowrap}
+  .sticky-cta-btn{margin-left:8px;padding:7px 12px;font-size:13px}
+  .sticky-cta-close{font-size:20px;padding:4px}
+  body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:60px}
+  body:has(.sticky-cta:not([hidden])){padding-bottom:56px}
+}
+@media (max-width:360px){
+  .sticky-cta{padding:8px 10px;gap:6px}
+  .sticky-cta p{font-size:13px}
+  .sticky-cta-btn{padding:6px 10px;font-size:12px}
 }
 
 .foot-seo-row a:hover{color:var(--brand-blue)}
