@@ -157,8 +157,8 @@ def main():
 
     # --- 8. general links stay unfiltered (inventory G1-G17 spot checks) --
     idx = read("index.html")
-    check("G general: homepage hero 'See live openings' is plain jobs",
-          'href="jobs">See live openings' in idx)
+    check("G general: homepage hero 'See the board' is plain jobs",
+          'href="jobs">See the board' in idx)
     check("G general: header/footer Jobs nav stays plain jobs",
           'href="jobs"' in idx and 'href="jobs"' in read("courses.html"))
 

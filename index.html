@@ -12,17 +12,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NaukriSala: Get placed first. Pay from your salary.</title>
-<meta name="description" content="NaukriSala is a placement-first training academy, 100% online. Start with ₹15,000. The rest is paid only after you're placed, from your salary.">
+<meta name="description" content="NaukriSala is a placement-first training academy, 100% online. Start with ₹15,000. The rest is paid only after you're placed, from your salary. Free demo classes 2-7 Jan 2027. AML & KYC Batch 9 begins 10 Jan 2027.">
 <link rel="canonical" href="https://naukrisala.in/">
 <meta property="og:title" content="NaukriSala: Get placed first. Pay from your salary.">
-<meta property="og:description" content="NaukriSala is a placement-first training academy, 100% online. Start with ₹15,000. The rest is paid only after you're placed, from your salary.">
+<meta property="og:description" content="NaukriSala is a placement-first training academy, 100% online. Start with ₹15,000. The rest is paid only after you're placed, from your salary. Free demo classes 2-7 Jan 2027. AML & KYC Batch 9 begins 10 Jan 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naukrisala.in/">
 <meta property="og:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="NaukriSala: Get placed first. Pay from your salary.">
-<meta name="twitter:description" content="NaukriSala is a placement-first training academy, 100% online. Start with ₹15,000. The rest is paid only after you're placed, from your salary.">
+<meta name="twitter:description" content="NaukriSala is a placement-first training academy, 100% online. Start with ₹15,000. The rest is paid only after you're placed, from your salary. Free demo classes 2-7 Jan 2027. AML & KYC Batch 9 begins 10 Jan 2027.">
 <meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,8 @@
 <link rel="stylesheet" href="styles.css?v=20261206a">
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
-<link rel="stylesheet" href="home.css?v=20261206b">
+<link rel="stylesheet" href="home.css?v=20261208a">
+<link rel="stylesheet" href="counselling.css?v=20261203a">
 <link rel="stylesheet" href="popup-leads.css?v=20261205a">
 
 <!-- NS-JSONLD-START -->
@@ -60,7 +61,7 @@
       "@id": "https://naukrisala.in/#webpage",
       "url": "https://naukrisala.in/",
       "name": "NaukriSala: Get placed first. Pay from your salary.",
-      "description": "NaukriSala is a placement-first training academy, 100% online. Start with ₹15,000. The rest is paid only after you're placed, from your salary.",
+      "description": "NaukriSala is a placement-first training academy, 100% online. Start with ₹15,000. The rest is paid only after you're placed, from your salary. Free demo classes 2-7 Jan 2027. AML & KYC Batch 9 begins 10 Jan 2027.",
       "isPartOf": {
         "@id": "https://naukrisala.in/#website"
       },
@@ -87,13 +88,14 @@
     <nav class="nav-links" id="navLinks">
       <a href="courses">Courses</a>
       <a href="how-it-works">How it works</a>
-      <a href="fees">Fees</a>
+      <a href="track-record">Placement</a>
       <a href="jobs">Jobs</a>
       <a href="ai-tools">AI Tools</a>
-      <a href="faq">FAQ</a>
+      <a href="#why-naukrisala">Why NaukriSala</a>
       <a href="blog">Blog</a>
     </nav>
     <div class="nav-cta">
+      <span class="nav-fee">&#8377;15,000 to start</span>
       <a class="btn btn-outline btn-sm nav-contact" href="contact">Contact</a>
       <a class="btn btn-primary btn-sm" href="#demo">Book free demo <span class="arr">→</span></a>
       <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
@@ -108,6 +110,14 @@
     <div class="wrap hero-split">
       <div class="hero-split-copy">
         <h1>Get placed first.<br><em>Pay from your salary.</em></h1>
+        <p class="lede">45 days of live, online training. Pay &#8377;15,000 to start and the rest only after placement, from your salary. Interviews are arranged through our network, and you crack them yourself.</p>
+        <ul class="hero-ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>100% online.</b> Live classes from anywhere in India.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Live, interactive classes</b> with a mentor, one hour a day.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>&#8377;15,000 to start.</b> Nothing more is due during training.</span></li>
+        </ul>
+        <p class="hero-live"><strong><span data-live-total>9,279</span></strong> live openings on the jobs board, counted <span data-counted-date>7 December 2026</span>. <a href="jobs">See the board &rarr;</a></p>
+        <p class="hero-countdown" id="batchCountdown"><span class="countdown-label" id="batchCountdownLabel">AML &amp; KYC Batch 9 begins 10 January 2027</span><span class="countdown-num" id="batchCountdownNum" hidden><b id="batchCountdownDays"></b> days to go</span></p>
         <div class="hero-search-wrap">
           <form class="hero-search" id="heroSearch" action="courses" method="get" role="search" autocomplete="off">
             <svg class="hero-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -116,23 +126,24 @@
           </form>
           <div class="hero-search-results" id="heroSearchResults" hidden></div>
         </div>
-        <div class="hero-track-chips" aria-label="Popular courses">
-          <a href="course-aml-kyc">AML &amp; KYC</a>
-          <a href="course-data-science-ai">Data Science &amp; AI</a>
-          <a href="course-servicenow">ServiceNow</a>
-          <a href="course-stom">STOM</a>
-          <a href="course-full-stack-python">Full Stack Python</a>
-          <a href="course-power-bi">Power BI</a>
-          <a href="course-data-analyst">Data Analyst</a>
-          <a href="course-workday">Workday</a>
-          <a href="course-qa-testing">QA Testing</a>
-        </div>
       </div>
-      <div class="hero-video-card">
-        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/poster-montage-v6.jpg" aria-hidden="true" tabindex="-1">
-          <source src="assets/naukrisala-hero-montage-v6.webm" type="video/webm">
-          <source src="assets/naukrisala-hero-montage-v6.mp4" type="video/mp4">
-        </video>
+      <div class="hero-form-col">
+        <div class="demo-card">
+          <h2>Book your free demo class</h2>
+          <p class="demo-card-sub">Live online &middot; demo classes <strong>2&ndash;7 Jan 2027</strong> &middot; no card, no commitment</p>
+          <form class="demo-form demo-booking-form" id="heroDemoForm" data-prefix="hd" data-endpoint="https://script.google.com/macros/s/AKfycbyb2MOs0IO6QwlDb9fuvXXgRZ5c8TNL_Ac5kuh9sLWhXZzBCbq1bG1W1w2ns5pYjSrUCQ/exec" novalidate>
+            <div class="field"><label for="hd-name">Full name <span class="required-mark" aria-hidden="true">*</span></label><input id="hd-name" name="name" type="text" required autocomplete="name" aria-describedby="hd-name-error" placeholder="Your full name"><p class="field-error" id="hd-name-error" hidden></p></div>
+            <div class="field"><label for="hd-email">Email address <span class="required-mark" aria-hidden="true">*</span></label><input id="hd-email" name="email" type="email" required autocomplete="email" aria-describedby="hd-email-error" placeholder="you@example.com"><p class="field-error" id="hd-email-error" hidden></p></div>
+            <div class="field"><label for="hd-mobile">Mobile number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><select id="hd-cc" name="cc" aria-label="Country code"><option value="+91" selected>India (+91)</option><option value="+1">USA / Canada (+1)</option><option value="+44">UK (+44)</option><option value="+61">Australia (+61)</option><option value="+65">Singapore (+65)</option><option value="+971">UAE (+971)</option><option value="+880">Bangladesh (+880)</option><option value="+92">Pakistan (+92)</option><option value="+977">Nepal (+977)</option><option value="+94">Sri Lanka (+94)</option></select><input id="hd-mobile" name="mobile" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="hd-mobile-error" placeholder="98765 43210"></div><p class="field-error" id="hd-mobile-error" hidden></p></div>
+            <div class="field"><label for="hd-gradyear">Graduation year <span class="required-mark" aria-hidden="true">*</span></label><select id="hd-gradyear" name="gradyear" required aria-describedby="hd-gradyear-error"><option value="" selected>Select graduation year</option><option value="I&#x27;m currently a student">I&#x27;m currently a student</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="Before 2026">Before 2026</option></select><p class="field-error" id="hd-gradyear-error" hidden></p></div>
+            <div class="field"><label for="hd-role">Current role or career stage <span class="required-mark" aria-hidden="true">*</span></label><select id="hd-role" name="role" required aria-describedby="hd-role-error"><option value="" selected>Select your current stage</option><option value="Student">Student</option><option value="Fresher">Fresher</option><option value="Working professional">Working professional</option><option value="Career switcher">Career switcher</option></select><p class="field-error" id="hd-role-error" hidden></p></div>
+            <div class="field"><label for="hd-program">Program of interest <span class="required-mark" aria-hidden="true">*</span></label><select id="hd-program" name="program" required aria-describedby="hd-program-error"><option value="">Select a program</option><option value="AML &amp; KYC Analyst" selected>AML &amp; KYC Analyst</option><option value="ServiceNow Developer">ServiceNow Developer</option><option value="Data Science &amp; AI Engineering">Data Science &amp; AI Engineering</option><option value="STOM — Service Transition &amp; Ops">STOM: Service Transition &amp; Ops</option><option value="Power BI Developer">Power BI Developer</option><option value="Data Analyst">Data Analyst</option><option value="Workday Consultant">Workday Consultant</option><option value="Full Stack Python">Full Stack Python</option><option value="Full Stack Java Developer">Full Stack Java Developer</option><option value="Software Testing (QA)">Software Testing (QA)</option><option value="Investment Banking Operations">Investment Banking Operations</option><option value="SAP FICO (S/4HANA Finance)">SAP FICO (S/4HANA Finance)</option><option value="Web Development">Web Development</option><option value=".NET Developer">.NET Developer</option><option value="Database &amp; Business Intelligence">Database &amp; Business Intelligence</option><option value="I&#x27;m not sure yet">I&#x27;m not sure yet</option></select><p class="field-error" id="hd-program-error" hidden></p></div>
+            <div class="field field-consent"><input id="hd-consent" name="consent" type="checkbox" required aria-describedby="hd-consent-error"><label for="hd-consent">I agree to be contacted by NaukriSala about career guidance. See our <a href="privacy">privacy policy</a>. <span class="required-mark" aria-hidden="true">*</span></label><p class="field-error" id="hd-consent-error" hidden></p></div>
+            <button type="submit" class="btn btn-primary counselling-submit" id="hd-submit">Book my free demo</button>
+            <p class="counselling-status" id="hd-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+            <p class="counselling-note">We only use these details to follow up about your demo booking.</p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -203,14 +214,55 @@
       var first = box.querySelector(".hs-item");
       window.location.href = first ? first.getAttribute("href") : "courses";
     });
-    /* Reduced motion: pause the background video, poster shows instead. */
-    var video = document.getElementById("heroVideo");
-    if (video && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.removeAttribute("autoplay");
-      video.pause();
-    }
   })();
   </script>
+
+  <script>
+  /* Batch 9 countdown: whole calendar days to 10 Jan 2027 (Asia/Kolkata).
+     The static date line is always visible; JS only fills the day count,
+     once per load (no live region, no per-second updates). On or after
+     the start date the line becomes the factual past-tense line. */
+  (function () {
+    var el = document.getElementById('batchCountdown');
+    var num = document.getElementById('batchCountdownNum');
+    var daysEl = document.getElementById('batchCountdownDays');
+    var label = document.getElementById('batchCountdownLabel');
+    if (!el || !num || !daysEl || !label) return;
+    var now = new Date();
+    var istMs = now.getTime() + (now.getTimezoneOffset() + 330) * 60000;
+    var ist = new Date(istMs);
+    var today = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
+    var start = Date.UTC(2027, 0, 10);
+    var days = Math.round((start - today) / 86400000);
+    if (days <= 0) {
+      label.textContent = 'AML & KYC Batch 9 began 10 January 2027';
+      num.hidden = true;
+      return;
+    }
+    daysEl.textContent = days;
+    num.hidden = false;
+  })();
+  </script>
+
+  <!-- ROLE PICKER -->
+  <section class="section" id="roles">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="dot"></span>Pick your role</p>
+        <h2>Start from the job you want.</h2>
+        <p class="lede-sm">Every role below maps to a live training track and real openings on the jobs board. Pick one, sit in on a free demo, then decide.</p>
+      </div>
+      <div class="role-grid">
+        <a class="role-card" href="course-aml-kyc"><h3>AML &amp; KYC Analyst</h3><p>Flagship track. Batch 9 begins 10 Jan 2027. <span data-openings="aml-kyc"><b>1,531</b> live openings</span> on the board.</p><span class="role-go">View programme &rarr;</span></a>
+        <a class="role-card" href="course-data-science-ai"><h3>Data Science &amp; AI</h3><p>Build and run AI-era data work. <span data-openings="data-science-ai"><b>545</b> live openings</span> on the board.</p><span class="role-go">View programme &rarr;</span></a>
+        <div class="role-card"><h3>Full Stack</h3><p>Pick your stack. Same 45-day programme, live and online.</p><span class="role-choice"><a href="course-full-stack-python">Full Stack Python</a><a href="course-java-fullstack">Full Stack Java</a></span></div>
+        <a class="role-card" href="course-servicenow"><h3>ServiceNow</h3><p>Enterprise apps and operations. <span data-openings="servicenow"><b>282</b> live openings</span> on the board.</p><span class="role-go">View programme &rarr;</span></a>
+        <a class="role-card" href="course-power-bi"><h3>Power BI</h3><p>Dashboards and reporting for business teams. <span data-openings="power-bi"><b>171</b> live openings</span> on the board.</p><span class="role-go">View programme &rarr;</span></a>
+        <a class="role-card" href="course-stom"><h3>STOM</h3><p>Service Transition &amp; Ops. <span data-openings="stom"><b>129</b> live openings</span> on the board.</p><span class="role-go">View programme &rarr;</span></a>
+        <a class="role-card" href="blog/switching-careers-without-coding"><h3>No-coding roles</h3><p>Process, judgement and communication, not code. AML &amp; KYC is the flagship no-coding track.</p><span class="role-go">Read the guide &rarr;</span></a>
+      </div>
+    </div>
+  </section>
 
   <!-- AI ERA (Scaler-missing section, added 2026-10-25) -->
   <section class="section" id="ai-era">
@@ -221,10 +273,10 @@
         <p class="lede-sm">AI now screens resumes, watches transactions and flags fraud. The people who can run AI-era tools, and judge what they flag are the ones getting hired. NaukriSala trains for the roles AI reshaped, not the ones it replaced.</p>
       </div>
       <div class="ai-stats">
-        <div><b><span data-openings="aml-kyc"><b>1,549</b> live openings</span></b><span>AML &amp; KYC Analyst</span></div>
-        <div><b><span data-openings="data-science-ai"><b>548</b> live openings</span></b><span>Data Science &amp; AI</span></div>
-        <div><b><span data-openings="qa-testing"><b>520</b> live openings</span></b><span>Software Testing (QA)</span></div>
-        <div><b><span data-openings="python-fullstack"><b>521</b> live openings</span></b><span>Full Stack Python</span></div>
+        <div><b><span data-openings="aml-kyc"><b>1,531</b> live openings</span></b><span>AML &amp; KYC Analyst</span></div>
+        <div><b><span data-openings="data-science-ai"><b>545</b> live openings</span></b><span>Data Science &amp; AI</span></div>
+        <div><b><span data-openings="qa-testing"><b>515</b> live openings</span></b><span>Software Testing (QA)</span></div>
+        <div><b><span data-openings="python-fullstack"><b>514</b> live openings</span></b><span>Full Stack Python</span></div>
       </div>
       <a class="link-arrow" href="courses">See all 15 tracks <span class="arr">&rarr;</span></a>
     </div>
@@ -232,35 +284,35 @@
 
   <!-- EMPLOYER STRIP -->
   <div class="emp">
-    <p class="emp-label">Companies with <b>live openings</b> on the NaukriSala board, counted <span data-counted-date>8 December 2026</span></p>
+    <p class="emp-label">Companies with <b>live openings</b> on the NaukriSala board, counted <span data-counted-date>7 December 2026</span></p>
     <div class="emp-marquee" aria-hidden="true">
       <div class="emp-track" style="animation-duration:2071s">
         <div class="emp-group">
           <span class="emp-item" data-emp="EXL"><img loading="lazy" class="emp-logo" src="assets/logos/exl.png" alt="EXL logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">EXL</span><small>169 openings</small></span>
-          <span class="emp-item" data-emp="Genpact"><img loading="lazy" class="emp-logo" src="assets/logos/genpact.png" alt="Genpact logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Genpact</span><small>171 openings</small></span>
+          <span class="emp-item" data-emp="Genpact"><img loading="lazy" class="emp-logo" src="assets/logos/genpact.png" alt="Genpact logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Genpact</span><small>167 openings</small></span>
           <span class="emp-item" data-emp="J.P. Morgan"><img loading="lazy" class="emp-logo" src="assets/logos/jpmorgan.svg" alt="J.P. Morgan logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">J.P. Morgan</span><small>448 openings</small></span>
           <span class="emp-item" data-emp="Mastercard"><img loading="lazy" class="emp-logo" src="assets/logos/mastercard.png" alt="Mastercard logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Mastercard</span><small>69 openings</small></span>
           <span class="emp-item" data-emp="Capgemini"><img loading="lazy" class="emp-logo" src="assets/logos/capgemini.png" alt="Capgemini logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Capgemini</span><small>135 openings</small></span>
-          <span class="emp-item" data-emp="Paytm"><img loading="lazy" class="emp-logo" src="assets/logos/paytm.svg" alt="Paytm logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Paytm</span><small>126 openings</small></span>
+          <span class="emp-item" data-emp="Paytm"><img loading="lazy" class="emp-logo" src="assets/logos/paytm.svg" alt="Paytm logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Paytm</span><small>123 openings</small></span>
           <span class="emp-item" data-emp="KPMG India"><span class="emp-fallback" style="display:inline">KPMG India</span><small>132 openings</small></span>
           <span class="emp-item" data-emp="Deutsche Bank"><img loading="lazy" class="emp-logo" src="assets/logos/deutschebank.svg" alt="Deutsche Bank logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Deutsche Bank</span><small>116 openings</small></span>
-          <span class="emp-item" data-emp="MUFG"><span class="emp-fallback" style="display:inline">MUFG</span><small>113 openings</small></span>
-          <span class="emp-item" data-emp="Databricks"><img loading="lazy" class="emp-logo" src="assets/logos/databricks.png" alt="Databricks logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Databricks</span><small>71 openings</small></span>
-          <span class="emp-item" data-emp="State Street"><span class="emp-fallback" style="display:inline">State Street</span><small>119 openings</small></span>
+          <span class="emp-item" data-emp="MUFG"><span class="emp-fallback" style="display:inline">MUFG</span><small>109 openings</small></span>
+          <span class="emp-item" data-emp="Databricks"><img loading="lazy" class="emp-logo" src="assets/logos/databricks.png" alt="Databricks logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Databricks</span><small>70 openings</small></span>
+          <span class="emp-item" data-emp="State Street"><span class="emp-fallback" style="display:inline">State Street</span><small>118 openings</small></span>
           <span class="emp-item" data-emp="DBS"><span class="emp-fallback" style="display:inline">DBS</span><small>17 openings</small></span>
-          <span class="emp-item" data-emp="Cisco"><img loading="lazy" class="emp-logo" src="assets/logos/cisco.ico" alt="Cisco logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Cisco</span><small>139 openings</small></span>
+          <span class="emp-item" data-emp="Cisco"><img loading="lazy" class="emp-logo" src="assets/logos/cisco.ico" alt="Cisco logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Cisco</span><small>133 openings</small></span>
           <span class="emp-item" data-emp="Accenture"><img loading="lazy" class="emp-logo" src="assets/logos/accenture.svg" alt="Accenture logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Accenture</span><small>47 openings</small></span>
-          <span class="emp-item" data-emp="InMobi"><img loading="lazy" class="emp-logo" src="assets/logos/inmobi.png" alt="InMobi logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">InMobi</span><small>69 openings</small></span>
+          <span class="emp-item" data-emp="InMobi"><img loading="lazy" class="emp-logo" src="assets/logos/inmobi.png" alt="InMobi logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">InMobi</span><small>68 openings</small></span>
           <span class="emp-item" data-emp="Okta"><img loading="lazy" class="emp-logo" src="assets/logos/okta.png" alt="Okta logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Okta</span><small>45 openings</small></span>
           <span class="emp-item" data-emp="Visa"><img loading="lazy" class="emp-logo" src="assets/logos/visa.ico" alt="Visa logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Visa</span><small>71 openings</small></span>
           <span class="emp-item" data-emp="HSBC"><img loading="lazy" class="emp-logo" src="assets/logos/hsbc.svg" alt="HSBC logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">HSBC</span><small>100 openings</small></span>
           <span class="emp-item" data-emp="GitLab"><img loading="lazy" class="emp-logo" src="assets/logos/gitlab.png" alt="GitLab logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">GitLab</span><small>57 openings</small></span>
-          <span class="emp-item" data-emp="Razorpay"><img loading="lazy" class="emp-logo" src="assets/logos/razorpay.svg" alt="Razorpay logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Razorpay</span><small>65 openings</small></span>
+          <span class="emp-item" data-emp="Razorpay"><img loading="lazy" class="emp-logo" src="assets/logos/razorpay.svg" alt="Razorpay logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Razorpay</span><small>64 openings</small></span>
           <span class="emp-item" data-emp="HighRadius"><img loading="lazy" class="emp-logo" src="assets/logos/highradius.png" alt="HighRadius logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">HighRadius</span><small>36 openings</small></span>
           <span class="emp-item" data-emp="Meesho"><img loading="lazy" class="emp-logo" src="assets/logos/meesho.ico" alt="Meesho logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Meesho</span><small>31 openings</small></span>
-          <span class="emp-item" data-emp="Stripe"><img loading="lazy" class="emp-logo" src="assets/logos/stripe.svg" alt="Stripe logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Stripe</span><small>38 openings</small></span>
+          <span class="emp-item" data-emp="Stripe"><img loading="lazy" class="emp-logo" src="assets/logos/stripe.svg" alt="Stripe logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Stripe</span><small>37 openings</small></span>
           <span class="emp-item" data-emp="Zenoti"><img loading="lazy" class="emp-logo" src="assets/logos/zenoti.png" alt="Zenoti logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Zenoti</span><small>33 openings</small></span>
-          <span class="emp-item" data-emp="Wells Fargo"><img loading="lazy" class="emp-logo" src="assets/logos/wellsfargo.svg" alt="Wells Fargo logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Wells Fargo</span><small>104 openings</small></span>
+          <span class="emp-item" data-emp="Wells Fargo"><img loading="lazy" class="emp-logo" src="assets/logos/wellsfargo.svg" alt="Wells Fargo logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Wells Fargo</span><small>103 openings</small></span>
           <span class="emp-item" data-emp="Zeta"><img loading="lazy" class="emp-logo" src="assets/logos/zeta.png" alt="Zeta logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Zeta</span><small>35 openings</small></span>
           <span class="emp-item" data-emp="GoHighLevel"><img loading="lazy" class="emp-logo" src="assets/logos/gohighlevel.png" alt="GoHighLevel logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">GoHighLevel</span><small>26 openings</small></span>
           <span class="emp-item" data-emp="PricewaterhouseCoopers"><span class="emp-fallback" style="display:inline">PricewaterhouseCoopers</span><small>28 openings</small></span>
@@ -278,7 +330,7 @@
           <span class="emp-item" data-emp="Glomo"><img loading="lazy" class="emp-logo" src="assets/logos/glomo.ico" alt="Glomo logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Glomo</span><small>9 openings</small></span>
           <span class="emp-item" data-emp="Weekday AI"><span class="emp-fallback" style="display:inline">Weekday AI</span><small>18 openings</small></span>
           <span class="emp-item" data-emp="AML RightSource"><img loading="lazy" class="emp-logo" src="assets/logos/aml-rightsource.png" alt="AML RightSource logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">AML RightSource</span><small>26 openings</small></span>
-          <span class="emp-item" data-emp="Citigroup"><img loading="lazy" class="emp-logo" src="assets/logos/citigroup.png" alt="Citigroup logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Citigroup</span><small>287 openings</small></span>
+          <span class="emp-item" data-emp="Citigroup"><img loading="lazy" class="emp-logo" src="assets/logos/citigroup.png" alt="Citigroup logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Citigroup</span><small>253 openings</small></span>
           <span class="emp-item" data-emp="IBM"><img loading="lazy" class="emp-logo" src="assets/logos/ibm.png" alt="IBM logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">IBM</span><small>17 openings</small></span>
           <span class="emp-item" data-emp="Smartstream"><span class="emp-fallback" style="display:inline">Smartstream</span><small>10 openings</small></span>
           <span class="emp-item" data-emp="Tata Consultancy Services"><span class="emp-fallback" style="display:inline">Tata Consultancy Services</span><small>8 openings</small></span>
@@ -286,7 +338,7 @@
           <span class="emp-item" data-emp="Adyen"><img loading="lazy" class="emp-logo" src="assets/logos/adyen.png" alt="Adyen logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Adyen</span><small>7 openings</small></span>
           <span class="emp-item" data-emp="Amazon"><img loading="lazy" class="emp-logo" src="assets/logos/amazon.png" alt="Amazon logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Amazon</span><small>45 openings</small></span>
           <span class="emp-item" data-emp="American Express"><img loading="lazy" class="emp-logo" src="assets/logos/american-express.png" alt="American Express logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">American Express</span><small>14 openings</small></span>
-          <span class="emp-item" data-emp="Coinbase"><img loading="lazy" class="emp-logo" src="assets/logos/coinbase.png" alt="Coinbase logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Coinbase</span><small>10 openings</small></span>
+          <span class="emp-item" data-emp="Coinbase"><img loading="lazy" class="emp-logo" src="assets/logos/coinbase.png" alt="Coinbase logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Coinbase</span><small>9 openings</small></span>
           <span class="emp-item" data-emp="Golden Opportunities"><img loading="lazy" class="emp-logo" src="assets/logos/golden-opportunities.png" alt="Golden Opportunities logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Golden Opportunities</span><small>3 openings</small></span>
           <span class="emp-item" data-emp="PwC Acceleration Center India"><span class="emp-fallback" style="display:inline">PwC Acceleration Center India</span><small>7 openings</small></span>
           <span class="emp-item" data-emp="Vinyl Equity"><span class="emp-fallback" style="display:inline">Vinyl Equity</span><small>6 openings</small></span>
@@ -299,7 +351,7 @@
           <span class="emp-item" data-emp="Northern Trust"><img loading="lazy" class="emp-logo" src="assets/logos/northern-trust.png" alt="Northern Trust logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Northern Trust</span><small>44 openings</small></span>
           <span class="emp-item" data-emp="Ping Identity"><img loading="lazy" class="emp-logo" src="assets/logos/ping-identity.png" alt="Ping Identity logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Ping Identity</span><small>3 openings</small></span>
           <span class="emp-item" data-emp="Salesforce"><img loading="lazy" class="emp-logo" src="assets/logos/salesforce.png" alt="Salesforce logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Salesforce</span><small>7 openings</small></span>
-          <span class="emp-item" data-emp="Snowflake"><img loading="lazy" class="emp-logo" src="assets/logos/snowflake.png" alt="Snowflake logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Snowflake</span><small>8 openings</small></span>
+          <span class="emp-item" data-emp="Snowflake"><img loading="lazy" class="emp-logo" src="assets/logos/snowflake.png" alt="Snowflake logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Snowflake</span><small>7 openings</small></span>
           <span class="emp-item" data-emp="Adobe"><img loading="lazy" class="emp-logo" src="assets/logos/adobe.png" alt="Adobe logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Adobe</span><small>9 openings</small></span>
           <span class="emp-item" data-emp="Amadeus"><img loading="lazy" class="emp-logo" src="assets/logos/amadeus.png" alt="Amadeus logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Amadeus</span><small>11 openings</small></span>
           <span class="emp-item" data-emp="Amgen"><span class="emp-fallback" style="display:inline">Amgen</span><small>12 openings</small></span>
@@ -307,7 +359,7 @@
           <span class="emp-item" data-emp="Barclays"><img loading="lazy" class="emp-logo" src="assets/logos/barclays.png" alt="Barclays logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Barclays</span><small>20 openings</small></span>
           <span class="emp-item" data-emp="Deloitte"><img loading="lazy" class="emp-logo" src="assets/logos/deloitte.png" alt="Deloitte logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Deloitte</span><small>37 openings</small></span>
           <span class="emp-item" data-emp="DWS"><span class="emp-fallback" style="display:inline">DWS</span><small>1 openings</small></span>
-          <span class="emp-item" data-emp="Elastic"><img loading="lazy" class="emp-logo" src="assets/logos/elastic.png" alt="Elastic logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Elastic</span><small>6 openings</small></span>
+          <span class="emp-item" data-emp="Elastic"><img loading="lazy" class="emp-logo" src="assets/logos/elastic.png" alt="Elastic logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Elastic</span><small>5 openings</small></span>
           <span class="emp-item" data-emp="Ford Motor"><img loading="lazy" class="emp-logo" src="assets/logos/ford-motor.jpg" alt="Ford Motor logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Ford Motor</span><small>5 openings</small></span>
           <span class="emp-item" data-emp="GE Vernova"><img loading="lazy" class="emp-logo" src="assets/logos/ge-vernova.png" alt="GE Vernova logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">GE Vernova</span><small>8 openings</small></span>
           <span class="emp-item" data-emp="Kotak Mahindra Bank"><img loading="lazy" class="emp-logo" src="assets/logos/kotak-mahindra-bank.png" alt="Kotak Mahindra Bank logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Kotak Mahindra Bank</span><small>70 openings</small></span>
@@ -317,7 +369,7 @@
           <span class="emp-item" data-emp="PayPal"><img loading="lazy" class="emp-logo" src="assets/logos/paypal.png" alt="PayPal logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">PayPal</span><small>16 openings</small></span>
           <span class="emp-item" data-emp="PwC India"><img loading="lazy" class="emp-logo" src="assets/logos/pwc-india.png" alt="PwC India logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">PwC India</span><small>5 openings</small></span>
           <span class="emp-item" data-emp="Rivera Manpower Services"><img loading="lazy" class="emp-logo" src="assets/logos/rivera-manpower-services.png" alt="Rivera Manpower Services logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Rivera Manpower Services</span><small>4 openings</small></span>
-          <span class="emp-item" data-emp="Wise"><img loading="lazy" class="emp-logo" src="assets/logos/wise.png" alt="Wise logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Wise</span><small>19 openings</small></span>
+          <span class="emp-item" data-emp="Wise"><img loading="lazy" class="emp-logo" src="assets/logos/wise.png" alt="Wise logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Wise</span><small>18 openings</small></span>
           <span class="emp-item" data-emp="Airbus"><img loading="lazy" class="emp-logo" src="assets/logos/airbus.png" alt="Airbus logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Airbus</span><small>6 openings</small></span>
           <span class="emp-item" data-emp="Ameriprise"><img loading="lazy" class="emp-logo" src="assets/logos/ameriprise.png" alt="Ameriprise logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Ameriprise</span><small>2 openings</small></span>
           <span class="emp-item" data-emp="Anthropic"><img loading="lazy" class="emp-logo" src="assets/logos/anthropic.png" alt="Anthropic logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Anthropic</span><small>5 openings</small></span>
@@ -700,7 +752,7 @@
           <span class="emp-item" data-emp="Shashwath Solution"><img loading="lazy" class="emp-logo" src="assets/logos/shashwath-solution.png" alt="Shashwath Solution logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Shashwath Solution</span><small>2 openings</small></span>
           <span class="emp-item" data-emp="Siera IT services"><span class="emp-fallback" style="display:inline">Siera IT services</span><small>1 openings</small></span>
           <span class="emp-item" data-emp="Signify"><img loading="lazy" class="emp-logo" src="assets/logos/signify.jpg" alt="Signify logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Signify</span><small>1 openings</small></span>
-          <span class="emp-item" data-emp="Signzy"><img loading="lazy" class="emp-logo" src="assets/logos/signzy.png" alt="Signzy logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Signzy</span><small>2 openings</small></span>
+          <span class="emp-item" data-emp="Signzy"><img loading="lazy" class="emp-logo" src="assets/logos/signzy.png" alt="Signzy logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Signzy</span><small>1 openings</small></span>
           <span class="emp-item" data-emp="SimCorp"><img loading="lazy" class="emp-logo" src="assets/logos/simcorp.png" alt="SimCorp logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">SimCorp</span><small>6 openings</small></span>
           <span class="emp-item" data-emp="Simform"><img loading="lazy" class="emp-logo" src="assets/logos/simform.png" alt="Simform logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Simform</span><small>1 openings</small></span>
           <span class="emp-item" data-emp="SkillTurk Automation"><span class="emp-fallback" style="display:inline">SkillTurk Automation</span><small>1 openings</small></span>
@@ -784,30 +836,30 @@
         </div>
         <div class="emp-group">
           <span class="emp-item" data-emp="EXL"><img loading="lazy" class="emp-logo" src="assets/logos/exl.png" alt="EXL logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">EXL</span><small>169 openings</small></span>
-          <span class="emp-item" data-emp="Genpact"><img loading="lazy" class="emp-logo" src="assets/logos/genpact.png" alt="Genpact logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Genpact</span><small>171 openings</small></span>
+          <span class="emp-item" data-emp="Genpact"><img loading="lazy" class="emp-logo" src="assets/logos/genpact.png" alt="Genpact logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Genpact</span><small>167 openings</small></span>
           <span class="emp-item" data-emp="J.P. Morgan"><img loading="lazy" class="emp-logo" src="assets/logos/jpmorgan.svg" alt="J.P. Morgan logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">J.P. Morgan</span><small>448 openings</small></span>
           <span class="emp-item" data-emp="Mastercard"><img loading="lazy" class="emp-logo" src="assets/logos/mastercard.png" alt="Mastercard logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Mastercard</span><small>69 openings</small></span>
           <span class="emp-item" data-emp="Capgemini"><img loading="lazy" class="emp-logo" src="assets/logos/capgemini.png" alt="Capgemini logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Capgemini</span><small>135 openings</small></span>
-          <span class="emp-item" data-emp="Paytm"><img loading="lazy" class="emp-logo" src="assets/logos/paytm.svg" alt="Paytm logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Paytm</span><small>126 openings</small></span>
+          <span class="emp-item" data-emp="Paytm"><img loading="lazy" class="emp-logo" src="assets/logos/paytm.svg" alt="Paytm logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Paytm</span><small>123 openings</small></span>
           <span class="emp-item" data-emp="KPMG India"><span class="emp-fallback" style="display:inline">KPMG India</span><small>132 openings</small></span>
           <span class="emp-item" data-emp="Deutsche Bank"><img loading="lazy" class="emp-logo" src="assets/logos/deutschebank.svg" alt="Deutsche Bank logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Deutsche Bank</span><small>116 openings</small></span>
-          <span class="emp-item" data-emp="MUFG"><span class="emp-fallback" style="display:inline">MUFG</span><small>113 openings</small></span>
-          <span class="emp-item" data-emp="Databricks"><img loading="lazy" class="emp-logo" src="assets/logos/databricks.png" alt="Databricks logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Databricks</span><small>71 openings</small></span>
-          <span class="emp-item" data-emp="State Street"><span class="emp-fallback" style="display:inline">State Street</span><small>119 openings</small></span>
+          <span class="emp-item" data-emp="MUFG"><span class="emp-fallback" style="display:inline">MUFG</span><small>109 openings</small></span>
+          <span class="emp-item" data-emp="Databricks"><img loading="lazy" class="emp-logo" src="assets/logos/databricks.png" alt="Databricks logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Databricks</span><small>70 openings</small></span>
+          <span class="emp-item" data-emp="State Street"><span class="emp-fallback" style="display:inline">State Street</span><small>118 openings</small></span>
           <span class="emp-item" data-emp="DBS"><span class="emp-fallback" style="display:inline">DBS</span><small>17 openings</small></span>
-          <span class="emp-item" data-emp="Cisco"><img loading="lazy" class="emp-logo" src="assets/logos/cisco.ico" alt="Cisco logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Cisco</span><small>139 openings</small></span>
+          <span class="emp-item" data-emp="Cisco"><img loading="lazy" class="emp-logo" src="assets/logos/cisco.ico" alt="Cisco logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Cisco</span><small>133 openings</small></span>
           <span class="emp-item" data-emp="Accenture"><img loading="lazy" class="emp-logo" src="assets/logos/accenture.svg" alt="Accenture logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Accenture</span><small>47 openings</small></span>
-          <span class="emp-item" data-emp="InMobi"><img loading="lazy" class="emp-logo" src="assets/logos/inmobi.png" alt="InMobi logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">InMobi</span><small>69 openings</small></span>
+          <span class="emp-item" data-emp="InMobi"><img loading="lazy" class="emp-logo" src="assets/logos/inmobi.png" alt="InMobi logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">InMobi</span><small>68 openings</small></span>
           <span class="emp-item" data-emp="Okta"><img loading="lazy" class="emp-logo" src="assets/logos/okta.png" alt="Okta logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Okta</span><small>45 openings</small></span>
           <span class="emp-item" data-emp="Visa"><img loading="lazy" class="emp-logo" src="assets/logos/visa.ico" alt="Visa logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Visa</span><small>71 openings</small></span>
           <span class="emp-item" data-emp="HSBC"><img loading="lazy" class="emp-logo" src="assets/logos/hsbc.svg" alt="HSBC logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">HSBC</span><small>100 openings</small></span>
           <span class="emp-item" data-emp="GitLab"><img loading="lazy" class="emp-logo" src="assets/logos/gitlab.png" alt="GitLab logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">GitLab</span><small>57 openings</small></span>
-          <span class="emp-item" data-emp="Razorpay"><img loading="lazy" class="emp-logo" src="assets/logos/razorpay.svg" alt="Razorpay logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Razorpay</span><small>65 openings</small></span>
+          <span class="emp-item" data-emp="Razorpay"><img loading="lazy" class="emp-logo" src="assets/logos/razorpay.svg" alt="Razorpay logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Razorpay</span><small>64 openings</small></span>
           <span class="emp-item" data-emp="HighRadius"><img loading="lazy" class="emp-logo" src="assets/logos/highradius.png" alt="HighRadius logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">HighRadius</span><small>36 openings</small></span>
           <span class="emp-item" data-emp="Meesho"><img loading="lazy" class="emp-logo" src="assets/logos/meesho.ico" alt="Meesho logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Meesho</span><small>31 openings</small></span>
-          <span class="emp-item" data-emp="Stripe"><img loading="lazy" class="emp-logo" src="assets/logos/stripe.svg" alt="Stripe logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Stripe</span><small>38 openings</small></span>
+          <span class="emp-item" data-emp="Stripe"><img loading="lazy" class="emp-logo" src="assets/logos/stripe.svg" alt="Stripe logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Stripe</span><small>37 openings</small></span>
           <span class="emp-item" data-emp="Zenoti"><img loading="lazy" class="emp-logo" src="assets/logos/zenoti.png" alt="Zenoti logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Zenoti</span><small>33 openings</small></span>
-          <span class="emp-item" data-emp="Wells Fargo"><img loading="lazy" class="emp-logo" src="assets/logos/wellsfargo.svg" alt="Wells Fargo logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Wells Fargo</span><small>104 openings</small></span>
+          <span class="emp-item" data-emp="Wells Fargo"><img loading="lazy" class="emp-logo" src="assets/logos/wellsfargo.svg" alt="Wells Fargo logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Wells Fargo</span><small>103 openings</small></span>
           <span class="emp-item" data-emp="Zeta"><img loading="lazy" class="emp-logo" src="assets/logos/zeta.png" alt="Zeta logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Zeta</span><small>35 openings</small></span>
           <span class="emp-item" data-emp="GoHighLevel"><img loading="lazy" class="emp-logo" src="assets/logos/gohighlevel.png" alt="GoHighLevel logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">GoHighLevel</span><small>26 openings</small></span>
           <span class="emp-item" data-emp="PricewaterhouseCoopers"><span class="emp-fallback" style="display:inline">PricewaterhouseCoopers</span><small>28 openings</small></span>
@@ -825,7 +877,7 @@
           <span class="emp-item" data-emp="Glomo"><img loading="lazy" class="emp-logo" src="assets/logos/glomo.ico" alt="Glomo logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Glomo</span><small>9 openings</small></span>
           <span class="emp-item" data-emp="Weekday AI"><span class="emp-fallback" style="display:inline">Weekday AI</span><small>18 openings</small></span>
           <span class="emp-item" data-emp="AML RightSource"><img loading="lazy" class="emp-logo" src="assets/logos/aml-rightsource.png" alt="AML RightSource logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">AML RightSource</span><small>26 openings</small></span>
-          <span class="emp-item" data-emp="Citigroup"><img loading="lazy" class="emp-logo" src="assets/logos/citigroup.png" alt="Citigroup logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Citigroup</span><small>287 openings</small></span>
+          <span class="emp-item" data-emp="Citigroup"><img loading="lazy" class="emp-logo" src="assets/logos/citigroup.png" alt="Citigroup logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Citigroup</span><small>253 openings</small></span>
           <span class="emp-item" data-emp="IBM"><img loading="lazy" class="emp-logo" src="assets/logos/ibm.png" alt="IBM logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">IBM</span><small>17 openings</small></span>
           <span class="emp-item" data-emp="Smartstream"><span class="emp-fallback" style="display:inline">Smartstream</span><small>10 openings</small></span>
           <span class="emp-item" data-emp="Tata Consultancy Services"><span class="emp-fallback" style="display:inline">Tata Consultancy Services</span><small>8 openings</small></span>
@@ -833,7 +885,7 @@
           <span class="emp-item" data-emp="Adyen"><img loading="lazy" class="emp-logo" src="assets/logos/adyen.png" alt="Adyen logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Adyen</span><small>7 openings</small></span>
           <span class="emp-item" data-emp="Amazon"><img loading="lazy" class="emp-logo" src="assets/logos/amazon.png" alt="Amazon logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Amazon</span><small>45 openings</small></span>
           <span class="emp-item" data-emp="American Express"><img loading="lazy" class="emp-logo" src="assets/logos/american-express.png" alt="American Express logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">American Express</span><small>14 openings</small></span>
-          <span class="emp-item" data-emp="Coinbase"><img loading="lazy" class="emp-logo" src="assets/logos/coinbase.png" alt="Coinbase logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Coinbase</span><small>10 openings</small></span>
+          <span class="emp-item" data-emp="Coinbase"><img loading="lazy" class="emp-logo" src="assets/logos/coinbase.png" alt="Coinbase logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Coinbase</span><small>9 openings</small></span>
           <span class="emp-item" data-emp="Golden Opportunities"><img loading="lazy" class="emp-logo" src="assets/logos/golden-opportunities.png" alt="Golden Opportunities logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Golden Opportunities</span><small>3 openings</small></span>
           <span class="emp-item" data-emp="PwC Acceleration Center India"><span class="emp-fallback" style="display:inline">PwC Acceleration Center India</span><small>7 openings</small></span>
           <span class="emp-item" data-emp="Vinyl Equity"><span class="emp-fallback" style="display:inline">Vinyl Equity</span><small>6 openings</small></span>
@@ -846,7 +898,7 @@
           <span class="emp-item" data-emp="Northern Trust"><img loading="lazy" class="emp-logo" src="assets/logos/northern-trust.png" alt="Northern Trust logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Northern Trust</span><small>44 openings</small></span>
           <span class="emp-item" data-emp="Ping Identity"><img loading="lazy" class="emp-logo" src="assets/logos/ping-identity.png" alt="Ping Identity logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Ping Identity</span><small>3 openings</small></span>
           <span class="emp-item" data-emp="Salesforce"><img loading="lazy" class="emp-logo" src="assets/logos/salesforce.png" alt="Salesforce logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Salesforce</span><small>7 openings</small></span>
-          <span class="emp-item" data-emp="Snowflake"><img loading="lazy" class="emp-logo" src="assets/logos/snowflake.png" alt="Snowflake logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Snowflake</span><small>8 openings</small></span>
+          <span class="emp-item" data-emp="Snowflake"><img loading="lazy" class="emp-logo" src="assets/logos/snowflake.png" alt="Snowflake logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Snowflake</span><small>7 openings</small></span>
           <span class="emp-item" data-emp="Adobe"><img loading="lazy" class="emp-logo" src="assets/logos/adobe.png" alt="Adobe logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Adobe</span><small>9 openings</small></span>
           <span class="emp-item" data-emp="Amadeus"><img loading="lazy" class="emp-logo" src="assets/logos/amadeus.png" alt="Amadeus logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Amadeus</span><small>11 openings</small></span>
           <span class="emp-item" data-emp="Amgen"><span class="emp-fallback" style="display:inline">Amgen</span><small>12 openings</small></span>
@@ -854,7 +906,7 @@
           <span class="emp-item" data-emp="Barclays"><img loading="lazy" class="emp-logo" src="assets/logos/barclays.png" alt="Barclays logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Barclays</span><small>20 openings</small></span>
           <span class="emp-item" data-emp="Deloitte"><img loading="lazy" class="emp-logo" src="assets/logos/deloitte.png" alt="Deloitte logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Deloitte</span><small>37 openings</small></span>
           <span class="emp-item" data-emp="DWS"><span class="emp-fallback" style="display:inline">DWS</span><small>1 openings</small></span>
-          <span class="emp-item" data-emp="Elastic"><img loading="lazy" class="emp-logo" src="assets/logos/elastic.png" alt="Elastic logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Elastic</span><small>6 openings</small></span>
+          <span class="emp-item" data-emp="Elastic"><img loading="lazy" class="emp-logo" src="assets/logos/elastic.png" alt="Elastic logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Elastic</span><small>5 openings</small></span>
           <span class="emp-item" data-emp="Ford Motor"><img loading="lazy" class="emp-logo" src="assets/logos/ford-motor.jpg" alt="Ford Motor logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Ford Motor</span><small>5 openings</small></span>
           <span class="emp-item" data-emp="GE Vernova"><img loading="lazy" class="emp-logo" src="assets/logos/ge-vernova.png" alt="GE Vernova logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">GE Vernova</span><small>8 openings</small></span>
           <span class="emp-item" data-emp="Kotak Mahindra Bank"><img loading="lazy" class="emp-logo" src="assets/logos/kotak-mahindra-bank.png" alt="Kotak Mahindra Bank logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Kotak Mahindra Bank</span><small>70 openings</small></span>
@@ -864,7 +916,7 @@
           <span class="emp-item" data-emp="PayPal"><img loading="lazy" class="emp-logo" src="assets/logos/paypal.png" alt="PayPal logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">PayPal</span><small>16 openings</small></span>
           <span class="emp-item" data-emp="PwC India"><img loading="lazy" class="emp-logo" src="assets/logos/pwc-india.png" alt="PwC India logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">PwC India</span><small>5 openings</small></span>
           <span class="emp-item" data-emp="Rivera Manpower Services"><img loading="lazy" class="emp-logo" src="assets/logos/rivera-manpower-services.png" alt="Rivera Manpower Services logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Rivera Manpower Services</span><small>4 openings</small></span>
-          <span class="emp-item" data-emp="Wise"><img loading="lazy" class="emp-logo" src="assets/logos/wise.png" alt="Wise logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Wise</span><small>19 openings</small></span>
+          <span class="emp-item" data-emp="Wise"><img loading="lazy" class="emp-logo" src="assets/logos/wise.png" alt="Wise logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Wise</span><small>18 openings</small></span>
           <span class="emp-item" data-emp="Airbus"><img loading="lazy" class="emp-logo" src="assets/logos/airbus.png" alt="Airbus logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Airbus</span><small>6 openings</small></span>
           <span class="emp-item" data-emp="Ameriprise"><img loading="lazy" class="emp-logo" src="assets/logos/ameriprise.png" alt="Ameriprise logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Ameriprise</span><small>2 openings</small></span>
           <span class="emp-item" data-emp="Anthropic"><img loading="lazy" class="emp-logo" src="assets/logos/anthropic.png" alt="Anthropic logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Anthropic</span><small>5 openings</small></span>
@@ -1247,7 +1299,7 @@
           <span class="emp-item" data-emp="Shashwath Solution"><img loading="lazy" class="emp-logo" src="assets/logos/shashwath-solution.png" alt="Shashwath Solution logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Shashwath Solution</span><small>2 openings</small></span>
           <span class="emp-item" data-emp="Siera IT services"><span class="emp-fallback" style="display:inline">Siera IT services</span><small>1 openings</small></span>
           <span class="emp-item" data-emp="Signify"><img loading="lazy" class="emp-logo" src="assets/logos/signify.jpg" alt="Signify logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Signify</span><small>1 openings</small></span>
-          <span class="emp-item" data-emp="Signzy"><img loading="lazy" class="emp-logo" src="assets/logos/signzy.png" alt="Signzy logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Signzy</span><small>2 openings</small></span>
+          <span class="emp-item" data-emp="Signzy"><img loading="lazy" class="emp-logo" src="assets/logos/signzy.png" alt="Signzy logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Signzy</span><small>1 openings</small></span>
           <span class="emp-item" data-emp="SimCorp"><img loading="lazy" class="emp-logo" src="assets/logos/simcorp.png" alt="SimCorp logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">SimCorp</span><small>6 openings</small></span>
           <span class="emp-item" data-emp="Simform"><img loading="lazy" class="emp-logo" src="assets/logos/simform.png" alt="Simform logo" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="emp-fallback" style="display:none">Simform</span><small>1 openings</small></span>
           <span class="emp-item" data-emp="SkillTurk Automation"><span class="emp-fallback" style="display:inline">SkillTurk Automation</span><small>1 openings</small></span>
@@ -1341,14 +1393,88 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow"><span class="dot"></span>Courses</p>
-        <h2>Popular &amp; Trending Courses</h2>
-        <p class="lede-sm">15 tracks, 100% online and live. Pick the role you want, and start with a free demo class.</p>
+        <h2>Start with a flagship.</h2>
+        <p class="lede-sm">Three tracks, 100% online and live. Pick the role you want, and start with a free demo class.</p>
       </div>
-      <div class="course-grid" id="courseGrid"></div>
+      <div class="course-grid">
+        <div class="course flagship">
+          <a class="course-link" href="course-aml-kyc" aria-label="View AML &amp; KYC Analyst programme"></a>
+          <div class="course-photo">
+            <img src="assets/courses/aml-kyc.jpg" alt="AML &amp; KYC Analyst | NaukriSala" loading="lazy">
+            <span class="course-status">Batch 9 &middot; Begins 10 Jan</span>
+            <span class="course-flag">Flagship</span>
+          </div>
+          <div class="course-body">
+            <span class="course-badge"><img src="assets/brand/ns-logo-blue.png" alt="NaukriSala"></span>
+            <p class="course-provider">Finance &amp; Compliance</p>
+            <h3>AML &amp; KYC Analyst</h3>
+            <p class="tag">Financial crime compliance &middot; any graduate</p>
+            <div class="c-meta">
+              <span class="c-dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 days</span>
+              <span class="c-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Online</span>
+            </div>
+            <p class="c-batch">Batch Starts on 10 Jan 2027</p>
+            <p class="c-open-line"><a class="c-open" href="jobs?track=aml-kyc"><span data-openings="aml-kyc"><b>1,531</b> live openings</span></a></p>
+            <div class="course-actions">
+              <a class="btn btn-outline" href="course-aml-kyc">View Program</a>
+              <a class="btn btn-primary" href="checkout/" data-course="AML &amp; KYC Analyst">Pay fees <span class="arr">&rarr;</span></a>
+            </div>
+            <a class="btn btn-outline course-syllabus" href="course-aml-kyc#syllabus">Syllabus <span class="arr">&rarr;</span></a>
+          </div>
+          <span class="course-bar"></span>
+        </div>
+        <div class="course">
+          <a class="course-link" href="course-data-science-ai" aria-label="View Data Science &amp; AI Engineering programme"></a>
+          <div class="course-photo">
+            <img src="assets/courses/data-science-ai.jpg" alt="Data Science &amp; AI Engineering | NaukriSala" loading="lazy">
+            <span class="course-status">Open for enquiries</span>
+          </div>
+          <div class="course-body">
+            <span class="course-badge"><img src="assets/brand/ns-logo-blue.png" alt="NaukriSala"></span>
+            <p class="course-provider">Data &amp; AI</p>
+            <h3>Data Science &amp; AI Engineering</h3>
+            <p class="tag">Python, ML, GenAI, LLMs, MLOps</p>
+            <div class="c-meta">
+              <span class="c-dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 months</span>
+              <span class="c-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Online</span>
+            </div>
+            <p class="c-batch">Open for enquiries</p>
+            <p class="c-open-line"><a class="c-open" href="jobs?track=data-science-ai"><span data-openings="data-science-ai"><b>545</b> live openings</span></a></p>
+            <div class="course-actions">
+              <a class="btn btn-outline" href="course-data-science-ai">View Program</a>
+            </div>
+            
+          </div>
+          <span class="course-bar"></span>
+        </div>
+        <div class="course">
+          <a class="course-link" href="course-full-stack-python" aria-label="View Full Stack Python programme"></a>
+          <div class="course-photo">
+            <img src="assets/courses/python-fullstack.jpg" alt="Full Stack Python | NaukriSala" loading="lazy">
+            <span class="course-status">Open for enquiries</span>
+          </div>
+          <div class="course-body">
+            <span class="course-badge"><img src="assets/brand/ns-logo-blue.png" alt="NaukriSala"></span>
+            <p class="course-provider">Software Development</p>
+            <h3>Full Stack Python</h3>
+            <p class="tag">Best for coding aspirants</p>
+            <div class="c-meta">
+              <span class="c-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Online</span>
+            </div>
+            <p class="c-batch">Open for enquiries</p>
+            <p class="c-open-line"><a class="c-open" href="jobs?track=python-fullstack"><span data-openings="python-fullstack"><b>514</b> live openings</span></a></p>
+            <div class="course-actions">
+              <a class="btn btn-outline" href="course-full-stack-python">View Program</a>
+            </div>
+          </div>
+          <span class="course-bar"></span>
+        </div>
+      </div>
+      <p style="margin-top:26px;text-align:center"><a class="link-arrow" href="courses">View all courses <span class="arr">&rarr;</span></a></p>
     </div>
   </section>
 
-  <section class="section section-soft" id="different">
+  <section class="section section-soft" id="why-naukrisala">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow"><span class="dot"></span>Why NaukriSala</p>
@@ -1356,11 +1482,11 @@
         <p class="lede-sm">Most academies sell certificates. We sell outcomes, and we show our working.</p>
       </div>
       <div class="persona-grid">
-        <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/></svg></span><h3>Placed first, pay after</h3><p>₹15,000 to start. The rest is paid only after placement, in installments from your salary.</p><a class="link-arrow" href="fees">See fees <span class="arr">→</span></a></div>
-        <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4z M8 21h8"/></svg></span><h3>Live classes, 100% online</h3><p>Every class live and interactive with a mentor, from anywhere in India. No recorded-video graveyard.</p><a class="link-arrow" href="how-it-works">How it works <span class="arr">→</span></a></div>
+        <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/></svg></span><h3>Placed first, pay after</h3><p>₹15,000 to start. The rest is paid only after placement, in installments from your salary.</p><a class="link-arrow" href="#fee-model">How the fee works <span class="arr">→</span></a></div>
+        <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4z M8 21h8"/></svg></span><h3>Live classes, 100% online</h3><p>Every class live and interactive with a mentor, from anywhere in India.</p><a class="link-arrow" href="how-it-works">How it works <span class="arr">→</span></a></div>
         <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1"/></svg></span><h3>AI tools, free</h3><p>Apply Assistant, Socrates interview coach, resume evaluator and skill-gap planner: free to use, no sign-up.</p><a class="link-arrow" href="ai-tools">Try the tools <span class="arr">→</span></a></div>
-        <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></span><h3>Proof, not promises</h3><p><span data-live-total>9,366</span> live openings, counted <span data-counted-date>8 December 2026</span>, not a placement percentage.</p><a class="link-arrow" href="jobs">See the live board <span class="arr">→</span></a></div>
-        <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>2,295 companies represented</h3><p>2,295 companies represented in current job listings, counted <span data-counted-date>8 December 2026</span>, from MNCs to startups. This count comes from current job listings on the board; a listing is not a hiring partnership.</p><a class="link-arrow" href="track-record#partners">See the companies <span class="arr">→</span></a></div>
+        <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></span><h3>Proof, not promises</h3><p><span data-live-total>9,279</span> live openings, counted <span data-counted-date>7 December 2026</span>, not a placement percentage.</p><a class="link-arrow" href="jobs">See the live board <span class="arr">→</span></a></div>
+        <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>2,294 companies represented</h3><p>2,294 companies represented in current job listings, counted <span data-counted-date>7 December 2026</span>, from MNCs to startups. This count comes from current job listings on the board; a listing is not a hiring partnership.</p><a class="link-arrow" href="track-record#partners">See the companies <span class="arr">→</span></a></div>
         <div class="persona"><span class="per-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>15 placement tracks</h3><p>From AML &amp; KYC to Data Science. Every track mapped to live demand on the jobs board.</p><a class="link-arrow" href="courses">See the tracks <span class="arr">→</span></a></div>
       </div>
     </div>
@@ -1369,13 +1495,13 @@
 <div class="proof">
     <div class="wrap">
       <div class="proof-grid five">
-        <div class="pstat"><strong><span data-live-total>9,366</span></strong><span>live openings · counted <span data-counted-date>8 December 2026</span></span></div>
-        <div class="pstat"><strong><span data-live-aml>1,549</span></strong><span>AML &amp; KYC openings</span></div>
+        <div class="pstat"><strong><span data-live-total>9,279</span></strong><span>live openings · counted <span data-counted-date>7 December 2026</span></span></div>
+        <div class="pstat"><strong><span data-live-aml>1,531</span></strong><span>AML &amp; KYC openings</span></div>
         <div class="pstat"><strong>15</strong><span>placement tracks</span></div>
         <div class="pstat"><strong>4</strong><span>AI tools, free to use</span></div>
         <div class="pstat"><strong>1-hour</strong><span>live class every day</span></div>
       </div>
-      <p class="proof-note">Openings are pulled from employer career pages and job boards, and the board is refreshed every morning. Counts on this page are from <span data-counted-date>8 December 2026</span>. <a href="jobs" style="color:inherit;font-weight:700">See the live board →</a></p>
+      <p class="proof-note">Openings are pulled from employer career pages and job boards, and the board is refreshed every morning. Counts on this page are from <span data-counted-date>7 December 2026</span>. <a href="jobs" style="color:inherit;font-weight:700">See the live board →</a></p>
     </div>
   </div>
 
@@ -1398,7 +1524,7 @@
             <p class="edge-kicker"><span class="edge-num">Step 1</span></p>
             <h3>Learn smarter</h3>
             <p class="edge-sub">Learn with expert-led live classes.</p>
-            <p>One-hour live class every day, with a mentor, from anywhere in India. 45 days in all: 30 days of teaching, then 15 days of interview preparation. No recorded-video graveyard.</p>
+            <p>One-hour live class every day, with a mentor, from anywhere in India. 45 days in all: 30 days of teaching, then 15 days of interview preparation.</p>
             <div class="edge-stats">
               <div><b>45 days</b><span>30 teaching + 15 interview prep</span></div>
               <div><b>1 hour</b><span>live class, every day</span></div>
@@ -1416,7 +1542,7 @@
             <p class="edge-kicker"><span class="edge-num">Step 2</span></p>
             <h3>Improve practically</h3>
             <p class="edge-sub">Improve with real-world practice.</p>
-            <p>Mock interviews, a resume and LinkedIn profile built for you, and four free AI tools: Apply Assistant, AI Interview Coach, Resume Evaluator and Skill Gap planner: free to use, no sign-up.</p>
+            <p>Mock interviews, a resume and LinkedIn profile built for you, and four free AI tools: Apply Assistant, Socrates Interview Coach, Resume Evaluator and Skill Gap Planner: free to use, no sign-up.</p>
             <div class="edge-stats">
               <div><b>4 free AI tools</b><span>No sign-up needed</span></div>
               <div><b>15 days</b><span>interview preparation</span></div>
@@ -1434,20 +1560,20 @@
             <p class="edge-kicker"><span class="edge-num">Step 3</span></p>
             <h3>Flourish confidently</h3>
             <p class="edge-sub">Flourish with interviews lined up.</p>
-            <p>Interviews arranged with HRs from our network, and placement support that continues until you hold an offer letter. Behind it, 2,295 companies represented in current job listings (counted 30 November 2026) and a jobs board with <span data-live-total>9,366</span> live openings.</p>
+            <p>Interviews arranged with HRs from our network, and placement support that continues until you hold an offer letter. Behind it, 2,294 companies represented in current job listings (counted <span data-counted-date>7 December 2026</span>) and a jobs board with <span data-live-total>9,279</span> live openings.</p>
             <div class="edge-stats">
-              <div><b>1,920</b><span>companies represented in current job listings</span></div>
-              <div><b><span data-live-total>9,366</span></b><span>live openings on the board</span></div>
+              <div><b>2,294</b><span>companies represented in current job listings</span></div>
+              <div><b><span data-live-total>9,279</span></b><span>live openings on the board</span></div>
             </div>
             <a class="link-arrow" href="jobs">See the live board <span class="arr">&rarr;</span></a>
           </div>
           <div class="edge-visual" aria-hidden="true">
             <div class="edge-card ec-1"><span class="ec-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg></span><span><b>Interviews with HRs</b><small>Arranged through our network</small></span></div>
-            <div class="edge-card ec-2"><span class="ec-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h9v-2.5c0-.85.33-1.62.85-2.2C9.6 13.7 8.9 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span><span><b>2,295 companies represented</b><small>in current job listings</small></span></div>
-            <div class="edge-card ec-3"><span class="ec-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span><span><b><span data-live-total>9,366</span> live openings</b><small>Refreshed every morning</small></span></div>
+            <div class="edge-card ec-2"><span class="ec-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h9v-2.5c0-.85.33-1.62.85-2.2C9.6 13.7 8.9 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span><span><b>2,294 companies represented</b><small>in current job listings</small></span></div>
+            <div class="edge-card ec-3"><span class="ec-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span><span><b><span data-live-total>9,279</span> live openings</b><small>Refreshed every morning</small></span></div>
           </div>
         </article>
-        <article class="edge-step reveal">
+        <article class="edge-step reveal" id="fee-model">
           <div class="edge-copy">
             <p class="edge-kicker"><span class="edge-num">Step 4</span></p>
             <h3>Transform boldly</h3>
@@ -1457,7 +1583,7 @@
               <div><b>&#8377;15,000</b><span>onboarding fee</span></div>
               <div><b>&#8377;0</b><span>due during training</span></div>
             </div>
-            <a class="link-arrow" href="fees">See fees <span class="arr">&rarr;</span></a>
+            <a class="link-arrow" href="#demo">Book a free demo <span class="arr">&rarr;</span></a>
           </div>
           <div class="edge-visual" aria-hidden="true">
             <div class="edge-card ec-1"><span class="ec-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c.96-.18 1.82-.55 2.45-1.12 2.13-1.92 1.21-4.96-2.45-5.83z"/></svg></span><span><b>&#8377;15,000 to start</b><small>Onboarding fee</small></span></div>
@@ -1467,10 +1593,10 @@
         </article>
       </div>
       <div class="edge-proof reveal">
-        <div><b><span data-live-aml>1,549</span></b><span>AML &amp; KYC openings</span></div>
+        <div><b><span data-live-aml>1,531</span></b><span>AML &amp; KYC openings</span></div>
         <div><b>15</b><span>placement tracks</span></div>
-        <div><b>1,920</b><span>companies represented in current job listings</span></div>
-        <div><b><span data-live-total>9,366</span></b><span>live openings</span></div>
+        <div><b>2,294</b><span>companies represented in current job listings</span></div>
+        <div><b><span data-live-total>9,279</span></b><span>live openings</span></div>
       </div>
     </div>
   </section>
@@ -1508,23 +1634,23 @@
       <div class="sec-head">
         <p class="eyebrow"><span class="dot"></span>The live board</p>
         <h2>Real openings. <em>Counted, not claimed.</em></h2>
-        <p class="lede-sm">Most academies show you a placement percentage. We show you the actual job market you're training for. Every number below is counted from the board on <span data-counted-date>8 December 2026</span>.</p>
+        <p class="lede-sm">Most academies show you a placement percentage. We show you the actual job market you're training for. Every number below is counted from the board on <span data-counted-date>7 December 2026</span>.</p>
       </div>
       <div class="charts-grid">
         <div class="chart-card reveal">
           <h3>Openings by course track</h3>
           <p class="csub">Every track we teach maps to live demand on the board.</p>
           <div class="bars">
-<div class="bar-row"><span class="bar-name">AML &amp; KYC Analyst</span><span class="bar-track"><span class="bar-fill amber" style="--w:100.0%"></span></span><span class="bar-val">1,549</span></div>
-<div class="bar-row"><span class="bar-name">Full Stack Java</span><span class="bar-track"><span class="bar-fill" style="--w:51.1%"></span></span><span class="bar-val">792</span></div>
-<div class="bar-row"><span class="bar-name">Data Science &amp; AI</span><span class="bar-track"><span class="bar-fill" style="--w:35.4%"></span></span><span class="bar-val">548</span></div>
-<div class="bar-row"><span class="bar-name">Full Stack Python</span><span class="bar-track"><span class="bar-fill" style="--w:33.6%"></span></span><span class="bar-val">521</span></div>
-<div class="bar-row"><span class="bar-name">Software Testing (QA)</span><span class="bar-track"><span class="bar-fill" style="--w:33.6%"></span></span><span class="bar-val">520</span></div>
-<div class="bar-row"><span class="bar-name">Database &amp; BI</span><span class="bar-track"><span class="bar-fill" style="--w:27.5%"></span></span><span class="bar-val">426</span></div>
-<div class="bar-row"><span class="bar-name">Data Analyst</span><span class="bar-track"><span class="bar-fill" style="--w:20.4%"></span></span><span class="bar-val">316</span></div>
-<div class="bar-row"><span class="bar-name">Web Development</span><span class="bar-track"><span class="bar-fill" style="--w:18.8%"></span></span><span class="bar-val">291</span></div>
+<a class="bar-row" href="jobs?track=aml-kyc"><span class="bar-name">AML &amp; KYC Analyst</span><span class="bar-track"><span class="bar-fill amber" style="--w:100.0%"></span></span><span class="bar-val">1,531</span></a>
+<a class="bar-row" href="jobs?track=java-fullstack"><span class="bar-name">Full Stack Java</span><span class="bar-track"><span class="bar-fill" style="--w:50.9%"></span></span><span class="bar-val">780</span></a>
+<a class="bar-row" href="jobs?track=data-science-ai"><span class="bar-name">Data Science &amp; AI</span><span class="bar-track"><span class="bar-fill" style="--w:35.6%"></span></span><span class="bar-val">545</span></a>
+<a class="bar-row" href="jobs?track=qa-testing"><span class="bar-name">Software Testing (QA)</span><span class="bar-track"><span class="bar-fill" style="--w:33.6%"></span></span><span class="bar-val">515</span></a>
+<a class="bar-row" href="jobs?track=python-fullstack"><span class="bar-name">Full Stack Python</span><span class="bar-track"><span class="bar-fill" style="--w:33.6%"></span></span><span class="bar-val">514</span></a>
+<a class="bar-row" href="jobs?track=dbi"><span class="bar-name">Database &amp; BI</span><span class="bar-track"><span class="bar-fill" style="--w:27.6%"></span></span><span class="bar-val">423</span></a>
+<a class="bar-row" href="jobs?track=data-analyst"><span class="bar-name">Data Analyst</span><span class="bar-track"><span class="bar-fill" style="--w:20.4%"></span></span><span class="bar-val">312</span></a>
+<a class="bar-row" href="jobs?track=web-dev"><span class="bar-name">Web Development</span><span class="bar-track"><span class="bar-fill" style="--w:18.7%"></span></span><span class="bar-val">287</span></a>
           </div>
-          <p class="chart-note">Plus 7 more tracks: ServiceNow, .NET, Workday, IB Operations, Power BI, SAP FICO and STOM, with 1,474 openings between them. A further 2,882 openings aren't mapped to one track, and 47 are Android roles.</p>
+          <p class="chart-note">Plus 7 more tracks: ServiceNow, .NET, Workday, IB Operations, Power BI, SAP FICO and STOM, with 1,467 openings between them. A further 2,858 openings aren't mapped to one track, and 47 are Android roles.</p>
         </div>
         <div class="chart-card reveal">
           <h3>AML &amp; KYC share of the board</h3>
@@ -1533,14 +1659,14 @@
             <div class="donut-box">
               <svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true">
                 <circle cx="74" cy="74" r="62" fill="none" stroke="rgba(33,33,33,.08)" stroke-width="17"/>
-                <circle cx="74" cy="74" r="62" fill="none" stroke="#3252A4" stroke-width="17" stroke-linecap="round" stroke-dasharray="64.4 389.6"/>
+                <circle cx="74" cy="74" r="62" fill="none" stroke="#3252A4" stroke-width="17" stroke-linecap="round" stroke-dasharray="64.3 389.6"/>
               </svg>
               <div class="donut-c"><strong>16.5%</strong><span>AML &amp; KYC</span></div>
             </div>
             <ul class="donut-legend">
-              <li><span class="sw" style="background:#3252A4"></span><span><b>1,549 openings</b>: AML &amp; KYC Analyst roles</span></li>
-              <li><span class="sw" style="background:#011845"></span><span><b>7,817 openings</b>: everything else on the board</span></li>
-              <li><span class="sw" style="background:#fff;border:1px solid var(--line)"></span><span><b>9,366 total</b>: counted 8 December 2026</span></li>
+              <li><span class="sw" style="background:#3252A4"></span><span><b>1,531 openings</b>: AML &amp; KYC Analyst roles</span></li>
+              <li><span class="sw" style="background:#011845"></span><span><b>7,748 openings</b>: everything else on the board</span></li>
+              <li><span class="sw" style="background:#fff;border:1px solid var(--line)"></span><span><b>9,279 total</b>: counted 7 December 2026</span></li>
             </ul>
           </div>
           <p class="chart-note">Banks and financial firms hire KYC and compliance teams all year. The board proves it daily.</p>
@@ -1549,33 +1675,37 @@
           <h3>Where the openings are</h3>
           <p class="csub">Openings by city, counted from the board.</p>
           <div class="bars">
-<div class="bar-row"><span class="bar-name">Bengaluru</span><span class="bar-track"><span class="bar-fill" style="--w:100.0%"></span></span><span class="bar-val">2,999</span></div>
-<div class="bar-row"><span class="bar-name">Hyderabad</span><span class="bar-track"><span class="bar-fill" style="--w:34.5%"></span></span><span class="bar-val">1,036</span></div>
-<div class="bar-row"><span class="bar-name">Pune</span><span class="bar-track"><span class="bar-fill" style="--w:31.4%"></span></span><span class="bar-val">941</span></div>
-<div class="bar-row"><span class="bar-name">Mumbai</span><span class="bar-track"><span class="bar-fill" style="--w:30.1%"></span></span><span class="bar-val">903</span></div>
-<div class="bar-row"><span class="bar-name">Gurugram</span><span class="bar-track"><span class="bar-fill" style="--w:14.8%"></span></span><span class="bar-val">445</span></div>
-<div class="bar-row"><span class="bar-name">Chennai</span><span class="bar-track"><span class="bar-fill" style="--w:13.3%"></span></span><span class="bar-val">399</span></div>
-<div class="bar-row"><span class="bar-name">Noida</span><span class="bar-track"><span class="bar-fill" style="--w:12.1%"></span></span><span class="bar-val">364</span></div>
+<a class="bar-row" href="jobs?city=Bengaluru"><span class="bar-name">Bengaluru</span><span class="bar-track"><span class="bar-fill" style="--w:100.0%"></span></span><span class="bar-val">2,973</span></a>
+<a class="bar-row" href="jobs?city=Hyderabad"><span class="bar-name">Hyderabad</span><span class="bar-track"><span class="bar-fill" style="--w:34.5%"></span></span><span class="bar-val">1,025</span></a>
+<a class="bar-row" href="jobs?city=Pune"><span class="bar-name">Pune</span><span class="bar-track"><span class="bar-fill" style="--w:30.8%"></span></span><span class="bar-val">916</span></a>
+<a class="bar-row" href="jobs?city=Mumbai"><span class="bar-name">Mumbai</span><span class="bar-track"><span class="bar-fill" style="--w:30.0%"></span></span><span class="bar-val">891</span></a>
+<a class="bar-row" href="jobs?city=Gurugram"><span class="bar-name">Gurugram</span><span class="bar-track"><span class="bar-fill" style="--w:14.8%"></span></span><span class="bar-val">439</span></a>
+<a class="bar-row" href="jobs?city=Chennai"><span class="bar-name">Chennai</span><span class="bar-track"><span class="bar-fill" style="--w:13.4%"></span></span><span class="bar-val">398</span></a>
+<a class="bar-row" href="jobs?city=Noida"><span class="bar-name">Noida</span><span class="bar-track"><span class="bar-fill" style="--w:12.2%"></span></span><span class="bar-val">363</span></a>
           </div>
-          <p class="chart-note">2,279 further openings are in other cities, are remote, or don't name a single city. Training is 100% online. The jobs go where you are.</p>
+          <p class="chart-note">2,274 further openings are in other cities, are remote, or don't name a single city. Training is 100% online. The jobs go where you are.</p>
         </div>
-        <div class="chart-card reveal">
-          <h3>Where the board pulls from</h3>
-          <p class="csub">9 source groups, merged and cleaned daily.</p>
-          <div class="src-list">
-<!-- sources mapping (live jobs.json, 2026-12-08): ATS boards = ats+ats2+enterprise; career pages = browser-boards+aml-boards+career-pages; API boards exact; RemoteOK and Muse are own groups -->
-<div class="src-row"><span class="sname">Employer ATS boards</span><span class="sval">3,453</span><span class="strack"><span class="sfill" style="--w:100.0%"></span></span></div>
-<div class="src-row"><span class="sname">Jooble</span><span class="sval">2,689</span><span class="strack"><span class="sfill" style="--w:77.9%"></span></span></div>
-<div class="src-row"><span class="sname">Employer career pages</span><span class="sval">1,052</span><span class="strack"><span class="sfill" style="--w:30.5%"></span></span></div>
-<div class="src-row"><span class="sname">JSearch</span><span class="sval">1,004</span><span class="strack"><span class="sfill" style="--w:29.1%"></span></span></div>
-<div class="src-row"><span class="sname">Adzuna</span><span class="sval">493</span><span class="strack"><span class="sfill" style="--w:14.3%"></span></span></div>
-<div class="src-row"><span class="sname">SerpApi · Google Jobs</span><span class="sval">306</span><span class="strack"><span class="sfill" style="--w:8.9%"></span></span></div>
-<div class="src-row"><span class="sname">WhatJobs</span><span class="sval">226</span><span class="strack"><span class="sfill" style="--w:6.5%"></span></span></div>
-<div class="src-row"><span class="sname">RemoteOK</span><span class="sval">108</span><span class="strack"><span class="sfill" style="--w:3.1%"></span></span></div>
-<div class="src-row"><span class="sname">Muse</span><span class="sval">35</span><span class="strack"><span class="sfill" style="--w:1.0%"></span></span></div>
-          </div>
-          <p class="chart-note">Every listing links straight to the employer's own career page: no middlemen, no scraped copies.</p>
-        </div>
+      </div>
+      <p style="margin-top:22px"><a class="link-arrow" href="jobs">See the live board <span class="arr">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- OFFER-LETTER EVIDENCE (section 13): HIDDEN AT LAUNCH. This section
+       stays hidden (hidden attribute) until Abhigyan approves substantiated
+       evidence with consent. The placeholders exist so the layout is ready;
+       do not unhide them and do not fill them with real names, roles,
+       companies or figures until then. No blank cards are ever rendered. -->
+  <section class="section" id="offer-letters" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="dot"></span>Offer letters</p>
+        <h2>Placed learners, in their words.</h2>
+        <p class="lede-sm">Real offer letters from placed learners, shared with their consent.</p>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-ph"><b>To be added by Abhigyan</b><p>Offer letter 1: learner name, role and company, with consent.</p></div>
+        <div class="offer-ph"><b>To be added by Abhigyan</b><p>Offer letter 2: learner name, role and company, with consent.</p></div>
+        <div class="offer-ph"><b>To be added by Abhigyan</b><p>Offer letter 3: learner name, role and company, with consent.</p></div>
       </div>
     </div>
   </section>
@@ -1595,6 +1725,51 @@
   <!-- AFTER YOU BOOK -->
   
   <!-- FINAL CTA -->
+  <section class="section tools-band" id="ai-tools">
+    <div class="wrap">
+      <div class="sec-head sec-head-c">
+        <p class="eyebrow"><span class="dot"></span>Free AI tools</p>
+        <h2>Four tools. Free. In your browser.</h2>
+        <p class="lede-sm">Built for the job hunt: no sign-up, nothing you type is uploaded. Use them before your demo, or between classes.</p>
+      </div>
+      <div class="ait-grid">
+        <a class="ait-card" href="apply"><span class="ait-float">Free</span><span class="ait-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><h2>Apply Assistant</h2><p>Tailors a resume to a live job opening&rsquo;s exact keywords, reorders experience around the match, and drafts cover letters and screening answers.</p><span class="ait-foot"><span class="ait-tag">Free &middot; in your browser</span><span class="ait-go">Open tool &rarr;</span></span></a>
+        <a class="ait-card" href="resume-evaluator"><span class="ait-float">Free</span><span class="ait-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h2>Resume Evaluator</h2><p>Scores a resume out of 100 against a target role, checking keyword basics, structure and skill keywords. With a fix list in priority order.</p><span class="ait-foot"><span class="ait-tag">Free &middot; in your browser</span><span class="ait-go">Open tool &rarr;</span></span></a>
+        <a class="ait-card" href="socrates"><span class="ait-float">Free</span><span class="ait-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h2>Socrates Interview Coach</h2><p>A 20-question timed mock interview covering fundamentals, scenarios and judgement calls, with a full scorecard and explanations.</p><span class="ait-foot"><span class="ait-tag">Free &middot; in your browser</span><span class="ait-go">Open tool &rarr;</span></span></a>
+        <a class="ait-card" href="skill-gap"><span class="ait-float">Free</span><span class="ait-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-6 4 3 5-8"/></svg></span><h2>Skill Gap Planner</h2><p>Shows the skills you already have, the ones left to learn, and your readiness for live job openings.</p><span class="ait-foot"><span class="ait-tag">Free &middot; in your browser</span><span class="ait-go">Open tool &rarr;</span></span></a>
+      </div>
+      <p style="margin-top:26px;text-align:center"><a class="link-arrow" href="ai-tools" style="color:#fff">See all four tools <span class="arr">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head sec-head-c">
+        <p class="eyebrow"><span class="dot"></span>Questions</p>
+        <h2>Asked before you book.</h2>
+        <p class="lede-sm">Straight answers, from the same facts on the rest of this page.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">What is the onboarding fee?<span class="plus">+</span></button><div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>&#8377;15,000, paid once to start, and only after you have attended the free demo and decided to join. It covers training infrastructure, materials and live sessions. It is non-refundable once paid.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">How does pay from your salary work?<span class="plus">+</span></button><div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>You pay &#8377;15,000 once to start. Nothing more is due during training. The rest is paid only after placement, in easy installments from your salary, not your savings.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">What do I need to join?<span class="plus">+</span></button><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>A degree in any stream, basic English speaking, and a phone or laptop with internet.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">I am a fresher. Is this for me?<span class="plus">+</span></button><div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Yes. The programme is built for graduates, including freshers with no work experience. AML &amp; KYC and several operations tracks need no technical background. On your demo call we will match you to the right course.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">When do demo classes and Batch 9 start?<span class="plus">+</span></button><div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Free demo classes run 2&ndash;7 Jan 2027. Book your slot with the form on this page: no card, no commitment. AML &amp; KYC Batch 9 begins 10 Jan 2027.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">How long is the programme?<span class="plus">+</span></button><div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>45 days: 30 days of teaching, then 15 days of interview preparation. Each class is one hour, live, every day.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Will you arrange interviews for me?<span class="plus">+</span></button><div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>Yes: interviews arranged with HRs from our network, plus mock interviews. But you crack the interview yourself; the rest, we take care of. Placement support does not stop when classes end: referrals and interview scheduling continue until you are hired. Placement assistance is not a guarantee of employment, and no placement rate is stated here.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">Do I need a coding or IT background?<span class="plus">+</span></button><div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Not for every track. AML analyst training and several operations tracks are built for any graduate, including non-technical candidates. On your demo call we will match you to the right course.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a9" id="faq-q9">Do I get a certificate?<span class="plus">+</span></button><div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9"><p>NaukriSala has not published a certificate policy for its courses. What you get is live training, practical work, interview preparation and interview support. If a certificate matters to you for a specific purpose, raise it on your free demo call before you enrol.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+    <!-- READING GAP (brief section 17): only the no-coding topic has a published
+         article (blog/switching-careers-without-coding). No article exists for
+         "BFSI jobs for freshers" (closest is blog/aml-kyc-resume-guide-freshers,
+         a resume guide, not a BFSI-jobs overview) or for "AML & KYC certification
+         in India" (no article mentions AML certification at all). The three cards
+         below are the pre-existing real articles, kept with their real titles;
+         do not retitle them to the brief topics until matching articles exist. -->
     <section class="section">
     <div class="wrap">
       <div class="sec-head">
@@ -1607,58 +1782,42 @@
         <article class="blog-card"><span class="blog-tag">ServiceNow</span><h3><a href="blog/servicenow-admin-vs-developer">ServiceNow admin vs developer: which path fits your background</a></h3><p>Admins keep the platform healthy and configured, while developers build new logic, and the two paths suit different strengths.</p><span class="blog-read">1 min read</span></article>
         <article class="blog-card"><span class="blog-tag">Career Change</span><h3><a href="blog/switching-careers-without-coding">Switching careers without learning to code</a></h3><p>Plenty of growing roles need process, judgement, and communication, and none of them require writing code.</p><span class="blog-read">1 min read</span></article>
       </div>
-      <p style="margin-top:22px"><a class="link-arrow" href="blog">Read all 100 posts <span class="arr">→</span></a></p>
+      <p style="margin-top:22px"><a class="link-arrow" href="blog">Read all 111 posts <span class="arr">→</span></a></p>
     </div>
   </section>
 
 <section class="section demo-sec demo-sec-home" id="demo">
   <div class="wrap demo-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>Free demo · 2–7 Jan 2027</span>
-      <h2>Sit in on a <em>live class</em> first.</h2>
-      <p class="lede-sm">Join a free demo class 2–7 Jan 2027, live online, from anywhere in India. Ask anything, then decide. No card, no commitment.</p>
-      <p class="lede-sm">AML &amp; KYC Batch 9 begins 10 Jan 2027. Your demo seat takes 30 seconds to book.</p>
+      <span class="eyebrow"><span class="dot"></span>Free demo &middot; 2&ndash;7 Jan 2027</span>
+      <h2>The next batch starts with a <em>free demo.</em></h2>
+      <p class="lede-sm">Demo classes 2&ndash;7 Jan 2027: live online, from anywhere in India. AML &amp; KYC Batch 9 begins 10 Jan 2027.</p>
+      <p class="lede-sm">Sit in on a live class first. Ask anything, then decide. No card, no commitment. Your demo seat takes 30 seconds to book.</p>
+      <div class="demo-video">
+        <video id="demoVideo" autoplay muted loop playsinline preload="metadata" poster="assets/poster-montage-v6.jpg" aria-hidden="true" tabindex="-1">
+          <source src="assets/naukrisala-hero-montage-v6.webm" type="video/webm">
+          <source src="assets/naukrisala-hero-montage-v6.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
     <div class="demo-card">
       <h2>Book your free demo class</h2>
-      <p class="demo-card-sub">Live online · demo classes <strong>2–7 Jan 2027</strong> · no card, no commitment</p>
-      <form class="demo-form" id="demoForm">
-        <div class="field"><label for="fName">Full name</label><input type="text" id="fName" name="name" required placeholder="Your name" autocomplete="name"></div>
-        <div class="field"><label for="fPhone">WhatsApp number</label><input type="tel" id="fPhone" name="phone" required placeholder="98XXXXXXXX" pattern="[0-9+ ]{10,15}" autocomplete="tel"></div>
-        <div class="field"><label for="fCourse">Interested course</label>
-          <select id="fCourse" name="course">
-            <option>AML &amp; KYC Analyst (flagship · begins 10 Jan)</option>
-            <option>ServiceNow Developer</option>
-            <option>Data Science &amp; AI Engineering</option>
-            <option>STOM: Service Transition &amp; Ops</option>
-            <option>Power BI Developer</option>
-            <option>Data Analyst</option>
-            <option>Workday Consultant</option>
-            <option>Full Stack Python</option>
-            <option>Full Stack Java</option>
-            <option>Software Testing (QA)</option>
-            <option>Investment Banking Operations</option>
-            <option>SAP FICO</option>
-            <option>Web Development</option>
-            <option>.NET Developer</option>
-            <option>Database &amp; Business Intelligence</option>
-            <option>Not sure yet? Help me choose</option>
-          </select>
-        </div>
-        <button class="btn btn-primary btn-block" type="submit">Book my free demo <span class="arr">→</span></button>
-        <p class="fine">Opens WhatsApp with your details pre-filled. We never spam.</p>
-      </form>
+      <p class="demo-card-sub">Live online &middot; demo classes <strong>2&ndash;7 Jan 2027</strong> &middot; no card, no commitment</p>
+          <form class="demo-form demo-booking-form" id="closingDemoForm" data-prefix="cd" data-endpoint="https://script.google.com/macros/s/AKfycbyb2MOs0IO6QwlDb9fuvXXgRZ5c8TNL_Ac5kuh9sLWhXZzBCbq1bG1W1w2ns5pYjSrUCQ/exec" novalidate>
+            <div class="field"><label for="cd-name">Full name <span class="required-mark" aria-hidden="true">*</span></label><input id="cd-name" name="name" type="text" required autocomplete="name" aria-describedby="cd-name-error" placeholder="Your full name"><p class="field-error" id="cd-name-error" hidden></p></div>
+            <div class="field"><label for="cd-email">Email address <span class="required-mark" aria-hidden="true">*</span></label><input id="cd-email" name="email" type="email" required autocomplete="email" aria-describedby="cd-email-error" placeholder="you@example.com"><p class="field-error" id="cd-email-error" hidden></p></div>
+            <div class="field"><label for="cd-mobile">Mobile number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><select id="cd-cc" name="cc" aria-label="Country code"><option value="+91" selected>India (+91)</option><option value="+1">USA / Canada (+1)</option><option value="+44">UK (+44)</option><option value="+61">Australia (+61)</option><option value="+65">Singapore (+65)</option><option value="+971">UAE (+971)</option><option value="+880">Bangladesh (+880)</option><option value="+92">Pakistan (+92)</option><option value="+977">Nepal (+977)</option><option value="+94">Sri Lanka (+94)</option></select><input id="cd-mobile" name="mobile" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="cd-mobile-error" placeholder="98765 43210"></div><p class="field-error" id="cd-mobile-error" hidden></p></div>
+            <div class="field"><label for="cd-gradyear">Graduation year <span class="required-mark" aria-hidden="true">*</span></label><select id="cd-gradyear" name="gradyear" required aria-describedby="cd-gradyear-error"><option value="" selected>Select graduation year</option><option value="I&#x27;m currently a student">I&#x27;m currently a student</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="Before 2026">Before 2026</option></select><p class="field-error" id="cd-gradyear-error" hidden></p></div>
+            <div class="field"><label for="cd-role">Current role or career stage <span class="required-mark" aria-hidden="true">*</span></label><select id="cd-role" name="role" required aria-describedby="cd-role-error"><option value="" selected>Select your current stage</option><option value="Student">Student</option><option value="Fresher">Fresher</option><option value="Working professional">Working professional</option><option value="Career switcher">Career switcher</option></select><p class="field-error" id="cd-role-error" hidden></p></div>
+            <div class="field"><label for="cd-program">Program of interest <span class="required-mark" aria-hidden="true">*</span></label><select id="cd-program" name="program" required aria-describedby="cd-program-error"><option value="">Select a program</option><option value="AML &amp; KYC Analyst" selected>AML &amp; KYC Analyst</option><option value="ServiceNow Developer">ServiceNow Developer</option><option value="Data Science &amp; AI Engineering">Data Science &amp; AI Engineering</option><option value="STOM — Service Transition &amp; Ops">STOM: Service Transition &amp; Ops</option><option value="Power BI Developer">Power BI Developer</option><option value="Data Analyst">Data Analyst</option><option value="Workday Consultant">Workday Consultant</option><option value="Full Stack Python">Full Stack Python</option><option value="Full Stack Java Developer">Full Stack Java Developer</option><option value="Software Testing (QA)">Software Testing (QA)</option><option value="Investment Banking Operations">Investment Banking Operations</option><option value="SAP FICO (S/4HANA Finance)">SAP FICO (S/4HANA Finance)</option><option value="Web Development">Web Development</option><option value=".NET Developer">.NET Developer</option><option value="Database &amp; Business Intelligence">Database &amp; Business Intelligence</option><option value="I&#x27;m not sure yet">I&#x27;m not sure yet</option></select><p class="field-error" id="cd-program-error" hidden></p></div>
+            <div class="field field-consent"><input id="cd-consent" name="consent" type="checkbox" required aria-describedby="cd-consent-error"><label for="cd-consent">I agree to be contacted by NaukriSala about career guidance. See our <a href="privacy">privacy policy</a>. <span class="required-mark" aria-hidden="true">*</span></label><p class="field-error" id="cd-consent-error" hidden></p></div>
+            <button type="submit" class="btn btn-primary counselling-submit" id="cd-submit">Book my free demo</button>
+            <p class="counselling-status" id="cd-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+            <p class="counselling-note">We only use these details to follow up about your demo booking.</p>
+          </form>
     </div>
   </div>
 </section>
-
-<section class="final-cta">
-    <div class="wrap">
-      <h2>The next batch starts with a <em>free demo.</em></h2>
-      <p>Demo classes 2–7 Jan 2027: live online, from anywhere in India. AML &amp; KYC Batch 9 begins 10 Jan 2027.</p>
-      <a class="btn btn-primary" href="#demo">Book my free demo <span class="arr">→</span></a>
-    </div>
-  </section>
 
 </main>
 
@@ -1679,30 +1838,40 @@
       <p class="foot-cta-sub">AML &amp; KYC Batch 9 begins 10 Jan 2027 · Free Demo Classes from 2–7 Jan · Enrolments Open</p>
     </div>
     <nav class="foot-col">
-      <h2>Top courses</h2>
-      <a href="course-aml-kyc">AML &amp; KYC</a>
-      <a href="course-servicenow">ServiceNow</a>
-      <a href="course-stom">STOM</a>
-      <a href="course-data-science-ai">Data Science &amp; AI</a>
+      <h2>Courses</h2>
+      <a href="course-aml-kyc">AML &amp; KYC Analyst</a>
+      <a href="course-servicenow">ServiceNow Developer</a>
+      <a href="course-data-science-ai">Data Science &amp; AI Engineering</a>
+      <a href="course-stom">STOM: Service Transition &amp; Ops</a>
+      <a href="course-power-bi">Power BI Developer</a>
+      <a href="course-data-analyst">Data Analyst</a>
+      <a href="course-workday">Workday Consultant</a>
       <a href="course-full-stack-python">Full Stack Python</a>
+      <a href="course-java-fullstack">Full Stack Java Developer</a>
+      <a href="course-qa-testing">Software Testing (QA)</a>
+      <a href="course-ib-operations">Investment Banking Operations</a>
+      <a href="course-sap-fico">SAP FICO (S/4HANA Finance)</a>
+      <a href="course-web-development">Web Development</a>
+      <a href="course-dotnet">.NET Developer</a>
+      <a href="course-dbi">Database &amp; Business Intelligence</a>
       <a href="courses">All courses</a>
     </nav>
     <nav class="foot-col">
       <h2>AI tools</h2>
-      <a href="socrates">AI Interview Coach</a>
-      <a href="resume-evaluator">Resume Evaluator</a>
-      <a href="skill-gap">Skill Gap</a>
       <a href="apply">Apply Assistant</a>
+      <a href="resume-evaluator">Resume Evaluator</a>
+      <a href="socrates">Socrates Interview Coach</a>
+      <a href="skill-gap">Skill Gap Planner</a>
     </nav>
     <nav class="foot-col">
       <h2>Company</h2>
-      <a href="how-it-works">How it works</a>
-      <a href="fees">Fees</a>
-      <a href="jobs">Jobs</a>
-      <a href="faq">FAQ</a>
-      <a href="contact">Contact</a>
-      <a href="track-record">Track record</a>
+      <a href="jobs">Jobs board</a>
       <a href="blog">Blog</a>
+      <a href="#why-naukrisala">About Us</a>
+      <a href="contact">Contact Us</a>
+      <a href="how-it-works">How it works</a>
+      <a href="track-record">Track record</a>
+      <a href="#faq">FAQ</a>
       <a href="terms">Terms</a>
       <a href="privacy">Privacy</a>
       <a href="refund-policy">Refund Policy</a>
@@ -1721,6 +1890,7 @@
 
 <script src="jobs-links.js?v=20261202a"></script>
 <script src="script.js?v=20261202a"></script>
+<script src="demo-form.js?v=20261208a"></script>
 <script src="contact-float.js?v=20261123c"></script>
 <script>
 /* Homepage live-board wiring, additive and guarded. Static fallbacks in the

@@ -164,12 +164,11 @@ def main():
             fail("index.html: city residual note not found")
         elif sum(city_vals) + num(m.group(1)) != total:
             fail(f"index.html: city bars {sum(city_vals)} + residual {m.group(1)} != total {total}")
-    # source rows
+    # source rows (optional since the Dec 2026 homepage redesign moved the
+    # detailed breakdown off the homepage; still reconciled when present)
     src_vals = [num(v) for v in re.findall(r'<span class="sval">([\d,]+)</span>', idx)]
     if src_vals and sum(src_vals) != total:
         fail(f"index.html: source rows sum {sum(src_vals)} != total {total}")
-    if not src_vals:
-        fail("index.html: no source rows found")
     # donut legend
     m = re.search(r'<b>([\d,]+) openings</b>: AML &amp; KYC Analyst roles</span></li>\s*'
                   r'<li><span class="sw" style="background:#011845"></span><span><b>([\d,]+) openings</b>: everything else on the board</span></li>\s*'
@@ -194,6 +193,11 @@ def main():
             fail(f"{rel}: companies figure not found")
         elif num(m.group(1)) != len(companies):
             fail(f"{rel}: published companies {m.group(1)} != computed {len(companies):,}")
+    # Same figure in the bold shape used by the homepage edge stats and
+    # edge-proof row (Dec 2026 redesign): every occurrence must match.
+    for m in re.finditer(r'<b>([\d,]+)</b><span>companies represented', read("index.html")):
+        if num(m.group(1)) != len(companies):
+            fail(f"index.html: bold companies figure {m.group(1)} != computed {len(companies):,}")
     for rel in ("index.html", "track-record.html", "naukrisala-vs-career-cracker.html"):
         text = read(rel)
         for phrase in ("companies hiring", "Hiring partners",

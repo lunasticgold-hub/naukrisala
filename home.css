@@ -112,7 +112,7 @@
 .bar-row{display:grid;grid-template-columns:172px 1fr 52px;align-items:center;gap:14px}
 .bar-name{font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.25}
 .bar-track{height:10px;border-radius:99px;background:var(--track-bg);overflow:hidden}
-.bar-fill{height:100%;border-radius:99px;background:var(--navy);width:0;transition:width 1s cubic-bezier(.22,.8,.3,1)}
+.bar-fill{display:block;height:100%;border-radius:99px;background:var(--navy);width:0;transition:width 1s cubic-bezier(.22,.8,.3,1)}
 .bar-fill.amber{background:var(--brand-blue)}
 .in .bar-fill{width:var(--w)}
 .bar-val{font-family:var(--font-d);font-size:14.5px;font-weight:800;color:var(--navy);text-align:right}
@@ -475,7 +475,63 @@
   .edge-step:nth-child(even) .ec-3{right:28px}
 }
 
-/* ============ upGrad-style pill header + video hero (homepage only, Dec 2026) ============ */
+/* ============ homepage redesign (Dec 2026) ============ */
+/* Nav fee line: plain text next to "Book free demo" (desktop only). */
+.nav-fee{font-size:13.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-pill .nav-links{gap:20px}
+.nav-pill .nav-links a{font-size:14.5px;white-space:nowrap}
+.nav-pill .nav-cta .btn{white-space:nowrap}
+@media(max-width:1400px){.nav-pill .nav-cta .nav-contact{display:none}}
+@media(max-width:1020px){.nav-fee{display:none}}
+/* Linked bar rows: the whole track/city row opens the board filtered. */
+a.bar-row{text-decoration:none;color:inherit;border-radius:8px}
+a.bar-row:hover{background:var(--brand-blue-subtle)}
+a.bar-row:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
+a.bar-row .bar-name{color:var(--brand-blue-text)}
+/* Hero proof ticks + live count + countdown (navy hero). */
+.hero-split>*{min-width:0}
+.demo-grid>*{min-width:0}
+.hero-video .lede{color:var(--text-on-navy)}
+.hero-video .lede strong{color:#fff}
+.hero-video .hero-ticks li{color:var(--text-on-navy)}
+.hero-video .hero-ticks li b{color:#fff}
+.hero-live{font-size:15.5px;color:var(--text-on-navy);margin:0 0 18px}
+.hero-live strong{color:#fff;font-family:var(--font-d);font-weight:800}
+.hero-live a{color:var(--brand-blue-on-dark);font-weight:700}
+.hero-countdown{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.08);border:1px solid var(--line-on-navy);border-radius:12px;padding:14px 18px;margin:0 0 26px;max-width:560px}
+.hero-countdown .countdown-label{font-size:14px;font-weight:600;color:#fff}
+.hero-countdown .countdown-num{font-size:14px;color:var(--text-on-navy)}
+.hero-countdown .countdown-num b{font-family:var(--font-d);font-size:22px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.hero-countdown .countdown-num[hidden]{display:none}
+/* Role picker. */
+.role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+.role-card{display:block;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:24px 24px 20px;text-decoration:none;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}
+.role-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.role-card h3{font-family:var(--font-d);font-size:18.5px;font-weight:800;letter-spacing:-.01em;color:var(--navy);margin-bottom:6px}
+.role-card p{font-size:14px;color:var(--ink2);line-height:1.55;margin-bottom:12px}
+.role-card .role-go{font-size:14px;font-weight:700;color:var(--brand-blue-text)}
+.role-card .role-choice{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.role-card .role-choice a{font-size:13.5px;font-weight:700;color:var(--brand-blue-text);background:var(--brand-blue-light);border:1px solid var(--brand-blue-border);border-radius:999px;padding:7px 14px;text-decoration:none}
+.role-card .role-choice a:hover{background:var(--brand-blue);color:#fff}
+/* Offer-letter evidence placeholders: hidden at launch (see index.html). */
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer-ph{border:2px dashed var(--line);border-radius:var(--r);padding:28px 22px;text-align:center;color:var(--muted)}
+.offer-ph b{display:block;font-family:var(--font-d);font-size:16px;color:var(--ink2);margin-bottom:6px}
+.offer-ph p{font-size:13.5px;line-height:1.55}
+@media(max-width:900px){.offer-grid{grid-template-columns:1fr}}
+/* Homepage FAQ: single centred column. */
+.faq-list{max-width:780px;margin:0 auto}
+/* Demo form inside the hero card: full-width submit, status box. */
+.hero-form-col .demo-card h2{font-size:22px}
+.demo-card .counselling-status{margin-bottom:18px}
+/* Closing demo section: video card under the copy. */
+.demo-video{margin-top:28px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);background:var(--navy) url("assets/poster-montage-v6.jpg") center/cover no-repeat;aspect-ratio:16/9;max-width:520px}
+.demo-video video{display:block;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion: reduce){.demo-video video{display:none}}
+
+@media(max-width:680px){
+  .hero-countdown{padding:12px 14px}
+}
 /* Floating pill header: the sticky .nav wrapper stays transparent; the pill
    itself is the white rounded bar. Topbar above it scrolls away. */
 .nav-pill{position:sticky;top:12px;z-index:100;background:transparent;border:0;box-shadow:none}

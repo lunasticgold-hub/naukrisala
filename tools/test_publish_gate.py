@@ -30,6 +30,10 @@ FILES = [
     "jobs.html", "courses.html", "how-it-works.html", "course-aml-kyc.html",
     "course-data-science-ai.html", "course-full-stack-python.html",
     "course-servicenow.html", "course-stom.html",
+    "course-data-analyst.html", "course-dbi.html", "course-dotnet.html",
+    "course-ib-operations.html", "course-java-fullstack.html",
+    "course-power-bi.html", "course-qa-testing.html", "course-sap-fico.html",
+    "course-web-development.html", "course-workday.html",
     "skill-gap.html", "naukrisala-vs-career-cracker.html", "script.js",
     "assets/logos/manifest.json",  # board-card generator input (M1 fix)
 ]

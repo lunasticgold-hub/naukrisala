@@ -25,6 +25,7 @@ import math
 import os
 import re
 import sys
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRY = "--dry-run" in sys.argv
@@ -270,10 +271,16 @@ def set_counted_date(text, rel, date, required=True):
     return new_text
 
 
-def bar_row(name, value, pct, cls="bar-fill"):
-    return (f'<div class="bar-row"><span class="bar-name">{name}</span>'
-            f'<span class="bar-track"><span class="{cls}" style="--w:{pct:.1f}%">'
-            f'</span></span><span class="bar-val">{fmt(value)}</span></div>')
+def bar_row(name, value, pct, cls="bar-fill", href=None):
+    """One bar row. With href (homepage track/city cards, Dec 2026) the
+    whole row is a link to the board with that filter applied; without
+    it the row stays a plain div (jobs.html snapshot bars)."""
+    inner = (f'<span class="bar-name">{name}</span>'
+             f'<span class="bar-track"><span class="{cls}" style="--w:{pct:.1f}%">'
+             f'</span></span><span class="bar-val">{fmt(value)}</span>')
+    if href:
+        return f'<a class="bar-row" href="{href}">{inner}</a>'
+    return f'<div class="bar-row">{inner}</div>'
 
 
 def sync_index(c, text):
@@ -292,6 +299,16 @@ def sync_index(c, text):
     elif new_text != text:
         CHANGES.append(f"{rel}: companies figure -> {fmt(c['companies'])} ({n} spots)")
         text = new_text
+    # Same figure in the "<b>N</b><span>companies represented" shape used
+    # by the edge stats and edge-proof row (the digits are not adjacent
+    # to the phrase there, so the pattern above misses them).
+    pat2 = re.compile(r'(<b>)([\d,]+)(</b><span>companies represented)')
+    new_text2, n2 = pat2.subn(
+        lambda m: m.group(1) + fmt(c["companies"]) + m.group(3), text)
+    if n2 and new_text2 != text:
+        CHANGES.append(f"{rel}: companies figure (bold shape) -> "
+                       f"{fmt(c['companies'])} ({n2} spots)")
+        text = new_text2
     # 3. track bars (top 8 tracks by count, excluding general/android)
     tracks = [(s, n) for s, n in by_course.items()
               if s not in ("general", "android") and s in TRACK_LABELS]
@@ -302,7 +319,8 @@ def sync_index(c, text):
     rest_names += f" and {TRACK_LABELS[rest[-1][0]]}" if rest else ""
     top_max = top8[0][1]
     bars = "\n".join(bar_row(TRACK_LABELS[s], n, n / top_max * 100,
-                             "bar-fill amber" if s == "aml-kyc" else "bar-fill")
+                             "bar-fill amber" if s == "aml-kyc" else "bar-fill",
+                             href=f"jobs?track={s}")
                     for s, n in top8)
     pat = re.compile(r'(<div class="bars">\n).*?(\n          </div>)', re.S)
 
@@ -353,7 +371,9 @@ def sync_index(c, text):
     top7, rest_cities = cities[:7], cities[7:]
     residual = total - sum(n for _, n in top7)
     top_max = top7[0][1]
-    bars = "\n".join(bar_row(name, n, n / top_max * 100) for name, n in top7)
+    bars = "\n".join(bar_row(name, n, n / top_max * 100,
+                             href="jobs?city=" + quote(name))
+                    for name, n in top7)
     # the city card is the SECOND .bars block
     matches = list(re.finditer(r'(<div class="bars">\n).*?(\n          </div>)', text, re.S))
     if len(matches) < 2:
@@ -370,35 +390,45 @@ def sync_index(c, text):
             f'online. The jobs go where you are.</p>')
     text = replace(rel, text, pat, lambda m: note, "city note")
     # 6. source rows (all groups, by count desc)
-    groups = []
-    for label, slugs in SOURCE_GROUPS:
-        n = sum(c["sources"].get(s, 0) for s in slugs)
-        groups.append((label, n))
-    if sum(n for _, n in groups) != total:
-        fail(f"{rel}: source groups sum {sum(n for _, n in groups)} != total {total}; "
-             "the SOURCE_GROUPS mapping is missing a jobs.json source")
-    groups.sort(key=lambda kv: -kv[1])
-    top_max = groups[0][1]
-    rows = "\n".join(
-        f'<div class="src-row"><span class="sname">{label}</span>'
-        f'<span class="sval">{fmt(n)}</span><span class="strack">'
-        f'<span class="sfill" style="--w:{n / top_max * 100:.1f}%"></span></span></div>'
-        for label, n in groups)
-    pat = re.compile(r'(<div class="src-list">\n<!--[^>]*-->\n)(.*?)(\n          </div>)', re.S)
-    text = replace(rel, text, pat,
-                   lambda m: m.group(1) + rows + m.group(3),
-                   "source rows")
-    pat = re.compile(r'\w+ source groups, merged and cleaned daily\.')
-    text = replace(rel, text, pat,
-                   lambda m: f"{len(groups)} source groups, merged and cleaned daily.",
-                   "source subhead")
-    pat = re.compile(r'<!-- sources mapping \(live jobs\.json, \d{4}-\d{2}-\d{2}\):[^>]*-->')
-    text = replace(rel, text, pat,
-                   lambda m: (f"<!-- sources mapping (live jobs.json, {c['fetched']}): "
-                              "ATS boards = ats+ats2+enterprise; career pages = "
-                              "browser-boards+aml-boards+career-pages; API boards exact; "
-                              "RemoteOK and Muse are own groups -->"),
-                   "source mapping comment")
+    # The homepage redesign (Dec 2026) moved the detailed source
+    # breakdown off the homepage: when the .src-list block is
+    # absent, skip this section instead of failing. The board
+    # itself (jobs.html) still carries the breakdown.
+    if '<div class="src-list">' in text:
+        groups = []
+        for label, slugs in SOURCE_GROUPS:
+            n = sum(c["sources"].get(s, 0) for s in slugs)
+            groups.append((label, n))
+        if sum(n for _, n in groups) != total:
+            fail(f"{rel}: source groups sum {sum(n for _, n in groups)} != total {total}; "
+                 "the SOURCE_GROUPS mapping is missing a jobs.json source")
+        groups.sort(key=lambda kv: -kv[1])
+        top_max = groups[0][1]
+        rows = "\n".join(
+            f'<div class="src-row"><span class="sname">{label}</span>'
+            f'<span class="sval">{fmt(n)}</span><span class="strack">'
+            f'<span class="sfill" style="--w:{n / top_max * 100:.1f}%"></span></span></div>'
+            for label, n in groups)
+        pat = re.compile(r'(<div class="src-list">\n<!--[^>]*-->\n)(.*?)(\n          </div>)', re.S)
+        text = replace(rel, text, pat,
+                       lambda m: m.group(1) + rows + m.group(3),
+                       "source rows")
+        pat = re.compile(r'\w+ source groups, merged and cleaned daily\.')
+        text = replace(rel, text, pat,
+                       lambda m: f"{len(groups)} source groups, merged and cleaned daily.",
+                       "source subhead")
+        pat = re.compile(r'<!-- sources mapping \(live jobs\.json, \d{4}-\d{2}-\d{2}\):[^>]*-->')
+        text = replace(rel, text, pat,
+                       lambda m: (f"<!-- sources mapping (live jobs.json, {c['fetched']}): "
+                                  "ATS boards = ats+ats2+enterprise; career pages = "
+                                  "browser-boards+aml-boards+career-pages; API boards exact; "
+                                  "RemoteOK and Muse are own groups -->"),
+                       "source mapping comment")
+    else:
+        # No source block on this page: the intended redesigned state,
+        # not a mismatch, so nothing is recorded in CHANGES.
+        pass
+
     # 7. board lede: "today's board" -> dated. The lede starts a new
     # sentence after the em-dash removal ("training for. Every number
     # below..."), so match either case and keep the original capital.
