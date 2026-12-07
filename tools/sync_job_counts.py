@@ -628,14 +628,20 @@ def _discovered_ts(job):
     return dt.timestamp() if dt is not None else float("-inf")
 
 
-def board_fresh_jobs(jobs):
+def board_fresh_jobs(jobs, manifest=None):
     """The jobs the board card shows: AML & KYC, not stale, keyword-matching
     title, newest-first by the canonical comparator (posted_at desc,
     discovered_at desc, id asc). Mirrors compareJobsNewestFirst in
-    jobs.html; keep the two in sync."""
+    jobs.html; keep the two in sync. When a logo manifest is given, only
+    jobs whose company has a local logo in it are shown (owner rule,
+    8 Dec 2026: a company with no logo never appears in the board card).
+    manifest=None keeps the old no-filter behaviour for the synthetic
+    snapshots in the regression tests."""
     fresh = [j for j in jobs
              if j.get("course") == "aml-kyc" and not j.get("stale")
-             and BOARD_CARD_KEYWORD.search(j.get("title") or "")]
+             and BOARD_CARD_KEYWORD.search(j.get("title") or "")
+             and (manifest is None
+                  or _logo_key(j.get("company") or "") in manifest)]
     fresh.sort(key=lambda j: (-_posted_ts(j), -_discovered_ts(j),
                               str(j.get("id") or "")))
     return fresh[:BOARD_CARD_COUNT]
@@ -695,7 +701,7 @@ def sync_board_cards(c, text):
         except (ValueError, OSError):
             manifest = {}
     fetched = datetime.date.fromisoformat(c["fetched"])
-    fresh = board_fresh_jobs(c["jobs"])
+    fresh = board_fresh_jobs(c["jobs"], manifest)
     if not fresh:
         fail(f"{rel}: no fresh AML & KYC jobs to build the board card from")
         return text

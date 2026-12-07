@@ -52,7 +52,9 @@ def main():
     from playwright.sync_api import sync_playwright
 
     d = json.load(open(os.path.join(SITE, "jobs.json"), encoding="utf-8"))
-    fresh = sjc.board_fresh_jobs(d["jobs"])
+    man = json.load(open(os.path.join(SITE, "assets", "logos", "manifest.json"),
+                         encoding="utf-8"))
+    fresh = sjc.board_fresh_jobs(d["jobs"], man)
     want_titles = [(j.get("title") or "").strip() for j in fresh]
     want_new = [sjc.is_new_static(j.get("posted_at"),
                                    __import__("datetime").date.fromisoformat(d["fetched_at"][:10]))

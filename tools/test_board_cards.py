@@ -105,10 +105,11 @@ def js_is_new(cases):
     return run_js(code)
 
 
-def js_top4(jobs):
+def js_top4(jobs, manifest):
     """Run the verbatim compareJobsNewestFirst under node on the given jobs
-    (already filtered the way the board script filters) and return top-4 ids.
-    Jobs go through a temp file: 7,839 jobs do not fit on a command line."""
+    (already filtered the way the board script filters, logo rule included)
+    and return top-4 ids. Jobs go through a temp file: 7,839 jobs do not
+    fit on a command line."""
     import tempfile
     html = open(os.path.join(SITE, "jobs.html"), encoding="utf-8").read()
     start = html.index("function getValidPostedTimestamp")
@@ -129,8 +130,10 @@ def js_top4(jobs):
         code = (html[start:i + 1] + "\n"
                 "const jobs = JSON.parse(require('fs').readFileSync("
                 + json.dumps(path) + ", 'utf-8'));\n"
+                "const LOGO_LOCAL = " + json.dumps(manifest) + ";\n"
+                "function logoKey(n) { return String(n || '').replace(/\\([^)]*\\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }\n"
                 "const kw = /(aml|kyc|sanction|transaction monitoring|financial crime|compliance|due diligence)/i;\n"
-                "const fresh = jobs.filter(j => j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '')).sort(compareJobsNewestFirst).slice(0, 4);\n"
+                "const fresh = jobs.filter(j => j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '') && LOGO_LOCAL[logoKey(j.company || '')]).sort(compareJobsNewestFirst).slice(0, 4);\n"
                 "console.log(JSON.stringify(fresh.map(j => j.id)));")
         return run_js(code)
     finally:
@@ -148,7 +151,10 @@ def static_cards(html):
             r'<a class="bc-job" href="([^"]+)"[^>]*>'
             r'(?:<span class="bc-logo">.*?</span>)?'
             r'<span class="bc-job-text"><h3>(.*?)</h3>', m.group(1), re.S):
-        title = re.sub(r"<[^>]+>", "", cm.group(2))
+        # The "New" badge lives inside the <h3>: strip that span before
+        # stripping tags, or every badged title gains a trailing "New".
+        title = re.sub(r"<[^>]+>", "",
+                       cm.group(2).replace('<span class="bc-new">New</span>', ""))
         out.append((cm.group(1), title, '<span class="bc-new">New</span>' in cm.group(0)))
     return out
 
@@ -178,25 +184,34 @@ def main():
 
     # --- (a) static fallback == current fresh selection ------------------
     d = json.load(open(os.path.join(SITE, "jobs.json"), encoding="utf-8"))
+    man = json.load(open(os.path.join(SITE, "assets", "logos", "manifest.json"),
+                         encoding="utf-8"))
     fetched = datetime.date.fromisoformat(d["fetched_at"][:10])
-    fresh = sjc.board_fresh_jobs(d["jobs"])
+    fresh = sjc.board_fresh_jobs(d["jobs"], man)
     want = [(j.get("url") or "jobs", j.get("title") or "") for j in fresh]
     got = [(u, t) for (u, t, _n) in static_cards(html)]
     if got != want:
         fail(f"(a) static fallback cards != fresh selection:\n  got  {got}\n  want {want}")
     else:
         ok(f"(a) static fallback shows the current fresh top-{len(fresh)}")
-    js_ids = js_top4(d["jobs"])
+    js_ids = js_top4(d["jobs"], man)
     py_ids = [j["id"] for j in fresh]
     if js_ids != py_ids:
         fail(f"(a) JS comparator top-4 {js_ids} != Python selection {py_ids}")
     else:
         ok("(a) JS comparator and Python selection agree on the top-4")
-    if any(n for (_u, _t, n) in static_cards(html)):
-        # the 30 Nov snapshot's freshest jobs are 3+ days old: no badges
-        fail("(a) static fallback carries a 'New' badge on a 3+ day old job")
+    # Badges must match the posting dates: a card carries "New" exactly
+    # when its job was posted within 2 calendar days of the snapshot's
+    # fetched_at. (The old check assumed the 30 Nov snapshot's freshest
+    # jobs were 3+ days old, so any badge failed; the 7 Dec snapshot's
+    # freshest jobs are 0-1 days old, so badges are correct here.)
+    badge_ok = all(
+        n == sjc.is_new_static(j.get("posted_at"), fetched)
+        for (_u, _t, n), j in zip(static_cards(html), fresh))
+    if not badge_ok:
+        fail("(a) static fallback 'New' badges do not match the posting dates")
     else:
-        ok("(a) no false 'New' badges in the static fallback")
+        ok("(a) static fallback 'New' badges match the posting dates")
     old_titles = {"Sr Manager, Financial Crime (FCSO) Control Testing",
                   "Global Financial Crimes, AVP - Internal Audit"}
     if old_titles & {t for (_u, t, _n) in static_cards(html)}:
@@ -275,18 +290,31 @@ def main():
         ok("(e) a three-day-old job gets no 'New' badge (JS)")
         ok("(f) invalid / missing / future dates get no 'New' badge (JS)")
 
-    # --- selection guards: stale, non-AML, non-keyword ------------------
+    # --- selection guards: stale, non-AML, non-keyword, no logo --------
     mixed = [
         job("s1", 0, title="AML Analyst", stale=True),          # stale: out
         job("s2", 0, title="AML Analyst", course="general"),    # not AML: out
         job("s3", 0, title="Delivery Executive"),               # no keyword: out
         job("s4", 0, title="KYC Associate"),                    # in
+        job("s5", 0, title="AML Analyst", company="No Such Bank"),  # no logo: out
+        job("s6", 0, title="AML Analyst", company=""),         # no company: out
     ]
-    sel = [j["id"] for j in sjc.board_fresh_jobs(mixed)]
+    sel = [j["id"] for j in sjc.board_fresh_jobs(mixed, {"acme": "acme.png"})]
     if sel != ["s4"]:
         fail(f"(g) selection guards: got {sel}, want ['s4']")
     else:
-        ok("(g) stale / non-AML / non-keyword jobs never enter the selection")
+        ok("(g) stale / non-AML / non-keyword / no-logo jobs never enter the selection")
+
+    # --- logo rule on its own: newest job without a logo is skipped ------
+    # The freshest job has no logo; the pick must fall through to the next
+    # logo'd job instead of showing the no-logo one.
+    logo_mix = [job("n1", 0, title="AML Analyst", company="No Such Bank"),
+                job("n2", 1, title="KYC Associate", company="Acme")]
+    sel = [j["id"] for j in sjc.board_fresh_jobs(logo_mix, {"acme": "acme.png"})]
+    if sel != ["n2"]:
+        fail(f"(g) logo rule: got {sel}, want ['n2']")
+    else:
+        ok("(g) the freshest no-logo job is skipped for the next logo'd job")
 
     # --- logo span: present with a manifest hit, absent without ----------
     man = {"kotakmahindrabank": "kotakmahindrabank.ico"}

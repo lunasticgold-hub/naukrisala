@@ -341,8 +341,8 @@
 
           <a class="bc-job" href="https://careers.ey.com/ey/job/Kochi-RC-REGULATORY-COMPLIANCE-Labware-BA-Senior-KL-682313/1458110333/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/ey.ico" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>RC-REGULATORY COMPLIANCE-Labware-BA-Senior<span class="bc-new">New</span></h3><p><b>EY</b> · Kochi</p></span></a>
           <a class="bc-job" href="https://careers.ey.com/ey/job/Bengaluru-RC-REGULATORY-COMPLIANCE-CSV-SAP-Validation-Senior-KA-560016/1458855533/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/ey.ico" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>RC - REGULATORY COMPLIANCE - CSV - SAP Validation - Senior<span class="bc-new">New</span></h3><p><b>EY</b> · Bengaluru</p></span></a>
-          <a class="bc-job" href="https://en-in.whatjobs.com/pub_api__cpl__245753601__7372?utm_campaign=publisher&amp;utm_medium=api&amp;utm_source=7372&amp;geoID=2062" target="_blank" rel="noopener"><span class="bc-job-text"><h3>Director, AML<span class="bc-new">New</span></h3><p><b></b> · Hyderabad</p></span></a>
           <a class="bc-job" href="https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Bangalore-India/AML-KYC-Risk-Management-and-Outsourcing-Specialist_R162574-1" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/northerntrust.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>AML/KYC Risk Management and Outsourcing Specialist<span class="bc-new">New</span></h3><p><b>Northern Trust</b> · Bengaluru</p></span></a>
+          <a class="bc-job" href="https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/Consultant--Financial-Crimes_R164126-2" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/northerntrust.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Consultant, Financial Crimes<span class="bc-new">New</span></h3><p><b>Northern Trust</b> · Pune</p></span></a>
         </div>
         <div class="bc-foot">
           <a href="#listings">See all openings →</a>
@@ -948,8 +948,15 @@ document.getElementById('navToggle').addEventListener('click', () =>
     var snapParent = snapRows.length ? snapRows[0].parentNode : null;
     if (snapParent) snapRows.forEach(function (row) { snapParent.appendChild(row); });
     var kw = /(aml|kyc|sanction|transaction monitoring|financial crime|compliance|due diligence)/i;
+    /* Owner rule (8 Dec 2026): a company with no local logo never appears
+       in the board card. LOGO_LOCAL is the logo manifest, loaded by
+       boardReady above; logoKey() mirrors _logo_key() in
+       tools/sync_job_counts.py — keep the two in sync. If the manifest
+       failed to load, LOGO_LOCAL is empty, fresh is empty, and the static
+       fallback below stays (it is logo-filtered too). */
     var fresh = jobs.filter(function (j) {
-      return j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '');
+      return j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '') &&
+        LOGO_LOCAL[logoKey(j.company || '')];
     }).sort(compareJobsNewestFirst).slice(0, 4);
     var box = document.getElementById('bcJobs');
     if (!box || !fresh.length) return;
@@ -957,9 +964,14 @@ document.getElementById('navToggle').addEventListener('click', () =>
       /* "New" from the canonical posting date (isNewPosting, script above):
          within the last 2 days, never the refresh date. */
       var isNew = isNewPosting(j.posted_at);
-      return '<a class="bc-job" href="' + esc(j.url || 'jobs') + '" target="_blank" rel="noopener"><h4>' +
-        esc(j.title) + (isNew ? '<span class="bc-new">New</span>' : '') +
-        '</h4><p><b>' + esc(j.company || '') + '</b>' + (j.city ? ' · ' + esc(j.city) : '') + '</p></a>';
+      /* Same markup as the static fallback (board_card_html in
+         tools/sync_job_counts.py): logo span + h3 + bc-job-text, so the
+         live board and the fallback render identically. */
+      var logo = LOGO_LOCAL[logoKey(j.company || '')];
+      var logoSpan = logo ? '<span class="bc-logo"><img src="assets/logos/' + esc(logo) + '" alt="" loading="lazy" decoding="async"></span>' : '';
+      return '<a class="bc-job" href="' + esc(j.url || 'jobs') + '" target="_blank" rel="noopener">' + logoSpan +
+        '<span class="bc-job-text"><h3>' + esc(j.title) + (isNew ? '<span class="bc-new">New</span>' : '') +
+        '</h3><p><b>' + esc(j.company || '') + '</b>' + (j.city ? ' · ' + esc(j.city) : '') + '</p></span></a>';
     }).join('');
   }).catch(function () { /* static fallback stays */ });
 })();
