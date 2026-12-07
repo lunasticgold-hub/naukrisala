@@ -315,8 +315,11 @@
 .bc-sub{grid-area:sub;font-size:13px;color:var(--muted);padding-bottom:14px}
 .bc-sub strong{color:var(--brand-blue-text)}
 .bc-jobs{grid-area:jobs;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start}
-.bc-job{display:block;text-decoration:none;padding:13px 2px;border-top:1px solid var(--line-soft);transition:background .15s ease;min-width:0}
+.bc-job{display:flex;align-items:flex-start;gap:12px;text-decoration:none;padding:13px 2px;border-top:1px solid var(--line-soft);transition:background .15s ease;min-width:0}
 .bc-job:hover{background:var(--paper-2)}
+.bc-logo{flex:0 0 40px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.bc-logo img{width:40px;height:40px;object-fit:contain;display:block}
+.bc-job-text{flex:1;min-width:0}
 .bc-job h3{font-family:var(--font-d);font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .bc-job p{font-size:13px;color:var(--muted);font-weight:500;margin-top:2px}
 .bc-job p b{color:var(--ink2);font-weight:600}
@@ -339,10 +342,10 @@
         <p class="bc-sub"><strong data-live-aml>1,531</strong> of them are AML &amp; KYC roles: our flagship <a href="course-aml-kyc">KYC analyst course in India</a>.</p>
         <div class="bc-jobs" id="bcJobs">
 
-          <a class="bc-job" href="https://careers.ey.com/ey/job/Kochi-RC-REGULATORY-COMPLIANCE-Labware-BA-Senior-KL-682313/1458110333/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/ey.ico" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>RC-REGULATORY COMPLIANCE-Labware-BA-Senior<span class="bc-new">New</span></h3><p><b>EY</b> · Kochi</p></span></a>
-          <a class="bc-job" href="https://careers.ey.com/ey/job/Bengaluru-RC-REGULATORY-COMPLIANCE-CSV-SAP-Validation-Senior-KA-560016/1458855533/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/ey.ico" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>RC - REGULATORY COMPLIANCE - CSV - SAP Validation - Senior<span class="bc-new">New</span></h3><p><b>EY</b> · Bengaluru</p></span></a>
-          <a class="bc-job" href="https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Bangalore-India/AML-KYC-Risk-Management-and-Outsourcing-Specialist_R162574-1" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/northerntrust.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>AML/KYC Risk Management and Outsourcing Specialist<span class="bc-new">New</span></h3><p><b>Northern Trust</b> · Bengaluru</p></span></a>
-          <a class="bc-job" href="https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/Consultant--Financial-Crimes_R164126-2" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/northerntrust.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Consultant, Financial Crimes<span class="bc-new">New</span></h3><p><b>Northern Trust</b> · Pune</p></span></a>
+          <a class="bc-job" href="https://careers.ey.com/ey/job/Kochi-RC-REGULATORY-COMPLIANCE-Labware-BA-Senior-KL-682313/1458110333/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/ey.ico" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><span class="bc-new">New</span><h3>RC-REGULATORY COMPLIANCE-Labware-BA-Senior</h3><p><b>EY</b> · Kochi</p></span></a>
+          <a class="bc-job" href="https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Bangalore-India/AML-KYC-Risk-Management-and-Outsourcing-Specialist_R162574-1" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/northerntrust.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><span class="bc-new">New</span><h3>AML/KYC Risk Management and Outsourcing Specialist</h3><p><b>Northern Trust</b> · Bengaluru</p></span></a>
+          <a class="bc-job" href="https://www.shine.com/jobs/we-are-hiring-for-analyst-and-sr-analyst-role-aml-kyc-ghansoli/wipro-ltd/20104810" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/wipro.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><span class="bc-new">New</span><h3>We are hiring For Analyst and Sr Analyst role- AML/ KYC - Ghansoli</h3><p><b>Wipro</b> · Mumbai</p></span></a>
+          <a class="bc-job" href="https://jobs.citi.com/job/mumbai/kyc-operations-analyst-2/287/104068996480" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/citigroup.png" alt="" loading="lazy" decoding="async"></span><span class="bc-job-text"><span class="bc-new">New</span><h3>KYC Operations Analyst 2</h3><p><b>Citigroup (Citi)</b> · Mumbai</p></span></a>
         </div>
         <div class="bc-foot">
           <a href="#listings">See all openings →</a>
@@ -957,7 +960,16 @@ document.getElementById('navToggle').addEventListener('click', () =>
     var fresh = jobs.filter(function (j) {
       return j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '') &&
         LOGO_LOCAL[logoKey(j.company || '')];
-    }).sort(compareJobsNewestFirst).slice(0, 4);
+    }).sort(compareJobsNewestFirst);
+    /* Owner rule (8 Dec 2026): the four cards must show four different
+       companies, so take each logo's freshest job and skip the rest. */
+    var seenLogos = {};
+    fresh = fresh.filter(function (j) {
+      var f = LOGO_LOCAL[logoKey(j.company || '')];
+      if (seenLogos[f]) return false;
+      seenLogos[f] = true;
+      return true;
+    }).slice(0, 4);
     var box = document.getElementById('bcJobs');
     if (!box || !fresh.length) return;
     box.innerHTML = fresh.map(function (j) {
@@ -970,7 +982,7 @@ document.getElementById('navToggle').addEventListener('click', () =>
       var logo = LOGO_LOCAL[logoKey(j.company || '')];
       var logoSpan = logo ? '<span class="bc-logo"><img src="assets/logos/' + esc(logo) + '" alt="" loading="lazy" decoding="async"></span>' : '';
       return '<a class="bc-job" href="' + esc(j.url || 'jobs') + '" target="_blank" rel="noopener">' + logoSpan +
-        '<span class="bc-job-text"><h3>' + esc(j.title) + (isNew ? '<span class="bc-new">New</span>' : '') +
+        '<span class="bc-job-text">' + (isNew ? '<span class="bc-new">New</span>' : '') + '<h3>' + esc(j.title) +
         '</h3><p><b>' + esc(j.company || '') + '</b>' + (j.city ? ' · ' + esc(j.city) : '') + '</p></span></a>';
     }).join('');
   }).catch(function () { /* static fallback stays */ });

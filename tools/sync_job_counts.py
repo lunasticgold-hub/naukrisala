@@ -634,9 +634,12 @@ def board_fresh_jobs(jobs, manifest=None):
     discovered_at desc, id asc). Mirrors compareJobsNewestFirst in
     jobs.html; keep the two in sync. When a logo manifest is given, only
     jobs whose company has a local logo in it are shown (owner rule,
-    8 Dec 2026: a company with no logo never appears in the board card).
-    manifest=None keeps the old no-filter behaviour for the synthetic
-    snapshots in the regression tests."""
+    8 Dec 2026: a company with no logo never appears in the board card),
+    and at most ONE job per logo file (owner rule, 8 Dec 2026: the four
+    cards must show four different companies, so the walk below takes
+    each logo's freshest job and skips the rest). manifest=None keeps the
+    old no-filter behaviour for the synthetic snapshots in the regression
+    tests."""
     fresh = [j for j in jobs
              if j.get("course") == "aml-kyc" and not j.get("stale")
              and BOARD_CARD_KEYWORD.search(j.get("title") or "")
@@ -644,7 +647,19 @@ def board_fresh_jobs(jobs, manifest=None):
                   or _logo_key(j.get("company") or "") in manifest)]
     fresh.sort(key=lambda j: (-_posted_ts(j), -_discovered_ts(j),
                               str(j.get("id") or "")))
-    return fresh[:BOARD_CARD_COUNT]
+    if manifest is None:
+        return fresh[:BOARD_CARD_COUNT]
+    seen = set()
+    out = []
+    for j in fresh:
+        fname = manifest.get(_logo_key(j.get("company") or ""))
+        if fname in seen:
+            continue
+        seen.add(fname)
+        out.append(j)
+        if len(out) == BOARD_CARD_COUNT:
+            break
+    return out
 
 
 def is_new_static(posted_at, fetched_date):
@@ -685,7 +700,7 @@ def board_card_html(job, manifest, fetched_date):
                 f'decoding="async"></span>')
     meta = f"<b>{company}</b>" + (f" · {city}" if city else "")
     return (f'<a class="bc-job" href="{url}" target="_blank" rel="noopener">'
-            f'{logo}<span class="bc-job-text"><h3>{title}{new}</h3>'
+            f'{logo}<span class="bc-job-text">{new}<h3>{title}</h3>'
             f'<p>{meta}</p></span></a>')
 
 

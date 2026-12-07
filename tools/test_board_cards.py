@@ -15,7 +15,8 @@ Proves, on the real snapshot and on synthetic data:
       future-dated);
   (g) the scoping fix itself: jobsPromise is a single top-level promise,
       declared before loadJobs, not inside it; exactly one jobs.json fetch
-      in jobs.html; stale and non-AML jobs never enter the selection.
+      in jobs.html; stale, non-AML and no-logo jobs never enter the
+      selection; at most one job per company logo.
 
 Both "New" implementations are exercised:
   * Python — is_new_static in tools/sync_job_counts.py (static fallback,
@@ -133,7 +134,8 @@ def js_top4(jobs, manifest):
                 "const LOGO_LOCAL = " + json.dumps(manifest) + ";\n"
                 "function logoKey(n) { return String(n || '').replace(/\\([^)]*\\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }\n"
                 "const kw = /(aml|kyc|sanction|transaction monitoring|financial crime|compliance|due diligence)/i;\n"
-                "const fresh = jobs.filter(j => j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '') && LOGO_LOCAL[logoKey(j.company || '')]).sort(compareJobsNewestFirst).slice(0, 4);\n"
+                "const seen = {};\n"
+                "const fresh = jobs.filter(j => j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '') && LOGO_LOCAL[logoKey(j.company || '')]).sort(compareJobsNewestFirst).filter(j => { const f = LOGO_LOCAL[logoKey(j.company || '')]; if (seen[f]) return false; seen[f] = true; return true; }).slice(0, 4);\n"
                 "console.log(JSON.stringify(fresh.map(j => j.id)));")
         return run_js(code)
     finally:
@@ -150,7 +152,7 @@ def static_cards(html):
     for cm in re.finditer(
             r'<a class="bc-job" href="([^"]+)"[^>]*>'
             r'(?:<span class="bc-logo">.*?</span>)?'
-            r'<span class="bc-job-text"><h3>(.*?)</h3>', m.group(1), re.S):
+            r'<span class="bc-job-text">(?:<span class="bc-new">New</span>)?<h3>(.*?)</h3>', m.group(1), re.S):
         # The "New" badge lives inside the <h3>: strip that span before
         # stripping tags, or every badged title gains a trailing "New".
         title = re.sub(r"<[^>]+>", "",
@@ -315,6 +317,20 @@ def main():
         fail(f"(g) logo rule: got {sel}, want ['n2']")
     else:
         ok("(g) the freshest no-logo job is skipped for the next logo'd job")
+
+    # --- one job per logo: two fresh jobs from one company -> one card ---
+    dupe = [job("d1", 0, title="AML Analyst", company="Acme"),
+            job("d2", 1, title="KYC Associate", company="Acme"),
+            job("d3", 2, title="Compliance Officer", company="Beta"),
+            job("d4", 3, title="Sanctions Analyst", company="Gamma"),
+            job("d5", 4, title="AML Analyst", company="Delta")]
+    sel = [j["id"] for j in sjc.board_fresh_jobs(
+        dupe, {"acme": "acme.png", "beta": "beta.png",
+               "gamma": "gamma.png", "delta": "delta.png"})]
+    if sel != ["d1", "d3", "d4", "d5"]:
+        fail(f"(g) one-per-logo: got {sel}, want ['d1', 'd3', 'd4', 'd5']")
+    else:
+        ok("(g) one job per company logo: the four cards show four companies")
 
     # --- logo span: present with a manifest hit, absent without ----------
     man = {"kotakmahindrabank": "kotakmahindrabank.ico"}
