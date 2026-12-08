@@ -1,10 +1,11 @@
 /* ============ NAUKRISALA - demo booking forms (homepage) ============
-   Two instances of one form: the hero card (#heroDemoForm) and the
-   closing section (#closingDemoForm). Both submit to the same native
+   One instance of the form: the closing section (#closingDemoForm).
+   (The hero card #heroDemoForm was removed when the live hero was
+   restored at launch, 8 Dec 2026.) It submits to the same native
    counselling Apps Script endpoint, because that handler already
    validates and records exactly these fields server-side (see
-   tools/counselling-apps-script/Code.gs). The demo forms therefore
-   collect the same seven fields as the counselling form: name, email,
+   tools/counselling-apps-script/Code.gs). The demo form therefore
+   collects the same seven fields as the counselling form: name, email,
    mobile, graduation year, role, program, consent. The brief asked
    for name, mobile and course only; a three-field form cannot use
    this handler, it rejects the submission server-side, so the extra
