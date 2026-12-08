@@ -145,7 +145,7 @@ h2{font-size:clamp(1.95rem,4vw,3.1rem);margin-bottom:14px}
 .proof-grid.three{grid-template-columns:repeat(3,1fr)}
 .proof-grid.two{grid-template-columns:repeat(2,1fr)}
 .proof .pstat strong{display:block;font-family:var(--font-d);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.proof .pstat span{font-size:13px;font-weight:600;color:rgba(255,255,255,.82)}
+.proof .pstat>span{font-size:13px;font-weight:600;color:rgba(255,255,255,.82)}
 .proof-note{border-top:1px solid rgba(255,255,255,.25);padding:13px 0 16px;font-size:13px;font-weight:500;color:rgba(255,255,255,.8)}
 
 /* ============ marquee ============ */

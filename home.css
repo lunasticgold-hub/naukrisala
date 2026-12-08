@@ -95,7 +95,8 @@
 /* ---------- stats row (light, Scaler-style) ---------- */
 .proof{background:#fff;color:var(--ink)}
 .proof .pstat strong{color:var(--navy)}
-.proof .pstat span{color:var(--muted)}
+.proof .pstat strong span{font-size:inherit;font-weight:inherit;color:inherit}
+.proof .pstat>span{color:var(--muted)}
 @media(min-width:681px){
   .proof .pstat{padding:0 28px;border-left:1px solid var(--line-soft)}
   .proof .pstat:first-child{padding-left:0;border-left:none}
@@ -429,7 +430,8 @@
 .edge-copy>p{color:rgba(255,255,255,.82);font-size:15.5px;line-height:1.65}
 .edge-stats{display:flex;gap:36px;margin:24px 0 26px}
 .edge-stats b{display:block;font-size:26px;color:#fff;line-height:1.2}
-.edge-stats span{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:4px}
+.edge-stats b span{font-size:inherit;font-weight:inherit;color:inherit}
+.edge-stats>div>span{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:4px}
 .edge-step .link-arrow{color:#fff;font-weight:700}
 .edge-step .link-arrow:hover{color:var(--text-on-navy)}
 .edge-visual{position:relative;min-height:340px;border-radius:18px;background:radial-gradient(420px 260px at 70% 20%,rgba(50,82,164,.55),transparent 70%),linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
@@ -446,7 +448,8 @@
 .edge-step:nth-child(even) .ec-3{bottom:30px;right:52px;left:auto}
 .edge-proof{display:flex;justify-content:space-between;gap:24px;margin-top:36px;background:var(--brand-blue-subtle);border-radius:18px;padding:28px 36px;text-align:center}
 .edge-proof b{display:block;font-size:30px;color:var(--navy);line-height:1.15}
-.edge-proof span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}
+.edge-proof b span{font-size:inherit;font-weight:inherit;color:inherit}
+.edge-proof>div>span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}
 @media(max-width:900px){
   .edge-step{grid-template-columns:1fr;padding:36px 26px;gap:28px}
   .edge-visual{min-height:320px}
