@@ -469,16 +469,13 @@
 }
 
 /* ============ homepage redesign (Dec 2026) ============ */
-/* Nav fee line: plain text next to "Book free demo" (desktop only). */
-.nav-fee{font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap}
 .nav-pill .nav-links{gap:14px}
 .nav-pill .nav-links a{font-size:14.5px;white-space:nowrap}
 .nav-pill .nav-cta .btn{white-space:nowrap}
 @media(max-width:1400px){.nav-pill .nav-cta .nav-contact{display:none}}
 /* Wide screens: the Contact button returns above 1400px, so let the pill
-   grow past the 1200px content wrap instead of crowding the fee line. */
+   grow past the 1200px content wrap. */
 @media(min-width:1401px){.nav-pill-inner{max-width:calc(100vw - 56px)}}
-@media(max-width:1020px){.nav-fee{display:none}}
 /* Linked bar rows: the whole track/city row opens the board filtered. */
 a.bar-row{text-decoration:none;color:inherit;border-radius:8px}
 a.bar-row:hover{background:var(--brand-blue-subtle)}
