@@ -1,7 +1,7 @@
 /**
  * NaukriSala course-popup lead handler.
  *
- * Receives the course-page popup's JSON POST, validates all 5 fields
+ * Receives the course-page popup's JSON POST, validates all 7 fields
  * server-side, and creates EXACTLY ONE response in the designated
  * Google Form via the Forms service (FormApp). Returns JSON
  * {ok:true} ONLY after the response is recorded. An opaque browser
@@ -41,14 +41,16 @@ var TITLES = {
   phone: 'Phone number',
   jobTitle: 'Job title',
   gradYear: 'Graduation year',
+  workExperience: 'Total work experience',
+  currentProfile: 'Current profile',
   course: 'Course',
   pageUrl: 'Page URL'
 };
 
-// Graduation-year values must match the form's dropdown options
-// EXACTLY (the form uses "I am currently a student", no apostrophe).
-var GRAD_YEARS = ['I am currently a student', '2026', '2027', '2028',
-                  '2029', '2030', 'Before 2026'];
+// Graduation year is a free-text answer since 2026-12-08 (the
+// visitor types the year); it is no longer a dropdown, so there is
+// no accepted-values list. All popup questions are required text
+// questions in the form.
 
 function jsonOut(obj) {
   return ContentService
@@ -74,8 +76,15 @@ function validate(data) {
   if (typeof data.jobTitle !== 'string' ||
       data.jobTitle.replace(/^\s+|\s+$/g, '').length < 2)
     return 'Job title is required.';
-  if (GRAD_YEARS.indexOf(data.gradYear) === -1)
-    return 'Graduation year is not an accepted value.';
+  if (typeof data.gradYear !== 'string' ||
+      data.gradYear.replace(/^\s+|\s+$/g, '').length < 2)
+    return 'Graduation year is required.';
+  if (typeof data.workExperience !== 'string' ||
+      data.workExperience.replace(/^\s+|\s+$/g, '').length < 2)
+    return 'Total work experience is required.';
+  if (typeof data.currentProfile !== 'string' ||
+      data.currentProfile.replace(/^\s+|\s+$/g, '').length < 2)
+    return 'Current profile is required.';
   if (typeof data.course !== 'string' ||
       data.course.replace(/^\s+|\s+$/g, '').length < 2)
     return 'Course is required.';
@@ -94,19 +103,6 @@ function itemByTitle(form, title) {
     if (items[i].getTitle() === title) return items[i];
   }
   return null;
-}
-
-// Build the response for a dropdown/radio question. There is NO
-// asChoiceItem() in FormApp - dropdowns are ListItems, radios are
-// MultipleChoiceItems. (Using asChoiceItem threw
-// "gradYearItem.asChoiceItem is not a function" on 2026-12-02.)
-function choiceResponse(item, value) {
-  var type = item.getType();
-  if (type === FormApp.ItemType.LIST)
-    return item.asListItem().createResponse(value);
-  if (type === FormApp.ItemType.MULTIPLE_CHOICE)
-    return item.asMultipleChoiceItem().createResponse(value);
-  throw new Error('Question is not a choice question.');
 }
 
 function doPost(e) {
@@ -133,10 +129,13 @@ function doPost(e) {
     var phoneItem = itemByTitle(form, TITLES.phone);
     var jobTitleItem = itemByTitle(form, TITLES.jobTitle);
     var gradYearItem = itemByTitle(form, TITLES.gradYear);
+    var workExperienceItem = itemByTitle(form, TITLES.workExperience);
+    var currentProfileItem = itemByTitle(form, TITLES.currentProfile);
     var courseItem = itemByTitle(form, TITLES.course);
     var pageUrlItem = itemByTitle(form, TITLES.pageUrl);
     if (!nameItem || !emailItem || !phoneItem || !jobTitleItem ||
-        !gradYearItem || !courseItem || !pageUrlItem) {
+        !gradYearItem || !workExperienceItem || !currentProfileItem ||
+        !courseItem || !pageUrlItem) {
       throw new Error('A question is missing from the form.');
     }
     var response = form.createResponse();
@@ -148,7 +147,12 @@ function doPost(e) {
       phoneItem.asTextItem().createResponse(data.phone.trim()));
     response.withItemResponse(
       jobTitleItem.asTextItem().createResponse(data.jobTitle.trim()));
-    response.withItemResponse(choiceResponse(gradYearItem, data.gradYear));
+    response.withItemResponse(
+      gradYearItem.asTextItem().createResponse(data.gradYear.trim()));
+    response.withItemResponse(
+      workExperienceItem.asTextItem().createResponse(data.workExperience.trim()));
+    response.withItemResponse(
+      currentProfileItem.asTextItem().createResponse(data.currentProfile.trim()));
     response.withItemResponse(
       courseItem.asTextItem().createResponse(data.course.trim()));
     response.withItemResponse(

@@ -2,7 +2,7 @@
 
 ONE component used by the course generator (tools/generate_courses.py),
 so the popup cannot drift between course pages. It shows a SINGLE
-white-panel modal, collects 5 fields, and posts them (plus the course
+white-panel modal, collects 7 fields, and posts them (plus the course
 name and page URL, auto-captured) to an Apps Script web app that
 creates exactly one Google Form response.
 
@@ -13,13 +13,14 @@ The modal is one white card (~520px) with the main heading
 Advisor", then the form. The Company field was REMOVED 2026-12-05
 (form + Apps Script updated to match); do not re-add it.
 
-Field options must match the Google Form's accepted values EXACTLY -
-the Apps Script endpoint (tools/popup-leads-apps-script/Code.gs)
-submits them verbatim, and Google rejects anything else. Source of
-truth: the form "NaukriSala - Course Popup Leads"
+2026-12-08: graduation year changed from a dropdown to a short
+answer (the user types the year); "Total work experience" and
+"Current profile" added as required short-answer fields, in that
+order after graduation year. Field order and titles must match the
+Google Form's questions EXACTLY - the Apps Script endpoint
+(tools/popup-leads-apps-script/Code.gs) submits them verbatim by
+title. Source of truth: the form "NaukriSala - Course Popup Leads"
 (formId 1dvB5-XeH_i7d3k-VXIb0G0WxGwCtvHrErYBSbQa8jU0).
-Graduation year uses "I am currently a student" (no apostrophe) to
-match that form's dropdown options.
 
 Submission endpoint: POPUP_ENDPOINT is the SINGLE configuration
 point - the Apps Script web app URL (/exec). Empty = unconfigured:
@@ -50,9 +51,6 @@ import html
 # POPUP_ENDPOINT is updated to the new /exec URL when that lands.
 POPUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxi_19gil99GmgX1uL3GlLpClVKBgzSP97sNABsPQd3GAXn-2F-HwrPcXOVV4ZbSTY2/exec"
 
-GRAD_YEARS = ["I am currently a student", "2026", "2027", "2028",
-              "2029", "2030", "Before 2026"]
-
 # Copy rules (standing order): natural, direct, no corporate fluff,
 # and NO em dashes anywhere in the popup copy.
 POPUP_HEADING = "Find the Right Course for You"
@@ -61,14 +59,6 @@ POPUP_SUBMIT = "REQUEST A CALL"
 POPUP_NOTE = ("By submitting this form, you agree to our Terms of "
               "Service & Privacy Policy and to be contacted by us via "
               "Call/Email/WhatsApp/SMS.")
-
-
-def _grad_options():
-    out = ['<option value="" selected>Select graduation year</option>']
-    for v in GRAD_YEARS:
-        out.append(f'<option value="{html.escape(v, quote=True)}">'
-                   f'{html.escape(v)}</option>')
-    return "".join(out)
 
 
 def popup_html(course_name, trigger=None):
@@ -96,7 +86,9 @@ def popup_html(course_name, trigger=None):
         <div class="field"><label for="pl-email">Email <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-email" name="email" type="email" required autocomplete="email" aria-describedby="pl-email-error" placeholder="you@example.com"><p class="field-error" id="pl-email-error" hidden></p></div>
         <div class="field"><label for="pl-phone">Phone number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><span class="phone-cc" aria-hidden="true">+91</span><input id="pl-phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="pl-phone-error" placeholder="98765 43210"></div><p class="field-error" id="pl-phone-error" hidden></p></div>
         <div class="field"><label for="pl-job">Job title <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-job" name="jobTitle" type="text" required autocomplete="organization-title" aria-describedby="pl-job-error" placeholder="Your current job title"><p class="field-error" id="pl-job-error" hidden></p></div>
-        <div class="field"><label for="pl-gradyear">Graduation year <span class="required-mark" aria-hidden="true">*</span></label><select id="pl-gradyear" name="gradYear" required aria-describedby="pl-gradyear-error">{_grad_options()}</select><p class="field-error" id="pl-gradyear-error" hidden></p></div>
+        <div class="field"><label for="pl-gradyear">Graduation year <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-gradyear" name="gradYear" type="text" required aria-describedby="pl-gradyear-error" placeholder="e.g. 2024"><p class="field-error" id="pl-gradyear-error" hidden></p></div>
+        <div class="field"><label for="pl-workexp">Total work experience <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-workexp" name="workExperience" type="text" required aria-describedby="pl-workexp-error" placeholder="e.g. 2 years (or Fresher)"><p class="field-error" id="pl-workexp-error" hidden></p></div>
+        <div class="field"><label for="pl-profile">Current profile <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-profile" name="currentProfile" type="text" required aria-describedby="pl-profile-error" placeholder="e.g. KYC Analyst at HDFC Bank"><p class="field-error" id="pl-profile-error" hidden></p></div>
         <button type="submit" class="btn btn-primary popup-leads-submit" id="popupLeadsSubmit">{html.escape(POPUP_SUBMIT)} <span class="arr" aria-hidden="true">&rarr;</span></button>
         <p class="popup-leads-note">By submitting this form, you agree to our <a href="terms">Terms of Service</a> &amp; <a href="privacy">Privacy Policy</a> and to be contacted by us via Call/Email/WhatsApp/SMS.</p>
       </form>

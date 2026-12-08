@@ -1,6 +1,8 @@
 /* Lead-capture popup (2026-12-04, v4 2026-12-05).
  *
- * Single white panel, 5 fields (Company removed 2026-12-05).
+ * Single white panel, 7 fields (2026-12-08: graduation year is now
+ * a short answer the visitor types; "Total work experience" and
+ * "Current profile" added as required short answers).
  * Triggers, once per session (sessionStorage):
  *   - course pages (default): ~4 seconds after the page opens.
  *   - homepage (data-trigger="home" on the overlay): 30 seconds on
@@ -121,13 +123,17 @@
     var phoneRaw = val('pl-phone').replace(/[^0-9]/g, '');
     var job = val('pl-job');
     var grad = val('pl-gradyear');
-    ['pl-name', 'pl-email', 'pl-phone', 'pl-job', 'pl-gradyear'].forEach(clearError);
+    var workExp = val('pl-workexp');
+    var profile = val('pl-profile');
+    ['pl-name', 'pl-email', 'pl-phone', 'pl-job', 'pl-gradyear', 'pl-workexp', 'pl-profile'].forEach(clearError);
     if (name.length < 2) { setError('pl-name', 'Please enter your name.'); ok = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('pl-email', 'Please enter a valid email address.'); ok = false; }
     if (!/^[6-9]\d{9}$/.test(phoneRaw)) { setError('pl-phone', 'Please enter a valid 10-digit mobile number.'); ok = false; }
     if (job.length < 2) { setError('pl-job', 'Please enter your job title.'); ok = false; }
-    if (!grad) { setError('pl-gradyear', 'Please select your graduation year.'); ok = false; }
-    return ok ? { name: name, email: email, phone: '+91 ' + phoneRaw, jobTitle: job, gradYear: grad } : null;
+    if (grad.length < 2) { setError('pl-gradyear', 'Please enter your graduation year.'); ok = false; }
+    if (workExp.length < 2) { setError('pl-workexp', 'Please enter your total work experience.'); ok = false; }
+    if (profile.length < 2) { setError('pl-profile', 'Please enter your current profile.'); ok = false; }
+    return ok ? { name: name, email: email, phone: '+91 ' + phoneRaw, jobTitle: job, gradYear: grad, workExperience: workExp, currentProfile: profile } : null;
   }
 
   function submissionId() {
@@ -165,6 +171,8 @@
       body: JSON.stringify({
         name: values.name, email: values.email, phone: values.phone,
         jobTitle: values.jobTitle, gradYear: values.gradYear,
+        workExperience: values.workExperience,
+        currentProfile: values.currentProfile,
         course: course,
         pageUrl: window.location.href, submissionId: submissionId()
       })
