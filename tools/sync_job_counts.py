@@ -21,7 +21,6 @@ skip an update.
 import datetime
 import html
 import json
-import math
 import os
 import re
 import sys
@@ -341,31 +340,6 @@ def sync_index(c, text):
             f'{fmt(c["general"])} openings aren\'t mapped to one track, and '
             f'{fmt(c["android"])} are Android roles.</p>')
     text = replace(rel, text, pat, lambda m: note, "track note")
-    # 4. donut: AML share
-    pct = aml / total * 100
-    circ = 2 * math.pi * 62
-    dash = round(circ * aml / total, 1)
-    pat = re.compile(r'stroke-dasharray="[\d.]+ 389\.6"')
-    text = replace(rel, text, pat,
-                   lambda m: f'stroke-dasharray="{dash:.1f} 389.6"',
-                   "donut dasharray")
-    pat = re.compile(r'(<div class="donut-c"><strong>)[\d.]+%(</strong>)')
-    text = replace(rel, text, pat,
-                   lambda m: m.group(1) + f"{pct:.1f}%" + m.group(2),
-                   "donut centre %")
-    pat = re.compile(r'(<li><span class="sw" style="background:#3252A4"></span><span><b>)[\d,]+ openings(</b>: AML &amp; KYC Analyst roles</span></li>)')
-    text = replace(rel, text, pat,
-                   lambda m: m.group(1) + f"{fmt(aml)} openings" + m.group(2),
-                   "donut legend AML")
-    pat = re.compile(r'(<li><span class="sw" style="background:#011845"></span><span><b>)[\d,]+ openings(</b>: everything else on the board</span></li>)')
-    text = replace(rel, text, pat,
-                   lambda m: m.group(1) + f"{fmt(total - aml)} openings" + m.group(2),
-                   "donut legend rest")
-    pat = re.compile(r'(<li><span class="sw" style="background:#fff;border:1px solid var\(--line\)"></span><span><b>)[\d,]+ total(</b>: )[^<]*(</span></li>)')
-    text = replace(rel, text, pat,
-                   lambda m: m.group(1) + f"{fmt(total)} total" + m.group(2)
-                   + f"counted {c['date']}" + m.group(3),
-                   "donut legend total")
     # 5. city bars (top 7 named cities)
     cities = sorted(c["cities"].items(), key=lambda kv: -kv[1])
     top7, rest_cities = cities[:7], cities[7:]

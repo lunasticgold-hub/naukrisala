@@ -12,8 +12,7 @@ Verifies, against jobs.json as the single source of truth:
      order the same day, so this check no longer requires it.
   4. The homepage bar sections reconcile with the board total
      (track bars + other tracks + General + Android == total;
-      city bars + residual == total; source rows sum == total;
-      donut legend AML + rest == total).
+      city bars + residual == total; source rows sum == total).
   5. The published companies figure matches the computed distinct count,
      and no banned relationship wording ("companies hiring",
      "Hiring partners", ...) survives in public copy.
@@ -169,16 +168,6 @@ def main():
     src_vals = [num(v) for v in re.findall(r'<span class="sval">([\d,]+)</span>', idx)]
     if src_vals and sum(src_vals) != total:
         fail(f"index.html: source rows sum {sum(src_vals)} != total {total}")
-    # donut legend
-    m = re.search(r'<b>([\d,]+) openings</b>: AML &amp; KYC Analyst roles</span></li>\s*'
-                  r'<li><span class="sw" style="background:#011845"></span><span><b>([\d,]+) openings</b>: everything else on the board</span></li>\s*'
-                  r'<li><span class="sw" style="background:#fff;border:1px solid var\(--line\)"></span><span><b>([\d,]+) total</b>',
-                  idx)
-    if not m:
-        fail("index.html: donut legend not found")
-    elif num(m.group(1)) != aml or num(m.group(1)) + num(m.group(2)) != total or num(m.group(3)) != total:
-        fail(f"index.html: donut legend AML {m.group(1)} / rest {m.group(2)} / total {m.group(3)} "
-             f"does not reconcile (AML {aml}, total {total})")
 
     # 5. published companies figure matches the computed distinct count,
     #    and no banned relationship wording survives in public copy
