@@ -20,7 +20,7 @@
 
   function cardHTML(p) {
     return '<article class="pl-card">' +
-      '<img class="pl-photo" src="' + esc(p.photo) + '" alt="' + esc(p.name) +
+      '<img class="pl-photo" src="' + esc(p.photo) + '" width="96" height="96" alt="' + esc(p.name) +
       '" loading="lazy" decoding="async" draggable="false">' +
       '<h3 class="pl-name">' + esc(p.name) + '</h3>' +
       (p.after ? '<p class="pl-after">' + esc(p.after) + '</p>' : '') +

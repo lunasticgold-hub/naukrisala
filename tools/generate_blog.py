@@ -710,7 +710,7 @@ def chrome(prefix):
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="{home}">
-      <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
+      <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" width="1024" height="1024" alt="NaukriSala logo">
       <span class="brand-word">naukrisala<span class="brand-dot">.</span></span>
     </a>
     <nav class="nav-links" id="navLinks">
@@ -733,7 +733,7 @@ def chrome(prefix):
   <div class="wrap footer-grid">
     <div class="foot-brand">
       <a class="brand" href="{home}">
-        <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" alt="NaukriSala logo">
+        <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" width="1024" height="1024" alt="NaukriSala logo">
         <span class="brand-word">naukrisala<span class="brand-dot">.</span></span>
       </a>
       <div class="foot-social">

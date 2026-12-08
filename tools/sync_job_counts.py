@@ -28,6 +28,56 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRY = "--dry-run" in sys.argv
+
+
+def _svg_dims(path):
+    """Width/height of an SVG: root width/height attrs, else viewBox."""
+    import re as _re
+    import xml.etree.ElementTree as _ET
+
+    def _num(v):
+        if v is None:
+            return None
+        m = _re.match(r"^([0-9]*\.?[0-9]+)", str(v).strip())
+        return float(m.group(1)) if m else None
+
+    try:
+        root = _ET.parse(path).getroot()
+    except Exception:  # noqa: BLE001
+        return None
+    w, h = _num(root.get("width")), _num(root.get("height"))
+    if w and h and not str(root.get("width", "")).strip().endswith("%"):
+        return round(w), round(h)
+    vb = root.get("viewBox")
+    if vb:
+        parts = vb.replace(",", " ").split()
+        if len(parts) == 4:
+            try:
+                return round(float(parts[2])), round(float(parts[3]))
+            except ValueError:
+                return None
+    return None
+
+
+def logo_dims(fname):
+    """Real pixel dimensions of an assets/logos file, or None.
+
+    Used so the employer-strip and board-card <img> tags carry
+    width/height (image SEO / layout stability). Raster via PIL,
+    SVG via root attrs or viewBox. Returns None when the file cannot
+    be measured; callers then omit the attributes.
+    """
+    path = os.path.join(ROOT, "assets", "logos", fname)
+    if not os.path.exists(path):
+        return None
+    if os.path.splitext(path)[1].lower() == ".svg":
+        return _svg_dims(path)
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return im.size
+    except Exception:  # noqa: BLE001
+        return None
 CHECK = "--check" in sys.argv
 
 FAILURES = []
@@ -512,7 +562,10 @@ def emp_item_html(name, logo, n):
     (logo img + hidden text fallback, or text fallback only)."""
     en = html.escape(str(name), quote=True)
     if logo:
-        inner = (f'<img loading="lazy" class="emp-logo" src="assets/logos/{logo}" '
+        dims = logo_dims(logo)
+        dim_attr = (f' width="{dims[0]}" height="{dims[1]}"'
+                    if dims else "")
+        inner = (f'<img loading="lazy" class="emp-logo" src="assets/logos/{logo}"{dim_attr} '
                  f'alt="{en} logo" decoding="async" '
                  f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">'
                  f'<span class="emp-fallback" style="display:none">{en}</span>')
@@ -699,8 +752,11 @@ def board_card_html(job, manifest, fetched_date):
     logo = ""
     fname = manifest.get(_logo_key(job.get("company") or ""))
     if fname:
+        # Board logos render in a fixed 40x40 box (.bc-logo img),
+        # so the attributes match the rendered box, not the file.
+        # width/height sit right after src, as in the live markup.
         logo = (f'<span class="bc-logo"><img src="assets/logos/'
-                f'{html.escape(fname, quote=True)}" alt="" loading="lazy" '
+                f'{html.escape(fname, quote=True)}" width="40" height="40" alt="{company}" loading="lazy" '
                 f'decoding="async"></span>')
     meta = f"<b>{company}</b>" + (f" · {city}" if city else "")
     return (f'<a class="bc-job" href="{url}" target="_blank" rel="noopener">'

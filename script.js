@@ -2,21 +2,21 @@
 const WHATSAPP_NUMBER = "918120694235"; // NaukriSala demo bookings (confirmed by Abhigyan 2026-10-14)
 
 const COURSES = [
-  { name: "AML & KYC Analyst", tag: "Financial crime compliance · any graduate", dur: "45 days", pay: "TBA", flagship: true,  status: "Batch 9 · Begins 10 Jan", img: "assets/courses/aml-kyc.jpg" },
-  { name: "ServiceNow Developer", tag: "Best for freshers & IT support", dur: "3 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/servicenow.jpg" },
-  { name: "Data Science & AI Engineering", tag: "Python, ML, GenAI, LLMs, MLOps", dur: "4 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-science-ai.jpg" },
-  { name: "STOM: Service Transition & Ops", tag: "Best for non-coders & career switchers", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/stom.jpg" },
-  { name: "Power BI Developer", tag: "BI & analytics · dashboards + DAX", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/power-bi.jpg" },
-  { name: "Data Analyst", tag: "Best for freshers & aspiring analysts", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-analyst.jpg" },
-  { name: "Workday Consultant", tag: "Best for HR & operations professionals", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/workday.jpg" },
-  { name: "Full Stack Python", tag: "Best for coding aspirants", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/python-fullstack.jpg" },
-  { name: "Full Stack Java Developer", tag: "Best for coding aspirants", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/java-fullstack.jpg" },
-  { name: "Software Testing (QA)", tag: "Best for detail-oriented freshers", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/qa-testing.jpg" },
-  { name: "Investment Banking Operations", tag: "Any graduate, no coding needed", dur: "45 days", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/ib-operations.jpg" },
-  { name: "SAP FICO (S/4HANA Finance)", tag: "Best for B.Com, MBA & finance pros", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/sap-fico.jpg" },
-  { name: "Web Development", tag: "Best for creative coders", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/web-dev.jpg" },
-  { name: ".NET Developer", tag: "Enterprise stack", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/dotnet.jpg" },
-  { name: "Database & Business Intelligence", tag: "SQL + BI tools", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/dbi.jpg" },
+  { name: "AML & KYC Analyst", tag: "Financial crime compliance · any graduate", dur: "45 days", pay: "TBA", flagship: true,  status: "Batch 9 · Begins 10 Jan", img: "assets/courses/aml-kyc.jpg", w: 800, h: 533 },
+  { name: "ServiceNow Developer", tag: "Best for freshers & IT support", dur: "3 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/servicenow.jpg", w: 500, h: 647 },
+  { name: "Data Science & AI Engineering", tag: "Python, ML, GenAI, LLMs, MLOps", dur: "4 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-science-ai.jpg", w: 500, h: 750 },
+  { name: "STOM: Service Transition & Ops", tag: "Best for non-coders & career switchers", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/stom.jpg", w: 500, h: 333 },
+  { name: "Power BI Developer", tag: "BI & analytics · dashboards + DAX", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/power-bi.jpg", w: 500, h: 297 },
+  { name: "Data Analyst", tag: "Best for freshers & aspiring analysts", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-analyst.jpg", w: 500, h: 333 },
+  { name: "Workday Consultant", tag: "Best for HR & operations professionals", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/workday.jpg", w: 500, h: 333 },
+  { name: "Full Stack Python", tag: "Best for coding aspirants", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/python-fullstack.jpg", w: 500, h: 750 },
+  { name: "Full Stack Java Developer", tag: "Best for coding aspirants", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/java-fullstack.jpg", w: 500, h: 334 },
+  { name: "Software Testing (QA)", tag: "Best for detail-oriented freshers", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/qa-testing.jpg", w: 500, h: 333 },
+  { name: "Investment Banking Operations", tag: "Any graduate, no coding needed", dur: "45 days", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/ib-operations.jpg", w: 500, h: 333 },
+  { name: "SAP FICO (S/4HANA Finance)", tag: "Best for B.Com, MBA & finance pros", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/sap-fico.jpg", w: 500, h: 333 },
+  { name: "Web Development", tag: "Best for creative coders", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/web-dev.jpg", w: 500, h: 333 },
+  { name: ".NET Developer", tag: "Enterprise stack", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/dotnet.jpg", w: 500, h: 333 },
+  { name: "Database & Business Intelligence", tag: "SQL + BI tools", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/dbi.jpg", w: 500, h: 334 },
 ];
 
 /* Per-track live-openings counts, counted from jobs.json on 2026-12-08.
@@ -97,12 +97,12 @@ function renderCourses() {
     <div class="course${c.flagship ? " flagship" : ""} reveal">
       <a class="course-link" href="${COURSE_PAGE[slug] || "/#demo"}" aria-label="View ${c.name} programme"></a>
       <div class="course-photo">
-        <img src="${c.img}" alt="${c.name} | NaukriSala" loading="lazy">
+        <img src="${c.img}" width="${c.w}" height="${c.h}" alt="${c.name} | NaukriSala" loading="lazy">
         <span class="course-status">${c.status}</span>
         ${c.flagship ? '<span class="course-flag">Flagship</span>' : ''}
       </div>
       <div class="course-body">
-        <span class="course-badge"><img src="assets/brand/ns-logo-blue.png" alt="NaukriSala"></span>
+        <span class="course-badge"><img src="assets/brand/ns-logo-blue.png" width="1024" height="1024" alt="NaukriSala"></span>
         <p class="course-provider">${domainOf[c.name] || "NaukriSala"}</p>
         <h3>${c.name}</h3>
         <div class="c-meta">
