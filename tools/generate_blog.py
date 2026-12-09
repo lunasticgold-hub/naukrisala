@@ -710,7 +710,7 @@ def chrome(prefix):
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="{home}">
-      <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" width="1024" height="1024" alt="NaukriSala logo">
+      <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" width="112" height="112" alt="NaukriSala logo">
       <span class="brand-word">naukrisala<span class="brand-dot">.</span></span>
     </a>
     <nav class="nav-links" id="navLinks">
@@ -733,7 +733,7 @@ def chrome(prefix):
   <div class="wrap footer-grid">
     <div class="foot-brand">
       <a class="brand" href="{home}">
-        <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" width="1024" height="1024" alt="NaukriSala logo">
+        <img class="brand-mark-img" src="{prefix}assets/brand/ns-logo-blue.png" width="112" height="112" alt="NaukriSala logo">
         <span class="brand-word">naukrisala<span class="brand-dot">.</span></span>
       </a>
       <div class="foot-social">
@@ -1382,11 +1382,11 @@ for p in POSTS:
     img = featured_image_for(p)
     hero_alt = html.escape(img["alt"])
     if img.get("variants"):
-        hero = (f'<figure class="post-hero"><picture><source type="image/webp" srcset="../{img["large"]} 1200w, ../{img["master"]} 1600w" sizes="(max-width: 760px) 100vw, 760px"><img src="../{img["large"]}" srcset="../{img["large"]} 1200w, ../{img["master"]} 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="{hero_alt}" decoding="async"></picture></figure>')
+        hero = (f'<figure class="post-hero"><picture><source type="image/webp" srcset="../{img["large"]} 1200w, ../{img["master"]} 1600w" sizes="(max-width: 760px) 100vw, 760px"><img fetchpriority="high" src="../{img["large"]}" srcset="../{img["large"]} 1200w, ../{img["master"]} 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="675" alt="{hero_alt}" decoding="async"></picture></figure>')
     else:
         # Legacy single file: plain <img> with its TRUE dimensions, as
         # the live page already had it — no invented srcset, no 1200x675.
-        hero = (f'<figure class="post-hero"><img src="../{img["large"]}" width="{img["width"]}" height="{img["height"]}" alt="{hero_alt}" decoding="async"></figure>')
+        hero = (f'<figure class="post-hero"><img fetchpriority="high" src="../{img["large"]}" width="{img["width"]}" height="{img["height"]}" alt="{hero_alt}" decoding="async"></figure>')
     cta_label, cta_href = TRACK_COURSE[p['track']]
     # Per-post CTA anchor (posts.js "course_cta") when present, for the
     # track's own course page only — never overrides a non-course CTA

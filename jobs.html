@@ -247,7 +247,7 @@
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="./">
-      <img class="brand-mark-img" src="assets/brand/ns-logo-blue.png" width="1024" height="1024" alt="NaukriSala logo">
+      <img class="brand-mark-img" src="assets/brand/ns-logo-blue.png" width="112" height="112" alt="NaukriSala logo">
       <span class="brand-word">naukrisala<span class="brand-dot">.</span></span>
     </a>
     <nav class="nav-links" id="navLinks">
@@ -452,7 +452,7 @@
   <div class="wrap footer-grid">
     <div class="foot-brand">
       <a class="brand" href="./">
-        <img class="brand-mark-img" src="assets/brand/ns-logo-blue.png" width="1024" height="1024" alt="NaukriSala logo">
+        <img class="brand-mark-img" src="assets/brand/ns-logo-blue.png" width="112" height="112" alt="NaukriSala logo">
         <span class="brand-word">naukrisala<span class="brand-dot">.</span></span>
       </a>
       <div class="foot-social">
@@ -514,7 +514,7 @@ const board = document.getElementById('board');
    #bcJobs stayed frozen. Hoisted to top level so both scripts share ONE
    jobs.json fetch; nothing here issues a second request. */
 let LOGO_LOCAL = {};
-const logoManifestPromise = fetch('assets/logos/manifest.json?v=20261119a').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const logoManifestPromise = fetch('assets/logos/manifest.json?v=20261209a').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 const jobsPromise = fetch('jobs.json?v=202612090305').then(r => { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); });
 /* First render waits for the logo manifest too, so cards use local logos from the start. */
 const boardReady = Promise.all([jobsPromise, logoManifestPromise]).then(([d, man]) => { LOGO_LOCAL = man || {}; return d; });

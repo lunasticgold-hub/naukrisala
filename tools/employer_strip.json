@@ -65,7 +65,7 @@
  },
  {
   "name": "Visa",
-  "logo": "visa.ico"
+  "logo": "visa.png"
  },
  {
   "name": "HSBC",
@@ -361,7 +361,7 @@
  },
  {
   "name": "Capco",
-  "logo": "capco.ico"
+  "logo": "capco.png"
  },
  {
   "name": "Circle",
@@ -489,7 +489,7 @@
  },
  {
   "name": "Baxter",
-  "logo": "baxter.ico"
+  "logo": "baxter.png"
  },
  {
   "name": "Birlasoft",
@@ -713,7 +713,7 @@
  },
  {
   "name": "RSM",
-  "logo": "rsm.ico"
+  "logo": "rsm.png"
  },
  {
   "name": "Sagility",
@@ -757,7 +757,7 @@
  },
  {
   "name": "TIAA",
-  "logo": "tiaa.ico"
+  "logo": "tiaa.png"
  },
  {
   "name": "Trigger Education Services",
@@ -1645,7 +1645,7 @@
  },
  {
   "name": "Lonza",
-  "logo": "lonza.ico"
+  "logo": "lonza.png"
  },
  {
   "name": "Lowe's Home Centers",
