@@ -534,13 +534,11 @@
 <script src="counselling.js?v=20261203a"></script>
 <script src="contact-float.js?v=20261123c"></script>
 <script>
-/* Course-page live openings: counted from jobs.json on every load, same as the jobs board, so this page can never drift from the board again. The static number above is the 2026-12-09 fallback. */
+/* Course-page live openings: counted from board-counts.json on every load, same as the jobs board, so this page can never drift from the board again. The static number above is the 2026-12-09 fallback. */
 (function () {
   if (!('fetch' in window)) return;
-  fetch('jobs.json').then(function (r) { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); }).then(function (d) {
-    var jobs = d.jobs || []; if (!jobs.length) return;
-    var byCourse = {};
-    jobs.forEach(function (j) { byCourse[j.course] = (byCourse[j.course] || 0) + 1; });
+  fetch('board-counts.json').then(function (r) { if (!r.ok) throw new Error('board-counts fetch failed'); return r.json(); }).then(function (d) {
+    var byCourse = d.by_course || {};
     document.querySelectorAll('[data-openings]').forEach(function (el) {
       var n = byCourse[el.getAttribute('data-openings')];
       var b = el.querySelector('b');

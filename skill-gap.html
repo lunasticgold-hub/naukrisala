@@ -399,10 +399,9 @@ $('sgTrack').addEventListener('change', renderChecklist);
 renderChecklist();
 
 if ('fetch' in window) {
-  fetch('jobs.json').then(r => r.ok ? r.json() : null).then(d => {
-    if (!d || !d.jobs) return;
-    liveOpenings = {};
-    d.jobs.forEach(j => { liveOpenings[j.course] = (liveOpenings[j.course] || 0) + 1; });
+  fetch('board-counts.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.by_course) return;
+    liveOpenings = d.by_course;
     updateResult();
   }).catch(() => { /* static fallback stays */ });
 }

@@ -439,17 +439,16 @@
     }, { threshold: 0.4 });
     document.querySelectorAll('.hcount').forEach(function (el) { io.observe(el); });
   }
-  /* live board: real totals + freshest AML/KYC openings */
+  /* Live board counts: board-counts.json is a ~15 KB summary written by
+     tools/sync_job_counts.py with every daily refresh, with the same numbers
+     as jobs.json without the 9.5 MB download. */
   if (!('fetch' in window)) return;
-  fetch('jobs.json').then(function (r) {
-    if (!r.ok) throw new Error('jobs fetch failed');
+  fetch('board-counts.json').then(function (r) {
+    if (!r.ok) throw new Error('board-counts fetch failed');
     return r.json();
   }).then(function (d) {
-    var jobs = d.jobs || [];
-    if (!jobs.length) return;
-    var total = d.total || jobs.length;
-    var aml = 0;
-    jobs.forEach(function (j) { if (j.course === 'aml-kyc') aml++; });
+    var total = d.total || 0;
+    var aml = d.aml || 0;
     document.querySelectorAll('[data-live-total]').forEach(function (el) {
       el.setAttribute('data-target', total); el.textContent = fmt(total);
     });
@@ -458,36 +457,11 @@
     });
     var dFmt = d.fetched_at ? new Date(d.fetched_at + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
     if (dFmt) document.querySelectorAll('[data-counted-date]').forEach(function (el) { el.textContent = dFmt; });
-    var byCourse = {};
-    jobs.forEach(function (j) { byCourse[j.course] = (byCourse[j.course] || 0) + 1; });
+    var byCourse = d.by_course || {};
     document.querySelectorAll('[data-openings]').forEach(function (el) {
       var n = byCourse[el.getAttribute('data-openings')];
       if (n !== undefined) el.innerHTML = '<b>' + fmt(n) + '</b> live openings';
     });
-    var byEmp = {};
-    jobs.forEach(function (j) { if (j.company) byEmp[j.company] = (byEmp[j.company] || 0) + 1; });
-    document.querySelectorAll('[data-emp]').forEach(function (el) {
-      var n = byEmp[el.getAttribute('data-emp')] || 0;
-      var sm = el.querySelector('small');
-      if (n > 0) { if (sm) sm.textContent = fmt(n) + ' openings'; }
-      else { el.style.display = 'none'; }
-    });
-    var kw = /(aml|kyc|sanction|transaction monitoring|financial crime|compliance|due diligence)/i;
-    var fresh = jobs.filter(function (j) {
-      return j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '');
-    }).sort(function (a, b) {
-      return String(b.fetched || b.created || '').localeCompare(String(a.fetched || a.created || ''));
-    }).slice(0, 4);
-    var box = document.getElementById('bcJobs');
-    if (!box || !fresh.length) return;
-    var now = Date.now();
-    box.innerHTML = fresh.map(function (j) {
-      var isNew = j.fetched && (now - new Date(j.fetched).getTime()) < 2 * 864e5;
-      var meta = [j.company, j.city || ''].filter(Boolean).join(' · ');
-      return '<a class="bc-job" href="' + esc(j.url || 'jobs') + '" target="_blank" rel="noopener"><h4>' +
-        esc(j.title) + (isNew ? '<span class="bc-new">New</span>' : '') +
-        '</h4><p><b>' + esc(j.company || '') + '</b>' + (j.city ? ' · ' + esc(j.city) : '') + '</p></a>';
-    }).join('');
   }).catch(function () { /* static fallback stays */ });
 })();
 </script>

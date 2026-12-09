@@ -20,8 +20,9 @@ const COURSES = [
 ];
 
 /* Per-track live-openings counts, counted from jobs.json on 2026-12-09.
-   The homepage, courses page and course pages refresh them from jobs.json
-   on every load — these values are the static fallback. Keys are jobs.json course slugs. */
+   The homepage, courses page and course pages refresh them from
+   board-counts.json on every load — these values are the static fallback.
+   Keys are jobs.json course slugs. */
 const COURSE_SLUGS = {
   "AML & KYC Analyst": "aml-kyc",
   "ServiceNow Developer": "servicenow",

@@ -2,10 +2,13 @@
 """One source of truth for live job counts on naukrisala.in.
 
 Reads jobs.json and rewrites every static count fallback in the HTML/JS so
-no page can show a different number from the board. The live JS fetch
-scripts (index.html, jobs.html, courses.html, how-it-works.html) overwrite
-these fallbacks from jobs.json on every load; the fallbacks are what
-crawlers and no-JS readers see, so they must match too.
+no page can show a different number from the board. It also writes the
+tiny board-counts.json the live scripts fetch on every load (index.html,
+courses.html, how-it-works.html, the 15 course pages, skill-gap.html), with
+the same numbers as jobs.json without the 9.5 MB download, so the logo
+strip is not starved of bandwidth on every page load. Only jobs.html,
+the board itself, still fetches the full jobs.json. The fallbacks are
+what crawlers and no-JS readers see, so they must match too.
 
 Usage:
   python3 tools/sync_job_counts.py [--check] [--dry-run]
@@ -150,6 +153,47 @@ def load():
         "android": by_course.get("android", 0),
         "jobs": jobs,
     }
+
+
+def board_counts_payload(c):
+    """The board-counts.json payload: every number the live scripts on
+    content pages need, pre-computed so no page downloads the 9.5 MB
+    jobs.json just to refresh a count (that download used to compete
+    with the employer-strip logos for bandwidth on every load).
+    by_emp is restricted to the employers in the homepage strip — the
+    only data-emp elements on the site — and keyed by emp_key, exactly
+    as the index.html lookup expects."""
+    strip_keys = {emp_key(e["name"]) for e in load_employer_strip()}
+    counts = employer_counts(c["jobs"])
+    return {
+        "fetched_at": c["fetched"],
+        "date": c["date"],
+        "total": c["total"],
+        "aml": c["aml"],
+        "by_course": {k: c["by_course"].get(k, 0)
+                      for k in sorted(c["by_course"])},
+        "by_emp": {k: counts[k] for k in sorted(counts) if k in strip_keys},
+    }
+
+
+def sync_board_counts(c):
+    """Write board-counts.json from the validated snapshot; in --check
+    mode, fail if the committed file differs instead of writing."""
+    rel = "board-counts.json"
+    want = json.dumps(board_counts_payload(c), indent=1,
+                      sort_keys=True) + "\n"
+    try:
+        cur = read(rel)
+    except FileNotFoundError:
+        cur = None
+    if CHECK:
+        if cur != want:
+            fail(f"{rel}: does not match jobs.json — rerun sync_job_counts.py")
+        return
+    if cur != want:
+        write(rel, want)
+        CHANGES.append(f"{rel}: regenerated from jobs.json "
+                       f"({len(json.loads(want)['by_emp'])} strip employers)")
 
 
 # --- source groups: the documented mapping (see index.html comment) ---
@@ -880,6 +924,7 @@ def main():
     c = load()
     print(f"jobs.json: total {fmt(c['total'])}, AML {fmt(c['aml'])}, "
           f"companies {fmt(c['companies'])}, counted {c['date']}")
+    sync_board_counts(c)
     files = {}
     files["index.html"] = sync_index(c, read("index.html"))
     files["index.html"] = sync_employer_strip(c, files["index.html"])
