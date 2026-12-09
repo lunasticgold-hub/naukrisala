@@ -181,6 +181,9 @@ function initCoursesDropdown() {
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "courses-toggle";
+  // Carry over the link's inline style (e.g. the blue active-page style),
+  // so the toggle shows the same active state the link had.
+  if (coursesLink.getAttribute("style")) toggle.setAttribute("style", coursesLink.getAttribute("style"));
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-haspopup", "true");
   toggle.innerHTML = 'Courses <span class="chev">▾</span>';

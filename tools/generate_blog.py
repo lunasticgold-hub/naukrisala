@@ -720,7 +720,7 @@ def chrome(prefix):
       <a href="{prefix}jobs">Jobs</a>
       <a href="{prefix}ai-tools">AI Tools</a>
       <a href="{prefix}faq">FAQ</a>
-      <a href="{prefix}blog">Blog</a>
+      <a href="{prefix}blog" style="color:var(--brand-blue-text);font-weight:700">Blog</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-outline btn-sm nav-contact" href="{home}contact">Contact</a>
