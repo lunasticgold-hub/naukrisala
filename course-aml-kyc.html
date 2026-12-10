@@ -470,7 +470,7 @@
 <script src="counselling.js?v=20261203a"></script>
 <script src="contact-float.js?v=20261123c"></script>
 <script>
-/* Course-page live openings: counted from board-counts.json on every load, same as the jobs board, so this page can never drift from the board again. The static number above is the 2026-12-09 fallback. */
+/* Course-page live openings: counted from board-counts.json on every load, same as the jobs board, so this page can never drift from the board again. The static number above is the 2026-12-10 fallback. */
 (function () {
   if (!('fetch' in window)) return;
   fetch('board-counts.json').then(function (r) { if (!r.ok) throw new Error('board-counts fetch failed'); return r.json(); }).then(function (d) {
