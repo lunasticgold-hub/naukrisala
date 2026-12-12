@@ -26,7 +26,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = [
-    "jobs.json", "index.html", "track-record.html", "placements.js",
+    "jobs.json", "board-counts.json", "index.html", "track-record.html", "placements.js",
     "jobs.html", "courses.html", "how-it-works.html", "course-aml-kyc.html",
     "course-data-science-ai.html", "course-full-stack-python.html",
     "course-servicenow.html", "course-stom.html",
@@ -49,6 +49,11 @@ def build_copy(tmp):
     os.makedirs(os.path.join(tmp, "tools"), exist_ok=True)
     for rel in TOOLS:
         shutil.copy(os.path.join(ROOT, rel), os.path.join(tmp, rel))
+    # sync_job_counts reads real logo pixel dimensions for the employer
+    # strip <img> width/height; without the files the rebuilt strip
+    # differs from index.html and the control copy false-fails.
+    shutil.copytree(os.path.join(ROOT, "assets", "logos"),
+                    os.path.join(tmp, "assets", "logos"), dirs_exist_ok=True)
 
 
 def run_gate(tmp):

@@ -74,6 +74,12 @@ def main():
         fail("sync_job_counts.py --check failed:\n" + r.stdout.strip())
 
     # 2. no stale snapshot figure survives (formatted figures are unique to counts)
+    # A banned figure that coincides with a CURRENT count is not stale:
+    # on 12 Dec 2026 the Data Science & AI track legitimately hit 567,
+    # which false-failed this gate and aborted the daily refresh. The
+    # sync_job_counts --check above already verifies every fallback
+    # against jobs.json, so exempting current figures loses no coverage.
+    current_counts = {total, aml} | set(by_course.values())
     banned = ["7,293", "7,381", "1,169", "1,217"]
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [x for x in dirnames if x not in ("blog", "tools", ".git", "node_modules")]
@@ -85,10 +91,10 @@ def main():
                 continue
             text = read(rel)
             for b in banned:
-                if b in text:
+                if num(b) not in current_counts and b in text:
                     fail(f"{rel}: stale figure {b} still present")
             for pat in (r">697<", r">567<"):
-                if re.search(pat, text):
+                if int(pat.strip("><")) not in current_counts and re.search(pat, text):
                     fail(f"{rel}: stale figure {pat.strip('>')} still present as a count")
 
     # 3. learner stories LIVE from 3 Dec 2026 on the owner's order.
