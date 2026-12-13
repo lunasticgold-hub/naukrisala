@@ -19,7 +19,7 @@ const COURSES = [
   { name: "Database & Business Intelligence", tag: "SQL + BI tools", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/dbi.jpg", w: 500, h: 334 },
 ];
 
-/* Per-track live-openings counts, counted from jobs.json on 2026-12-12.
+/* Per-track live-openings counts, counted from jobs.json on 2026-12-13.
    The homepage, courses page and course pages refresh them from
    board-counts.json on every load — these values are the static fallback.
    Keys are jobs.json course slugs. */
