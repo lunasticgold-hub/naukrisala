@@ -20,3 +20,14 @@ To switch it on:
 
 Telegram: no channel URL was given, so no Telegram link was added. Share the
 URL and it goes in the footer next to the WhatsApp contact.
+
+## Daily sender (built 2026-12-16)
+`tools/send_job_alerts.py` runs daily after the jobs refresh. It matches
+signups to new jobs by track, dedupes via `ns_job_alert_sends`, caps at
+50 people/day, 5 jobs/person. Without WhatsApp Cloud API credentials it
+prints a manual digest with wa.me tap-to-send links. Add
+`WHATSAPP_TOKEN`, `PHONE_NUMBER_ID` and `JOB_ALERT_TEMPLATE` (approved
+template, body: "Hi {{1}}, new {{2}} openings on NaukriSala: {{3}}
+Reply STOP to stop alerts.") to `~/.config/naukrisala/secrets.env` and
+it sends automatically via Meta's official Cloud API. Opt-outs:
+set `opted_out=true` on the signup row.
