@@ -1,0 +1,27 @@
+{
+  "zone": "naukrisala.in",
+  "purpose": "One-hop 301 canonicalisation: www/http/.html variants to https://naukrisala.in clean URLs. Apply as Cloudflare Redirect Rules in the order listed, after the zone is active on Cloudflare and DNS records are proxied.",
+  "rules": [
+    {
+      "name": "SEO canonical: index.html to directory root",
+      "order": 1,
+      "match_expression": "(http.request.uri.path matches \"^(/.*)?/index\\\\.html$\") or (http.request.uri.path eq \"/index.html\")",
+      "target_expression": "concat(\"https://naukrisala.in\", regex_replace(http.request.uri.path, \"/index\\\\.html$\", \"/\"))",
+      "status_code": 301,
+      "preserve_query_string": true
+    },
+    {
+      "name": "SEO canonical: www, http and .html to https apex clean URL",
+      "order": 2,
+      "match_expression": "(http.host eq \"www.naukrisala.in\") or (not ssl) or (http.request.uri.path matches \"\\\\.html$\")",
+      "target_expression": "concat(\"https://naukrisala.in\", regex_replace(http.request.uri.path, \"\\\\.html$\", \"\"))",
+      "status_code": 301,
+      "preserve_query_string": true
+    }
+  ],
+  "notes": [
+    "Rule 2 matches every non-canonical combination (www, http, .html suffix) in a single rule, so www + http + .html still resolves in one hop.",
+    "Clean https apex URLs do not match either rule and pass through untouched.",
+    "Removed job pages: add their paths from jobs/removed-urls.json to a separate Cloudflare rule returning 410, or a redirect to /jobs if preferred; the static host cannot return 410 itself."
+  ]
+}
