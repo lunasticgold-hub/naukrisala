@@ -274,7 +274,7 @@ def publish_draft(sb, root, draft, dry_run, no_push):
         sm = sm.replace("</urlset>", sm_entry + "\n</urlset>", 1)
         with open(sitemap_path, "w", encoding="utf-8") as f:
             f.write(sm)
-    run(["git", "add", "posts.js", "blog.html", f"blog/{slug}.html", "sitemap.xml"], cwd=root)
+    run(["git", "add", "posts.js", "blog.html", f"blog/{slug}.html", "sitemap.xml", "sitemap-index.xml", "sitemap-pages.xml", "sitemap-blog.xml", "sitemap-jobs.xml"], cwd=root)
     run(["git", "commit", "-q", "-m", f"Admin blog: publish {slug}"], cwd=root)
     if no_push:
         print(f"  NO-PUSH published (not pushed): {slug}")

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://naukrisala.in/sitemap.xml
+Sitemap: https://naukrisala.in/sitemap-index.xml
 Sitemap: https://naukrisala.in/sitemap-images.xml

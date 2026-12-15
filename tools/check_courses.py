@@ -69,7 +69,7 @@ def main():
     job_counts = {}
     for job in jobs.get("jobs", []):
         job_counts[job.get("course")] = job_counts.get(job.get("course"), 0) + 1
-    sitemap = open(os.path.join(ROOT, "sitemap.xml"),
+    sitemap = open(os.path.join(ROOT, "sitemap-pages.xml"),
                    encoding="utf-8").read()
     script = open(os.path.join(ROOT, "script.js"), encoding="utf-8").read()
     contact = open(os.path.join(ROOT, "contact.html"),
@@ -187,7 +187,7 @@ def main():
         if canon != f"{SITE}/{page}":
             errors.append(f"{slug}: canonical {canon!r} != {SITE}/{page}")
         if f"<loc>{SITE}/{page}</loc>" not in sitemap:
-            errors.append(f"{slug}: canonical {SITE}/{page} not in sitemap.xml")
+            errors.append(f"{slug}: canonical {SITE}/{page} not in sitemap-pages.xml")
 
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
         h1 = text_of(h1.group(1)) if h1 else ""

@@ -288,10 +288,10 @@ def main():
     page = root / "blog" / f"{args.slug}.html"
     if not page.exists():
         raise SystemExit(f"expected page blog/{args.slug}.html was not generated")
-    sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+    sitemap = (root / "sitemap-blog.xml").read_text(encoding="utf-8")
     if f"blog/{args.slug}" not in sitemap:
-        raise SystemExit(f"blog/{args.slug} missing from sitemap.xml")
-    print(f"OK: blog/{args.slug} generated and in sitemap.xml")
+        raise SystemExit(f"blog/{args.slug} missing from sitemap-blog.xml")
+    print(f"OK: blog/{args.slug} generated and in sitemap-blog.xml")
     print("Next: review the page, then commit + push (script does not push).")
     return 0
 

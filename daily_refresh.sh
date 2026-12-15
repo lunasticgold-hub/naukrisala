@@ -112,18 +112,24 @@ if ! python3 tools/check_counts.py > /tmp/ns-check.log 2>&1; then
 fi
 tail -3 /tmp/ns-check.log
 rm -f "$ALERT_FILE"
+# SEO Phases 4-6: regenerate static AML job/city pages and split sitemaps
+# from the validated snapshot. Non-blocking: a generator failure keeps the
+# previous pages/sitemaps and never stops the board refresh.
+python3 tools/generate_job_pages.py 2>&1 | tail -2 || echo "[warn] job page generation failed"
+python3 sitemap_gen.py 2>&1 | tail -2 || echo "[warn] sitemap generation failed"
 
 # bump cache-buster so browsers pick up the fresh jobs.json
 V=$(date +%Y%m%d%H%M)
 sed -i "s|jobs.json?v=[0-9]*[a-z]*|jobs.json?v=${V}|" jobs.html
 
-if git diff --quiet jobs.json board-counts.json jobs.html index.html courses.html how-it-works.html course-aml-kyc.html course-data-science-ai.html course-full-stack-python.html course-servicenow.html course-stom.html course-power-bi.html course-data-analyst.html course-workday.html course-java-fullstack.html course-qa-testing.html course-ib-operations.html course-sap-fico.html course-web-development.html course-dotnet.html course-dbi.html script.js skill-gap.html naukrisala-vs-career-cracker.html; then
+if git diff --quiet jobs.json board-counts.json jobs.html sitemap.xml sitemap-index.xml sitemap-pages.xml sitemap-blog.xml sitemap-jobs.xml jobs/manifest.json jobs/removed-urls.json jobs/skip-log.json index.html courses.html how-it-works.html course-aml-kyc.html course-data-science-ai.html course-full-stack-python.html course-servicenow.html course-stom.html course-power-bi.html course-data-analyst.html course-workday.html course-java-fullstack.html course-qa-testing.html course-ib-operations.html course-sap-fico.html course-web-development.html course-dotnet.html course-dbi.html script.js skill-gap.html naukrisala-vs-career-cracker.html; then
   echo "no changes to push"
   exit 0
 fi
 
-git add jobs.json board-counts.json jobs.html index.html courses.html how-it-works.html course-aml-kyc.html course-data-science-ai.html course-full-stack-python.html course-servicenow.html course-stom.html course-power-bi.html course-data-analyst.html course-workday.html course-java-fullstack.html course-qa-testing.html course-ib-operations.html course-sap-fico.html course-web-development.html course-dotnet.html course-dbi.html script.js skill-gap.html naukrisala-vs-career-cracker.html ats_boards.json ats_boards2.json enterprise_boards.json aml_boards.json browser_boards.json career_pages.json fetch_remoteok.py fetch_muse.py \
+git add jobs.json board-counts.json jobs.html sitemap.xml sitemap-index.xml sitemap-pages.xml sitemap-blog.xml sitemap-jobs.xml jobs/manifest.json jobs/removed-urls.json jobs/skip-log.json ":(glob)jobs/*.html" ":(glob)jobs/aml-kyc/*.html" index.html courses.html how-it-works.html course-aml-kyc.html course-data-science-ai.html course-full-stack-python.html course-servicenow.html course-stom.html course-power-bi.html course-data-analyst.html course-workday.html course-java-fullstack.html course-qa-testing.html course-ib-operations.html course-sap-fico.html course-web-development.html course-dotnet.html course-dbi.html script.js skill-gap.html naukrisala-vs-career-cracker.html ats_boards.json ats_boards2.json enterprise_boards.json aml_boards.json browser_boards.json career_pages.json fetch_remoteok.py fetch_muse.py \
         jsearch_usage.json serpapi_usage.json 2>/dev/null
+git add -u -- ":(glob)jobs/*.html" ":(glob)jobs/aml-kyc/*.html" 2>/dev/null
 N=$(python3 -c "import json; print(json.load(open('jobs.json'))['total'])")
 AML=$(python3 -c "
 import json

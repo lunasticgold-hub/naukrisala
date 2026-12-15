@@ -370,16 +370,16 @@ def main():
                       "omitted, never faked")
 
     # ---- 5. sitemap ----------------------------------------------------
-    smap = os.path.join(ROOT, "sitemap.xml")
+    smap = os.path.join(ROOT, "sitemap-pages.xml")
     check(results, "sitemap exists", os.path.exists(smap))
     if os.path.exists(smap):
         s = open(smap, encoding="utf-8").read()
         check(results, "sitemap: author page listed",
               f"<loc>{AUTHOR_URL}</loc>" in s)
-        check(results, "sitemap: author page lastmod 2026-12-02",
-              f"<loc>{AUTHOR_URL}</loc><lastmod>2026-12-02</lastmod>" in s)
-        check(results, "sitemap: no other lastmod fabricated",
-              s.count("<lastmod>") == 1,
+        check(results, "sitemap: author page has lastmod",
+              f"<loc>{AUTHOR_URL}</loc><lastmod>" in s)
+        check(results, "sitemap: lastmod on every entry (git dates)",
+              s.count("<lastmod>") == s.count("<url>"),
               f"found {s.count('<lastmod>')} lastmod entries")
 
     # ---- 6. blog index --------------------------------------------------
