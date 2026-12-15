@@ -335,7 +335,7 @@ def build_graph(rel, title, desc, canonical, html=""):
         crumbs = _breadcrumb_list(canonical, html)
         if crumbs:
             graph.append(crumbs)
-    if rel in ("faq.html", "course-aml-kyc.html"):
+    if rel in ("index.html", "faq.html", "course-aml-kyc.html"):
         faq = build_faq(canonical, html)
         if faq:
             graph.append(faq)

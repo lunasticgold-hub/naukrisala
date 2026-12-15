@@ -1,0 +1,25 @@
+# NaukriSala
+
+> NaukriSala is a placement-first training academy in India, 100% online with live classes. Learners pay ₹15,000 once to start (after a free demo class); nothing more is due during training, and the remaining fee is paid only after placement, in installments from salary. NaukriSala is not Naukri.com.
+
+## Key facts
+
+- AML & KYC Analyst Batch 9 begins 10 January 2027. Free demo classes run 2–7 January 2027.
+- Programme length: 45 days (30 days of teaching + 15 days of interview preparation), one live class of 1 hour every day.
+- 15 placement tracks, including AML & KYC, Data Science & AI, Software Testing (QA), Full Stack Python, ServiceNow, Workday, SAP FICO, Power BI and IB Operations.
+- Open to graduates in any stream, including freshers; AML & KYC and several operations tracks need no coding or IT background.
+- Includes mock interviews, resume and LinkedIn profile building, and interviews arranged through NaukriSala's HR network. Placement assistance is not a guarantee of employment.
+- NaukriSala has not published a certificate policy for its courses.
+- Contact: +91 81206 94235 (call or WhatsApp).
+
+## Pages
+
+- [Home](https://naukrisala.in/): overview, fees, demo dates and FAQs.
+- [AML & KYC Analyst course](https://naukrisala.in/course-aml-kyc.html): Batch 9 syllabus, fee and demo details.
+- [All courses](https://naukrisala.in/courses.html): the 15 training tracks.
+- [Fees](https://naukrisala.in/fees.html): how the ₹15,000 onboarding fee and pay-after-placement model work.
+- [How it works](https://naukrisala.in/how-it-works.html): the training and placement process.
+- [FAQ](https://naukrisala.in/faq.html): common questions answered.
+- [Jobs board](https://naukrisala.in/jobs.html): live job openings refreshed daily; apply on the employer's own site.
+- [Blog](https://naukrisala.in/blog.html): career and course guides.
+- [Contact](https://naukrisala.in/contact.html): phone, WhatsApp and free demo booking.
