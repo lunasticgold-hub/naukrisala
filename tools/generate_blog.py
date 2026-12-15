@@ -797,7 +797,7 @@ def chrome(prefix):
     return nav, foot
 
 def head(title, desc, canon, prefix, og_type="website", og_image=None,
-         og_width=None, og_height=None, extra_css=()):
+         og_width=None, og_height=None, extra_css=(), exact_title=False):
     img = og_image or f"{BASE_URL}/assets/brand/ns-logo-blue.png"
     og_dims = ""
     if og_width and og_height:
@@ -819,17 +819,17 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None,
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{html.escape(title)} | NaukriSala</title>
+<title>{html.escape(title if exact_title else title + " | NaukriSala")}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="https://naukrisala.in/{canon}">
-<meta property="og:title" content="{html.escape(title)} | NaukriSala">
+<meta property="og:title" content="{html.escape(title if exact_title else title + ' | NaukriSala')}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="https://naukrisala.in/{canon}">
 <meta property="og:image" content="{img}">{og_dims}
 <meta property="og:site_name" content="NaukriSala">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{html.escape(title)} | NaukriSala">
+<meta name="twitter:title" content="{html.escape(title if exact_title else title + ' | NaukriSala')}">
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{img}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1406,7 +1406,7 @@ for p in POSTS:
     has_contents = len(headings) >= 1
     layout_class = ("post-layout" if has_contents
                     else "post-layout post-layout-single")
-    page = head(p['title'], p['excerpt'], f"blog/{p['slug']}", '../',
+    page = head(p.get('seoTitle', p['title']), p.get('seoDescription', p['excerpt']), f"blog/{p['slug']}", '../', exact_title=bool(p.get('seoTitle')),
                 og_type='article',
                 og_image=f"{BASE_URL}/{img['large']}",
                 og_width=img["width"], og_height=img["height"],
