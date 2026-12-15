@@ -20,6 +20,35 @@ import html as html_lib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# Story track label -> course page slug (owner order 2026-12-16: course
+# pages show only course-specific stories, homepage stays mixed).
+# Labels with no matching course (Cloud Computing, Cybersecurity,
+# DevOps, AWS Cloud) map to None: homepage + track-record only.
+TRACK_TO_COURSE = {
+    "AML & KYC": "aml-kyc", "AML & KYC Operations": "aml-kyc",
+    "AML Operations": "aml-kyc", "AML Investigations": "aml-kyc",
+    "AML Quality Control": "aml-kyc", "AML Case Investigation": "aml-kyc",
+    "KYC Remediation": "aml-kyc", "KYC & Customer Due Diligence": "aml-kyc",
+    "Corporate KYC": "aml-kyc", "Customer Onboarding": "aml-kyc",
+    "Enhanced Due Diligence": "aml-kyc", "PEP Screening": "aml-kyc",
+    "Transaction Monitoring": "aml-kyc", "Sanctions Screening": "aml-kyc",
+    "Sanctions Compliance": "aml-kyc", "Fraud Analytics": "aml-kyc",
+    "Fraud & AML Monitoring": "aml-kyc",
+    "Financial Crime Compliance": "aml-kyc",
+    "Financial Crime Investigations": "aml-kyc",
+    "Regulatory Compliance": "aml-kyc", "Risk Management": "aml-kyc",
+    "Investment Operations": "ib-operations",
+    "Financial Analysis": "ib-operations", "Equity Research": "ib-operations",
+    "Fund Accounting": "ib-operations", "Treasury Operations": "ib-operations",
+    "FP&A": "sap-fico", "Reconciliation": "sap-fico", "Payroll": "sap-fico",
+    "Taxation": "sap-fico", "Accounts Payable": "sap-fico",
+    "Accounts Receivable": "sap-fico",
+    "STOM": "stom", "IT Service Management": "stom",
+    "ServiceNow": "servicenow", "Data Science": "data-science-ai",
+    "Data Analytics": "data-analyst", "Software Testing": "qa-testing",
+    "Python Development": "python-fullstack",
+}
 SRC = ROOT / "track-record.html"
 OUT = ROOT / "placements.js"
 
@@ -52,6 +81,7 @@ for i in range(0, len(tokens), 2):
         'before': html_lib.unescape(re.sub(r'<[^>]+>', '', before.group(1))).strip(),
         'after': html_lib.unescape(re.sub(r'<[^>]+>', '', after.group(1))).strip(),
         'status': status,
+        'course': TRACK_TO_COURSE.get(segs[0]),
     })
 
 OUT.write_text(

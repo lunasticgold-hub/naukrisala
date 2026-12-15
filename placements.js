@@ -8,7 +8,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.6x salary jump",
   "before": "₹7.8 LPA as Support Team Lead",
   "after": "₹20.4 LPA as Service Delivery Manager",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "stom"
  },
  {
   "name": "Sneha T.",
@@ -18,7 +19,8 @@ window.NS_PLACEMENTS = [
   "jump": "3.4x salary jump",
   "before": "₹5.4 LPA as System Administrator",
   "after": "₹18.5 LPA as ServiceNow Consultant",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "servicenow"
  },
  {
   "name": "Kavya R.",
@@ -28,7 +30,8 @@ window.NS_PLACEMENTS = [
   "jump": "3.2x salary jump",
   "before": "₹3.5 LPA as BPO Executive",
   "after": "₹11.2 LPA as KYC Compliance Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Aditya K.",
@@ -38,7 +41,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.3x salary jump",
   "before": "₹6.5 LPA as Software Engineer",
   "after": "₹14.8 LPA as Data Science Engineer",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "data-science-ai"
  },
  {
   "name": "Rohan M.",
@@ -48,7 +52,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA as IT Support Engineer",
   "after": "₹12 LPA as Cloud Engineer",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": null
  },
  {
   "name": "Ananya S.",
@@ -58,7 +63,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.6x salary jump",
   "before": "₹4.5 LPA as Desktop Support Analyst",
   "after": "₹11.7 LPA as Security Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": null
  },
  {
   "name": "Arjun K.",
@@ -68,7 +74,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹3.6 LPA as MIS Executive",
   "after": "₹9 LPA as Data Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "data-analyst"
  },
  {
   "name": "Priya R.",
@@ -78,7 +85,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.8x salary jump",
   "before": "₹5 LPA as Junior System Engineer",
   "after": "₹14 LPA as DevOps Engineer",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": null
  },
  {
   "name": "Karan B.",
@@ -88,7 +96,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.2 LPA as Technical Support Associate",
   "after": "₹10.5 LPA as AWS Cloud Engineer",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": null
  },
  {
   "name": "Neha P.",
@@ -98,7 +107,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹3.8 LPA as Manual Tester",
   "after": "₹9.5 LPA as Automation Test Engineer",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "qa-testing"
  },
  {
   "name": "Aditya V.",
@@ -108,7 +118,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.8x salary jump",
   "before": "₹4.5 LPA as Technical Associate",
   "after": "₹12.6 LPA as Python Developer",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "python-fullstack"
  },
  {
   "name": "Ishita N.",
@@ -118,7 +129,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.6x salary jump",
   "before": "₹4.2 LPA as Helpdesk Analyst",
   "after": "₹10.9 LPA as ITSM Consultant",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "stom"
  },
  {
   "name": "Rahul T.",
@@ -128,7 +140,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.2 LPA as Banking Associate",
   "after": "₹10.5 LPA as AML Investigator",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Meera J.",
@@ -138,7 +151,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹3.6 LPA as Customer Service Executive",
   "after": "₹9 LPA as Transaction Monitoring Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Dev S.",
@@ -148,7 +162,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA as Operations Associate",
   "after": "₹12 LPA as Financial Crime Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Pooja A.",
@@ -158,7 +173,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹3.9 LPA as Back Office Executive",
   "after": "₹9.8 LPA as Sanctions Compliance Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Nikhil G.",
@@ -168,7 +184,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.3x salary jump",
   "before": "₹4.1 LPA as KYC Associate",
   "after": "₹9.4 LPA as Senior KYC Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Riya C.",
@@ -178,7 +195,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.6x salary jump",
   "before": "₹4.5 LPA as Banking Operations Executive",
   "after": "₹11.7 LPA as Fraud Risk Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Aman D.",
@@ -188,7 +206,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA as Loan Processing Associate",
   "after": "₹12 LPA as Credit Risk Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Simran W.",
@@ -198,7 +217,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.2 LPA as Process Associate",
   "after": "₹10.5 LPA as Investment Operations Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "ib-operations"
  },
  {
   "name": "Varun L.",
@@ -208,7 +228,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.6x salary jump",
   "before": "₹3.6 LPA as Documentation Executive",
   "after": "₹9.4 LPA as Compliance Specialist",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Aditi M.",
@@ -218,7 +239,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.2 LPA as Accounts Executive",
   "after": "₹10.5 LPA as Financial Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "ib-operations"
  },
  {
   "name": "Harsh P.",
@@ -228,7 +250,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA as Junior Accountant",
   "after": "₹12 LPA as FP&A Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "sap-fico"
  },
  {
   "name": "Tanya K.",
@@ -238,7 +261,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹5.4 LPA as Finance Associate",
   "after": "₹13.5 LPA as Equity Research Associate",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "ib-operations"
  },
  {
   "name": "Siddharth N.",
@@ -248,7 +272,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹3.6 LPA as Finance Operations Associate",
   "after": "₹8.6 LPA as Reconciliation Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "sap-fico"
  },
  {
   "name": "Muskan B.",
@@ -258,7 +283,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹3.2 LPA as HR & Payroll Executive",
   "after": "₹7.7 LPA as Payroll Specialist",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "sap-fico"
  },
  {
   "name": "Yash R.",
@@ -268,7 +294,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹4.5 LPA as Tax Associate",
   "after": "₹10.8 LPA as Tax Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "sap-fico"
  },
  {
   "name": "Divya S.",
@@ -278,7 +305,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.3x salary jump",
   "before": "₹3.8 LPA as AP Executive",
   "after": "₹8.7 LPA as Senior AP Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "sap-fico"
  },
  {
   "name": "Mohit J.",
@@ -288,7 +316,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹3.5 LPA as AR Associate",
   "after": "₹8.4 LPA as AR Specialist",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "sap-fico"
  },
  {
   "name": "Nandini P.",
@@ -298,7 +327,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹4.8 LPA as Finance Executive",
   "after": "₹11.5 LPA as Treasury Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "ib-operations"
  },
  {
   "name": "Akash V.",
@@ -308,7 +338,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹4.2 LPA as Process Associate",
   "after": "₹10.1 LPA as Fund Accountant",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "ib-operations"
  },
  {
   "name": "Akash J.",
@@ -318,7 +349,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹3.8 LPA as BPO Executive",
   "after": "₹9.5 LPA as AML/KYC Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Ankit S.",
@@ -328,7 +360,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹3.6 LPA as Process Associate",
   "after": "₹9 LPA as AML Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Priyanka M.",
@@ -338,7 +371,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹4.2 LPA as Customer Service Associate",
   "after": "₹10 LPA as CDD Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Rahul P.",
@@ -348,7 +382,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.8 LPA as KYC Executive",
   "after": "₹12 LPA as EDD Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Sneha K.",
@@ -358,7 +393,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹3.8 LPA as BPO Associate",
   "after": "₹9.5 LPA as Transaction Monitoring Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Amit R.",
@@ -368,7 +404,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.3x salary jump",
   "before": "₹5.2 LPA as Banking Operations Associate",
   "after": "₹12 LPA as Sanctions Screening Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Pallavi D.",
@@ -378,7 +415,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4 LPA as Operations Executive",
   "after": "₹10 LPA as Financial Crime Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Sandeep V.",
@@ -388,7 +426,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.2x salary jump",
   "before": "₹4.5 LPA as KYC Associate",
   "after": "₹9.9 LPA as AML Quality Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Ritika A.",
@@ -398,7 +437,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹3.4 LPA as Customer Support Executive",
   "after": "₹8.2 LPA as KYC Onboarding Specialist",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Mohit N.",
@@ -408,7 +448,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.3x salary jump",
   "before": "₹4.8 LPA as Banking Process Associate",
   "after": "₹11 LPA as PEP Screening Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Divya R.",
@@ -418,7 +459,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹3.6 LPA as Documentation Executive",
   "after": "₹9 LPA as KYC Remediation Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Kunal B.",
@@ -428,7 +470,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹5 LPA as Customer Operations Analyst",
   "after": "₹12 LPA as Fraud Monitoring Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Shalini T.",
@@ -438,7 +481,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.4x salary jump",
   "before": "₹4.2 LPA as Banking Associate",
   "after": "₹10 LPA as Corporate KYC Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Varun S.",
@@ -448,7 +492,8 @@ window.NS_PLACEMENTS = [
   "jump": "2.5x salary jump",
   "before": "₹4.4 LPA as Process Executive",
   "after": "₹11 LPA as AML Investigation Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  },
  {
   "name": "Neha G.",
@@ -458,6 +503,7 @@ window.NS_PLACEMENTS = [
   "jump": "2.3x salary jump",
   "before": "₹5.2 LPA as Operations Analyst",
   "after": "₹12 LPA as Compliance Analyst",
-  "status": "evidence pending"
+  "status": "evidence pending",
+  "course": "aml-kyc"
  }
 ];

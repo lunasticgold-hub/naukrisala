@@ -31,10 +31,16 @@
   sections.forEach(function (section) {
     var track = section.querySelector('.pl-track');
     if (!track) return;
+    // Course pages carry data-course and show only that course's
+    // stories (owner order 2026-12-16); homepage has no data-course
+    // and stays mixed with all stories.
+    var course = section.getAttribute('data-course');
+    var mine = course ? data.filter(function (p) { return p.course === course; }) : data;
+    if (!mine.length) { section.hidden = true; return; }
     var countEl = section.querySelector('[data-pl-count]');
-    if (countEl) countEl.textContent = data.length;
+    if (countEl) countEl.textContent = mine.length;
 
-    var half = data.map(cardHTML).join('');
+    var half = mine.map(cardHTML).join('');
     track.innerHTML = half + half;
     var cards = track.querySelectorAll('.pl-card');
     if (!cards.length) return;

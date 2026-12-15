@@ -436,10 +436,11 @@ def main():
                                   course["name"]),
                               variant="block"))
         out = out.replace("%%POPUP%%", popup_html(course["name"]))
+        out = out.replace("%%COURSE_SLUG%%", slug)
         out = out.replace("%%RELATED%%", related)
         leftover = [t for t in ("%%TITLE%%", "%%META_DESCRIPTION%%",
                                 "%%CANONICAL%%", "%%JSON_LD%%", "%%BODY%%",
-                                "%%FAQ%%", "%%COUNSELLING%%", "%%POPUP%%",
+                                "%%FAQ%%", "%%COUNSELLING%%", "%%POPUP%%", "%%COURSE_SLUG%%",
                                 "%%RELATED%%") if t in out]
         if leftover:
             errors.append(f"{slug}: unreplaced tokens {leftover}")
