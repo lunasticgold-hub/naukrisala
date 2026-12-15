@@ -37,146 +37,7 @@
 <link rel="icon" type="image/png" href="../assets/brand/ns-logo-blue.png">
 
 <!-- NS-JSONLD-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://naukrisala.in/#organization",
-      "name": "NaukriSala",
-      "url": "https://naukrisala.in/",
-      "description": "NaukriSala is a placement-first training academy, 100% online.",
-      "logo": "https://naukrisala.in/assets/brand/ns-logo-blue.png"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://naukrisala.in/#website",
-      "url": "https://naukrisala.in/",
-      "name": "NaukriSala",
-      "publisher": {
-        "@id": "https://naukrisala.in/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "headline": "Train-test split: avoiding false confidence",
-      "description": "Testing on the same data you trained on flatters every model, so hold out data before you believe any score.",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://naukrisala.in/blog/train-test-split-false-confidence"
-      },
-      "author": {
-        "@id": "https://naukrisala.in/authors/abhigyan-rai#person"
-      },
-      "publisher": {
-        "@id": "https://naukrisala.in/#organization"
-      },
-      "image": "https://naukrisala.in/assets/blog/train-test-split-false-confidence/featured-1200.webp",
-      "datePublished": "2026-10-25",
-      "dateModified": "2026-12-02"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://naukrisala.in/blog/train-test-split-false-confidence#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://naukrisala.in/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blog",
-          "item": "https://naukrisala.in/blog"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Data Science & AI",
-          "item": "https://naukrisala.in/blog?topic=data-science-ai"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Train-test split: avoiding false confidence",
-          "item": "https://naukrisala.in/blog/train-test-split-false-confidence"
-        }
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://naukrisala.in/authors/abhigyan-rai#person",
-      "name": "Abhigyan Rai",
-      "url": "https://naukrisala.in/authors/abhigyan-rai",
-      "sameAs": [
-        "https://www.linkedin.com/in/abhigyan-r-60a98b441/"
-      ],
-      "jobTitle": "Founder",
-      "worksFor": {
-        "@id": "https://naukrisala.in/#organization"
-      },
-      "description": "Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India. His work focuses on making complex career topics easier to understand through clear explanations, practical examples and direct connections between learning and current job opportunities."
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://naukrisala.in/blog/train-test-split-false-confidence#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is a train-test split?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A train-test split holds out part of the data before training, then tests only on the held-out part. A model that has seen the answers during training will score well on those answers: that score says nothing about new data, so the split is what makes the score honest."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why split data before training a model?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Because testing on the same data you trained on flatters every model. The held-out test set is the only honest measure of how the model does on data it has never seen. Which is exactly what it will face live."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is data leakage in a train-test split?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Leakage is information from the test set reaching the model during training, most commonly by fitting a scaler or imputation on all the data before splitting. The model has then seen the test rows in disguise, and the test score is no longer honest. Split first, then preprocess."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much data should go in the test set?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A common split is 80% training and 20% test. With very little data, use cross-validation instead of a single split so every row gets tested once. The exact ratio matters less than keeping the test set untouched during model selection."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is stratified sampling in a train-test split?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Stratifying keeps each class in both parts in roughly its original proportion. Without it, a rare class can vanish from the test set entirely, and the test score then says nothing about that class."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What train-test split questions come up in interviews?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Explain why you split, what leakage is and how it happens, how you would choose the split ratio, and what a large gap between training and test scores tells you. Interviewers also ask when you would use cross-validation instead."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://naukrisala.in/#organization", "name": "NaukriSala", "url": "https://naukrisala.in/", "description": "NaukriSala is a placement-first training academy, 100% online.", "logo": "https://naukrisala.in/assets/brand/ns-logo-blue.png"}, {"@type": "WebSite", "@id": "https://naukrisala.in/#website", "url": "https://naukrisala.in/", "name": "NaukriSala", "publisher": {"@id": "https://naukrisala.in/#organization"}}, {"@type": "Article", "headline": "Train-test split: avoiding false confidence", "description": "Testing on the same data you trained on flatters every model, so hold out data before you believe any score.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naukrisala.in/blog/train-test-split-false-confidence"}, "author": {"@id": "https://naukrisala.in/authors/abhigyan-rai#person"}, "publisher": {"@id": "https://naukrisala.in/#organization"}, "image": ["https://naukrisala.in/assets/blog/train-test-split-false-confidence/featured-1200.webp", {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/train-test-split-false-confidence/train-test-split-avoiding-false-confidence-data-science.webp", "width": 1600, "height": 900, "caption": "Train-test split: avoiding false confidence"}, {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/train-test-split-false-confidence/doing-the-split-properly-data-science.webp", "width": 1600, "height": 900, "caption": "Doing the split properly"}, {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/train-test-split-false-confidence/worked-example-the-leak-that-flattered-the-data-science.webp", "width": 1600, "height": 900, "caption": "Worked example: the leak that flattered the score"}, {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/train-test-split-false-confidence/questions-readers-ask-data-science.webp", "width": 1600, "height": 900, "caption": "Questions readers ask"}, {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/train-test-split-false-confidence/answers-in-brief-data-science.webp", "width": 1600, "height": 900, "caption": "Answers in brief"}], "datePublished": "2026-10-25", "dateModified": "2026-12-02"}, {"@type": "BreadcrumbList", "@id": "https://naukrisala.in/blog/train-test-split-false-confidence#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://naukrisala.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://naukrisala.in/blog"}, {"@type": "ListItem", "position": 3, "name": "Data Science & AI", "item": "https://naukrisala.in/blog?topic=data-science-ai"}, {"@type": "ListItem", "position": 4, "name": "Train-test split: avoiding false confidence", "item": "https://naukrisala.in/blog/train-test-split-false-confidence"}]}, {"@type": "Person", "@id": "https://naukrisala.in/authors/abhigyan-rai#person", "name": "Abhigyan Rai", "url": "https://naukrisala.in/authors/abhigyan-rai", "sameAs": ["https://www.linkedin.com/in/abhigyan-r-60a98b441/"], "jobTitle": "Founder", "worksFor": {"@id": "https://naukrisala.in/#organization"}, "description": "Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India. His work focuses on making complex career topics easier to understand through clear explanations, practical examples and direct connections between learning and current job opportunities."}, {"@type": "FAQPage", "@id": "https://naukrisala.in/blog/train-test-split-false-confidence#faq", "mainEntity": [{"@type": "Question", "name": "What is a train-test split?", "acceptedAnswer": {"@type": "Answer", "text": "A train-test split holds out part of the data before training, then tests only on the held-out part. A model that has seen the answers during training will score well on those answers: that score says nothing about new data, so the split is what makes the score honest."}}, {"@type": "Question", "name": "Why split data before training a model?", "acceptedAnswer": {"@type": "Answer", "text": "Because testing on the same data you trained on flatters every model. The held-out test set is the only honest measure of how the model does on data it has never seen. Which is exactly what it will face live."}}, {"@type": "Question", "name": "What is data leakage in a train-test split?", "acceptedAnswer": {"@type": "Answer", "text": "Leakage is information from the test set reaching the model during training, most commonly by fitting a scaler or imputation on all the data before splitting. The model has then seen the test rows in disguise, and the test score is no longer honest. Split first, then preprocess."}}, {"@type": "Question", "name": "How much data should go in the test set?", "acceptedAnswer": {"@type": "Answer", "text": "A common split is 80% training and 20% test. With very little data, use cross-validation instead of a single split so every row gets tested once. The exact ratio matters less than keeping the test set untouched during model selection."}}, {"@type": "Question", "name": "What is stratified sampling in a train-test split?", "acceptedAnswer": {"@type": "Answer", "text": "Stratifying keeps each class in both parts in roughly its original proportion. Without it, a rare class can vanish from the test set entirely, and the test score then says nothing about that class."}}, {"@type": "Question", "name": "What train-test split questions come up in interviews?", "acceptedAnswer": {"@type": "Answer", "text": "Explain why you split, what leakage is and how it happens, how you would choose the split ratio, and what a large gap between training and test scores tells you. Interviewers also ask when you would use cross-validation instead."}}]}]}</script>
 <!-- NS-JSONLD-END -->
 </head>
 <body>
@@ -226,7 +87,7 @@
 <aside class="post-contents" aria-label="Contents"><nav class="post-contents-nav" aria-label="Contents"><p class="post-contents-label">Contents</p><ol><li class="contents-h2"><a href="#doing-the-split-properly">Doing the split properly</a></li><li class="contents-h2"><a href="#worked-example-the-leak-that-flattered-the-score">Worked example: the leak that flattered the score</a></li><li class="contents-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="contents-h3"><a href="#what-is-a-train-test-split">What is a train-test split?</a></li><li class="contents-h3"><a href="#why-split-data-before-training-a-model">Why split data before training a model?</a></li><li class="contents-h3"><a href="#what-is-data-leakage-in-a-train-test-split">What is data leakage in a train-test split?</a></li><li class="contents-h3"><a href="#how-much-data-should-go-in-the-test-set">How much data should go in the test set?</a></li><li class="contents-h3"><a href="#what-is-stratified-sampling-in-a-train-test-split">What is stratified sampling in a train-test split?</a></li><li class="contents-h3"><a href="#what-train-test-split-questions-come-up-in-interviews">What train-test split questions come up in interviews?</a></li></ol></nav><a class="contents-guidance" href="#counselling">Ask for career guidance <span aria-hidden="true">&rarr;</span></a></aside>
         <div class="post-main">
 <details class="post-contents-mobile"><summary>Contents</summary><nav aria-label="Contents"><ol><li class="contents-h2"><a href="#doing-the-split-properly">Doing the split properly</a></li><li class="contents-h2"><a href="#worked-example-the-leak-that-flattered-the-score">Worked example: the leak that flattered the score</a></li><li class="contents-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="contents-h3"><a href="#what-is-a-train-test-split">What is a train-test split?</a></li><li class="contents-h3"><a href="#why-split-data-before-training-a-model">Why split data before training a model?</a></li><li class="contents-h3"><a href="#what-is-data-leakage-in-a-train-test-split">What is data leakage in a train-test split?</a></li><li class="contents-h3"><a href="#how-much-data-should-go-in-the-test-set">How much data should go in the test set?</a></li><li class="contents-h3"><a href="#what-is-stratified-sampling-in-a-train-test-split">What is stratified sampling in a train-test split?</a></li><li class="contents-h3"><a href="#what-train-test-split-questions-come-up-in-interviews">What train-test split questions come up in interviews?</a></li></ol></nav></details>
-          <div class="post-body"><p>A model that has seen the answers during training will score well on those answers. That score says nothing about new data. The train-test split fixes this by holding out part of the data before training, then testing only on the held-out part. It is a simple habit, and skipping it is the most common beginner mistake in machine learning.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/body-1.webp" alt="Train-test split: avoiding false confidence: A model that has seen the answers during training will score well on those answers.; That score says nothing about new data.; The train-test…" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Train-test split: avoiding false confidence</figcaption></figure><h2 id="doing-the-split-properly">Doing the split properly</h2><ul><li>Split before any preprocessing that learns from data, such as scaling or imputation, or information leaks into the test set.</li><li>Keep the test set untouched during model selection. Repeated peeking turns it into training data.</li><li>Stratify the split for classification, so each class appears in both parts in roughly its original proportion.</li><li>Report the test score alongside the training score. A large gap between them signals overfitting.</li></ul><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/body-2.webp" alt="Doing the split properly: Split before any preprocessing that learns from data, such as scaling or imputation.; Keep the test set untouched during model selection.; Stratify the split for…" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Doing the split properly</figcaption></figure><p>When a model scores far better in training than in testing, it has memorised, not learned. Trust the test score, and fix the model, not the split.</p><h2 id="worked-example-the-leak-that-flattered-the-score">Worked example: the leak that flattered the score</h2><p>Illustrative numbers from a 1,000-row dataset, split 800 for training and 200 for testing:</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/body-3.webp" alt="Worked example: the leak that flattered the score: Illustrative numbers from a 1,000-row dataset, split 800 for training and 200 for testing:; The first row leaks: the scaler learned the…" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Worked example: the leak that flattered the score</figcaption></figure><div class='table-wrap'><table><tr><th>How the split was done</th><th>Training score</th><th>Test score</th></tr><tr><td>Scaler fitted on all 1,000 rows, then split</td><td>96%</td><td>71%</td></tr><tr><td>Split first, scaler fitted on the 800 training rows only</td><td>84%</td><td>81%</td></tr></table></div><p>The first row leaks: the scaler learned the test rows' range before training, so the model had already seen the answers in disguise. The fix is order, not effort: split first, then fit every preprocessing step on the training part only. A 25-point gap between training and test scores is the giveaway: the model memorised, and the split was not clean.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/body-4.webp" alt="Questions readers ask: What is a train-test split?; Why split data before training a model?; What is data leakage in a train-test split?" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Questions readers ask</figcaption></figure><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-a-train-test-split">What is a train-test split?</h3><p>A train-test split holds out part of the data before training, then tests only on the held-out part. A model that has seen the answers during training will score well on those answers: that score says nothing about new data, so the split is what makes the score honest.</p><h3 id="why-split-data-before-training-a-model">Why split data before training a model?</h3><p>Because testing on the same data you trained on flatters every model. The held-out test set is the only honest measure of how the model does on data it has never seen. Which is exactly what it will face live.</p><h3 id="what-is-data-leakage-in-a-train-test-split">What is data leakage in a train-test split?</h3><p>Leakage is information from the test set reaching the model during training, most commonly by fitting a scaler or imputation on all the data before splitting. The model has then seen the test rows in disguise, and the test score is no longer honest. Split first, then preprocess.</p><h3 id="how-much-data-should-go-in-the-test-set">How much data should go in the test set?</h3><p>A common split is 80% training and 20% test. With very little data, use cross-validation instead of a single split so every row gets tested once. The exact ratio matters less than keeping the test set untouched during model selection.</p><h3 id="what-is-stratified-sampling-in-a-train-test-split">What is stratified sampling in a train-test split?</h3><p>Stratifying keeps each class in both parts in roughly its original proportion. Without it, a rare class can vanish from the test set entirely, and the test score then says nothing about that class.</p><h3 id="what-train-test-split-questions-come-up-in-interviews">What train-test split questions come up in interviews?</h3><p>Explain why you split, what leakage is and how it happens, how you would choose the split ratio, and what a large gap between training and test scores tells you. Interviewers also ask when you would use cross-validation instead.</p><p>The <a href='../courses'>database and business intelligence course duration</a> is confirmed when you enquire.</p><p>The <a href='../course-dbi'>database and business intelligence training for beginners</a> runs fully online, with live classes.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/body-5.webp" alt="Answers in brief: A train-test split holds out part of the data before training, then tests only on the held-out…; Because testing on the same data you trained on flatters every model…" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Answers in brief</figcaption></figure></div>
+          <div class="post-body"><p>A model that has seen the answers during training will score well on those answers. That score says nothing about new data. The train-test split fixes this by holding out part of the data before training, then testing only on the held-out part. It is a simple habit, and skipping it is the most common beginner mistake in machine learning.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/train-test-split-avoiding-false-confidence-data-science.webp" alt="Train-test split: avoiding false confidence: Test on answers the model already saw and the score tells you nothing." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Train-test split: avoiding false confidence</figcaption></figure><h2 id="doing-the-split-properly">Doing the split properly</h2><ul><li>Split before any preprocessing that learns from data, such as scaling or imputation, or information leaks into the test set.</li><li>Keep the test set untouched during model selection. Repeated peeking turns it into training data.</li><li>Stratify the split for classification, so each class appears in both parts in roughly its original proportion.</li><li>Report the test score alongside the training score. A large gap between them signals overfitting.</li></ul><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/doing-the-split-properly-data-science.webp" alt="Doing the split properly: Split first, scale later. Keep test data untouched, classes balanced in both parts." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Doing the split properly</figcaption></figure><p>When a model scores far better in training than in testing, it has memorised, not learned. Trust the test score, and fix the model, not the split.</p><h2 id="worked-example-the-leak-that-flattered-the-score">Worked example: the leak that flattered the score</h2><p>Illustrative numbers from a 1,000-row dataset, split 800 for training and 200 for testing:</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/worked-example-the-leak-that-flattered-the-data-science.webp" alt="Worked example: the leak that flattered the score: 1,000 rows, 800 train, 200 test. Scaling before the split leaked the answers." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Worked example: the leak that flattered the score</figcaption></figure><div class='table-wrap'><table><tr><th>How the split was done</th><th>Training score</th><th>Test score</th></tr><tr><td>Scaler fitted on all 1,000 rows, then split</td><td>96%</td><td>71%</td></tr><tr><td>Split first, scaler fitted on the 800 training rows only</td><td>84%</td><td>81%</td></tr></table></div><p>The first row leaks: the scaler learned the test rows' range before training, so the model had already seen the answers in disguise. The fix is order, not effort: split first, then fit every preprocessing step on the training part only. A 25-point gap between training and test scores is the giveaway: the model memorised, and the split was not clean.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/questions-readers-ask-data-science.webp" alt="Questions readers ask: Split, leakage, honest scores. Three questions, answered plainly below." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Questions readers ask</figcaption></figure><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-a-train-test-split">What is a train-test split?</h3><p>A train-test split holds out part of the data before training, then tests only on the held-out part. A model that has seen the answers during training will score well on those answers: that score says nothing about new data, so the split is what makes the score honest.</p><h3 id="why-split-data-before-training-a-model">Why split data before training a model?</h3><p>Because testing on the same data you trained on flatters every model. The held-out test set is the only honest measure of how the model does on data it has never seen. Which is exactly what it will face live.</p><h3 id="what-is-data-leakage-in-a-train-test-split">What is data leakage in a train-test split?</h3><p>Leakage is information from the test set reaching the model during training, most commonly by fitting a scaler or imputation on all the data before splitting. The model has then seen the test rows in disguise, and the test score is no longer honest. Split first, then preprocess.</p><h3 id="how-much-data-should-go-in-the-test-set">How much data should go in the test set?</h3><p>A common split is 80% training and 20% test. With very little data, use cross-validation instead of a single split so every row gets tested once. The exact ratio matters less than keeping the test set untouched during model selection.</p><h3 id="what-is-stratified-sampling-in-a-train-test-split">What is stratified sampling in a train-test split?</h3><p>Stratifying keeps each class in both parts in roughly its original proportion. Without it, a rare class can vanish from the test set entirely, and the test score then says nothing about that class.</p><h3 id="what-train-test-split-questions-come-up-in-interviews">What train-test split questions come up in interviews?</h3><p>Explain why you split, what leakage is and how it happens, how you would choose the split ratio, and what a large gap between training and test scores tells you. Interviewers also ask when you would use cross-validation instead.</p><p>The <a href='../courses'>database and business intelligence course duration</a> is confirmed when you enquire.</p><p>The <a href='../course-dbi'>database and business intelligence training for beginners</a> runs fully online, with live classes.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/train-test-split-false-confidence/answers-in-brief-data-science.webp" alt="Answers in brief: Hold data back, test only on that. Leakage lets test answers sneak into training." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Answers in brief</figcaption></figure></div>
       <section class="author-card" aria-label="About the author">
         <span class="author-monogram" aria-hidden="true">AR</span>
         <div class="author-card-body">

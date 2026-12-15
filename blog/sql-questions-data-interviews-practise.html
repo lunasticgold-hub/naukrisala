@@ -37,146 +37,7 @@
 <link rel="icon" type="image/png" href="../assets/brand/ns-logo-blue.png">
 
 <!-- NS-JSONLD-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://naukrisala.in/#organization",
-      "name": "NaukriSala",
-      "url": "https://naukrisala.in/",
-      "description": "NaukriSala is a placement-first training academy, 100% online.",
-      "logo": "https://naukrisala.in/assets/brand/ns-logo-blue.png"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://naukrisala.in/#website",
-      "url": "https://naukrisala.in/",
-      "name": "NaukriSala",
-      "publisher": {
-        "@id": "https://naukrisala.in/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "headline": "SQL questions data interviews repeat",
-      "description": "Data interviews return to joins, aggregations, and window functions, so drill those until they feel routine.",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://naukrisala.in/blog/sql-questions-data-interviews-practise"
-      },
-      "author": {
-        "@id": "https://naukrisala.in/authors/abhigyan-rai#person"
-      },
-      "publisher": {
-        "@id": "https://naukrisala.in/#organization"
-      },
-      "image": "https://naukrisala.in/assets/blog/sql-questions-data-interviews-practise/featured-1200.webp",
-      "datePublished": "2026-10-25",
-      "dateModified": "2026-12-02"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://naukrisala.in/blog/sql-questions-data-interviews-practise#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://naukrisala.in/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blog",
-          "item": "https://naukrisala.in/blog"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Data Science & AI",
-          "item": "https://naukrisala.in/blog?topic=data-science-ai"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "SQL questions data interviews repeat",
-          "item": "https://naukrisala.in/blog/sql-questions-data-interviews-practise"
-        }
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://naukrisala.in/authors/abhigyan-rai#person",
-      "name": "Abhigyan Rai",
-      "url": "https://naukrisala.in/authors/abhigyan-rai",
-      "sameAs": [
-        "https://www.linkedin.com/in/abhigyan-r-60a98b441/"
-      ],
-      "jobTitle": "Founder",
-      "worksFor": {
-        "@id": "https://naukrisala.in/#organization"
-      },
-      "description": "Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India. His work focuses on making complex career topics easier to understand through clear explanations, practical examples and direct connections between learning and current job opportunities."
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://naukrisala.in/blog/sql-questions-data-interviews-practise#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is a window function in SQL?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A window function computes a value across a set of rows related to the current row, a ranking, a running total, a moving average, without collapsing the rows the way GROUP BY does. You still see every row; the function just adds a column."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the difference between RANK and ROW_NUMBER?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "RANK gives tied values the same rank and skips the next number. Two salaries tied at rank 1 are followed by rank 3. ROW_NUMBER never ties: it assigns 1, 2, 3 even to equal values. DENSE_RANK ties without skipping."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does PARTITION BY do in a window function?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It splits the rows into groups and restarts the function inside each group. PARTITION BY department restarts the ranking per department, so each department gets its own rank 1. Without it, the ranking runs across the whole table."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "When do you use a window function instead of GROUP BY?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use a window function when you need the detail rows and the aggregate together, each employee's salary plus their rank in the department. Use GROUP BY when you only need one row per group, such as the average salary per department."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which window functions should you learn first?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "One ranking function well, RANK or ROW_NUMBER, then a running total with SUM() OVER, and LAG or LEAD for comparing a row with its neighbour. Those three patterns cover most interview questions; collect more only after you can use these."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What SQL window function questions come up in interviews?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Rank rows inside groups, find the top two per department, compute a running total, and explain RANK versus ROW_NUMBER versus DENSE_RANK. Interviewers also ask when a window function beats GROUP BY, and they credit reasoning talked through before the query is written."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://naukrisala.in/#organization", "name": "NaukriSala", "url": "https://naukrisala.in/", "description": "NaukriSala is a placement-first training academy, 100% online.", "logo": "https://naukrisala.in/assets/brand/ns-logo-blue.png"}, {"@type": "WebSite", "@id": "https://naukrisala.in/#website", "url": "https://naukrisala.in/", "name": "NaukriSala", "publisher": {"@id": "https://naukrisala.in/#organization"}}, {"@type": "Article", "headline": "SQL questions data interviews repeat", "description": "Data interviews return to joins, aggregations, and window functions, so drill those until they feel routine.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naukrisala.in/blog/sql-questions-data-interviews-practise"}, "author": {"@id": "https://naukrisala.in/authors/abhigyan-rai#person"}, "publisher": {"@id": "https://naukrisala.in/#organization"}, "image": ["https://naukrisala.in/assets/blog/sql-questions-data-interviews-practise/featured-1200.webp", {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/sql-questions-data-interviews-practise/sql-questions-data-interviews-repeat-data-science.webp", "width": 1600, "height": 900, "caption": "SQL questions data interviews repeat"}, {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/sql-questions-data-interviews-practise/drills-that-build-fluency-data-science.webp", "width": 1600, "height": 900, "caption": "Drills that build fluency"}, {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/sql-questions-data-interviews-practise/worked-example-ranking-salaries-inside-each-department-data-science.webp", "width": 1600, "height": 900, "caption": "Worked example: ranking salaries inside each department"}, {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/sql-questions-data-interviews-practise/questions-readers-ask-data-science.webp", "width": 1600, "height": 900, "caption": "Questions readers ask"}, {"@type": "ImageObject", "url": "https://naukrisala.in/assets/blog/sql-questions-data-interviews-practise/answers-in-brief-data-science.webp", "width": 1600, "height": 900, "caption": "Answers in brief"}], "datePublished": "2026-10-25", "dateModified": "2026-12-02"}, {"@type": "BreadcrumbList", "@id": "https://naukrisala.in/blog/sql-questions-data-interviews-practise#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://naukrisala.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://naukrisala.in/blog"}, {"@type": "ListItem", "position": 3, "name": "Data Science & AI", "item": "https://naukrisala.in/blog?topic=data-science-ai"}, {"@type": "ListItem", "position": 4, "name": "SQL questions data interviews repeat", "item": "https://naukrisala.in/blog/sql-questions-data-interviews-practise"}]}, {"@type": "Person", "@id": "https://naukrisala.in/authors/abhigyan-rai#person", "name": "Abhigyan Rai", "url": "https://naukrisala.in/authors/abhigyan-rai", "sameAs": ["https://www.linkedin.com/in/abhigyan-r-60a98b441/"], "jobTitle": "Founder", "worksFor": {"@id": "https://naukrisala.in/#organization"}, "description": "Abhigyan Rai is the founder of NaukriSala, an online placement-focused career academy. He writes practical career guidance designed to help learners understand job roles, workplace skills, interview preparation and the realities of building a career in India. His work focuses on making complex career topics easier to understand through clear explanations, practical examples and direct connections between learning and current job opportunities."}, {"@type": "FAQPage", "@id": "https://naukrisala.in/blog/sql-questions-data-interviews-practise#faq", "mainEntity": [{"@type": "Question", "name": "What is a window function in SQL?", "acceptedAnswer": {"@type": "Answer", "text": "A window function computes a value across a set of rows related to the current row, a ranking, a running total, a moving average, without collapsing the rows the way GROUP BY does. You still see every row; the function just adds a column."}}, {"@type": "Question", "name": "What is the difference between RANK and ROW_NUMBER?", "acceptedAnswer": {"@type": "Answer", "text": "RANK gives tied values the same rank and skips the next number. Two salaries tied at rank 1 are followed by rank 3. ROW_NUMBER never ties: it assigns 1, 2, 3 even to equal values. DENSE_RANK ties without skipping."}}, {"@type": "Question", "name": "What does PARTITION BY do in a window function?", "acceptedAnswer": {"@type": "Answer", "text": "It splits the rows into groups and restarts the function inside each group. PARTITION BY department restarts the ranking per department, so each department gets its own rank 1. Without it, the ranking runs across the whole table."}}, {"@type": "Question", "name": "When do you use a window function instead of GROUP BY?", "acceptedAnswer": {"@type": "Answer", "text": "Use a window function when you need the detail rows and the aggregate together, each employee's salary plus their rank in the department. Use GROUP BY when you only need one row per group, such as the average salary per department."}}, {"@type": "Question", "name": "Which window functions should you learn first?", "acceptedAnswer": {"@type": "Answer", "text": "One ranking function well, RANK or ROW_NUMBER, then a running total with SUM() OVER, and LAG or LEAD for comparing a row with its neighbour. Those three patterns cover most interview questions; collect more only after you can use these."}}, {"@type": "Question", "name": "What SQL window function questions come up in interviews?", "acceptedAnswer": {"@type": "Answer", "text": "Rank rows inside groups, find the top two per department, compute a running total, and explain RANK versus ROW_NUMBER versus DENSE_RANK. Interviewers also ask when a window function beats GROUP BY, and they credit reasoning talked through before the query is written."}}]}]}</script>
 <!-- NS-JSONLD-END -->
 </head>
 <body>
@@ -226,10 +87,10 @@
 <aside class="post-contents" aria-label="Contents"><nav class="post-contents-nav" aria-label="Contents"><p class="post-contents-label">Contents</p><ol><li class="contents-h2"><a href="#drills-that-build-fluency">Drills that build fluency</a></li><li class="contents-h2"><a href="#worked-example-ranking-salaries-inside-each-department">Worked example: ranking salaries inside each department</a></li><li class="contents-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="contents-h3"><a href="#what-is-a-window-function-in-sql">What is a window function in SQL?</a></li><li class="contents-h3"><a href="#what-is-the-difference-between-rank-and-row-number">What is the difference between RANK and ROW_NUMBER?</a></li><li class="contents-h3"><a href="#what-does-partition-by-do-in-a-window-function">What does PARTITION BY do in a window function?</a></li><li class="contents-h3"><a href="#when-do-you-use-a-window-function-instead-of-group-by">When do you use a window function instead of GROUP BY?</a></li><li class="contents-h3"><a href="#which-window-functions-should-you-learn-first">Which window functions should you learn first?</a></li><li class="contents-h3"><a href="#what-sql-window-function-questions-come-up-in-interviews">What SQL window function questions come up in interviews?</a></li></ol></nav><a class="contents-guidance" href="#counselling">Ask for career guidance <span aria-hidden="true">&rarr;</span></a></aside>
         <div class="post-main">
 <details class="post-contents-mobile"><summary>Contents</summary><nav aria-label="Contents"><ol><li class="contents-h2"><a href="#drills-that-build-fluency">Drills that build fluency</a></li><li class="contents-h2"><a href="#worked-example-ranking-salaries-inside-each-department">Worked example: ranking salaries inside each department</a></li><li class="contents-h2"><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="contents-h3"><a href="#what-is-a-window-function-in-sql">What is a window function in SQL?</a></li><li class="contents-h3"><a href="#what-is-the-difference-between-rank-and-row-number">What is the difference between RANK and ROW_NUMBER?</a></li><li class="contents-h3"><a href="#what-does-partition-by-do-in-a-window-function">What does PARTITION BY do in a window function?</a></li><li class="contents-h3"><a href="#when-do-you-use-a-window-function-instead-of-group-by">When do you use a window function instead of GROUP BY?</a></li><li class="contents-h3"><a href="#which-window-functions-should-you-learn-first">Which window functions should you learn first?</a></li><li class="contents-h3"><a href="#what-sql-window-function-questions-come-up-in-interviews">What SQL window function questions come up in interviews?</a></li></ol></nav></details>
-          <div class="post-body"><p>Data interviews test SQL in predictable ways. The questions return to joins, grouping with aggregation, filtering aggregated results, and window functions for ranking and running totals. Candidates who practise these patterns on real tables answer calmly. Candidates who only read about them freeze when the query gets nested.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/body-1.webp" alt="SQL questions data interviews repeat: Data interviews test SQL in predictable ways.; The questions return to joins, grouping with aggregation, filtering aggregated results, and…; Candidates…" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">SQL questions data interviews repeat</figcaption></figure><h2 id="drills-that-build-fluency">Drills that build fluency</h2><ul><li>Join two tables and explain each row of the result, since misunderstanding joins causes most SQL errors.</li><li>Practise grouping with conditions on the group, which is where beginners confuse row filters and group filters.</li><li>Learn one window function well, such as ranking within groups, before collecting several you cannot use.</li><li>Work with messy sample data, including duplicates and missing values, because interview data is rarely clean.</li></ul><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/body-2.webp" alt="Drills that build fluency: Join two tables and explain each row of the result.; Practise grouping with conditions on the group.; Learn one window function well, such as ranking within…" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Drills that build fluency</figcaption></figure><p>During the interview, talk through your query before writing it. Interviewers credit clear reasoning even when the final syntax needs a fix.</p><h2 id="worked-example-ranking-salaries-inside-each-department">Worked example: ranking salaries inside each department</h2><p>Rank employees by salary within their own department: the classic window-function question:</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/body-3.webp" alt="Worked example: ranking salaries inside each department: Rank employees by salary within their own department: the classic window-function question:; SELECT name, department, salary, RANK()…" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Worked example: ranking salaries inside each department</figcaption></figure><pre><code>SELECT name, department, salary,
+          <div class="post-body"><p>Data interviews test SQL in predictable ways. The questions return to joins, grouping with aggregation, filtering aggregated results, and window functions for ranking and running totals. Candidates who practise these patterns on real tables answer calmly. Candidates who only read about them freeze when the query gets nested.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/sql-questions-data-interviews-repeat-data-science.webp" alt="SQL questions data interviews repeat: Joins, grouping, filtered groups, window functions. The same patterns return." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">SQL questions data interviews repeat</figcaption></figure><h2 id="drills-that-build-fluency">Drills that build fluency</h2><ul><li>Join two tables and explain each row of the result, since misunderstanding joins causes most SQL errors.</li><li>Practise grouping with conditions on the group, which is where beginners confuse row filters and group filters.</li><li>Learn one window function well, such as ranking within groups, before collecting several you cannot use.</li><li>Work with messy sample data, including duplicates and missing values, because interview data is rarely clean.</li></ul><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/drills-that-build-fluency-data-science.webp" alt="Drills that build fluency: Join and explain each row. Group with conditions. Learn one window function well." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Drills that build fluency</figcaption></figure><p>During the interview, talk through your query before writing it. Interviewers credit clear reasoning even when the final syntax needs a fix.</p><h2 id="worked-example-ranking-salaries-inside-each-department">Worked example: ranking salaries inside each department</h2><p>Rank employees by salary within their own department: the classic window-function question:</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/worked-example-ranking-salaries-inside-each-department-data-science.webp" alt="Worked example: ranking salaries inside each department: PARTITION BY department restarts the salary ranking inside each department." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Worked example: ranking salaries inside each department</figcaption></figure><pre><code>SELECT name, department, salary,
        RANK() OVER (PARTITION BY department
                     ORDER BY salary DESC) AS pay_rank
-FROM employees;</code></pre><p>On a small table the result shows what the window does:</p><div class='table-wrap'><table><tr><th>name</th><th>department</th><th>salary</th><th>pay_rank</th></tr><tr><td>Asha</td><td>Sales</td><td>90000</td><td>1</td></tr><tr><td>Ravi</td><td>Sales</td><td>85000</td><td>2</td></tr><tr><td>Meera</td><td>Ops</td><td>88000</td><td>1</td></tr><tr><td>Karan</td><td>Ops</td><td>88000</td><td>1</td></tr></table></div><p><code>PARTITION BY department</code> restarts the ranking per department, so Asha and Meera can both be rank 1. And the two equal salaries in Ops share rank 1. That is RANK, not ROW_NUMBER, which would force 1 and 2. In the interview, say that distinction out loud before you write the query.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/body-4.webp" alt="Questions readers ask: What is a window function in SQL?; What is the difference between RANK and ROW_NUMBER?; What does PARTITION BY do in a window function?" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Questions readers ask</figcaption></figure><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-a-window-function-in-sql">What is a window function in SQL?</h3><p>A window function computes a value across a set of rows related to the current row, a ranking, a running total, a moving average, without collapsing the rows the way GROUP BY does. You still see every row; the function just adds a column.</p><h3 id="what-is-the-difference-between-rank-and-row-number">What is the difference between RANK and ROW_NUMBER?</h3><p>RANK gives tied values the same rank and skips the next number. Two salaries tied at rank 1 are followed by rank 3. ROW_NUMBER never ties: it assigns 1, 2, 3 even to equal values. DENSE_RANK ties without skipping.</p><h3 id="what-does-partition-by-do-in-a-window-function">What does PARTITION BY do in a window function?</h3><p>It splits the rows into groups and restarts the function inside each group. PARTITION BY department restarts the ranking per department, so each department gets its own rank 1. Without it, the ranking runs across the whole table.</p><h3 id="when-do-you-use-a-window-function-instead-of-group-by">When do you use a window function instead of GROUP BY?</h3><p>Use a window function when you need the detail rows and the aggregate together, each employee's salary plus their rank in the department. Use GROUP BY when you only need one row per group, such as the average salary per department.</p><h3 id="which-window-functions-should-you-learn-first">Which window functions should you learn first?</h3><p>One ranking function well, RANK or ROW_NUMBER, then a running total with SUM() OVER, and LAG or LEAD for comparing a row with its neighbour. Those three patterns cover most interview questions; collect more only after you can use these.</p><h3 id="what-sql-window-function-questions-come-up-in-interviews">What SQL window function questions come up in interviews?</h3><p>Rank rows inside groups, find the top two per department, compute a running total, and explain RANK versus ROW_NUMBER versus DENSE_RANK. Interviewers also ask when a window function beats GROUP BY, and they credit reasoning talked through before the query is written.</p><p>The <a href='../course-data-analyst'>data analytics course eligibility</a> is graduation in any stream plus basic English communication.</p><p>The <a href='../course-data-science-ai'>data science and ai course duration</a> is 4 months.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/body-5.webp" alt="Answers in brief: A window function computes a value across a set of rows related to the current row, a ranking…; RANK gives tied values the same rank and skips the next number.; It splits…" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Answers in brief</figcaption></figure></div>
+FROM employees;</code></pre><p>On a small table the result shows what the window does:</p><div class='table-wrap'><table><tr><th>name</th><th>department</th><th>salary</th><th>pay_rank</th></tr><tr><td>Asha</td><td>Sales</td><td>90000</td><td>1</td></tr><tr><td>Ravi</td><td>Sales</td><td>85000</td><td>2</td></tr><tr><td>Meera</td><td>Ops</td><td>88000</td><td>1</td></tr><tr><td>Karan</td><td>Ops</td><td>88000</td><td>1</td></tr></table></div><p><code>PARTITION BY department</code> restarts the ranking per department, so Asha and Meera can both be rank 1. And the two equal salaries in Ops share rank 1. That is RANK, not ROW_NUMBER, which would force 1 and 2. In the interview, say that distinction out loud before you write the query.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/questions-readers-ask-data-science.webp" alt="Questions readers ask: Window functions, RANK, PARTITION BY. The three questions, answered below." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Questions readers ask</figcaption></figure><h2 id="frequently-asked-questions">Frequently asked questions</h2><h3 id="what-is-a-window-function-in-sql">What is a window function in SQL?</h3><p>A window function computes a value across a set of rows related to the current row, a ranking, a running total, a moving average, without collapsing the rows the way GROUP BY does. You still see every row; the function just adds a column.</p><h3 id="what-is-the-difference-between-rank-and-row-number">What is the difference between RANK and ROW_NUMBER?</h3><p>RANK gives tied values the same rank and skips the next number. Two salaries tied at rank 1 are followed by rank 3. ROW_NUMBER never ties: it assigns 1, 2, 3 even to equal values. DENSE_RANK ties without skipping.</p><h3 id="what-does-partition-by-do-in-a-window-function">What does PARTITION BY do in a window function?</h3><p>It splits the rows into groups and restarts the function inside each group. PARTITION BY department restarts the ranking per department, so each department gets its own rank 1. Without it, the ranking runs across the whole table.</p><h3 id="when-do-you-use-a-window-function-instead-of-group-by">When do you use a window function instead of GROUP BY?</h3><p>Use a window function when you need the detail rows and the aggregate together, each employee's salary plus their rank in the department. Use GROUP BY when you only need one row per group, such as the average salary per department.</p><h3 id="which-window-functions-should-you-learn-first">Which window functions should you learn first?</h3><p>One ranking function well, RANK or ROW_NUMBER, then a running total with SUM() OVER, and LAG or LEAD for comparing a row with its neighbour. Those three patterns cover most interview questions; collect more only after you can use these.</p><h3 id="what-sql-window-function-questions-come-up-in-interviews">What SQL window function questions come up in interviews?</h3><p>Rank rows inside groups, find the top two per department, compute a running total, and explain RANK versus ROW_NUMBER versus DENSE_RANK. Interviewers also ask when a window function beats GROUP BY, and they credit reasoning talked through before the query is written.</p><p>The <a href='../course-data-analyst'>data analytics course eligibility</a> is graduation in any stream plus basic English communication.</p><p>The <a href='../course-data-science-ai'>data science and ai course duration</a> is 4 months.</p><figure class="blog-figure" style="margin:28px 0"><img src="../assets/blog/sql-questions-data-interviews-practise/answers-in-brief-data-science.webp" alt="Answers in brief: Ties share a rank and skip a number. Groups restart the count each time." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:10px;font-size:14px;color:#5b6472">Answers in brief</figcaption></figure></div>
       <section class="author-card" aria-label="About the author">
         <span class="author-monogram" aria-hidden="true">AR</span>
         <div class="author-card-body">
