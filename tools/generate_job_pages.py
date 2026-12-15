@@ -179,6 +179,12 @@ FOOTER = """
 """
 
 
+def organization():
+    return {"@context": "https://schema.org", "@type": "Organization",
+            "name": "NaukriSala", "url": SITE + "/",
+            "logo": SITE + "/assets/brand/ns-logo-blue.png"}
+
+
 def breadcrumb(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [
@@ -237,7 +243,7 @@ def job_page(job, skills, canonical_path):
                          (f"AML and KYC jobs in {job['city']}",
                           f"/jobs/aml-kyc/{slugify(job['city'])}"),
                          (job["title"], canonical_path)])
-    return chrome_head(title, desc, SITE + canonical_path, [ld, crumbs]) + body + FOOTER
+    return chrome_head(title, desc, SITE + canonical_path, [ld, crumbs, organization()]) + body + FOOTER
 
 
 def city_page(city, live_jobs, eligible_paths):
@@ -269,7 +275,7 @@ def city_page(city, live_jobs, eligible_paths):
 """
     crumbs = breadcrumb([("Home", "/"), ("Jobs", "/jobs"),
                          (f"AML and KYC jobs in {city}", canonical_path)])
-    return chrome_head(title, desc, SITE + canonical_path, [crumbs]) + body + FOOTER
+    return chrome_head(title, desc, SITE + canonical_path, [crumbs, organization()]) + body + FOOTER
 
 
 def write_if_changed(path, content):
