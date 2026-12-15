@@ -150,6 +150,11 @@ def chrome_head(title, desc, canonical, jsonld_blocks):
 .job-cta{{display:inline-block;background:var(--brand-blue);color:#fff;font-weight:700;padding:13px 24px;border-radius:9px;text-decoration:none;margin:18px 0}}
 .crumbs{{font-size:13.5px;color:var(--muted)}}
 .city-jobs li{{margin:10px 0}}
+.job-alerts-form{{max-width:560px;margin:28px auto;padding:24px;border:1px solid var(--line-soft);border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:12px}}
+.job-alerts-form label{{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}}
+.job-alerts-form input,.job-alerts-form select{{padding:11px 13px;border:1px solid var(--line);border-radius:8px;font:inherit}}
+.job-alerts-consent{{flex-direction:row!important;align-items:flex-start;font-weight:500!important}}
+
 </style>
 </head>
 <body>
@@ -167,6 +172,8 @@ FOOTER = """
 <p>NaukriSala is a placement-first training academy. Applying always happens on the employer site.</p>
 <p><a href="/course-aml-kyc">AML and KYC course</a> · <a href="/jobs">Jobs board</a> · <a href="/fees">Fees</a> · <a href="/contact">Contact</a></p>
 </div></footer>
+<script src="/job-alerts-config.js"></script>
+<script src="/job-alerts.js"></script>
 </body>
 </html>
 """
@@ -222,6 +229,7 @@ def job_page(job, skills, canonical_path):
 <p>{esc(text)}</p>
 {skills_html}
 <p><a class="job-cta" href="{esc(apply_url)}" target="_blank" rel="noopener nofollow">Apply on employer site</a></p>
+<div data-job-alerts data-track="aml-kyc"></div>
 <p>Preparing for roles like this? See the <a href="/course-aml-kyc">AML and KYC course in India</a> or browse more openings on the <a href="/jobs">jobs board</a>.</p>
 </article>
 """
@@ -255,6 +263,7 @@ def city_page(city, live_jobs, eligible_paths):
 <h1>AML and KYC jobs in {esc(city)}</h1>
 <p>{len(live_jobs)} live AML and KYC openings in {esc(city)} are listed on the NaukriSala jobs board, newest first. {len(eligible_paths)} of them have a detailed page here; the rest link straight to the employer listing. Applying always happens on the employer site.</p>
 <ul class="city-jobs">{''.join(items)}</ul>
+<div data-job-alerts data-track="aml-kyc"></div>
 <p>Training for these roles: the <a href="/course-aml-kyc">AML and KYC course in India</a> runs 45 days online, with the remaining fee only after placement. Browse every opening on the <a href="/jobs">jobs board</a>.</p>
 </article>
 """
