@@ -153,7 +153,8 @@ def chrome_head(title, desc, canonical, jsonld_blocks):
 .job-alerts-form{{max-width:560px;margin:28px auto;padding:24px;border:1px solid var(--line-soft);border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:12px}}
 .job-alerts-form label{{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}}
 .job-alerts-form input,.job-alerts-form select{{padding:11px 13px;border:1px solid var(--line);border-radius:8px;font:inherit}}
-.job-alerts-consent{{flex-direction:row!important;align-items:flex-start;font-weight:500!important}}
+.job-alerts-consent{{display:block!important;font-weight:500!important;font-size:13.5px;line-height:1.5}}
+.job-alerts-consent input{{margin-right:8px}}
 
 </style>
 </head>
@@ -173,7 +174,7 @@ FOOTER = """
 <p><a href="/course-aml-kyc">AML and KYC course</a> · <a href="/jobs">Jobs board</a> · <a href="/fees">Fees</a> · <a href="/contact">Contact</a></p>
 </div></footer>
 <script src="/job-alerts-config.js"></script>
-<script src="/job-alerts.js"></script>
+<script src="/job-alerts.js?v=20261216a"></script>
 </body>
 </html>
 """

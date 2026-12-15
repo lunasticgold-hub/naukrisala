@@ -63,4 +63,37 @@
     });
   }
   document.querySelectorAll("[data-job-alerts]").forEach(mount);
+
+  /* Jobs board: same popup pattern as the course/homepage lead popup
+     (popup-leads.js): overlay + white panel, ~4s after open, once per
+     session, close button / click-outside / Escape dismiss. Only runs
+     where #jobAlertsPopup exists (jobs.html); job and city pages keep
+     the inline form. */
+  var overlay = document.getElementById("jobAlertsPopup");
+  if (overlay) {
+    var KEY = "ns-job-alerts-popup";
+    var seen = function () { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+    var lastFocus = null;
+    var closePopup = function () {
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    var openPopup = function () {
+      if (seen()) return;
+      lastFocus = document.activeElement;
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      var first = overlay.querySelector('input[name="name"]');
+      if (first) first.focus();
+    };
+    if (!seen()) setTimeout(openPopup, 4000);
+    var closeBtn = document.getElementById("jobAlertsPopupClose");
+    if (closeBtn) closeBtn.addEventListener("click", closePopup);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closePopup(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !overlay.hidden) closePopup();
+    });
+  }
 })();
