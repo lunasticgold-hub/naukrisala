@@ -255,6 +255,12 @@
     var input = document.getElementById("heroSearchInput");
     var box = document.getElementById("heroSearchResults");
     if (!form || !input || !box) return;
+    var fullPlaceholder = input.getAttribute("placeholder");
+    function fitPlaceholder() {
+      input.setAttribute("placeholder", window.innerWidth <= 680 ? "Search courses" : fullPlaceholder);
+    }
+    fitPlaceholder();
+    window.addEventListener("resize", fitPlaceholder);
     function byName(n) { return COURSES.filter(function (c) { return c.name === n; })[0]; }
     function match(q) {
       q = q.trim().toLowerCase();
