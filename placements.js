@@ -276,17 +276,6 @@ window.NS_PLACEMENTS = [
   "course": "sap-fico"
  },
  {
-  "name": "Muskan B.",
-  "photo": "assets/reviews/muskan-b.jpg",
-  "track": "Payroll",
-  "placed": "placed in 5 weeks",
-  "jump": "2.4x salary jump",
-  "before": "₹3.2 LPA as HR & Payroll Executive",
-  "after": "₹7.7 LPA as Payroll Specialist",
-  "status": "evidence pending",
-  "course": "sap-fico"
- },
- {
   "name": "Yash R.",
   "photo": "assets/reviews/yash-r.jpg",
   "track": "Taxation",
