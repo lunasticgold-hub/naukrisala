@@ -353,7 +353,7 @@ const $ = id => document.getElementById(id);
 
 /* Static fallback, counted from jobs.json on 2026-11-29 (same job.course basis
    as the live refresh below); refreshed live below. */
-const OPENINGS = { 'aml-kyc': 1790, 'servicenow': 316, 'data-science-ai': 611, 'stom': 154, 'power-bi': 199, 'data-analyst': 356, 'workday': 280, 'python-fullstack': 563, 'java-fullstack': 849, 'qa-testing': 609, 'ib-operations': 229, 'sap-fico': 196, 'web-dev': 336, 'dotnet': 320, 'dbi': 449 };
+const OPENINGS = { 'aml-kyc': 1837, 'servicenow': 327, 'data-science-ai': 633, 'stom': 161, 'power-bi': 206, 'data-analyst': 368, 'workday': 292, 'python-fullstack': 571, 'java-fullstack': 860, 'qa-testing': 621, 'ib-operations': 231, 'sap-fico': 206, 'web-dev': 356, 'dotnet': 329, 'dbi': 452 };
 let liveOpenings = null;
 
 $('sgTrack').innerHTML = TRACKS.map(t => `<option value="${t.slug}">${esc(t.label)}</option>`).join('');
