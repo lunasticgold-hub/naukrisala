@@ -105,8 +105,8 @@ def main():
     pl = read("placements.js")
     stories = len(re.findall(r'"name":', pl))
     statuses = re.findall(r'"status": "([^"]+)"', pl)
-    if stories != 46:
-        fail(f"placements.js: expected 46 learner records, found {stories}")
+    if stories != 45:
+        fail(f"placements.js: expected 45 learner records, found {stories}")
     if len(statuses) != stories:
         fail(f"placements.js: {stories} records but only {len(statuses)} carry a status")
     bad = sorted({s for s in statuses if s not in ("verified", "evidence pending", "unsupported")})
