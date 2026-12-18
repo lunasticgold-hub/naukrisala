@@ -663,3 +663,26 @@ a.bar-row .bar-name{color:var(--brand-blue-text)}
 .hero-subhead h2{margin:0;font-size:clamp(28px,4vw,44px)}
 .hero-subhead p{margin:12px auto 0;max-width:640px;font-size:17px;color:var(--muted,#4b5563)}
 @media(max-width:767px){.hero-subhead{padding:32px 20px 4px}.hero-subhead p{font-size:15px}}
+
+/* ---- 18 Dec 2026: real footage fills the whole hero. Captions are cropped out of the files,
+   and a neutral dark fade (no blue) sits only where the headline, search and chips are. ---- */
+.hero-full{background:#050a14;color:#fff;min-height:clamp(640px,calc(100svh - 110px),840px)}
+.hero-poster-pic{display:contents}
+.hero-poster,.hero-bg-video{top:88px;height:calc(100% - 88px);object-position:50% 0}
+.hero-scrim{background:
+  linear-gradient(180deg,#050a14 0,#050a14 62px,rgba(5,10,20,0) 126px),
+  linear-gradient(180deg,rgba(5,10,20,.10) 0,rgba(5,10,20,.10) 36%,rgba(5,10,20,.58) 60%,rgba(5,10,20,.90) 100%)}
+.hero-full-inner{justify-content:flex-end;padding:120px 20px 0}
+.hero-h1{font-family:var(--font-d);font-style:normal;letter-spacing:-.035em;line-height:1.06;text-shadow:0 2px 28px rgba(0,0,0,.5);padding:0 20px}
+.hero-line1{font-size:clamp(34px,5vw,60px);font-weight:800;color:#fff}
+.hero-line2{font-size:clamp(34px,5vw,60px);font-weight:800;color:#a9bdff;min-height:0;margin-top:0}
+.hero-search-row{margin-top:26px;padding-top:0}
+.hero-chips{margin-top:24px;padding-bottom:30px}
+.hero-pause{top:100px;bottom:auto}
+@media(max-width:767px){
+  .hero-full{min-height:clamp(700px,calc(100svh - 70px),820px)}
+  .hero-poster,.hero-bg-video{object-position:50% 0}
+  .hero-full-inner{padding:100px 0 0}
+  .hero-line1,.hero-line2{font-size:clamp(30px,9vw,40px)}
+  .hero-pause{top:96px;bottom:auto}
+}

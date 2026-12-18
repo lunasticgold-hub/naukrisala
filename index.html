@@ -27,11 +27,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero/poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero/poster-phone.webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero/poster.webp" media="(min-width: 768px)" fetchpriority="high">
 <link rel="stylesheet" href="styles.css?v=20261218c">
 <link rel="stylesheet" href="contact-float.css?v=20261218e">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
-<link rel="stylesheet" href="home.css?v=20261218i">
+<link rel="stylesheet" href="home.css?v=20261218j">
 <link rel="stylesheet" href="counselling.css?v=20261218f">
 <link rel="stylesheet" href="popup-leads.css?v=20261218e">
 
@@ -201,15 +202,17 @@
   <!-- HERO: full-bleed looping video, floating nav pill over it,
        rotating role line synced to the video scenes (18 Dec 2026). -->
   <section class="hero-full" aria-label="NaukriSala placement training">
-    <img class="hero-poster" src="assets/hero/poster.webp" alt="" fetchpriority="high" decoding="async">
+    <picture class="hero-poster-pic">
+      <source media="(max-width: 767px)" srcset="assets/hero/poster-phone.webp">
+      <img class="hero-poster" src="assets/hero/poster.webp" alt="" fetchpriority="high" decoding="async">
+    </picture>
     <video class="hero-bg-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero/poster.webp" aria-hidden="true" tabindex="-1">
       <source src="assets/hero/hero-phone.mp4" type="video/mp4" media="(max-width: 767px)">
-      <source src="assets/hero/hero-tablet.mp4" type="video/mp4" media="(max-width: 1279px)">
       <source src="assets/hero/hero-desktop.mp4" type="video/mp4">
     </video>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-full-inner">
-      <h1 class="visually-hidden">Get placed first. Pay from your salary.</h1>
+      <h1 class="hero-h1"><span class="hero-line1">Get placed first.</span><span class="hero-line2">Pay from your salary.</span></h1>
       <div class="hero-search-row">
         <form class="hero-search-wrap" id="heroSearchForm" action="courses" method="get" role="search">
           <label class="visually-hidden" for="heroSearchInput">Search courses by the job you want</label>
@@ -247,6 +250,9 @@
     var rotator = document.getElementById('heroRotator');
     if (!rotator) { /* headline removed on owner's order 18 Dec 2026 */ }
     var video = document.getElementById('heroVideo');
+    var phoneView = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    if (video && phoneView) { video.src = 'assets/hero/hero-phone.mp4'; video.load(); }
+    var FOCUS = [50, 55, 55, 32, 32, 62]; /* horizontal focal point per scene, laptops and tablets */
     var pauseBtn = document.getElementById('heroPause');
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var saveData = !!(navigator.connection && navigator.connection.saveData);
@@ -273,6 +279,7 @@
         idx = Math.floor((Date.now() - startedAt) / (SCENE * 1000)) % 6;
       }
       setWord(idx);
+      if (video && !phoneView) video.style.objectPosition = FOCUS[idx] + '% 0';
     }
     if (reduced || saveData) {
       if (video) { video.removeAttribute('autoplay'); video.pause(); video.style.display = 'none'; }
@@ -367,13 +374,6 @@
     });
   })();
   </script>
-
-  <section class="hero-subhead" aria-label="About NaukriSala">
-    <div class="wrap">
-      <h2>Get placed first. Pay from your salary.</h2>
-      <p>Pay &#8377;15,000 to start. The rest comes from your salary after you are placed.</p>
-    </div>
-  </section>
 
   <!-- ROLE PICKER -->
   <section class="section" id="roles">
