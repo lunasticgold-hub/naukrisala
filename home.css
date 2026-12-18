@@ -569,6 +569,14 @@ a.bar-row .bar-name{color:var(--brand-blue-text)}
 .hs-empty{font-size:14px;color:var(--ink2);padding:14px;margin:0}
 .hs-empty a{color:var(--brand-blue-text);font-weight:700}
 
+/* Hero demo CTA (audit fix #24, 18 Dec 2026): primary Book free demo
+   button (same .btn-primary style as header/bottom bar, at least
+   48px tall) plus a secondary course link, above the chips. */
+.hero-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:4px}
+.hero-demo-btn{min-height:48px}
+.hero-course-link{color:#fff;font:700 15.5px var(--font-b);text-decoration:underline;text-underline-offset:4px;padding:12px 2px}
+.hero-course-link:hover{color:var(--brand-blue-on-dark)}
+
 /* Hero track chips: white pills over the video. */
 .hero-track-chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin-top:22px}
 .hero-track-chips a{background:#fff;color:var(--navy);text-decoration:none;font:700 14px var(--font-b);padding:11px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .15s ease}
