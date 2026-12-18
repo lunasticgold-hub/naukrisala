@@ -158,7 +158,7 @@ _MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
 
 def _batch_start_date(html, course_name):
     """ISO start date from the page's topbar batch line, e.g.
-    "AML & KYC Batch 9 begins 10 Jan 2027" -> "2027-01-10". Returns None
+    "AML & KYC Batch 9 begins 14 Jan 2027" -> "2027-01-14". Returns None
     unless the batch label names this same course: the topbar is
     site-wide (every course page shows the AML & KYC banner), so an
     unmatched label must never stamp another track with this date."""

@@ -705,7 +705,7 @@ ARTICLE_JS = r"""
 def chrome(prefix):
     """Site chrome (topbar/nav/footer) with path prefix '' (root) or '../' (blog/)."""
     home = '../' if prefix == '../' else './'
-    nav = f"""<div class="topbar"><b>AML &amp; KYC Batch 9 begins 10 Jan 2027</b> &nbsp;·&nbsp; Free Demo Classes from 5–10 Jan &nbsp;·&nbsp; Enrolments Open</div>
+    nav = f"""<div class="topbar"><b>AML &amp; KYC Batch 9 begins 14 Jan 2027</b> &nbsp;·&nbsp; Free Demo Classes from 7–11 Jan &nbsp;·&nbsp; Enrolments Open</div>
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
@@ -743,7 +743,7 @@ def chrome(prefix):
       </div>
       <p class="fine">Get placed first. Pay from your salary.</p>
       <a class="foot-cta" href="{home}#demo">Book a free demo <span class="arr">→</span></a>
-      <p class="foot-cta-sub">AML &amp; KYC Batch 9 begins 10 Jan 2027 · Free Demo Classes from 5–10 Jan · Enrolments Open</p>
+      <p class="foot-cta-sub">AML &amp; KYC Batch 9 begins 14 Jan 2027 · Free Demo Classes from 7–11 Jan · Enrolments Open</p>
     </div>
     <nav class="foot-col">
       <h2>Top courses</h2>

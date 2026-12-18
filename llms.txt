@@ -4,7 +4,7 @@
 
 ## Key facts
 
-- AML & KYC Analyst Batch 9 begins 10 January 2027. Free demo classes run 5–10 January 2027.
+- AML & KYC Analyst Batch 9 begins 14 January 2027. Free demo classes run 7–11 January 2027.
 - Programme length: 45 days (30 days of teaching + 15 days of interview preparation), one live class of 1 hour every day.
 - 15 placement tracks, including AML & KYC, Data Science & AI, Software Testing (QA), Full Stack Python, ServiceNow, Workday, SAP FICO, Power BI and IB Operations.
 - Open to graduates in any stream, including freshers; AML & KYC and several operations tracks need no coding or IT background.

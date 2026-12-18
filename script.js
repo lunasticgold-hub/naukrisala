@@ -93,7 +93,7 @@ function renderCourses() {
     const slug = COURSE_SLUGS[c.name] || "";
     const openings = COURSE_OPENINGS[slug];
     const hasDur = c.dur && c.dur !== "TBA";
-    const batch = c.flagship ? "Batch Starts on 10 Jan 2027" : "Open for enquiries";
+    const batch = c.flagship ? "Batch Starts on 14 Jan 2027" : "Open for enquiries";
     return `
     <div class="course${c.flagship ? " flagship" : ""} reveal">
       <a class="course-link" href="${COURSE_PAGE[slug] || "/#demo"}" aria-label="View ${c.name} programme"></a>
@@ -290,7 +290,7 @@ function initDemoForm() {
     const name = document.getElementById("fName").value.trim();
     const phone = document.getElementById("fPhone").value.trim();
     const course = document.getElementById("fCourse").value;
-    const msg = `Hi NaukriSala! I'm ${name} (${phone}). I want to book a free demo class for: ${course}. Demo classes 5–10 Jan 2027.`;
+    const msg = `Hi NaukriSala! I'm ${name} (${phone}). I want to book a free demo class for: ${course}. Demo classes 7–11 Jan 2027.`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   });
 }
