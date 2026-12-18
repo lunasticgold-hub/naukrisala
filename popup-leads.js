@@ -9,6 +9,8 @@
  *     the page OR scrolled past ~50%, whichever comes first.
  * Close button, click-outside, and Escape dismiss. The markup is
  * only included on course pages + the homepage.
+ * Explicit Book demo links (#demo) always open it, even if the
+ * automatic popup was already seen or dismissed this session.
  *
  * Submit flow: client validation -> POST JSON to the Apps Script web
  * app in data-endpoint (the single config point, set in
@@ -68,8 +70,8 @@
     if (input) { input.removeAttribute('aria-invalid'); }
   }
 
-  function openPopup() {
-    if (seen()) return;
+  function openPopup(force) {
+    if (!force && seen()) return;
     lastFocus = document.activeElement;
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -102,6 +104,27 @@
       setTimeout(openPopup, DELAY_MS);
     }
   }
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href !== '#demo' && href !== './#demo' && href !== '/#demo') return;
+    // On course pages, let ./#demo navigate home; the homepage then
+    // opens the popup from the hash. On the homepage, open in place.
+    if (overlay.getAttribute('data-trigger') !== 'home') return;
+    e.preventDefault();
+    openPopup(true);
+  });
+  function openFromDemoHash() {
+    if (overlay.getAttribute('data-trigger') !== 'home') return;
+    if (window.location.hash !== '#demo') return;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    openPopup(true);
+  }
+  window.addEventListener('hashchange', openFromDemoHash);
+  openFromDemoHash();
   closeBtn.addEventListener('click', closePopup);
   if (successClose) successClose.addEventListener('click', closePopup);
   overlay.addEventListener('click', function (e) {

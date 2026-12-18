@@ -110,7 +110,7 @@
           "name": "When do demo classes and Batch 9 start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Free demo classes run 2–7 Jan 2027. Book your slot with the form on this page: no card, no commitment. AML & KYC Batch 9 begins 10 Jan 2027."
+            "text": "Free demo classes run 2–7 Jan 2027. Use a Book free demo button on this page to request your slot: no card, no commitment. AML & KYC Batch 9 begins 10 Jan 2027."
           }
         },
         {
@@ -201,14 +201,6 @@
     <div class="wrap hero-split">
       <div class="hero-split-copy">
         <h1>Get placed first.<br><em>Pay from your salary.</em></h1>
-        <div class="hero-search-wrap">
-          <form class="hero-search" id="heroSearch" action="courses" method="get" role="search" autocomplete="off">
-            <svg class="hero-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="heroSearchInput" type="search" placeholder="Search courses: try 'AML &amp; KYC' or 'Data Science'" aria-label="Search courses" aria-expanded="false" aria-controls="heroSearchResults">
-            <button class="hero-search-go" type="submit" aria-label="Search courses"><span aria-hidden="true">→</span></button>
-          </form>
-          <div class="hero-search-results" id="heroSearchResults" hidden></div>
-        </div>
         <div class="hero-track-chips" aria-label="Popular courses">
           <a href="course-aml-kyc">AML &amp; KYC</a>
           <a href="course-data-science-ai">Data Science &amp; AI</a>
@@ -231,101 +223,13 @@
   </section>
 
   <script>
-  /* Hero course search — live results from the 15 real course pages. */
+  /* Reduced motion: pause the hero video, poster shows instead. */
   (function () {
-    var COURSES = [
-      { name: "AML & KYC Analyst", page: "course-aml-kyc", meta: "Finance & Compliance · flagship", kw: "aml kyc compliance banking finance anti money laundering" },
-      { name: "ServiceNow Developer", page: "course-servicenow", meta: "Enterprise Apps & Ops", kw: "servicenow itsm developer" },
-      { name: "STOM: Service Transition & Ops", page: "course-stom", meta: "Enterprise Apps & Ops", kw: "stom service transition operations service delivery" },
-      { name: "Data Science & AI Engineering", page: "course-data-science-ai", meta: "Data & AI", kw: "data science ai artificial intelligence machine learning python ml" },
-      { name: "Full Stack Python", page: "course-full-stack-python", meta: "Software Development", kw: "python full stack web development django flask" },
-      { name: "Power BI Developer", page: "course-power-bi", meta: "Data & AI", kw: "power bi dashboard dax reporting" },
-      { name: "Data Analyst", page: "course-data-analyst", meta: "Data & AI", kw: "data analyst sql excel analytics" },
-      { name: "Workday Consultant", page: "course-workday", meta: "Enterprise Apps & Ops", kw: "workday hcm hr" },
-      { name: "Full Stack Java Developer", page: "course-java-fullstack", meta: "Software Development", kw: "java full stack spring" },
-      { name: "Software Testing (QA)", page: "course-qa-testing", meta: "Software Development", kw: "testing qa software automation selenium" },
-      { name: "Investment Banking Operations", page: "course-ib-operations", meta: "Finance & Compliance", kw: "investment banking ib operations finance" },
-      { name: "SAP FICO (S/4HANA Finance)", page: "course-sap-fico", meta: "Finance & Compliance", kw: "sap fico finance accounting s4hana" },
-      { name: "Web Development", page: "course-web-development", meta: "Software Development", kw: "web development html css javascript react" },
-      { name: ".NET Developer", page: "course-dotnet", meta: "Software Development", kw: "dotnet .net c# asp" },
-      { name: "Database & Business Intelligence", page: "course-dbi", meta: "Data & AI", kw: "database dbi sql bi etl data warehouse" }
-    ];
-    var POPULAR = ["AML & KYC Analyst", "Data Science & AI Engineering", "ServiceNow Developer", "Full Stack Python", "Power BI Developer"];
-    var form = document.getElementById("heroSearch");
-    var input = document.getElementById("heroSearchInput");
-    var box = document.getElementById("heroSearchResults");
-    if (!form || !input || !box) return;
-    var fullPlaceholder = input.getAttribute("placeholder");
-    function fitPlaceholder() {
-      input.setAttribute("placeholder", window.innerWidth <= 680 ? "Search courses" : fullPlaceholder);
-    }
-    fitPlaceholder();
-    window.addEventListener("resize", fitPlaceholder);
-    function byName(n) { return COURSES.filter(function (c) { return c.name === n; })[0]; }
-    function match(q) {
-      q = q.trim().toLowerCase();
-      if (!q) return POPULAR.map(byName);
-      var words = q.split(/\s+/);
-      function hasAll(h) { return words.every(function (w) { return h.indexOf(w) !== -1; }); }
-      var scored = COURSES.map(function (c, i) {
-        var s = hasAll(c.name.toLowerCase()) ? 2 : (hasAll((c.name + " " + c.kw).toLowerCase()) ? 1 : 0);
-        return { c: c, s: s, i: i };
-      }).filter(function (x) { return x.s > 0; });
-      scored.sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); });
-      return scored.map(function (x) { return x.c; }).slice(0, 7);
-    }
-    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-    function render(list, label) {
-      if (!list.length) {
-        box.innerHTML = '<p class="hs-empty">No course matches that, <a href="courses">see all 15 courses →</a></p>';
-      } else {
-        box.innerHTML = '<p class="hs-label">' + esc(label) + '</p>' + list.map(function (c) {
-          return '<a class="hs-item" href="' + c.page + '"><span class="hs-name">' + esc(c.name) + '</span><span class="hs-meta">' + esc(c.meta) + '</span></a>';
-        }).join("") + '<a class="hs-all" href="courses">See all 15 courses →</a>';
-      }
-      box.hidden = false;
-      input.setAttribute("aria-expanded", "true");
-    }
-    function hide() { box.hidden = true; input.setAttribute("aria-expanded", "false"); }
-    input.addEventListener("input", function () { render(match(input.value), input.value.trim() ? "Courses" : "Popular courses"); });
-    input.addEventListener("focus", function () { render(match(input.value), input.value.trim() ? "Courses" : "Popular courses"); });
-    input.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { hide(); input.blur(); }
-      if (e.key === "Enter") {
-        var first = box.querySelector(".hs-item");
-        if (first) { e.preventDefault(); window.location.href = first.getAttribute("href"); }
-      }
-    });
-    document.addEventListener("click", function (e) { if (!form.contains(e.target) && !box.contains(e.target)) hide(); });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var first = box.querySelector(".hs-item");
-      window.location.href = first ? first.getAttribute("href") : "courses";
-    });
-    /* Reduced motion: pause the background video, poster shows instead. */
     var video = document.getElementById("heroVideo");
     if (video && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.removeAttribute("autoplay");
       video.pause();
     }
-    /* Demo video: deferred. No autoplay on load; play when scrolled into
-       view, and never under reduced motion (poster shows instead). */
-    document.addEventListener("DOMContentLoaded", function () {
-      var demo = document.getElementById("demoVideo");
-      if (!demo) return;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (!("IntersectionObserver" in window)) { demo.play(); return; }
-      var dio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            var p = demo.play();
-            if (p && p.catch) p.catch(function () {});
-            dio.unobserve(demo);
-          }
-        });
-      }, { threshold: 0.25 });
-      dio.observe(demo);
-    });
   })();
   </script>
   <!-- ROLE PICKER -->
@@ -1821,7 +1725,7 @@
         <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">How does pay from your salary work?<span class="plus">+</span></button><div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>You pay &#8377;15,000 once to start. Nothing more is due during training. The rest is paid only after placement, in easy installments from your salary, not your savings.</p></div></div>
         <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">What do I need to join?<span class="plus">+</span></button><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>A degree in any stream, basic English speaking, and a phone or laptop with internet.</p></div></div>
         <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">I am a fresher. Is this for me?<span class="plus">+</span></button><div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Yes. The programme is built for graduates, including freshers with no work experience. AML &amp; KYC and several operations tracks need no technical background. On your demo call we will match you to the right course.</p></div></div>
-        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">When do demo classes and Batch 9 start?<span class="plus">+</span></button><div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Free demo classes run 2&ndash;7 Jan 2027. Book your slot with the form on this page: no card, no commitment. AML &amp; KYC Batch 9 begins 10 Jan 2027.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">When do demo classes and Batch 9 start?<span class="plus">+</span></button><div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Free demo classes run 2&ndash;7 Jan 2027. Use a <a href="#demo">Book free demo</a> button on this page to request your slot: no card, no commitment. AML &amp; KYC Batch 9 begins 10 Jan 2027.</p></div></div>
         <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">How long is the programme?<span class="plus">+</span></button><div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>45 days: 30 days of teaching, then 15 days of interview preparation. Each class is one hour, live, every day.</p></div></div>
         <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Will you arrange interviews for me?<span class="plus">+</span></button><div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>Yes: interviews arranged with HRs from our network, plus mock interviews. But you crack the interview yourself; the rest, we take care of. Placement support does not stop when classes end: referrals and interview scheduling continue until you are hired. Placement assistance is not a guarantee of employment, and no placement rate is stated here.</p></div></div>
         <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">Do I need a coding or IT background?<span class="plus">+</span></button><div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Not for every track. AML analyst training and several operations tracks are built for any graduate, including non-technical candidates. On your demo call we will match you to the right course.</p></div></div>
@@ -1856,38 +1760,6 @@
     </div>
   </section>
 
-<section class="section demo-sec demo-sec-home" id="demo">
-  <div class="wrap demo-grid">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>Free demo &middot; 2&ndash;7 Jan 2027</span>
-      <h2>The next batch starts with a <em>free demo.</em></h2>
-      <p class="lede-sm">Demo classes 2&ndash;7 Jan 2027: live online, from anywhere in India. AML &amp; KYC Batch 9 begins 10 Jan 2027.</p>
-      <p class="lede-sm">Sit in on a live class first. Ask anything, then decide. No card, no commitment. Your demo seat takes 30 seconds to book.</p>
-      <div class="demo-video">
-        <video id="demoVideo" muted loop playsinline preload="none" poster="assets/poster-montage-v6.jpg" aria-hidden="true" tabindex="-1">
-          <source src="assets/naukrisala-hero-montage-v6.webm" type="video/webm">
-          <source src="assets/naukrisala-hero-montage-v6.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-    <div class="demo-card">
-      <h2>Book your free demo class</h2>
-      <p class="demo-card-sub">Live online &middot; demo classes <strong>2&ndash;7 Jan 2027</strong> &middot; no card, no commitment</p>
-          <form class="demo-form demo-booking-form" id="closingDemoForm" data-prefix="cd" data-endpoint="https://script.google.com/macros/s/AKfycbyb2MOs0IO6QwlDb9fuvXXgRZ5c8TNL_Ac5kuh9sLWhXZzBCbq1bG1W1w2ns5pYjSrUCQ/exec" novalidate>
-            <div class="field"><label for="cd-name">Full name <span class="required-mark" aria-hidden="true">*</span></label><input id="cd-name" name="name" type="text" required autocomplete="name" aria-describedby="cd-name-error" placeholder="Your full name"><p class="field-error" id="cd-name-error" hidden></p></div>
-            <div class="field"><label for="cd-email">Email address <span class="required-mark" aria-hidden="true">*</span></label><input id="cd-email" name="email" type="email" required autocomplete="email" aria-describedby="cd-email-error" placeholder="you@example.com"><p class="field-error" id="cd-email-error" hidden></p></div>
-            <div class="field"><label for="cd-mobile">Mobile number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><select id="cd-cc" name="cc" aria-label="Country code"><option value="+91" selected>India (+91)</option><option value="+1">USA / Canada (+1)</option><option value="+44">UK (+44)</option><option value="+61">Australia (+61)</option><option value="+65">Singapore (+65)</option><option value="+971">UAE (+971)</option><option value="+880">Bangladesh (+880)</option><option value="+92">Pakistan (+92)</option><option value="+977">Nepal (+977)</option><option value="+94">Sri Lanka (+94)</option></select><input id="cd-mobile" name="mobile" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="cd-mobile-error" placeholder="98765 43210"></div><p class="field-error" id="cd-mobile-error" hidden></p></div>
-            <div class="field"><label for="cd-gradyear">Graduation year <span class="required-mark" aria-hidden="true">*</span></label><select id="cd-gradyear" name="gradyear" required aria-describedby="cd-gradyear-error"><option value="" selected>Select graduation year</option><option value="I&#x27;m currently a student">I&#x27;m currently a student</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="Before 2026">Before 2026</option></select><p class="field-error" id="cd-gradyear-error" hidden></p></div>
-            <div class="field"><label for="cd-role">Current role or career stage <span class="required-mark" aria-hidden="true">*</span></label><select id="cd-role" name="role" required aria-describedby="cd-role-error"><option value="" selected>Select your current stage</option><option value="Student">Student</option><option value="Fresher">Fresher</option><option value="Working professional">Working professional</option><option value="Career switcher">Career switcher</option></select><p class="field-error" id="cd-role-error" hidden></p></div>
-            <div class="field"><label for="cd-program">Program of interest <span class="required-mark" aria-hidden="true">*</span></label><select id="cd-program" name="program" required aria-describedby="cd-program-error"><option value="">Select a program</option><option value="AML &amp; KYC Analyst" selected>AML &amp; KYC Analyst</option><option value="ServiceNow Developer">ServiceNow Developer</option><option value="Data Science &amp; AI Engineering">Data Science &amp; AI Engineering</option><option value="STOM — Service Transition &amp; Ops">STOM: Service Transition &amp; Ops</option><option value="Power BI Developer">Power BI Developer</option><option value="Data Analyst">Data Analyst</option><option value="Workday Consultant">Workday Consultant</option><option value="Full Stack Python">Full Stack Python</option><option value="Full Stack Java Developer">Full Stack Java Developer</option><option value="Software Testing (QA)">Software Testing (QA)</option><option value="Investment Banking Operations">Investment Banking Operations</option><option value="SAP FICO (S/4HANA Finance)">SAP FICO (S/4HANA Finance)</option><option value="Web Development">Web Development</option><option value=".NET Developer">.NET Developer</option><option value="Database &amp; Business Intelligence">Database &amp; Business Intelligence</option><option value="I&#x27;m not sure yet">I&#x27;m not sure yet</option></select><p class="field-error" id="cd-program-error" hidden></p></div>
-            <div class="field field-consent"><input id="cd-consent" name="consent" type="checkbox" required aria-describedby="cd-consent-error"><label for="cd-consent">I agree to be contacted by NaukriSala about career guidance. See our <a href="privacy">privacy policy</a>. <span class="required-mark" aria-hidden="true">*</span></label><p class="field-error" id="cd-consent-error" hidden></p></div>
-            <button type="submit" class="btn btn-primary counselling-submit" id="cd-submit">Book my free demo</button>
-            <p class="counselling-status" id="cd-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-            <p class="counselling-note">We only use these details to follow up about your demo booking.</p>
-          </form>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -1960,7 +1832,6 @@
 
 <script src="jobs-links.js?v=20261202a"></script>
 <script src="script.js?v=20261202a"></script>
-<script src="demo-form.js?v=20261208a"></script>
 <script src="contact-float.js?v=20261123c"></script>
 <script>
 /* Homepage live-board wiring, additive and guarded. Static fallbacks in the
@@ -2099,6 +1970,6 @@
     </div>
   </div>
 </div>
-<script src="popup-leads.js?v=20261205a"></script>
+<script src="popup-leads.js?v=20261218a"></script>
 </body>
 </html>
