@@ -63,6 +63,7 @@
     <button data-tab="jobs" type="button">Jobs</button>
     <button data-tab="blog" type="button">Blog</button>
     <button data-tab="editsite" type="button">Edit site</button>
+    <button data-tab="placements" type="button">Placements</button>
     <button data-tab="students" type="button">Students</button>
     <button data-tab="leads" type="button">Leads</button>
     <button data-tab="links" type="button">Links</button>
@@ -256,6 +257,60 @@
       <div id="leadList" class="list"></div>
     </section>
 
+    <!-- PLACEMENTS -->
+    <section id="tab-placements" class="tabpane" hidden>
+      <div class="card">
+        <h2 id="placementFormTitle">Add placement</h2>
+        <p class="muted">Published placements go live on the homepage strip, the matching course page and the track record page straight away. A company name and logo show on the card <b>only when a LinkedIn proof URL is saved</b> for that person. Without the proof link, the card still publishes, just without any company.</p>
+        <form id="placementForm">
+          <input type="hidden" id="pId">
+          <div class="grid2">
+            <label>Name<input type="text" id="pName" required placeholder="e.g. Priya S."></label>
+            <label>Photo path or URL<input type="text" id="pPhoto" placeholder="assets/reviews/priya.jpg"></label>
+            <label>Track label<input type="text" id="pTrack" placeholder="e.g. AML &amp; KYC"></label>
+            <label>Course page
+              <select id="pCourse">
+                <option value="">Homepage and track record only</option>
+                <option value="aml-kyc">AML &amp; KYC Analyst</option>
+                <option value="servicenow">ServiceNow Developer</option>
+                <option value="data-science-ai">Data Science &amp; AI Engineering</option>
+                <option value="stom">STOM</option>
+                <option value="power-bi">Power BI Developer</option>
+                <option value="data-analyst">Data Analyst</option>
+                <option value="workday">Workday Consultant</option>
+                <option value="full-stack-python">Full Stack Python</option>
+                <option value="java-fullstack">Full Stack Java</option>
+                <option value="qa-testing">Software Testing (QA)</option>
+                <option value="ib-operations">Investment Banking Operations</option>
+                <option value="sap-fico">SAP FICO</option>
+                <option value="web-development">Web Development</option>
+                <option value="dotnet">.NET Developer</option>
+                <option value="dbi">Database &amp; BI</option>
+              </select>
+            </label>
+            <label>Placed text<input type="text" id="pPlaced" placeholder="e.g. placed in 5 weeks"></label>
+            <label>Salary jump<input type="text" id="pJump" placeholder="e.g. 2.4x salary jump"></label>
+            <label>Before<input type="text" id="pBefore" placeholder="e.g. ₹3.2 LPA as HR Executive"></label>
+            <label>After<input type="text" id="pAfter" placeholder="e.g. ₹7.7 LPA as Payroll Specialist"></label>
+            <label>Company (shows only with LinkedIn proof)<input type="text" id="pCompany" placeholder="Company name"></label>
+            <label>Company logo file (in assets/logos)<input type="text" id="pLogo" placeholder="e.g. accenture.svg"></label>
+            <label>LinkedIn proof URL (internal, never shown publicly)<input type="url" id="pLinkedin" placeholder="https://www.linkedin.com/in/..."></label>
+            <label>Sort order (lower shows first)<input type="number" id="pSort" step="1" placeholder="e.g. 46"></label>
+          </div>
+          <label>Quote<textarea id="pQuote" rows="3" placeholder="The learner's own words"></textarea></label>
+          <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pPublished" checked style="width:auto"> Published (live on the website)</label>
+          <p id="placementMsg" class="ok-msg" hidden></p>
+          <button class="btn btn-primary" type="submit">Save placement</button>
+          <button class="btn btn-ghost" type="button" id="placementReset">Clear form</button>
+        </form>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="placementSearch" placeholder="Search placements…" autocomplete="off">
+      </div>
+      <p class="muted" id="placementCount"></p>
+      <div id="placementList" class="list"></div>
+    </section>
+
     <!-- LINKS -->
     <section id="tab-links" class="tabpane" hidden>
       <div class="card">
@@ -266,6 +321,6 @@
   </main>
 </div>
 
-<script src="admin.js"></script>
+<script src="admin.js?v=20261218a"></script>
 </body>
 </html>

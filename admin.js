@@ -10,8 +10,8 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[c]));
 
-const state = { jobs: [], jobsMeta: {}, posts: [], flags: [], students: [], leads: [], drafts: [] };
-const loaded = { jobs: false, posts: false, flags: false, students: false, leads: false, drafts: false };
+const state = { jobs: [], jobsMeta: {}, posts: [], flags: [], students: [], leads: [], drafts: [], placements: [] };
+const loaded = { jobs: false, posts: false, flags: false, students: false, leads: false, drafts: false, placements: false };
 
 /* ---------- edit site registry ----------
    mode: text = plain text node | frag = text between prefix/suffix markup |
@@ -198,6 +198,7 @@ $("#tabs").addEventListener("click", (e) => {
   if (btn.dataset.tab === "jobs") { loadJobs(); loadFlags(); }
   if (btn.dataset.tab === "blog") { loadPosts(); loadDrafts(); }
   if (btn.dataset.tab === "editsite") { loadEditSite(); loadEditStatus(); }
+  if (btn.dataset.tab === "placements") loadPlacements();
   if (btn.dataset.tab === "students") loadStudents();
   if (btn.dataset.tab === "leads") loadLeads();
 });
@@ -741,6 +742,141 @@ $("#leadList").addEventListener("click", async (e) => {
     const { error } = await sb.from("ns_leads").delete().eq("id", delBtn.dataset.delLead);
     if (error) { alert("Could not delete: " + error.message); return; }
     loadLeads();
+  }
+});
+
+/* ---------- placements ---------- */
+async function loadPlacements() {
+  const { data, error } = await sb.from("ns_placements").select("*")
+    .order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(300);
+  if (error) { $("#placementList").innerHTML = '<p class="empty">Could not load placements.</p>'; return; }
+  state.placements = data || [];
+  loaded.placements = true;
+  renderPlacements();
+}
+
+function renderPlacements() {
+  const q = ($("#placementSearch").value || "").toLowerCase();
+  const rows = state.placements.filter((p) =>
+    !q || ((p.name || "") + " " + (p.track || "") + " " + (p.company || "")).toLowerCase().includes(q));
+  const live = state.placements.filter((p) => p.published).length;
+  $("#placementCount").textContent = `${rows.length} placements (${live} published)`;
+  $("#placementList").innerHTML = rows.map((p) => {
+    const hasProof = !!(p.linkedin_url && p.linkedin_url.trim());
+    const companyNote = p.company
+      ? (hasProof
+        ? `<span class="pill green">Company live: ${esc(p.company)}</span>`
+        : `<span class="pill amber">Company hidden (no LinkedIn proof): ${esc(p.company)}</span>`)
+      : `<span class="pill">No company</span>`;
+    return `<div class="row"><h3>${esc(p.name)}</h3>
+      <p>${esc(p.track || "")} · ${esc(p.placed_text || "")} · ${esc(p.after_text || "")}</p>
+      <div class="meta">
+        <span class="pill ${p.published ? "green" : "red"}">${p.published ? "published" : "unpublished"}</span>
+        ${companyNote}
+        ${p.course ? ` · course: ${esc(p.course)}` : " · homepage only"}
+        · order ${esc(p.sort_order)}
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost btn-sm" data-edit-placement="${esc(p.id)}" type="button">Edit</button>
+        <button class="btn btn-ghost btn-sm" data-toggle-placement="${esc(p.id)}" type="button">${p.published ? "Unpublish" : "Publish"}</button>
+        <button class="btn btn-danger btn-sm" data-del-placement="${esc(p.id)}" type="button">Delete</button>
+      </div></div>`;
+  }).join("") || '<p class="empty">No placements yet — add your first one above.</p>';
+}
+
+$("#placementSearch").addEventListener("input", renderPlacements);
+
+function placementPayload() {
+  return {
+    name: $("#pName").value.trim(),
+    photo_url: $("#pPhoto").value.trim() || null,
+    track: $("#pTrack").value.trim() || null,
+    course: $("#pCourse").value || null,
+    placed_text: $("#pPlaced").value.trim() || null,
+    jump_text: $("#pJump").value.trim() || null,
+    before_text: $("#pBefore").value.trim() || null,
+    after_text: $("#pAfter").value.trim() || null,
+    quote: $("#pQuote").value.trim() || null,
+    company: $("#pCompany").value.trim() || null,
+    company_logo: $("#pLogo").value.trim() || null,
+    linkedin_url: $("#pLinkedin").value.trim() || null,
+    published: $("#pPublished").checked,
+    sort_order: $("#pSort").value ? Number($("#pSort").value) : 0,
+  };
+}
+
+$("#placementForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("#placementMsg");
+  msg.hidden = true;
+  const payload = placementPayload();
+  if (payload.linkedin_url && !/^https?:\/\/([a-z]+\.)?linkedin\.com\//i.test(payload.linkedin_url)) {
+    msg.hidden = false;
+    msg.textContent = "The proof link must be a LinkedIn URL (linkedin.com). Fix it or clear the field.";
+    return;
+  }
+  const id = $("#pId").value;
+  const { error } = id
+    ? await sb.from("ns_placements").update(payload).eq("id", id)
+    : await sb.from("ns_placements").insert(payload);
+  if (error) { msg.hidden = false; msg.textContent = "Could not save: " + error.message; return; }
+  msg.hidden = false;
+  msg.textContent = payload.published
+    ? "Placement saved and live on the website."
+    : "Placement saved as unpublished (not on the website).";
+  if (payload.company && !payload.linkedin_url) {
+    msg.textContent += " Company is hidden until a LinkedIn proof URL is added.";
+  }
+  resetPlacementForm();
+  loadPlacements();
+});
+
+function resetPlacementForm() {
+  $("#placementForm").reset();
+  $("#pId").value = "";
+  $("#pPublished").checked = true;
+  $("#placementFormTitle").textContent = "Add placement";
+}
+$("#placementReset").addEventListener("click", resetPlacementForm);
+
+$("#placementList").addEventListener("click", async (e) => {
+  const editBtn = e.target.closest("[data-edit-placement]");
+  const toggleBtn = e.target.closest("[data-toggle-placement]");
+  const delBtn = e.target.closest("[data-del-placement]");
+  if (editBtn) {
+    const p = state.placements.find((x) => x.id === editBtn.dataset.editPlacement);
+    if (!p) return;
+    $("#pId").value = p.id;
+    $("#pName").value = p.name || "";
+    $("#pPhoto").value = p.photo_url || "";
+    $("#pTrack").value = p.track || "";
+    $("#pCourse").value = p.course || "";
+    $("#pPlaced").value = p.placed_text || "";
+    $("#pJump").value = p.jump_text || "";
+    $("#pBefore").value = p.before_text || "";
+    $("#pAfter").value = p.after_text || "";
+    $("#pQuote").value = p.quote || "";
+    $("#pCompany").value = p.company || "";
+    $("#pLogo").value = p.company_logo || "";
+    $("#pLinkedin").value = p.linkedin_url || "";
+    $("#pSort").value = p.sort_order ?? "";
+    $("#pPublished").checked = !!p.published;
+    $("#placementFormTitle").textContent = "Edit placement";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (toggleBtn) {
+    const p = state.placements.find((x) => x.id === toggleBtn.dataset.togglePlacement);
+    if (!p) return;
+    toggleBtn.disabled = true;
+    const { error } = await sb.from("ns_placements").update({ published: !p.published }).eq("id", p.id);
+    if (error) { alert("Could not update: " + error.message); toggleBtn.disabled = false; return; }
+    loadPlacements();
+  }
+  if (delBtn) {
+    if (!confirm("Delete this placement? It will come off the website. This cannot be undone.")) return;
+    const { error } = await sb.from("ns_placements").delete().eq("id", delBtn.dataset.delPlacement);
+    if (error) { alert("Could not delete: " + error.message); return; }
+    loadPlacements();
   }
 });
 
