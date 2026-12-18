@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261218c">
-<link rel="stylesheet" href="contact-float.css?v=20261218c">
+<link rel="stylesheet" href="contact-float.css?v=20261218e">
 <link rel="stylesheet" href="home.css?v=20261218c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
@@ -106,9 +106,31 @@
 .ct-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ct-field{margin-bottom:14px}
 .ct-field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-.ct-field input,.ct-field select,.ct-field textarea{width:100%;font:inherit;font-size:14.5px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.ct-field input,.ct-field select,.ct-field textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .ct-field textarea{min-height:110px;resize:vertical}
 .ct-note{font-size:13px;color:var(--muted);margin-top:14px}
+.ct-field-error{margin:6px 0 0;font-size:13px;color:#C0392B}
+.ct-field-error[hidden]{display:none}
+.ct-field input[aria-invalid="true"],.ct-field select[aria-invalid="true"]{border-color:#C0392B}
+.ct-phone-row{display:flex;gap:8px}
+.ct-phone-cc{display:inline-flex;align-items:center;flex:0 0 auto;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:16px;color:var(--ink)}
+.ct-phone-row input{flex:1;min-width:0}
+.ct-pref{border:0;margin:0 0 14px;padding:0}
+.ct-pref legend{display:block;font-size:13px;font-weight:700;margin-bottom:6px;padding:0}
+.ct-pref-options{display:flex;gap:12px;flex-wrap:wrap}
+.ct-pref-label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.ct-pref-label input[type="radio"]{width:20px;height:20px;margin:0;accent-color:var(--brand-blue)}
+.ct-consent{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.55;color:var(--ink2);margin-bottom:14px}
+.ct-consent input[type="checkbox"]{width:20px;height:20px;flex:0 0 auto;margin:1px 0 0;accent-color:var(--brand-blue)}
+.ct-consent a{color:var(--brand-blue-text);text-decoration:underline}
+.ct-status{margin:0 0 14px;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.5}
+.ct-status[hidden]{display:none}
+.ct-status.error{background:#FDECEA;color:#7A1F1A;border:1px solid #F5C6C2}
+.ct-honeypot{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ct-thanks{text-align:center;padding:24px 0}
+.ct-thanks[hidden]{display:none}
+.ct-thanks-title{margin:0 0 8px;font-family:var(--font-d);font-size:20px;font-weight:800;color:var(--ink)}
+.ct-thanks a{color:var(--brand-blue-text);text-decoration:underline}
 .ct-info{border-top:1px solid var(--line-soft);padding-top:22px}
 .ct-info p{font-size:14.5px;color:var(--ink2);line-height:1.7;margin-bottom:6px}
 @media(max-width:680px){.ct-grid{grid-template-columns:1fr}.ct-row{grid-template-columns:1fr}.ct-form{padding:22px 18px}}
@@ -172,21 +194,24 @@
       </div>
       <div class="ct-form">
         <h2>Send a message</h2>
-        <p class="ct-form-sub">Fill this in and it opens WhatsApp with your message ready to send. Nothing is stored on this site.</p>
-        <form id="contactForm">
+        <p class="ct-form-sub">Fill this in and an advisor will contact you. Your details go to our admissions team, nowhere else.</p>
+        <p class="ct-status" id="ctStatus" role="status" aria-live="polite" hidden></p>
+        <form id="contactForm" novalidate>
           <div class="ct-row">
             <div class="ct-field">
-              <label for="ctName">Your name</label>
-              <input id="ctName" type="text" autocomplete="name" required>
+              <label for="ctName">Full name *</label>
+              <input id="ctName" type="text" autocomplete="name" required aria-describedby="ctName-error" placeholder="Your full name">
+              <p class="ct-field-error" id="ctName-error" hidden></p>
             </div>
             <div class="ct-field">
-              <label for="ctPhone">Phone (WhatsApp)</label>
-              <input id="ctPhone" type="tel" autocomplete="tel" required>
+              <label for="ctPhone">Mobile number *</label>
+              <div class="ct-phone-row"><span class="ct-phone-cc" aria-hidden="true">+91</span><input id="ctPhone" type="tel" inputmode="numeric" autocomplete="tel-national" required aria-describedby="ctPhone-error" placeholder="98765 43210"></div>
+              <p class="ct-field-error" id="ctPhone-error" hidden></p>
             </div>
           </div>
           <div class="ct-field">
-            <label for="ctCourse">Course you are asking about</label>
-            <select id="ctCourse">
+            <label for="ctCourse">Course you are asking about *</label>
+            <select id="ctCourse" required aria-describedby="ctCourse-error">
               <option>Not sure yet</option>
               <option>AML & KYC Analyst</option>
               <option>ServiceNow Developer</option>
@@ -204,30 +229,143 @@
               <option>.NET Developer</option>
               <option>Database & Business Intelligence</option>
             </select>
+            <p class="ct-field-error" id="ctCourse-error" hidden></p>
           </div>
+          <div class="ct-field">
+            <label for="ctEmail">Email (optional)</label>
+            <input id="ctEmail" type="email" autocomplete="email" aria-describedby="ctEmail-error" placeholder="you@example.com">
+            <p class="ct-field-error" id="ctEmail-error" hidden></p>
+          </div>
+          <fieldset class="ct-pref">
+            <legend>Preferred way to contact (optional)</legend>
+            <div class="ct-pref-options">
+              <label class="ct-pref-label" for="ctPrefPhone"><input id="ctPrefPhone" name="ctPreferredContact" type="radio" value="Phone call"> Phone call</label>
+              <label class="ct-pref-label" for="ctPrefWhatsapp"><input id="ctPrefWhatsapp" name="ctPreferredContact" type="radio" value="WhatsApp"> WhatsApp</label>
+            </div>
+          </fieldset>
           <div class="ct-field">
             <label for="ctMsg">Your message</label>
             <textarea id="ctMsg" placeholder="e.g. I want to join the AML &amp; KYC batch. What is the fee after placement?"></textarea>
           </div>
-          <button class="btn btn-dark" type="submit">Send on WhatsApp →</button>
-          <p class="ct-note">By sending, you agree to be contacted on WhatsApp about your question.</p>
+          <label class="ct-consent" for="ctConsent"><input id="ctConsent" type="checkbox" required aria-describedby="ctConsent-error"><span>I agree to be contacted by NaukriSala via call, email, WhatsApp or SMS, and I accept the <a href="terms">Terms of Service</a> and <a href="privacy">Privacy Policy</a>. *</span></label>
+          <p class="ct-field-error" id="ctConsent-error" hidden></p>
+          <div class="ct-honeypot" aria-hidden="true"><label>Company website<input id="ctCompanyWebsite" name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-dark" type="submit" id="ctSubmit">Send message</button>
+          <p class="ct-note">Prefer to talk now? Call 81206 94235.</p>
         </form>
+        <div class="ct-thanks" id="ctThanks" hidden>
+          <p class="ct-thanks-title" id="ctThanksTitle" tabindex="-1"></p>
+          <p><a href="https://wa.me/918120694235?text=Hi%20NaukriSala!%20I%20have%20a%20question." target="_blank" rel="noopener">Prefer to message us now? Open WhatsApp</a></p>
+        </div>
       </div>
     </div>
   </section>
 
 <script>
+/* Contact form lead submit (2026-12-18): sends the same lead data
+   to the same Apps Script endpoint as the booking popup, source
+   "contact page", with an in-place thank-you. No WhatsApp
+   redirect. Keep ENDPOINT in sync with POPUP_ENDPOINT in
+   tools/popup_leads.py. No PII in URLs or logs. */
 (function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxi_19gil99GmgX1uL3GlLpClVKBgzSP97sNABsPQd3GAXn-2F-HwrPcXOVV4ZbSTY2/exec';
+  var FAILURE_MSG = 'Sorry, something went wrong. Please try again or call 81206 94235';
   var f = document.getElementById('contactForm');
   if (!f) return;
+  var status = document.getElementById('ctStatus');
+  var submit = document.getElementById('ctSubmit');
+  var thanks = document.getElementById('ctThanks');
+  var thanksTitle = document.getElementById('ctThanksTitle');
+  var sending = false;
+  function val(id){ var el=document.getElementById(id); return el ? el.value.replace(/^\s+|\s+$/g,'') : ''; }
+  function setError(id,msg){
+    var err=document.getElementById(id+'-error'), input=document.getElementById(id);
+    if(err){err.hidden=false;err.textContent=msg;}
+    if(input)input.setAttribute('aria-invalid','true');
+  }
+  function clearError(id){
+    var err=document.getElementById(id+'-error'), input=document.getElementById(id);
+    if(err){err.hidden=true;err.textContent='';}
+    if(input)input.removeAttribute('aria-invalid');
+  }
+  function showStatus(msg){ status.hidden=false; status.textContent=msg; status.className='ct-status error'; }
+  function preference(){
+    var c=f.querySelector('input[name="ctPreferredContact"]:checked');
+    return c ? c.value : '';
+  }
+  function showThanks(name,pref){
+    var first=(name||'').split(/\s+/)[0];
+    var channel=pref==='WhatsApp' ? 'on WhatsApp' : pref==='Phone call' ? 'by phone' : 'on the number you shared';
+    thanksTitle.textContent=(first ? 'Thanks, '+first+'. ' : 'Thanks. ')+'An advisor will contact you '+channel+'.';
+    f.hidden=true; status.hidden=true; thanks.hidden=false;
+    thanksTitle.focus();
+  }
+  function submittedAtIst(){
+    try{
+      return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date())+' IST';
+    }catch(e){ return new Date().toISOString(); }
+  }
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    var name = document.getElementById('ctName').value.trim();
-    var phone = document.getElementById('ctPhone').value.trim();
-    var course = document.getElementById('ctCourse').value;
-    var msg = document.getElementById('ctMsg').value.trim();
-    var text = "Hi NaukriSala! I'm " + name + " (" + phone + "). Course: " + course + "." + (msg ? " " + msg : "");
-    window.open("https://wa.me/918120694235?text=" + encodeURIComponent(text), "_blank");
+    if (sending) return;
+    var honey=document.getElementById('ctCompanyWebsite');
+    if (honey && honey.value){ showThanks(val('ctName'), preference()); return; }
+    var name=val('ctName');
+    var phoneRaw=val('ctPhone').replace(/[^0-9]/g,'');
+    if (phoneRaw.length===12 && phoneRaw.indexOf('91')===0) phoneRaw=phoneRaw.slice(2);
+    var course=document.getElementById('ctCourse').value;
+    var email=val('ctEmail');
+    var consent=document.getElementById('ctConsent').checked;
+    ['ctName','ctPhone','ctCourse','ctEmail','ctConsent'].forEach(clearError);
+    var ok=true;
+    if(name.length<2){setError('ctName','Please enter your full name.');ok=false;}
+    if(!/^[6-9]\d{9}$/.test(phoneRaw)){setError('ctPhone','Please enter a valid 10-digit mobile number.');ok=false;}
+    if(!course){setError('ctCourse','Please choose a course.');ok=false;}
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setError('ctEmail','Please enter a valid email address, or leave it blank.');ok=false;}
+    if(!consent){setError('ctConsent','Please tick the box so we can contact you.');ok=false;}
+    if(!ok){
+      showStatus('Please fix the highlighted fields and try again.');
+      var bad=f.querySelector('[aria-invalid="true"]');
+      if(bad)bad.focus();
+      return;
+    }
+    try{
+      var last=parseInt(localStorage.getItem('ns-lead-last-submit')||'0',10);
+      if(last && (Date.now()-last)<30000){
+        showStatus('You have just sent a request. Please wait a few seconds before sending another.');
+        return;
+      }
+    }catch(err){}
+    sending=true; submit.disabled=true;
+    var label=submit.textContent; submit.textContent='Sending\u2026';
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=null;
+    if(ctrl)timer=setTimeout(function(){ctrl.abort();},15000);
+    var submissionId;
+    try{ submissionId=(window.crypto&&crypto.randomUUID)?'ns-contact-'+crypto.randomUUID():null; }catch(err){}
+    if(!submissionId)submissionId='ns-contact-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+    var opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
+      name:name,email:email,phone:'+91 '+phoneRaw,
+      jobTitle:'',gradYear:'',workExperience:'',currentProfile:'',
+      course:course,source:'contact page',preferredContact:preference(),
+      message:val('ctMsg'),submittedAtIst:submittedAtIst(),
+      pageUrl:window.location.href,submissionId:submissionId
+    })};
+    if(ctrl)opts.signal=ctrl.signal;
+    fetch(ENDPOINT,opts).then(function(resp){
+      if(!resp.ok)throw new Error('HTTP '+resp.status);
+      return resp.json();
+    }).then(function(data){
+      if(!data||!data.ok)throw new Error('not accepted');
+      try{localStorage.setItem('ns-lead-last-submit',String(Date.now()));}catch(err){}
+      showThanks(name,preference());
+    }).catch(function(){
+      showStatus(FAILURE_MSG);
+      submit.disabled=false; submit.textContent=label;
+    }).finally(function(){
+      sending=false;
+      if(timer)clearTimeout(timer);
+    });
   });
 })();
 </script>
@@ -340,7 +478,7 @@
 </footer>
 
 <script src="script.js?v=20261218c"></script>
-<script src="contact-float.js?v=20261218c"></script>
+<script src="contact-float.js?v=20261218e"></script>
 
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
   <p>Ready to get placed? <span class="sticky-cta-phone">Talk to us at <a href="tel:+918120694235">81206 94235</a> or </span><a class="sticky-cta-btn" href="./#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>

@@ -15,6 +15,16 @@
  * empty answer, a present email must still be well-formed. Name,
  * phone, course and page URL remain required.
  *
+ * 2026-12-18 (chat-button lead modes): payload may also carry
+ * source ("chat button: call back" / "chat button: chat" /
+ * "book demo button" / "contact page"), preferredContact
+ * ("Phone call" / "WhatsApp" / empty), message (contact page)
+ * and submittedAtIst. All optional and backward compatible: the
+ * live site's older payloads keep working, and if a question is
+ * missing from the form that answer is skipped, not an error.
+ * Matching form questions added 2026-12-18: Source, Preferred
+ * contact method, Message, Submitted at (IST).
+ *
  * Exactly-once safety: the client sends a UUID per submission attempt
  * (submissionId, NOT a form answer). This script checks Script
  * Properties for it before creating a response and stores it after, so
@@ -52,8 +62,16 @@ var TITLES = {
   workExperience: 'Total work experience',
   currentProfile: 'Current profile',
   course: 'Course',
-  pageUrl: 'Page URL'
+  pageUrl: 'Page URL',
+  source: 'Source',
+  preferredContact: 'Preferred contact method',
+  message: 'Message',
+  submittedAtIst: 'Submitted at (IST)'
 };
+
+var SOURCES = ['chat button: call back', 'chat button: chat',
+               'book demo button', 'contact page'];
+var PREFERENCES = ['', 'Phone call', 'WhatsApp'];
 
 // Graduation year is a free-text answer since 2026-12-08 (the
 // visitor types the year); it is no longer a dropdown, so there is
@@ -95,6 +113,20 @@ function validate(data) {
   if (typeof data.pageUrl !== 'string' ||
       data.pageUrl.indexOf('https://naukrisala.in/') !== 0)
     return 'Page URL is required.';
+  // Optional since 2026-12-18; validated only when present.
+  if (data.source != null &&
+      SOURCES.indexOf(data.source) === -1)
+    return 'Invalid source.';
+  if (data.preferredContact != null &&
+      PREFERENCES.indexOf(data.preferredContact) === -1)
+    return 'Invalid preferred contact method.';
+  if (data.message != null &&
+      (typeof data.message !== 'string' || data.message.length > 2000))
+    return 'Invalid message.';
+  if (data.submittedAtIst != null &&
+      (typeof data.submittedAtIst !== 'string' ||
+       data.submittedAtIst.length > 64))
+    return 'Invalid submitted time.';
   if (typeof data.submissionId !== 'string' ||
       data.submissionId.length < 3 || data.submissionId.length > 128)
     return 'Missing submission id.';
@@ -161,6 +193,22 @@ function doPost(e) {
       courseItem.asTextItem().createResponse(data.course.trim()));
     response.withItemResponse(
       pageUrlItem.asTextItem().createResponse(data.pageUrl.trim()));
+    // Optional answers (2026-12-18): recorded when the question
+    // exists in the form, skipped silently if it does not, so an
+    // older form or older client never breaks the submission.
+    var optionalAnswers = [
+      [TITLES.source, data.source],
+      [TITLES.preferredContact, data.preferredContact],
+      [TITLES.message, data.message],
+      [TITLES.submittedAtIst, data.submittedAtIst]
+    ];
+    for (var oi = 0; oi < optionalAnswers.length; oi++) {
+      var optItem = itemByTitle(form, optionalAnswers[oi][0]);
+      if (optItem) {
+        response.withItemResponse(optItem.asTextItem().createResponse(
+          (optionalAnswers[oi][1] || '').trim()));
+      }
+    }
     response.submit();
     props.setProperty(key, new Date().toISOString());
     return jsonOut({ ok: true });

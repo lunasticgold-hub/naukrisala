@@ -788,7 +788,7 @@ def chrome(prefix):
 
 
 <script src="{prefix}script.js"></script>
-<script src="{prefix}contact-float.js?v=20261123c"></script>
+<script src="{prefix}contact-float.js?v=20261218e"></script>
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
   <p>Ready to get placed? Talk to us at <a href="tel:+918120694235">81206 94235</a> or <a class="sticky-cta-btn" href="{home}#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>
   <button type="button" class="sticky-cta-close" aria-label="Dismiss">&times;</button>
@@ -838,7 +838,7 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None,
 <link rel="stylesheet" href="{prefix}styles.css?v=20261130h">
 <link rel="stylesheet" href="{prefix}home.css?v=20261202a">
 <link rel="stylesheet" href="{prefix}blog.css?v=20261202e">{extra_links}
-<link rel="stylesheet" href="{prefix}contact-float.css?v=20261130a">
+<link rel="stylesheet" href="{prefix}contact-float.css?v=20261218e">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
 <body>

@@ -42,9 +42,17 @@ re-run the generator, hand-add the same markup to course-aml-kyc.html
 (it is hand-edited, never regenerated), deploy. Never put a
 formResponse/entry.* URL here.
 
-The popup markup is only included on course pages + the homepage,
-so it never appears elsewhere. Other pages' "Book free demo" links
-point at /#demo, which opens this popup on arrival.
+The popup markup is only included on course pages + the homepage
+(+ jobs). Other pages' "Book free demo" links point at /#demo,
+which opens this popup on arrival. Since 2026-12-18 the floating
+"Chat with us" / "Call me back" buttons (contact-float.js) open
+this same popup in chat/callback mode on every page: on pages
+without static markup, contact-float.js lazy-loads popup-leads.js,
+which injects identical markup (no auto-open there). The
+preference radios and honeypot below are also injected by
+popup-leads.js into older static markup, so pages do not need
+regenerating for them; keep this template, the injected markup in
+popup-leads.js and POPUP_ENDPOINT in sync.
 """
 
 import html
@@ -118,12 +126,14 @@ def popup_html(course_name, trigger=None):
         <div class="field"><label for="pl-phone">Mobile number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><span class="phone-cc" aria-hidden="true">+91</span><input id="pl-phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="pl-phone-error" placeholder="98765 43210"></div><p class="field-error" id="pl-phone-error" hidden></p></div>
         <div class="field"><label for="pl-course">Course of interest <span class="required-mark" aria-hidden="true">*</span></label><select id="pl-course" name="course" required aria-describedby="pl-course-error">{options}</select><p class="field-error" id="pl-course-error" hidden></p></div>
         <div class="field"><label for="pl-email">Email (optional)</label><input id="pl-email" name="email" type="email" autocomplete="email" aria-describedby="pl-email-error" placeholder="you@example.com"><p class="field-error" id="pl-email-error" hidden></p></div>
+        <fieldset class="field pref-field"><legend>Preferred way to contact (optional)</legend><div class="pref-options"><label class="pref-label" for="pl-pref-phone"><input id="pl-pref-phone" name="preferredContact" type="radio" value="Phone call"> Phone call</label><label class="pref-label" for="pl-pref-whatsapp"><input id="pl-pref-whatsapp" name="preferredContact" type="radio" value="WhatsApp"> WhatsApp</label></div></fieldset>
         <div class="field consent-field"><label class="consent-label" for="pl-consent"><input id="pl-consent" name="consent" type="checkbox" required aria-describedby="pl-consent-error"><span>I agree to be contacted by NaukriSala via call, email, WhatsApp or SMS, and I accept the <a href="terms">Terms of Service</a> and <a href="privacy">Privacy Policy</a>. <span class="required-mark" aria-hidden="true">*</span></span></label><p class="field-error" id="pl-consent-error" hidden></p></div>
+        <div class="pl-honeypot" aria-hidden="true"><label>Company website<input id="pl-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn btn-primary popup-leads-submit" id="popupLeadsSubmit">{html.escape(POPUP_SUBMIT)} <span class="arr" aria-hidden="true">&rarr;</span></button>
       </form>
       <div class="popup-leads-success" id="popupLeadsSuccess" hidden>
-        <p class="popup-leads-success-title">Thanks, we will call you shortly.</p>
-        <p class="popup-leads-success-text">Our advisor will reach out on the number you shared to help you pick the right course.</p>
+        <p class="popup-leads-success-title" id="popupLeadsSuccessTitle">Thanks.</p>
+        <p class="popup-leads-success-text"><a class="popup-leads-success-wa" href="https://wa.me/918120694235?text=Hi%20NaukriSala!%20I%20have%20a%20question." target="_blank" rel="noopener">Prefer to message us now? Open WhatsApp</a></p>
         <button type="button" class="btn btn-primary popup-leads-success-close" id="popupLeadsSuccessClose">Done</button>
       </div>
     </div>
