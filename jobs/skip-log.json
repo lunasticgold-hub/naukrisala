@@ -1,6 +1,6 @@
 {
- "aml_total": 1842,
- "eligible": 467,
+ "aml_total": 1837,
+ "eligible": 466,
  "skipped": [
   {
    "id": "aml_5079912101",
@@ -1173,11 +1173,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "ent_aml_304541051",
-   "title": "Know Your Client (KYC) Analyst, AS",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "jb_-5723922476079248412",
    "title": "Analyst-Compliance",
    "reason": "validThrough already past"
@@ -1270,11 +1265,6 @@
   {
    "id": "ent_aml_12798979",
    "title": "Anti-Money Laundering, Associate 2",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "ent_aml_304541071",
-   "title": "KYC QA Expert - Associate",
    "reason": "validThrough already past"
   },
   {
@@ -5363,11 +5353,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "ent_aml_3450453389",
-   "title": "KYC Quality Assurance, SME, AS",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "ent_aml_4410030345",
    "title": "Specialist - R&C - Financial Crime & Risk Management 4B",
    "reason": "validThrough already past"
@@ -6446,11 +6431,6 @@
    "id": "jb_752380785644730340",
    "title": "Financial Crime, AML & KYC Analyst",
    "reason": "missing city"
-  },
-  {
-   "id": "ent_aml_304338701",
-   "title": "KYC Quality Assurance Expert - Associate",
-   "reason": "validThrough already past"
   },
   {
    "id": "js_RndtS2p4WVc1QmJZRGw0TkFBQUFBQT09OkVzd0JD",

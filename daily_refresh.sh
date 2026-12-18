@@ -117,6 +117,15 @@ rm -f "$ALERT_FILE"
 # previous pages/sitemaps and never stops the board refresh.
 python3 tools/generate_job_pages.py 2>&1 | tail -2 || echo "[warn] job page generation failed"
 python3 sitemap_gen.py 2>&1 | tail -2 || echo "[warn] sitemap generation failed"
+# 4. "(do not use)" feed-marker check (audit fix #1, 18 Dec 2026): the
+#    marker must not survive into the data or any rendered page. Hard
+#    gate like the count check: nothing is committed or pushed.
+if ! python3 tools/check_no_do_not_use.py > /tmp/ns-dnu.log 2>&1; then
+  tail -5 /tmp/ns-dnu.log
+  alert "'(do not use)' marker found after generation — aborting refresh, nothing published"
+  exit 1
+fi
+tail -2 /tmp/ns-dnu.log
 
 # bump cache-buster so browsers pick up the fresh jobs.json
 V=$(date +%Y%m%d%H%M)

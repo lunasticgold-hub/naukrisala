@@ -306,7 +306,7 @@
    "file": "jobs/aml-kyc/bengaluru.html",
    "type": "city",
    "city": "Bengaluru",
-   "live_jobs": 530,
+   "live_jobs": 527,
    "detailed_pages": 159,
    "lastmod": "2026-12-17"
   },
@@ -369,8 +369,8 @@
    "file": "jobs/aml-kyc/mumbai.html",
    "type": "city",
    "city": "Mumbai",
-   "live_jobs": 311,
-   "detailed_pages": 94,
+   "live_jobs": 309,
+   "detailed_pages": 93,
    "lastmod": "2026-12-18"
   },
   {
@@ -2640,16 +2640,6 @@
    "datePosted": "2026-12-01",
    "validThrough": "2026-12-31",
    "lastmod": "2026-12-01"
-  },
-  {
-   "url": "/jobs/know-your-client-kyc-analyst-nct-deutsche-bank-mumbai-ent-aml-3104471071",
-   "file": "jobs/know-your-client-kyc-analyst-nct-deutsche-bank-mumbai-ent-aml-3104471071.html",
-   "type": "job",
-   "job_id": "ent_aml_3104471071",
-   "city": "Mumbai",
-   "datePosted": "2026-12-18",
-   "validThrough": "2027-01-17",
-   "lastmod": "2026-12-18"
   },
   {
    "url": "/jobs/kyc-administrator-mufg-bengaluru-ent-aml-310080913",

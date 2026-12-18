@@ -17,6 +17,9 @@ Checks:
   5. No snippet contains a raw HTML entity (&...;) — the repair pipeline
      decodes them before storage.
   6. Sanity: 0 < AML/KYC count < total.
+  7. No job field contains a "(do not use)" / "do-not-use" feed marker
+     (audit fix #1, 18 Dec 2026; normalize_jobs.py strips them, this
+     gate proves none survived).
 
 Usage: python3 tools/validate_jobs.py [path-to-jobs.json]
 Exit 0 = valid. Exit 1 = list every failure.
@@ -24,6 +27,8 @@ Exit 0 = valid. Exit 1 = list every failure.
 import json
 import re
 import sys
+
+DO_NOT_USE_RE = re.compile(r"do[\s\-_]*not[\s\-_]*use", re.I)
 
 KNOWN_SLUGS = {
     "general", "android",
@@ -79,6 +84,13 @@ def main():
             failures.append(f"{where} ({jid}): snippet still contains a raw HTML entity")
         if not isinstance(j.get("company"), str):
             failures.append(f"{where} ({jid}): company is not a string")
+        for field in ("title", "company", "location", "city",
+                      "url", "direct_url", "snippet"):
+            v = j.get(field)
+            if isinstance(v, str) and DO_NOT_USE_RE.search(v):
+                failures.append(
+                    f"{where} ({jid}): {field} contains '(do not use)' "
+                    f"feed marker")
         course = j.get("course") or "general"
         if course not in KNOWN_SLUGS:
             failures.append(f"{where} ({jid}): unknown course slug {course!r}")

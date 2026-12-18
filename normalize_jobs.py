@@ -315,6 +315,58 @@ def sort_key(j):
     )
 
 
+# --- "(do not use)" feed-marker sanitiser (audit fix #1, 18 Dec 2026) ---
+# Some employer feeds (Deutsche Bank Workday) publish internal
+# "(do not use)" locations whose apply URLs carry "do-not-use-...".
+# The marker must never reach a card, a count or an apply link, so it
+# is stripped here, where the feed is normalised, before anything is
+# counted (sync_job_counts) or rendered (jobs page, static job pages).
+DO_NOT_USE_RE = re.compile(r"do[\s\-_]*not[\s\-_]*use", re.I)
+
+
+def _has_marker(value):
+    return bool(value) and bool(DO_NOT_USE_RE.search(str(value)))
+
+
+def sanitise_do_not_use(jobs):
+    """Drop or clean jobs carrying a "(do not use)" feed marker.
+
+    - Marker in title, company, url or direct_url: drop the job. The
+      apply link itself is tainted and cannot be rewritten without
+      breaking it, and a tainted title/company cannot be shown.
+    - Marker only in location: keep the job only if a usable city
+      remains once the marker text is removed, and show that city
+      alone; otherwise drop it.
+    - Marker in snippet: strip the phrase and keep the job.
+    Returns (jobs, removed, cleaned).
+    """
+    kept, removed, cleaned = [], 0, 0
+    for j in jobs:
+        if any(_has_marker(j.get(f))
+               for f in ("title", "company", "url", "direct_url")):
+            removed += 1
+            continue
+        if _has_marker(j.get("location")):
+            loc = DO_NOT_USE_RE.sub(" ", str(j.get("location") or ""))
+            loc = re.sub(r"[()\[\],]+", " ", loc)
+            loc = re.sub(r"\s+", " ", loc).strip(" -")
+            city = city_of(loc)
+            if not city and not _has_marker(j.get("city")):
+                city = j.get("city") or ""
+            if not city:
+                removed += 1
+                continue
+            j["location"] = city
+            j["city"] = city
+            cleaned += 1
+        if _has_marker(j.get("snippet")):
+            j["snippet"] = re.sub(
+                r"\s+", " ", DO_NOT_USE_RE.sub(" ", j["snippet"])).strip()
+            cleaned += 1
+        kept.append(j)
+    return kept, removed, cleaned
+
+
 def is_internship(j):
     """Internship listing: contract Internship, or an intern/internship
     word in the title. Dropped by main() — placements only, per the
@@ -415,6 +467,10 @@ def main():
         anchor = parse_day(j["posted_at"]) or parse_day(j["discovered_at"])
         j["stale"] = bool(anchor is not None
                           and (run_date - anchor).days > STALE_DAYS)
+    jobs, dnu_removed, dnu_cleaned = sanitise_do_not_use(jobs)
+    if dnu_removed or dnu_cleaned:
+        print(f"'(do not use)' sanitiser: removed {dnu_removed} jobs, "
+              f"cleaned {dnu_cleaned}")
     before = len(jobs)
     jobs = [j for j in jobs if not is_internship(j)]
     if before != len(jobs):

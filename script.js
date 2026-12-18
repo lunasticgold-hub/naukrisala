@@ -72,10 +72,10 @@ document.addEventListener("click", function (e) {
   try { sessionStorage.setItem("ns_course", a.getAttribute("data-course")); } catch (err) { /* private mode */ }
 });
 const COURSE_OPENINGS = {
-  "aml-kyc": 1842, "servicenow": 328, "data-science-ai": 639, "stom": 164,
-  "power-bi": 206, "data-analyst": 374, "workday": 293, "python-fullstack": 575,
-  "java-fullstack": 870, "qa-testing": 644, "ib-operations": 236,
-  "sap-fico": 206, "web-dev": 359, "dotnet": 330, "dbi": 458
+  "aml-kyc": 1837, "servicenow": 328, "data-science-ai": 639, "stom": 164,
+  "power-bi": 206, "data-analyst": 373, "workday": 292, "python-fullstack": 575,
+  "java-fullstack": 870, "qa-testing": 643, "ib-operations": 236,
+  "sap-fico": 206, "web-dev": 359, "dotnet": 329, "dbi": 458
 };
 
 /* Course-card "N live openings" links (jobs-links.js is the canonical

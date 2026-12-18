@@ -1,23 +1,23 @@
 {
- "aml": 1842,
+ "aml": 1837,
  "by_course": {
-  "aml-kyc": 1842,
+  "aml-kyc": 1837,
   "android": 60,
-  "data-analyst": 374,
+  "data-analyst": 373,
   "data-science-ai": 639,
   "dbi": 458,
-  "dotnet": 330,
-  "general": 3207,
+  "dotnet": 329,
+  "general": 3191,
   "ib-operations": 236,
   "java-fullstack": 870,
   "power-bi": 206,
   "python-fullstack": 575,
-  "qa-testing": 644,
+  "qa-testing": 643,
   "sap-fico": 206,
   "servicenow": 328,
   "stom": 164,
   "web-dev": 359,
-  "workday": 293
+  "workday": 292
  },
  "by_emp": {
   "085northernoperatingsrvs": 4,
@@ -157,7 +157,7 @@
   "deloitte": 49,
   "delphiconsulting": 2,
   "deshawindia": 7,
-  "deutschebank": 126,
+  "deutschebank": 101,
   "devcaresolutions": 1,
   "dexcom": 3,
   "digitalsai": 1,
@@ -569,5 +569,5 @@
  },
  "date": "18 December 2026",
  "fetched_at": "2026-12-18",
- "total": 10791
+ "total": 10766
 }
