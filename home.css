@@ -634,9 +634,9 @@ a.bar-row .bar-name{color:var(--brand-blue-text)}
 .hero-full a:focus-visible,.hero-full button:focus-visible,.hero-full input:focus-visible{outline:3px solid var(--brand-blue);outline-offset:2px}
 @media(max-width:1023px) and (min-width:768px){.hero-chips{max-width:760px}}
 @media(max-width:767px){
-  .hero-full{margin-top:-76px;border-radius:0 0 24px 24px;min-height:clamp(520px,72svh,640px)}
+  .hero-full{margin-top:-76px;border-radius:0 0 24px 24px;min-height:clamp(440px,58svh,540px)}
   .hero-poster,.hero-bg-video{object-position:50% 30%}
-  .hero-full-inner{padding:104px 0 26px}
+  .hero-full-inner{padding:96px 0 26px;justify-content:flex-end}
   .hero-h1,.hero-sub{padding:0 20px}
   .hero-search-row{flex-direction:column;padding-left:16px;padding-right:16px}
   .hero-full .hero-search{height:52px}
