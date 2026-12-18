@@ -296,7 +296,7 @@ def render_body(course, content, count):
   <div class="wrap">
     <div class="sec-head">
       <h2>See if this track fits you.</h2>
-      <p class="lede-sm">Book a free demo class. Demo classes run 2–7 Jan 2027.</p>
+      <p class="lede-sm">Book a free demo class. Demo classes run 5–10 Jan 2027.</p>
     </div>
     <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
   </div>
