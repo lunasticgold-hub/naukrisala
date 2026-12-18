@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261206a">
-<link rel="stylesheet" href="contact-float.css?v=20261130a">
+<link rel="stylesheet" href="styles.css?v=20261218c">
+<link rel="stylesheet" href="contact-float.css?v=20261218c">
 <link rel="stylesheet" href="popup-leads.css?v=20261218b">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
@@ -44,6 +44,8 @@
 }
 </style>
 <style>
+.job-alerts-open{margin-left:auto;padding:9px 16px;border:1px solid var(--brand-blue);border-radius:999px;background:#fff;color:var(--brand-blue-text);font:700 13.5px var(--font-b);cursor:pointer;white-space:nowrap}
+.job-alerts-open:hover{background:var(--brand-blue-light)}
 .job-alerts-form{max-width:560px;margin:28px auto;padding:24px;border:1px solid var(--line-soft);border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:12px}
 .job-alerts-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 .job-alerts-form input,.job-alerts-form select{padding:11px 13px;border:1px solid var(--line);border-radius:8px;font:inherit}
@@ -224,7 +226,7 @@
                 "name": "How do I apply for a job on this board?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Click “Apply” on the job card. It opens the employer’s own site in a new tab, where you apply directly. NaukriSala never submits an application on your behalf."
+                    "text": "Click “Apply” on the job card. Featured jobs open the employer's own career page; other listings open the posting source shown on the card, in a new tab, where you apply yourself. NaukriSala never submits an application on your behalf."
                 }
             },
             {
@@ -284,10 +286,10 @@
     <nav class="nav-links" id="navLinks">
       <a href="courses">Courses</a>
       <a href="how-it-works">How it works</a>
-      <a href="fees">Fees</a>
+      <a href="track-record">Placement</a>
       <a href="jobs" style="color:var(--brand-blue-text);font-weight:700">Jobs</a>
       <a href="ai-tools">AI Tools</a>
-      <a href="faq">FAQ</a>
+      <a href="./#why-naukrisala">Why NaukriSala</a>
       <a href="blog">Blog</a>
     </nav>
     <div class="nav-cta">
@@ -305,7 +307,7 @@
       <div>
         <p class="eyebrow"><span class="dot"></span>Live job board · India</p>
         <h1>Jobs matched to<br><em>your course.</em></h1>
-        <p class="lede">Real openings across India, grouped by every NaukriSala track. Find your role, then apply directly on the employer's site.</p>
+        <p class="lede">Real openings across India, grouped by every NaukriSala track. Featured jobs link to employer career pages; other listings link to the posting source shown on the card.</p>
         <div class="jobs-stats">
           <div class="js"><strong data-hero-total>10,766</strong><span>openings today</span></div>
           <div class="js"><strong data-hero-aml>1,837</strong><span>AML &amp; KYC roles</span></div>
@@ -374,13 +376,13 @@
         <div class="bc-jobs" id="bcJobs">
 
           <a class="bc-job" href="https://careers.ey.com/ey/job/Mumbai-Senior-Consultant-Business-Consulting-Risk-AML-Model-Validation-FSRM-HydBanChenMumbai-MH-400028/1459219633/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/ey.ico" width="40" height="40" alt="EY" loading="lazy" decoding="async"></span><span class="bc-job-text"><span class="bc-new">New</span><h3>Senior Consultant - Business Consulting Risk -AML Model Validation- FSRM - Hyd/Ban/Chen/Mumbai</h3><p><b>EY</b> · Mumbai</p></span></a>
-          <a class="bc-job" href="https://in.jooble.org/jdp/-1121818988056127116" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/gratitude.jpg" width="40" height="40" alt="Gratitude" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>AML Operations Analyst - AML Quality Control (QC)</h3><p><b>Gratitude</b> · Bengaluru</p></span></a>
-          <a class="bc-job" href="https://in.jooble.org/jdp/-7598197098763933106" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/societegenerale.ico" width="40" height="40" alt="Société Générale" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Chief Compliance Officer, India - Compliance - Mumbai, India</h3><p><b>Société Générale</b> · Mumbai</p></span></a>
-          <a class="bc-job" href="https://in.jooble.org/jdp/4666855455688150382" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/jpmorgan.svg" width="40" height="40" alt="J.P. Morgan" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Compliance officer - Investigations - Associate</h3><p><b>J.P. Morgan</b> · Mumbai</p></span></a>
+          <a class="bc-job" href="https://hcbt.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/280272" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/kotakmahindrabank.ico" width="40" height="40" alt="Kotak Mahindra Bank" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>AML Compliance-GIFT City_WBG HO / IPO / CIP-GIFT City_Gandhinagar</h3><p><b>Kotak Mahindra Bank</b></p></span></a>
+          <a class="bc-job" href="https://careers.capgemini.com/job/Noida-Process-Associate-KYCFraudCPE/1437111633/?feedId=388633&amp;utm_source=CareerSite&amp;tcsource=apply" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/capgemini.png" width="40" height="40" alt="Capgemini" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Process Associate- KYC/Fraud/CPE</h3><p><b>Capgemini</b> · Noida</p></span></a>
+          <a class="bc-job" href="https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Analyst--Legal-Compliance---Sanctions-Monitoring_R-295601-1" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/mastercard.png" width="40" height="40" alt="Mastercard" loading="lazy" decoding="async"></span><span class="bc-job-text"><h3>Analyst, Legal Compliance – Sanctions Monitoring</h3><p><b>Mastercard</b> · Pune</p></span></a>
         </div>
         <div class="bc-foot">
           <a href="#listings">See all openings →</a>
-          <span>Refreshed every morning<br>from employer career pages</span>
+          <span>Refreshed every morning<br>from employer career pages and job listings</span>
         </div>
       </div>
     </div>
@@ -415,6 +417,7 @@
       <div class="meta">
         <p class="count" id="count" aria-live="polite">Loading jobs…</p>
         <p class="fine" id="updated"></p>
+        <button type="button" class="job-alerts-open" data-open-job-alerts>Get job alerts</button>
       </div>
       <div class="job-grid" id="grid"><!-- NS-STATIC-FIRST-PAGE-START -->
 <article class="job-card">
@@ -846,7 +849,7 @@
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" id="faq-q4" aria-expanded="true" aria-controls="faq-a4">How do I apply for a job on this board?<span class="plus">+</span></button>
-          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Click “Apply” on the job card. It opens the employer’s own site in a new tab, where you apply directly. NaukriSala never submits an application on your behalf.</p></div>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Click “Apply” on the job card. Featured jobs open the employer's own career page; other listings open the posting source shown on the card, in a new tab, where you apply yourself. NaukriSala never submits an application on your behalf.</p></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" id="faq-q5" aria-expanded="true" aria-controls="faq-a5">Where does my application go?<span class="plus">+</span></button>
@@ -897,30 +900,40 @@
       <p class="foot-cta-sub">AML &amp; KYC Batch 9 begins 10 Jan 2027 · Free Demo Classes from 2–7 Jan · Enrolments Open</p>
     </div>
     <nav class="foot-col">
-      <h2>Top courses</h2>
-      <a href="course-aml-kyc">AML &amp; KYC</a>
-      <a href="course-servicenow">ServiceNow</a>
-      <a href="course-stom">STOM</a>
-      <a href="course-data-science-ai">Data Science &amp; AI</a>
+      <h2>Courses</h2>
+      <a href="course-aml-kyc">AML &amp; KYC Analyst</a>
+      <a href="course-servicenow">ServiceNow Developer</a>
+      <a href="course-data-science-ai">Data Science &amp; AI Engineering</a>
+      <a href="course-stom">STOM: Service Transition &amp; Ops</a>
+      <a href="course-power-bi">Power BI Developer</a>
+      <a href="course-data-analyst">Data Analyst</a>
+      <a href="course-workday">Workday Consultant</a>
       <a href="course-full-stack-python">Full Stack Python</a>
+      <a href="course-java-fullstack">Full Stack Java Developer</a>
+      <a href="course-qa-testing">Software Testing (QA)</a>
+      <a href="course-ib-operations">Investment Banking Operations</a>
+      <a href="course-sap-fico">SAP FICO (S/4HANA Finance)</a>
+      <a href="course-web-development">Web Development</a>
+      <a href="course-dotnet">.NET Developer</a>
+      <a href="course-dbi">Database &amp; Business Intelligence</a>
       <a href="courses">All courses</a>
     </nav>
     <nav class="foot-col">
       <h2>AI tools</h2>
-      <a href="socrates">AI Interview Coach</a>
-      <a href="resume-evaluator">Resume Evaluator</a>
-      <a href="skill-gap">Skill Gap</a>
       <a href="apply">Apply Assistant</a>
+      <a href="resume-evaluator">Resume Evaluator</a>
+      <a href="socrates">Socrates Interview Coach</a>
+      <a href="skill-gap">Skill Gap Planner</a>
     </nav>
     <nav class="foot-col">
       <h2>Company</h2>
-      <a href="how-it-works">How it works</a>
-      <a href="fees">Fees</a>
-      <a href="jobs">Jobs</a>
-      <a href="faq">FAQ</a>
-      <a href="contact">Contact</a>
-      <a href="track-record">Track record</a>
+      <a href="jobs">Jobs board</a>
       <a href="blog">Blog</a>
+      <a href="#why-naukrisala">About Us</a>
+      <a href="contact">Contact Us</a>
+      <a href="how-it-works">How it works</a>
+      <a href="track-record">Track record</a>
+      <a href="#faq">FAQ</a>
       <a href="terms">Terms</a>
       <a href="privacy">Privacy</a>
       <a href="refund-policy">Refund Policy</a>
@@ -1026,6 +1039,14 @@ const grid = document.getElementById('grid'),
       count = document.getElementById('count'),
       updated = document.getElementById('updated');
 let JOBS = [], active = 'all', activeLabel = 'All tracks', sortMode = 'new', typeF = 'all', locF = '', ageF = 0, page = 1;
+let defaultTrack = 'aml-kyc';
+/* Non-India roles (audit fix, 18 Dec 2026): the board is "Real openings
+   across India", so a job whose location is clearly outside India (and
+   carries no Indian city) is hidden from the default listing. It stays
+   reachable through search. Jobs listing India among other places, and
+   jobs with an Indian city, always show. */
+const NON_INDIA_RE = /canada|united states|\busa\b|united kingdom|\buk\b|london|dubai|\buae\b|singapore|australia|germany|ireland|netherlands|toronto|new york|atlanta|austin|boston|chicago|seattle|san francisco|los angeles|hong kong|budapest|portugal|malaysia|philippines|thailand|bellevue|el segundo|palo alto|redmond/i;
+const isNonIndia = j => !j.city && !/india/i.test(j.location || '') && NON_INDIA_RE.test(j.location || '');
 let liveLabels = {}, liveCities = {};
 const clearBtn = document.getElementById('clearFilters');
 const PER_PAGE = 50;
@@ -1083,7 +1104,7 @@ function resetFilters() {
 }
 function updateClearBtn() {
   if (!clearBtn) return;
-  clearBtn.hidden = !(active !== 'all' || locF !== '' || q.value.trim() !== '' || typeF !== 'all' || ageF !== 0);
+  clearBtn.hidden = !(active !== defaultTrack || locF !== '' || q.value.trim() !== '' || typeF !== 'all' || ageF !== 0);
 }
 /* Read the URL into state: unknown track/city values are dropped, never
    invented. Returns true when the URL carries a real selection. */
@@ -1115,6 +1136,7 @@ function currentList() {
   const term = q.value.trim().toLowerCase();
   const now = Date.now();
   const list = JOBS.filter(j =>
+    (term || !isNonIndia(j)) &&
     (active === 'all' || j.course === active) &&
     (!term || (j.title + ' ' + j.company + ' ' + j.location).toLowerCase().includes(term)) &&
     (typeF === 'all' || (j.contract || 'Full-time') === typeF) &&
@@ -1218,7 +1240,34 @@ grid.addEventListener('error', function (e) {
 }, true);
 
 function render() {
-  const list = currentList();
+  let list = currentList();
+  /* Employer cap (audit fix, 18 Dec 2026): no more than 5 cards from
+     one employer on the first page. Overflow jobs move to just after
+     page 1 in their original order; nothing is dropped and totals and
+     pagination still cover every filtered job. */
+  if (list.length > PER_PAGE) {
+    const perEmployer = {}, firstPage = [], deferred = [];
+    for (const j of list) {
+      if (firstPage.length >= PER_PAGE) break;
+      const key = (j.company || '').trim().toLowerCase();
+      if ((perEmployer[key] || 0) < 5) {
+        perEmployer[key] = (perEmployer[key] || 0) + 1;
+        firstPage.push(j);
+      } else {
+        deferred.push(j);
+      }
+    }
+    /* If the cap leaves page 1 short (one employer dominates the whole
+       filtered list), fill the remaining slots from the deferred jobs
+       in order rather than showing a short first page. */
+    while (firstPage.length < PER_PAGE && deferred.length) {
+      firstPage.push(deferred.shift());
+    }
+    if (firstPage.length === PER_PAGE) {
+      const used = new Set(firstPage);
+      list = firstPage.concat(list.filter(j => !used.has(j)));
+    }
+  }
   const total = list.length;
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   if (page > pages) page = pages;
@@ -1231,7 +1280,8 @@ function render() {
   const sortLabel = sortMode === 'old' ? 'oldest first'
     : sortMode === 'company' ? 'by company A–Z' : 'newest first';
   const scope = active === 'all' ? 'openings' : activeLabel + ' jobs';
-  count.textContent = total.toLocaleString('en-IN') + ' ' + scope + ' sorted ' + sortLabel + '.';
+  const indiaNote = q.value.trim() ? '' : ' in India';
+  count.textContent = total.toLocaleString('en-IN') + ' ' + scope + indiaNote + ' sorted ' + sortLabel + '.';
   grid.innerHTML = slice.length ? slice.map(j => `
     <article class="job-card">
       <span class="job-tag">${esc(j.course_label)}</span>
@@ -1278,6 +1328,20 @@ boardReady.then(d => {
   /* Initialise from the URL BEFORE the first render, so a contextual
      arrival lands on its filtered results — never the unfiltered board. */
   const contextual = applyUrlToState();
+  /* Default to the visitor's course (audit fix, 18 Dec 2026): an
+     explicit ?track= in the URL wins; otherwise the stored course;
+     otherwise AML & KYC, the flagship. "All tracks" stays one tap
+     away, and General roles therefore never sit above course roles
+     in the default view. */
+  if (!/[?&]track=/.test(location.search)) {
+    let stored = null;
+    try { stored = localStorage.getItem('ns-course'); } catch (e) {}
+    defaultTrack = (stored && liveLabels[stored]) ? stored : 'aml-kyc';
+    active = defaultTrack;
+    activeLabel = liveLabels[active] || 'AML & KYC Analyst';
+  } else {
+    defaultTrack = active;
+  }
   const labels = [['all', 'All tracks']];
   d.jobs.forEach(j => { if (!labels.find(l => l[0] === j.course)) labels.push([j.course, j.course_label]); });
   chips.innerHTML = labels.map(([s, l]) =>
@@ -1286,6 +1350,7 @@ boardReady.then(d => {
     const b = e.target.closest('.chip'); if (!b) return;
     active = b.dataset.s;
     activeLabel = b.textContent;
+    try { localStorage.setItem('ns-course', active); } catch (e) {}
     page = 1;
     chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
     render();
@@ -1358,10 +1423,14 @@ document.getElementById('navToggle').addEventListener('click', () =>
 <script>
 /* Jobs-page board card: live totals + freshest AML/KYC openings (same logic as the home card had). */
 (function () {
-  if (!('fetch' in window) || typeof jobsPromise === 'undefined') return;
+  if (!('fetch' in window) || typeof boardReady === 'undefined') return;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmt(n) { return Number(n).toLocaleString('en-IN'); }
-  jobsPromise.then(function (d) {
+  function logoKey(name) { return String(name || '').replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  /* boardReady (not jobsPromise): featured-card selection needs the
+     logo manifest loaded, or LOGO_LOCAL is still empty and the static
+     fallback cards stay forever. */
+  boardReady.then(function (d) {
     var jobs = d.jobs || [];
     if (!jobs.length) return;
     var total = d.total || jobs.length, aml = 0;
@@ -1395,9 +1464,18 @@ document.getElementById('navToggle').addEventListener('click', () =>
        tools/sync_job_counts.py - keep the two in sync. If the manifest
        failed to load, LOGO_LOCAL is empty, fresh is empty, and the static
        fallback below stays (it is logo-filtered too). */
+    /* Featured cards link to the employer's own career page only
+       (audit fix, 18 Dec 2026): aggregator apply URLs (Jooble and
+       friends) never appear here, however fresh the job is. */
+    /* Mirrors board_fresh_jobs in tools/sync_job_counts.py exactly, so
+       live cards and the static fallback always agree. */
+    var AGG_SOURCES = {jooble: 1, adzuna: 1, jsearch: 1, serpapi: 1, whatjobs: 1, remoteok: 1, muse: 1};
+    var AGG_HOST_RE = /(jooble\.org|adzuna\.|foundit\.|naukri\.com|indeed\.|linkedin\.com\/jobs)/i;
     var fresh = jobs.filter(function (j) {
       return j.course === 'aml-kyc' && !j.stale && kw.test(j.title || '') &&
-        LOGO_LOCAL[logoKey(j.company || '')];
+        LOGO_LOCAL[logoKey(j.company || '')] &&
+        !AGG_SOURCES[j.source] &&
+        !AGG_HOST_RE.test(j.direct_url || j.url || '');
     }).sort(compareJobsNewestFirst);
     /* Owner rule (8 Dec 2026): the four cards must show four different
        companies, so take each logo's freshest job and skip the rest. */
@@ -1419,14 +1497,14 @@ document.getElementById('navToggle').addEventListener('click', () =>
          live board and the fallback render identically. */
       var logo = LOGO_LOCAL[logoKey(j.company || '')];
       var logoSpan = logo ? '<span class="bc-logo"><img src="assets/logos/' + esc(logo) + '" alt="' + esc(j.company || '') + '" width="40" height="40" loading="lazy" decoding="async"></span>' : '';
-      return '<a class="bc-job" href="' + esc(j.url || 'jobs') + '" target="_blank" rel="noopener">' + logoSpan +
+      return '<a class="bc-job" href="' + esc(j.direct_url || j.url || 'jobs') + '" target="_blank" rel="noopener">' + logoSpan +
         '<span class="bc-job-text">' + (isNew ? '<span class="bc-new">New</span>' : '') + '<h3>' + esc(j.title) +
         '</h3><p><b>' + esc(j.company || '') + '</b>' + (j.city ? ' · ' + esc(j.city) : '') + '</p></span></a>';
     }).join('');
   }).catch(function () { /* static fallback stays */ });
 })();
 </script>
-<script src="contact-float.js?v=20261123c"></script>
+<script src="contact-float.js?v=20261218c"></script>
 
 <script>
 /* Info-page FAQ: answers are visible in the HTML with no JavaScript.
@@ -1455,6 +1533,29 @@ document.getElementById('navToggle').addEventListener('click', () =>
 })();
 </script>
 
+<div class="popup-leads-overlay" id="popupLeads" hidden role="dialog" aria-modal="true" aria-labelledby="popupLeadsTitle" data-course="AML &amp; KYC Analyst" data-endpoint="https://script.google.com/macros/s/AKfycbxi_19gil99GmgX1uL3GlLpClVKBgzSP97sNABsPQd3GAXn-2F-HwrPcXOVV4ZbSTY2/exec">
+  <div class="popup-leads-modal">
+    <button type="button" class="popup-leads-close" id="popupLeadsClose" aria-label="Close">&times;</button>
+    <div class="popup-leads-right">
+      <h2 class="popup-leads-heading" id="popupLeadsTitle" tabindex="-1">Find the Right Course for You</h2>
+      <h3 class="popup-leads-form-title">Talk to Our Advisor</h3>
+      <p class="popup-leads-status" id="popupLeadsStatus" role="status" aria-live="polite" tabindex="-1" hidden></p>
+      <form class="popup-leads-form" id="popupLeadsForm" novalidate>
+        <div class="field"><label for="pl-name">Full name <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-name" name="name" type="text" required autocomplete="name" aria-describedby="pl-name-error" placeholder="Your full name"><p class="field-error" id="pl-name-error" hidden></p></div>
+        <div class="field"><label for="pl-phone">Mobile number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><span class="phone-cc" aria-hidden="true">+91</span><input id="pl-phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="pl-phone-error" placeholder="98765 43210"></div><p class="field-error" id="pl-phone-error" hidden></p></div>
+        <div class="field"><label for="pl-course">Course of interest <span class="required-mark" aria-hidden="true">*</span></label><select id="pl-course" name="course" required aria-describedby="pl-course-error"><option value="AML &amp; KYC Analyst" data-slug="aml-kyc">AML &amp; KYC Analyst</option><option value="ServiceNow Developer" data-slug="servicenow">ServiceNow Developer</option><option value="Data Science &amp; AI Engineering" data-slug="data-science-ai">Data Science &amp; AI Engineering</option><option value="STOM: Service Transition &amp; Ops" data-slug="stom">STOM: Service Transition &amp; Ops</option><option value="Power BI Developer" data-slug="power-bi">Power BI Developer</option><option value="Data Analyst" data-slug="data-analyst">Data Analyst</option><option value="Workday Consultant" data-slug="workday">Workday Consultant</option><option value="Full Stack Python" data-slug="python-fullstack">Full Stack Python</option><option value="Full Stack Java Developer" data-slug="java-fullstack">Full Stack Java Developer</option><option value="Software Testing (QA)" data-slug="qa-testing">Software Testing (QA)</option><option value="Investment Banking Operations" data-slug="ib-operations">Investment Banking Operations</option><option value="SAP FICO (S/4HANA Finance)" data-slug="sap-fico">SAP FICO (S/4HANA Finance)</option><option value="Web Development" data-slug="web-dev">Web Development</option><option value=".NET Developer" data-slug="dotnet">.NET Developer</option><option value="Database &amp; Business Intelligence" data-slug="dbi">Database &amp; Business Intelligence</option></select><p class="field-error" id="pl-course-error" hidden></p></div>
+        <div class="field"><label for="pl-email">Email (optional)</label><input id="pl-email" name="email" type="email" autocomplete="email" aria-describedby="pl-email-error" placeholder="you@example.com"><p class="field-error" id="pl-email-error" hidden></p></div>
+        <div class="field consent-field"><label class="consent-label" for="pl-consent"><input id="pl-consent" name="consent" type="checkbox" required aria-describedby="pl-consent-error"><span>I agree to be contacted by NaukriSala via call, email, WhatsApp or SMS, and I accept the <a href="terms">Terms of Service</a> and <a href="privacy">Privacy Policy</a>. <span class="required-mark" aria-hidden="true">*</span></span></label><p class="field-error" id="pl-consent-error" hidden></p></div>
+        <button type="submit" class="btn btn-primary popup-leads-submit" id="popupLeadsSubmit">REQUEST A CALL <span class="arr" aria-hidden="true">&rarr;</span></button>
+      </form>
+      <div class="popup-leads-success" id="popupLeadsSuccess" hidden>
+        <p class="popup-leads-success-title">Thanks, we will call you shortly.</p>
+        <p class="popup-leads-success-text">Our advisor will reach out on the number you shared to help you pick the right course.</p>
+        <button type="button" class="btn btn-primary popup-leads-success-close" id="popupLeadsSuccessClose">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="popup-leads-overlay" id="jobAlertsPopup" hidden role="dialog" aria-modal="true" aria-label="Get job alerts on WhatsApp">
   <div class="popup-leads-modal">
     <button type="button" class="popup-leads-close" id="jobAlertsPopupClose" aria-label="Close">&times;</button>
@@ -1469,6 +1570,7 @@ document.getElementById('navToggle').addEventListener('click', () =>
 </div>
 <script>(function(){var b=document.getElementById('stickyCta');if(!b)return;try{if(localStorage.getItem('ns-sticky-cta')==='0'){b.hidden=true;return;}}catch(e){}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('ns-sticky-cta','0');}catch(e){}});})();</script>
 <script src="job-alerts-config.js?v=20261216a"></script>
-<script src="job-alerts.js?v=20261216a"></script>
+<script src="job-alerts.js?v=20261218c"></script>
+<script src="popup-leads.js?v=20261218b"></script>
 </body>
 </html>

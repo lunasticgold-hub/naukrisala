@@ -64,11 +64,12 @@
   }
   document.querySelectorAll("[data-job-alerts]").forEach(mount);
 
-  /* Jobs board: same popup pattern as the course/homepage lead popup
-     (popup-leads.js): overlay + white panel, ~4s after open, once per
-     session, close button / click-outside / Escape dismiss. Only runs
-     where #jobAlertsPopup exists (jobs.html); job and city pages keep
-     the inline form. */
+  /* Jobs board popup (18 Dec 2026): NO timed auto-open. The booking
+     popup (popup-leads.js) is the intent-triggered popup on this page;
+     job alerts open only when the visitor taps a "Get job alerts"
+     button ([data-open-job-alerts]). Close button / click-outside /
+     Escape dismiss. Only runs where #jobAlertsPopup exists
+     (jobs.html); job and city pages keep the inline form. */
   var overlay = document.getElementById("jobAlertsPopup");
   if (overlay) {
     var KEY = "ns-job-alerts-popup";
@@ -79,16 +80,17 @@
       document.body.style.overflow = "";
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
-    var openPopup = function () {
-      if (seen()) return;
-      lastFocus = document.activeElement;
+    var openPopup = function (opener) {
+      lastFocus = opener || document.activeElement;
       overlay.hidden = false;
       document.body.style.overflow = "hidden";
       try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
       var first = overlay.querySelector('input[name="name"]');
       if (first) first.focus();
     };
-    if (!seen()) setTimeout(openPopup, 4000);
+    document.querySelectorAll("[data-open-job-alerts]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openPopup(btn); });
+    });
     var closeBtn = document.getElementById("jobAlertsPopupClose");
     if (closeBtn) closeBtn.addEventListener("click", closePopup);
     overlay.addEventListener("click", function (e) { if (e.target === overlay) closePopup(); });
