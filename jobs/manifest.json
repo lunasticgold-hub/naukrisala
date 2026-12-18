@@ -307,7 +307,7 @@
    "type": "city",
    "city": "Bengaluru",
    "live_jobs": 527,
-   "detailed_pages": 159,
+   "detailed_pages": 158,
    "lastmod": "2026-12-17"
   },
   {
@@ -343,7 +343,7 @@
    "type": "city",
    "city": "Hyderabad",
    "live_jobs": 159,
-   "detailed_pages": 50,
+   "detailed_pages": 49,
    "lastmod": "2026-12-11"
   },
   {
@@ -379,7 +379,7 @@
    "type": "city",
    "city": "Noida",
    "live_jobs": 67,
-   "detailed_pages": 23,
+   "detailed_pages": 22,
    "lastmod": "2026-12-15"
   },
   {
@@ -1642,16 +1642,6 @@
    "lastmod": "2026-12-12"
   },
   {
-   "url": "/jobs/compliance-specialist-candidate-experience-s-bengaluru-jb-5930747611235541097",
-   "file": "jobs/compliance-specialist-candidate-experience-s-bengaluru-jb-5930747611235541097.html",
-   "type": "job",
-   "job_id": "jb_-5930747611235541097",
-   "city": "Bengaluru",
-   "datePosted": "2026-11-23",
-   "validThrough": "2026-12-23",
-   "lastmod": "2026-11-23"
-  },
-  {
    "url": "/jobs/compliance-specialist-cnh-gurugram-jb-6289081709228656843",
    "file": "jobs/compliance-specialist-cnh-gurugram-jb-6289081709228656843.html",
    "type": "job",
@@ -1692,8 +1682,8 @@
    "lastmod": "2026-12-02"
   },
   {
-   "url": "/jobs/consultant-financial-crimes-northern-operating-srv-pune-jb-1362674987500492418",
-   "file": "jobs/consultant-financial-crimes-northern-operating-srv-pune-jb-1362674987500492418.html",
+   "url": "/jobs/consultant-financial-crimes-northern-trust-pune-jb-1362674987500492418",
+   "file": "jobs/consultant-financial-crimes-northern-trust-pune-jb-1362674987500492418.html",
    "type": "job",
    "job_id": "jb_1362674987500492418",
    "city": "Pune",
@@ -1702,8 +1692,8 @@
    "lastmod": "2026-11-30"
   },
   {
-   "url": "/jobs/consultant-risk-analytics-northern-operating-srv-bengaluru-jb-4397225665433594711",
-   "file": "jobs/consultant-risk-analytics-northern-operating-srv-bengaluru-jb-4397225665433594711.html",
+   "url": "/jobs/consultant-risk-analytics-northern-trust-bengaluru-jb-4397225665433594711",
+   "file": "jobs/consultant-risk-analytics-northern-trust-bengaluru-jb-4397225665433594711.html",
    "type": "job",
    "job_id": "jb_4397225665433594711",
    "city": "Bengaluru",
@@ -2212,8 +2202,8 @@
    "lastmod": "2026-11-20"
   },
   {
-   "url": "/jobs/financial-crime-risk-review-team-fcrt-avp-f335-deutsche-india-pr-bengaluru-jb-5703953155222395251",
-   "file": "jobs/financial-crime-risk-review-team-fcrt-avp-f335-deutsche-india-pr-bengaluru-jb-5703953155222395251.html",
+   "url": "/jobs/financial-crime-risk-review-team-fcrt-avp-deutsche-bank-bengaluru-jb-5703953155222395251",
+   "file": "jobs/financial-crime-risk-review-team-fcrt-avp-deutsche-bank-bengaluru-jb-5703953155222395251.html",
    "type": "job",
    "job_id": "jb_-5703953155222395251",
    "city": "Bengaluru",
@@ -2532,8 +2522,8 @@
    "lastmod": "2026-12-10"
   },
   {
-   "url": "/jobs/in-associate-kyc-aml-fincrime-managed-service-pricewaterhousecoopers-bengaluru-jb-7509137928060721818",
-   "file": "jobs/in-associate-kyc-aml-fincrime-managed-service-pricewaterhousecoopers-bengaluru-jb-7509137928060721818.html",
+   "url": "/jobs/in-associate-kyc-aml-fincrime-managed-service-pwc-bengaluru-jb-7509137928060721818",
+   "file": "jobs/in-associate-kyc-aml-fincrime-managed-service-pwc-bengaluru-jb-7509137928060721818.html",
    "type": "job",
    "job_id": "jb_-7509137928060721818",
    "city": "Bengaluru",
@@ -2542,8 +2532,8 @@
    "lastmod": "2026-12-10"
   },
   {
-   "url": "/jobs/in-specialist-kyc-fin-crime-consulting-adviso-pricewaterhousecoopers-bengaluru-jb-7905209803732849194",
-   "file": "jobs/in-specialist-kyc-fin-crime-consulting-adviso-pricewaterhousecoopers-bengaluru-jb-7905209803732849194.html",
+   "url": "/jobs/in-specialist-kyc-fin-crime-consulting-adviso-pwc-bengaluru-jb-7905209803732849194",
+   "file": "jobs/in-specialist-kyc-fin-crime-consulting-adviso-pwc-bengaluru-jb-7905209803732849194.html",
    "type": "job",
    "job_id": "jb_-7905209803732849194",
    "city": "Bengaluru",
@@ -2690,16 +2680,6 @@
    "datePosted": "2026-11-19",
    "validThrough": "2026-12-19",
    "lastmod": "2026-11-19"
-  },
-  {
-   "url": "/jobs/kyc-analyst-aml-client-onboarding-periodic-re-converse-placement-ser-hyderabad-js-vkf2yutir243uw1qtmnnwkfbqufbqt09okvzd0jd",
-   "file": "jobs/kyc-analyst-aml-client-onboarding-periodic-re-converse-placement-ser-hyderabad-js-vkf2yutir243uw1qtmnnwkfbqufbqt09okvzd0jd.html",
-   "type": "job",
-   "job_id": "js_VkF2YUtiR243UW1QTmNNWkFBQUFBQT09OkVzd0JD",
-   "city": "Hyderabad",
-   "datePosted": "2026-12-06",
-   "validThrough": "2027-01-05",
-   "lastmod": "2026-12-06"
   },
   {
    "url": "/jobs/kyc-analyst-anti-money-laundering-compliance-bank-of-america-corpor-mumbai-js-x05zqu9xmtvxvxzhzhfuwefbqufbqt09okvzc0jd",
@@ -2902,8 +2882,8 @@
    "lastmod": "2026-12-05"
   },
   {
-   "url": "/jobs/l1-transaction-monitoring-aml-fco-apac-avp-f335-deutsche-india-pr-bengaluru-jb-7512463674105479584",
-   "file": "jobs/l1-transaction-monitoring-aml-fco-apac-avp-f335-deutsche-india-pr-bengaluru-jb-7512463674105479584.html",
+   "url": "/jobs/l1-transaction-monitoring-aml-fco-apac-avp-deutsche-bank-bengaluru-jb-7512463674105479584",
+   "file": "jobs/l1-transaction-monitoring-aml-fco-apac-avp-deutsche-bank-bengaluru-jb-7512463674105479584.html",
    "type": "job",
    "job_id": "jb_-7512463674105479584",
    "city": "Bengaluru",
@@ -3442,8 +3422,8 @@
    "lastmod": "2026-12-09"
   },
   {
-   "url": "/jobs/r-r-tm-investigator-associate-bangalore-pricewaterhousecoopers-bengaluru-jb-6314985206954897286",
-   "file": "jobs/r-r-tm-investigator-associate-bangalore-pricewaterhousecoopers-bengaluru-jb-6314985206954897286.html",
+   "url": "/jobs/r-r-tm-investigator-associate-bangalore-pwc-bengaluru-jb-6314985206954897286",
+   "file": "jobs/r-r-tm-investigator-associate-bangalore-pwc-bengaluru-jb-6314985206954897286.html",
    "type": "job",
    "job_id": "jb_-6314985206954897286",
    "city": "Bengaluru",
@@ -3602,8 +3582,8 @@
    "lastmod": "2026-11-21"
   },
   {
-   "url": "/jobs/risk-analyst-as-deutsche-india-mumbai-jb-2356156394632362607",
-   "file": "jobs/risk-analyst-as-deutsche-india-mumbai-jb-2356156394632362607.html",
+   "url": "/jobs/risk-analyst-as-deutsche-bank-mumbai-jb-2356156394632362607",
+   "file": "jobs/risk-analyst-as-deutsche-bank-mumbai-jb-2356156394632362607.html",
    "type": "job",
    "job_id": "jb_2356156394632362607",
    "city": "Mumbai",
@@ -3642,8 +3622,8 @@
    "lastmod": "2026-12-05"
   },
   {
-   "url": "/jobs/risk-and-compliance-regulatory-risk-complianc-pricewaterhousecoopers-ahmedabad-jb-4933576102053156208",
-   "file": "jobs/risk-and-compliance-regulatory-risk-complianc-pricewaterhousecoopers-ahmedabad-jb-4933576102053156208.html",
+   "url": "/jobs/risk-and-compliance-regulatory-risk-complianc-pwc-ahmedabad-jb-4933576102053156208",
+   "file": "jobs/risk-and-compliance-regulatory-risk-complianc-pwc-ahmedabad-jb-4933576102053156208.html",
    "type": "job",
    "job_id": "jb_-4933576102053156208",
    "city": "Ahmedabad",
@@ -3652,8 +3632,8 @@
    "lastmod": "2026-11-25"
   },
   {
-   "url": "/jobs/risk-and-compliance-regulatory-risk-complianc-pwc-india-mumbai-js-ovnwy1lxwv9pnexcdg9yakfbqufbqt09okvzd0jd",
-   "file": "jobs/risk-and-compliance-regulatory-risk-complianc-pwc-india-mumbai-js-ovnwy1lxwv9pnexcdg9yakfbqufbqt09okvzd0jd.html",
+   "url": "/jobs/risk-and-compliance-regulatory-risk-complianc-pwc-mumbai-js-ovnwy1lxwv9pnexcdg9yakfbqufbqt09okvzd0jd",
+   "file": "jobs/risk-and-compliance-regulatory-risk-complianc-pwc-mumbai-js-ovnwy1lxwv9pnexcdg9yakfbqufbqt09okvzd0jd.html",
    "type": "job",
    "job_id": "js_OVNwY1lXWV9PNExCdG9YakFBQUFBQT09OkVzd0JD",
    "city": "Mumbai",
@@ -3822,8 +3802,8 @@
    "lastmod": "2026-11-24"
   },
   {
-   "url": "/jobs/risk-specialist-as-deutsche-india-mumbai-jb-1586541324223111165",
-   "file": "jobs/risk-specialist-as-deutsche-india-mumbai-jb-1586541324223111165.html",
+   "url": "/jobs/risk-specialist-as-deutsche-bank-mumbai-jb-1586541324223111165",
+   "file": "jobs/risk-specialist-as-deutsche-bank-mumbai-jb-1586541324223111165.html",
    "type": "job",
    "job_id": "jb_1586541324223111165",
    "city": "Mumbai",
@@ -3872,20 +3852,20 @@
    "lastmod": "2026-12-12"
   },
   {
-   "url": "/jobs/senior-analyst-aml-ta-085-northern-operating-pune-js-z0djotdwvnhkanrfblu0bufbqufbqt09okvzd0jd",
-   "file": "jobs/senior-analyst-aml-ta-085-northern-operating-pune-js-z0djotdwvnhkanrfblu0bufbqufbqt09okvzd0jd.html",
+   "url": "/jobs/senior-analyst-aml-ta-northern-trust-pune-jb-4196629760178112108",
+   "file": "jobs/senior-analyst-aml-ta-northern-trust-pune-jb-4196629760178112108.html",
    "type": "job",
-   "job_id": "js_Z0dJOTdwVnhKanRfblU0bUFBQUFBQT09OkVzd0JD",
+   "job_id": "jb_-4196629760178112108",
    "city": "Pune",
    "datePosted": "2026-12-14",
    "validThrough": "2027-01-13",
    "lastmod": "2026-12-14"
   },
   {
-   "url": "/jobs/senior-analyst-aml-ta-northern-operating-srv-pune-jb-4196629760178112108",
-   "file": "jobs/senior-analyst-aml-ta-northern-operating-srv-pune-jb-4196629760178112108.html",
+   "url": "/jobs/senior-analyst-aml-ta-northern-trust-pune-js-z0djotdwvnhkanrfblu0bufbqufbqt09okvzd0jd",
+   "file": "jobs/senior-analyst-aml-ta-northern-trust-pune-js-z0djotdwvnhkanrfblu0bufbqufbqt09okvzd0jd.html",
    "type": "job",
-   "job_id": "jb_-4196629760178112108",
+   "job_id": "js_Z0dJOTdwVnhKanRfblU0bUFBQUFBQT09OkVzd0JD",
    "city": "Pune",
    "datePosted": "2026-12-14",
    "validThrough": "2027-01-13",
@@ -4022,20 +4002,20 @@
    "lastmod": "2026-12-05"
   },
   {
-   "url": "/jobs/senior-kyc-analyst-085-northern-operating-bengaluru-js-v2rtqw5uuvq2n29erdvuvefbqufbqt09okvzd0jd",
-   "file": "jobs/senior-kyc-analyst-085-northern-operating-bengaluru-js-v2rtqw5uuvq2n29erdvuvefbqufbqt09okvzd0jd.html",
+   "url": "/jobs/senior-kyc-analyst-northern-trust-bengaluru-jb-2695304205341373193",
+   "file": "jobs/senior-kyc-analyst-northern-trust-bengaluru-jb-2695304205341373193.html",
    "type": "job",
-   "job_id": "js_V2RtQW5uUVQ2N29ERDVUVEFBQUFBQT09OkVzd0JD",
+   "job_id": "jb_2695304205341373193",
    "city": "Bengaluru",
    "datePosted": "2026-11-30",
    "validThrough": "2026-12-30",
    "lastmod": "2026-11-30"
   },
   {
-   "url": "/jobs/senior-kyc-analyst-northern-operating-srv-bengaluru-jb-2695304205341373193",
-   "file": "jobs/senior-kyc-analyst-northern-operating-srv-bengaluru-jb-2695304205341373193.html",
+   "url": "/jobs/senior-kyc-analyst-northern-trust-bengaluru-js-v2rtqw5uuvq2n29erdvuvefbqufbqt09okvzd0jd",
+   "file": "jobs/senior-kyc-analyst-northern-trust-bengaluru-js-v2rtqw5uuvq2n29erdvuvefbqufbqt09okvzd0jd.html",
    "type": "job",
-   "job_id": "jb_2695304205341373193",
+   "job_id": "js_V2RtQW5uUVQ2N29ERDVUVEFBQUFBQT09OkVzd0JD",
    "city": "Bengaluru",
    "datePosted": "2026-11-30",
    "validThrough": "2026-12-30",
@@ -4370,16 +4350,6 @@
    "datePosted": "2026-11-26",
    "validThrough": "2026-12-26",
    "lastmod": "2026-11-26"
-  },
-  {
-   "url": "/jobs/team-leader-financial-crime-operations-aml-ky-converse-placement-ser-noida-js-s1j2sdjwdwr3bgtjlut5lufbqufbqt09okvzd0jd",
-   "file": "jobs/team-leader-financial-crime-operations-aml-ky-converse-placement-ser-noida-js-s1j2sdjwdwr3bgtjlut5lufbqufbqt09okvzd0jd.html",
-   "type": "job",
-   "job_id": "js_S1J2SDJWdWR3bGtjLUt5LUFBQUFBQT09OkVzd0JD",
-   "city": "Noida",
-   "datePosted": "2026-12-12",
-   "validThrough": "2027-01-11",
-   "lastmod": "2026-12-12"
   },
   {
    "url": "/jobs/team-manager-kyc-onboarding-barclays-gurugram-aml-0001380181",

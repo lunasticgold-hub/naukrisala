@@ -24,7 +24,7 @@
   "logo": "paytm.svg"
  },
  {
-  "name": "KPMG India",
+  "name": "KPMG",
   "logo": null
  },
  {
@@ -108,8 +108,8 @@
   "logo": "gohighlevel.png"
  },
  {
-  "name": "PricewaterhouseCoopers",
-  "logo": null
+  "name": "PwC",
+  "logo": "pwc-india.png"
  },
  {
   "name": "Bureau",
@@ -208,10 +208,6 @@
   "logo": "golden-opportunities.png"
  },
  {
-  "name": "PwC Acceleration Center India",
-  "logo": null
- },
- {
   "name": "vacancy global pro",
   "logo": null
  },
@@ -304,24 +300,16 @@
   "logo": "kotak-mahindra-bank.png"
  },
  {
-  "name": "Mitsubishi UFJ Financial Group",
-  "logo": null
- },
- {
   "name": "Mizuho",
   "logo": "mizuho.png"
  },
  {
-  "name": "NTT America",
-  "logo": null
+  "name": "NTT DATA",
+  "logo": "ntt-data-business-solutions.png"
  },
  {
   "name": "PayPal",
   "logo": "paypal.png"
- },
- {
-  "name": "PwC India",
-  "logo": "pwc-india.png"
  },
  {
   "name": "Rivera Manpower Services",
@@ -352,10 +340,6 @@
   "logo": "bank-of-america.png"
  },
  {
-  "name": "Be Consultancy Group BV",
-  "logo": null
- },
- {
   "name": "Bosch Group",
   "logo": "bosch-group.png"
  },
@@ -374,10 +358,6 @@
  {
   "name": "Corpay",
   "logo": "corpay.png"
- },
- {
-  "name": "EJOBS",
-  "logo": "ejobs.png"
  },
  {
   "name": "Falconx",
@@ -412,10 +392,6 @@
   "logo": "morganstanley.svg"
  },
  {
-  "name": "NTT DATA",
-  "logo": null
- },
- {
   "name": "Perficient",
   "logo": "perficient.jpg"
  },
@@ -434,10 +410,6 @@
  {
   "name": "Ubique Systems",
   "logo": "ubique-systems.png"
- },
- {
-  "name": "2coms",
-  "logo": "2coms.png"
  },
  {
   "name": "ABB",
@@ -484,10 +456,6 @@
   "logo": "autodesk.ico"
  },
  {
-  "name": "Bank of America",
-  "logo": "bank-of-america-2.png"
- },
- {
   "name": "Baxter",
   "logo": "baxter.png"
  },
@@ -512,24 +480,12 @@
   "logo": "cgi.jpg"
  },
  {
-  "name": "Citigroup (Citi)",
-  "logo": "citi.png"
- },
- {
   "name": "Commonwealth Bank of Australia",
   "logo": "commonwealth-bank-of-australia.png"
  },
  {
-  "name": "CONVERSE PLACEMENT SERVICES INDIA",
-  "logo": null
- },
- {
   "name": "CRED",
   "logo": "cred.png"
- },
- {
-  "name": "Crescendo Global",
-  "logo": "crescendo-global.png"
  },
  {
   "name": "Delphi Consulting",
@@ -553,10 +509,6 @@
  },
  {
   "name": "FIS Capital Markets",
-  "logo": null
- },
- {
-  "name": "Foundit",
   "logo": null
  },
  {
@@ -624,10 +576,6 @@
   "logo": "konecranes.png"
  },
  {
-  "name": "Kpmg India Services Llp",
-  "logo": null
- },
- {
   "name": "Laundryheap",
   "logo": "laundryheap.png"
  },
@@ -676,14 +624,6 @@
   "logo": null
  },
  {
-  "name": "NTT DATA  Services",
-  "logo": null
- },
- {
-  "name": "NTT DATA Global Delivery Services",
-  "logo": null
- },
- {
   "name": "Oaktree Capital Management",
   "logo": "oaktree-capital-management.png"
  },
@@ -726,10 +666,6 @@
  {
   "name": "Siemens Healthineers",
   "logo": "siemens-healthineers.png"
- },
- {
-  "name": "State Street Corporation",
-  "logo": null
  },
  {
   "name": "Stefanini Group",
@@ -788,23 +724,15 @@
   "logo": null
  },
  {
-  "name": "085 Northern Operating Srvs",
+  "name": "Micron",
   "logo": null
  },
  {
-  "name": "1401 Genpact India",
+  "name": "Varian Medical Systems",
   "logo": null
  },
  {
-  "name": "1840 Micron Tech. OP India LLP",
-  "logo": null
- },
- {
-  "name": "440y Varian Medical Systems International (India)",
-  "logo": null
- },
- {
-  "name": "5054 MARKIT INDIA SERVICES",
+  "name": "IHS Markit",
   "logo": null
  },
  {
@@ -820,20 +748,8 @@
   "logo": null
  },
  {
-  "name": "ADCI - Karnataka",
-  "logo": null
- },
- {
-  "name": "ADCI HYD 13 SEZ - H84",
-  "logo": null
- },
- {
   "name": "Adroit Synergies",
   "logo": "adroit-synergies.png"
- },
- {
-  "name": "Advance Career Solutions",
-  "logo": null
  },
  {
   "name": "Agilent Technologies",
@@ -1024,10 +940,6 @@
   "logo": null
  },
  {
-  "name": "Career Guidance Technologies",
-  "logo": null
- },
- {
   "name": "career mentra",
   "logo": null
  },
@@ -1040,15 +952,7 @@
   "logo": "carrier.png"
  },
  {
-  "name": "CatchRecruit",
-  "logo": null
- },
- {
   "name": "CBA Services",
-  "logo": null
- },
- {
-  "name": "Cephas Consultancy Services",
   "logo": null
  },
  {
@@ -1058,10 +962,6 @@
  {
   "name": "Chart Industries",
   "logo": "chart-industries.png"
- },
- {
-  "name": "Chase- Candidate Experience page",
-  "logo": null
  },
  {
   "name": "Chevron",
@@ -1124,14 +1024,6 @@
   "logo": "corteva-agriscience.png"
  },
  {
-  "name": "Covaicareers.com",
-  "logo": "covaicareers-com.jpg"
- },
- {
-  "name": "Crescendo Global Leadership Hiring India",
-  "logo": null
- },
- {
   "name": "Crédit Agricole",
   "logo": "cr-dit-agricole.png"
  },
@@ -1176,10 +1068,6 @@
   "logo": "dexcom.png"
  },
  {
-  "name": "Dexcom",
-  "logo": "dexcom-2.png"
- },
- {
   "name": "Digitals AI",
   "logo": null
  },
@@ -1198,10 +1086,6 @@
  {
   "name": "DXC Technology",
   "logo": "dxc-technology.png"
- },
- {
-  "name": "E902 DWS India Private Limited, Maharashtra Branch",
-  "logo": null
  },
  {
   "name": "Eclerx Services",
@@ -1226,10 +1110,6 @@
  {
   "name": "Equiniti",
   "logo": "equiniti.png"
- },
- {
-  "name": "ERM Placement Services",
-  "logo": "erm-placement-services.jpg"
  },
  {
   "name": "Ernst & Young LLP ( EY India )",
@@ -1274,10 +1154,6 @@
  {
   "name": "EZE Cloud Consulting",
   "logo": "eze-cloud-consulting.png"
- },
- {
-  "name": "F336 Deutsche India Private Limited, Jaipur Branch",
-  "logo": null
  },
  {
   "name": "FAZO ACADEMY",
@@ -1400,10 +1276,6 @@
   "logo": null
  },
  {
-  "name": "Hashone Careers",
-  "logo": null
- },
- {
   "name": "HDFC Bank",
   "logo": "hdfc-bank.png"
  },
@@ -1418,10 +1290,6 @@
  {
   "name": "HERE",
   "logo": "here.png"
- },
- {
-  "name": "Hey Recruiting Agency",
-  "logo": null
  },
  {
   "name": "Higher Wages, Lower Rent Alliance",
@@ -1564,10 +1432,6 @@
   "logo": null
  },
  {
-  "name": "Job Junction",
-  "logo": "job-junction.png"
- },
- {
   "name": "Johnson and Johnson",
   "logo": null
  },
@@ -1593,10 +1457,6 @@
  },
  {
   "name": "Kompella Technologies",
-  "logo": null
- },
- {
-  "name": "KPMG Delivery Network India 1",
   "logo": null
  },
  {
@@ -1790,14 +1650,6 @@
  {
   "name": "Novo Nordisk",
   "logo": "novo-nordisk.png"
- },
- {
-  "name": "NTT DATA Business Solutions",
-  "logo": "ntt-data-business-solutions.png"
- },
- {
-  "name": "NTT DATA North America",
-  "logo": null
  },
  {
   "name": "Oaktree",
@@ -2338,14 +2190,6 @@
  {
   "name": "Wissen Technology",
   "logo": "wissen-technology.png"
- },
- {
-  "name": "Witbloom Training & Placement",
-  "logo": null
- },
- {
-  "name": "Witbloom Training Placement",
-  "logo": null
  },
  {
   "name": "Wolters Kluwer",

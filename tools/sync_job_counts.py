@@ -385,7 +385,7 @@ def sync_index(c, text):
     text = set_data_openings(text, rel, by_course)
     text = set_counted_date(text, rel, c["date"])
     # 2. distinct-companies figure (persona + edge copy)
-    pat = re.compile(r"[\d,]+(?= companies represented)")
+    pat = re.compile(r"[\d,]+(?= (?:companies|employers) represented)")
     new_text, n = pat.subn(fmt(c["companies"]), text)
     if n == 0:
         fail(f"{rel}: no companies figure found to refresh")
@@ -395,7 +395,7 @@ def sync_index(c, text):
     # Same figure in the "<b>N</b><span>companies represented" shape used
     # by the edge stats and edge-proof row (the digits are not adjacent
     # to the phrase there, so the pattern above misses them).
-    pat2 = re.compile(r'(<b>)([\d,]+)(</b><span>companies represented)')
+    pat2 = re.compile(r'(<b>)([\d,]+)(</b><span>(?:companies|employers) represented)')
     new_text2, n2 = pat2.subn(
         lambda m: m.group(1) + fmt(c["companies"]) + m.group(3), text)
     if n2 and new_text2 != text:
@@ -616,7 +616,7 @@ def emp_item_html(name, logo, n):
     else:
         inner = f'<span class="emp-fallback" style="display:inline">{en}</span>'
     return (f'<span class="emp-item" data-emp="{en}">{inner}'
-            f'<small>{fmt(n)} openings</small></span>')
+            f'<small>{fmt(n)} opening{"s" if n != 1 else ""}</small></span>')
 
 
 def sync_employer_strip(c, text):
@@ -729,6 +729,22 @@ def _discovered_ts(job):
     return dt.timestamp() if dt is not None else float("-inf")
 
 
+AGGREGATOR_SOURCES = {"jooble", "adzuna", "jsearch", "serpapi",
+                      "whatjobs", "remoteok", "muse"}
+AGGREGATOR_HOSTS = ("jooble.org", "adzuna.", "foundit.", "naukri.com",
+                    "indeed.", "linkedin.com/jobs")
+
+
+def _employer_direct(job):
+    """Featured board cards link to the employer's own career page
+    (audit fix #5, 18 Dec 2026): aggregator-sourced jobs (Jooble,
+    Adzuna, ...) never feature, whatever their freshness."""
+    if (job.get("source") or "") in AGGREGATOR_SOURCES:
+        return False
+    url = (job.get("direct_url") or job.get("url") or "").lower()
+    return not any(h in url for h in AGGREGATOR_HOSTS)
+
+
 def board_fresh_jobs(jobs, manifest=None):
     """The jobs the board card shows: AML & KYC, not stale, keyword-matching
     title, newest-first by the canonical comparator (posted_at desc,
@@ -744,6 +760,7 @@ def board_fresh_jobs(jobs, manifest=None):
     fresh = [j for j in jobs
              if j.get("course") == "aml-kyc" and not j.get("stale")
              and BOARD_CARD_KEYWORD.search(j.get("title") or "")
+             and _employer_direct(j)
              and (manifest is None
                   or _logo_key(j.get("company") or "") in manifest)]
     fresh.sort(key=lambda j: (-_posted_ts(j), -_discovered_ts(j),
@@ -953,7 +970,7 @@ def main():
     files["skill-gap.html"] = sync_js_map(c, "skill-gap.html", "OPENINGS")
     # comparison page: the companies figure in the hiring-network row
     text = read("naukrisala-vs-career-cracker.html")
-    pat = re.compile(r"[\d,]+(?= companies represented)")
+    pat = re.compile(r"[\d,]+(?= (?:companies|employers) represented)")
     new_text, n = pat.subn(fmt(c["companies"]), text)
     if n == 0:
         fail("naukrisala-vs-career-cracker.html: no companies figure found")

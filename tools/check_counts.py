@@ -129,7 +129,9 @@ def main():
         fail("index.html: edge-proof '15 placement tracks' stat not found")
     if 'id="stories" hidden' in read("track-record.html"):
         fail('track-record.html: #stories section is still hidden')
-    for rel in ("index.html",) + tuple(f"course-{s}.html" for s in (
+    # Homepage placements section removed 18 Dec 2026 (audit fix #1:
+    # no per-story employer proof exists); course pages keep theirs.
+    for rel in tuple(f"course-{s}.html" for s in (
             "aml-kyc", "data-analyst", "data-science-ai", "dbi", "dotnet",
             "full-stack-python", "ib-operations", "java-fullstack",
             "power-bi", "qa-testing", "sap-fico", "servicenow", "stom",
@@ -180,9 +182,9 @@ def main():
     companies = {(j.get("company") or "").strip() for j in jobs}
     companies.discard("")
     companies.discard("Company not listed")
-    for rel, pat in (("index.html", r'<h3>([\d,]+) companies represented</h3>'),
+    for rel, pat in (("index.html", r'<h3>([\d,]+) employers represented</h3>'),
                      ("naukrisala-vs-career-cracker.html",
-                      r'([\d,]+) companies represented in current job listings')):
+                      r'([\d,]+) employers represented in current job listings')):
         m = re.search(pat, read(rel))
         if not m:
             fail(f"{rel}: companies figure not found")
@@ -190,7 +192,7 @@ def main():
             fail(f"{rel}: published companies {m.group(1)} != computed {len(companies):,}")
     # Same figure in the bold shape used by the homepage edge stats and
     # edge-proof row (Dec 2026 redesign): every occurrence must match.
-    for m in re.finditer(r'<b>([\d,]+)</b><span>companies represented', read("index.html")):
+    for m in re.finditer(r'<b>([\d,]+)</b><span>employers represented', read("index.html")):
         if num(m.group(1)) != len(companies):
             fail(f"index.html: bold companies figure {m.group(1)} != computed {len(companies):,}")
     for rel in ("index.html", "track-record.html", "naukrisala-vs-career-cracker.html"):
@@ -213,7 +215,7 @@ def main():
         if groups[0] != groups[1]:
             fail("index.html: the two emp-groups differ")
         items = re.findall(
-            r'<span class="emp-item" data-emp="([^"]*)">.*?<small>([\d,]+) openings</small></span>',
+            r'<span class="emp-item" data-emp="([^"]*)">.*?<small>([\d,]+) openings?</small></span>',
             groups[0], re.S)
         if not items:
             fail("index.html: no emp-items found in the employer strip")
@@ -269,7 +271,7 @@ def main():
     print(f"OK — all count-consistency tests pass (board {total:,}, AML {aml:,}, "
           f"{stories} stories live from 3 Dec 2026 on owner's order "
           f"({n_verified} verified, {n_pending} evidence pending, {n_unsupported} unsupported), "
-          f"{len(companies):,} companies, {len(banned)} stale figures absent, "
+          f"{len(companies):,} employers, {len(banned)} stale figures absent, "
           f"{n_emp} employers in the strip)")
 
 

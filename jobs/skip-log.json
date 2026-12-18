@@ -1,6 +1,6 @@
 {
  "aml_total": 1837,
- "eligible": 466,
+ "eligible": 463,
  "skipped": [
   {
    "id": "aml_5079912101",
@@ -51,6 +51,11 @@
    "id": "js_dml2aXdFb3Y1TXFIWjAtTUFBQUFBQT09OkVzc0JD",
    "title": "Compliance Manager (AML/KYC)",
    "reason": "missing city"
+  },
+  {
+   "id": "js_S1J2SDJWdWR3bGtjLUt5LUFBQUFBQT09OkVzd0JD",
+   "title": "Team Leader - Financial Crime Operations - AML, KYC, KYB",
+   "reason": "missing company"
   },
   {
    "id": "js_TW5CWlRxTmhSc0d1ZXJHSkFBQUFBQT09OkVzd0JD",
@@ -156,6 +161,11 @@
    "id": "brw_11641262",
    "title": "Consultant, Financial Crimes",
    "reason": "thin: no usable snippet or skills"
+  },
+  {
+   "id": "js_VkF2YUtiR243UW1QTmNNWkFBQUFBQT09OkVzd0JD",
+   "title": "KYC Analyst - AML, Client Onboarding, Periodic Review",
+   "reason": "missing company"
   },
   {
    "id": "jb_-1988026833441767155",
@@ -435,6 +445,11 @@
   {
    "id": "wj_245748254",
    "title": "India Global Centre Onshore NFR - Compliance Coverage, Vice President, Coverage Advisory",
+   "reason": "missing company"
+  },
+  {
+   "id": "jb_-5930747611235541097",
+   "title": "Compliance Specialist",
    "reason": "missing company"
   },
   {
@@ -1115,7 +1130,7 @@
   {
    "id": "sp_eyJqb2JfdGl0bGUiOiJIaXJpbmcgRm9yIEFNTCAv",
    "title": "Hiring For AML / KYC Analyst || Malad |Immediate joiners only",
-   "reason": "missing city"
+   "reason": "missing company"
   },
   {
    "id": "wj_236795823",
@@ -1545,7 +1560,7 @@
   {
    "id": "js_WTZFZzRsUU5NdG9VNUdkVUFBQUFBQT09OkVzd0JD",
    "title": "Risk Testing Analyst",
-   "reason": "missing city"
+   "reason": "missing company"
   },
   {
    "id": "js_ZVdtQlJ5WHJYc3F1b0lOWkFBQUFBQT09OkVzd0JD",
@@ -2470,7 +2485,7 @@
   {
    "id": "js_Z3JPWDk3aWEwN2hxS2JrbEFBQUFBQT09OkVzd0JD",
    "title": "Financial Crime & Compliance Consultant",
-   "reason": "validThrough already past"
+   "reason": "missing company"
   },
   {
    "id": "aml_390260",
@@ -2565,7 +2580,7 @@
   {
    "id": "jb_2033264930202265663",
    "title": "Manager - Accounts, Taxation & Compliance",
-   "reason": "missing city"
+   "reason": "missing company"
   },
   {
    "id": "jb_-3501630956173944119",
@@ -5205,7 +5220,7 @@
   {
    "id": "sp_262da74bb5e2",
    "title": "Hiring For AML Analyst || Malad, Mumbai || Upto 5.5 LPA",
-   "reason": "validThrough already past"
+   "reason": "missing company"
   },
   {
    "id": "sp_50e6707587ba",
@@ -5295,7 +5310,7 @@
   {
    "id": "js_aVNnRW1GRFh3YXpLSmdFS0FBQUFBQT09OkVzc0JD",
    "title": "Anti-Money Laundering Business Analyst I at ICONMA 100% Remote (CA)",
-   "reason": "missing city"
+   "reason": "missing company"
   },
   {
    "id": "js_MlItV0RwcmFYQ09zMG5QUkFBQUFBQT09OkVzd0JD",
@@ -5600,7 +5615,7 @@
   {
    "id": "jb_-3272944078965672158",
    "title": "Earner Access & Compliance Operations Specialist - Gurgaon",
-   "reason": "validThrough already past"
+   "reason": "missing company"
   },
   {
    "id": "jb_-4662535471390682539",
@@ -6620,7 +6635,7 @@
   {
    "id": "5850379743",
    "title": "Urgent Hiring For Aml & Kyc Analyst",
-   "reason": "validThrough already past"
+   "reason": "missing company"
   },
   {
    "id": "5847836367",

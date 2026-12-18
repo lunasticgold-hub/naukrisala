@@ -98,7 +98,78 @@ COMPANY_MAP = {
     "remotepromsp": "",
     "remote quest jobs": "",
     "vmysmartpros": "",
+    # --- companies-wall cleanup (audit fix #2, 18 Dec 2026) ---
+    # Merge employer variants so the wall and the employers count
+    # name each employer once; blank recruiters/job sites so they
+    # never appear as employers (jobs stay on the board, unnamed).
+    "state street corporation": "State Street",
+    "ntt": "NTT DATA",
+    "ntt data": "NTT DATA",
+    "ntt data services": "NTT DATA",
+    "ntt data business solutions": "NTT DATA",
+    "ntt data global delivery services": "NTT DATA",
+    "ntt data north america": "NTT DATA",
+    "ntt america": "NTT DATA",
+    "ntt ltd group services united kingdom": "NTT DATA",
+    "kpmg india": "KPMG",
+    "kpmg india services llp": "KPMG",
+    "kpmg global services": "KPMG",
+    "kpmg delivery network india 1": "KPMG",
+    "mufg pension & market services": "MUFG",
+    "mitsubishi ufj financial group": "MUFG",
+    "pwc": "PwC",
+    "pwc india": "PwC",
+    "pwc acceleration center india": "PwC",
+    "pricewaterhousecoopers": "PwC",
+    "pricewaterhousecoopers services": "PwC",
+    "pricewaterhousecoopers services llp": "PwC",
+    "pricewaterhousecoopers professional services llp": "PwC",
+    "dws india": "DWS",
+    "genpact india": "Genpact",
+    "adci": "Amazon",
+    "adci - karnataka": "Amazon",
+    "deutsche india": "Deutsche Bank",
+    "northern operating srvs": "Northern Trust",
+    "micron tech. op india llp": "Micron",
+    "airbus india": "Airbus",
+    "paypal india": "PayPal",
+    "dtcc candidate experience site": "DTCC",
+    "chase- candidate experience page": "J.P. Morgan",
+    "candidate experience site": "",
+    "candidate experience site - lateral": "",
+    # Recruiters and job sites are not employers.
+    "foundit": "",
+    "catchrecruit": "",
+    "converse placement services india": "",
+    "advance career solutions": "",
+    "career guidance technologies": "",
+    "crescendo global": "",
+    "crescendo global leadership hiring india": "",
+    "crescendo global leadership hiring": "",
+    "ejobs": "",
+    "2coms": "",
+    "covaicareers.com": "",
+    "erm placement services": "",
+    "hashone careers": "",
+    "hey recruiting agency": "",
+    "job junction": "",
+    "witbloom training & placement": "",
+    "witbloom training placement": "",
+    "cephas consultancy services": "",
+    "be consultancy group bv": "",
+    "markit india services": "IHS Markit",
+    "varian medical systems international (india)": "Varian Medical Systems",
 }
+
+# Feed artefacts stripped before lookup (audit fix #2, 18 Dec 2026):
+# leading site codes ("1401 Genpact India", "E902 DWS ..."), branch
+# suffixes (", Maharashtra Branch"), "Careers @ X" prefixes, and
+# candidate-experience page suffixes.
+_LEADING_CODE = re.compile(r"^(?:[A-Z]?\d{3,}|\d+[a-z])\s+(?=[A-Z])")
+_BRANCH_SUFFIX = re.compile(r",?\s+[^,]*\bBranch$", re.I)
+_CAREERS_PREFIX = re.compile(r"^careers\s*@\s*", re.I)
+_CANDIDATE_SUFFIX = re.compile(
+    r"[\s\-–—]*candidate experience (page|site).*$", re.I)
 
 LEGAL_SUFFIX = re.compile(
     r",?\s+(private\s+limited|pvt\.?\s*ltd\.?|limited|ltd\.?|inc\.?|llc\.?)$",
@@ -106,14 +177,34 @@ LEGAL_SUFFIX = re.compile(
 
 
 def norm_company(c):
-    c = (c or "").strip()
+    c = re.sub(r"\s+", " ", (c or "")).strip()
     if not c:
         return ""
+    # Strip feed artefacts first so the lookup sees the real name:
+    # "E902 DWS India Private Limited, Maharashtra Branch" -> "DWS".
+    c = _LEADING_CODE.sub("", c)
+    c = _CAREERS_PREFIX.sub("", c)
+    c = _BRANCH_SUFFIX.sub("", c).strip(" ,")
     low = c.lower()
     if low in COMPANY_MAP:
         return COMPANY_MAP[low]
+    # "X - Candidate Experience page" names employer X; a bare
+    # "Candidate Experience site ..." names no employer at all.
+    cand = _CANDIDATE_SUFFIX.sub("", c).strip(" -")
+    if cand != c:
+        if not cand:
+            return ""
+        if cand.lower() in COMPANY_MAP:
+            return COMPANY_MAP[cand.lower()]
+        c = cand
+        low = c.lower()
+    # PwC service-entity spellings too long/varied to enumerate.
+    if low.startswith(("pricewaterhousecoopers", "pricewater house coopers")):
+        return "PwC"
+    if low.startswith("adci"):
+        return "Amazon"
     # Generic: strip a trailing legal suffix ("X Private Limited" -> "X").
-    stripped = LEGAL_SUFFIX.sub("", c).strip()
+    stripped = LEGAL_SUFFIX.sub("", c).strip(" ,")
     if stripped and stripped.lower() in COMPANY_MAP:
         return COMPANY_MAP[stripped.lower()]
     return stripped or c

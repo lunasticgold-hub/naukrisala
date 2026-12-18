@@ -67,7 +67,7 @@ def strip_items(group_html):
     """[(display name, shown count)] for one .emp-group."""
     out = []
     for raw_name, shown in re.findall(
-            r'<span class="emp-item" data-emp="([^"]*)">.*?<small>([\d,]+) openings</small></span>',
+            r'<span class="emp-item" data-emp="([^"]*)">.*?<small>([\d,]+) openings?</small></span>',
             group_html, re.S):
         out.append((htmlmod.unescape(raw_name), int(shown.replace(",", ""))))
     return out
@@ -77,10 +77,10 @@ def fake_strip_html():
     """Minimal page shell carrying only the strip block, for synthetic runs."""
     return ('<div class="emp-track" style="animation-duration:2284s">\n'
             '        <div class="emp-group">\n'
-            '          <span class="emp-item" data-emp="Seed"><span class="emp-fallback" style="display:inline">Seed</span><small>1 openings</small></span>\n'
+            '          <span class="emp-item" data-emp="Seed"><span class="emp-fallback" style="display:inline">Seed</span><small>1 openings?</small></span>\n'
             '        </div>\n'
             '        <div class="emp-group">\n'
-            '          <span class="emp-item" data-emp="Seed"><span class="emp-fallback" style="display:inline">Seed</span><small>1 openings</small></span>\n'
+            '          <span class="emp-item" data-emp="Seed"><span class="emp-fallback" style="display:inline">Seed</span><small>1 openings?</small></span>\n'
             '        </div>')
 
 
@@ -213,18 +213,18 @@ def main():
     if sjc.FAILURES:
         fail(f"strip definition failed to load: {sjc.FAILURES}")
         strip_def = []
-    elif len(strip_def) != 601:
-        fail(f"strip definition has {len(strip_def)} employers, want 601")
+    elif len(strip_def) != 562:
+        fail(f"strip definition has {len(strip_def)} employers, want 562")
     else:
-        ok("strip definition loads (601 employers)")
+        ok("strip definition loads (562 employers)")
     groups = strip_groups(html)
     if len(groups) != 2 or groups[0] != groups[1]:
         fail("the two emp-groups are not present and identical")
     else:
         ok("the two emp-groups are present and identical")
     items = strip_items(groups[0]) if groups else []
-    if len(items) != 545:
-        fail(f"(a) strip shows {len(items)} employers, want 545")
+    if len(items) != 513:
+        fail(f"(a) strip shows {len(items)} employers, want 513")
     # template check: every live item rebuilds byte-for-byte from the def
     by_name = {e["name"]: e.get("logo") for e in strip_def}
     bad_template = 0
@@ -232,7 +232,7 @@ def main():
                           groups[0], re.S):
         m = re.match(r'<span class="emp-item" data-emp="([^"]*)">', raw)
         name = htmlmod.unescape(m.group(1))
-        shown = re.search(r"<small>([\d,]+) openings</small>", raw).group(1)
+        shown = re.search(r"<small>([\d,]+) openings?</small>", raw).group(1)
         if sjc.emp_item_html(name, by_name.get(name), int(shown.replace(",", ""))) != raw:
             bad_template += 1
     if bad_template:
@@ -254,8 +254,8 @@ def main():
             if counts.get(sjc.emp_key(e["name"]), 0) == 0]
     shown_names = {n for n, _ in items}
     present_zero = [n for n in zero if n in shown_names]
-    if len(zero) != 49:
-        fail(f"(b) expected 49 zero-job employers in the definition, found {len(zero)}")
+    if len(zero) != 46:
+        fail(f"(b) expected 46 zero-job employers in the definition, found {len(zero)}")
     elif present_zero:
         fail(f"(b) zero-job employers still shown: {present_zero[:5]}")
     else:
@@ -297,16 +297,16 @@ def main():
         ok("(d) case / punctuation variants of one employer count once")
 
     # --- (e) normalised aliases agree (Python + live JS) --------------------
-    want_alias = {"ey": 218, "luxoft": 191, "citigroup": 247,
-                  "americanexpress": 12, "deloitte": 28,
-                  "pricewaterhousecoopers": 25, "nttdata": 3, "jll": 10}
+    want_alias = {"ey": 324, "luxoft": 266, "citigroup": 299,
+                  "americanexpress": 16, "deloitte": 49,
+                  "pwc": 58, "nttdata": 30, "jll": 15}
     bad_alias = {k: (counts.get(k, 0), v) for k, v in want_alias.items()
                  if counts.get(k, 0) != v}
     if bad_alias:
         fail(f"(e) alias totals wrong: {bad_alias}")
     else:
-        ok("(e) alias totals agree (EY 218, Luxoft 191, Citigroup 247, "
-           "Amex 12, Deloitte 28, PwC 25, NTT DATA 3, JLL 10)")
+        ok("(e) alias totals agree (EY 324, Luxoft 266, Citigroup 299, "
+           "Amex 16, Deloitte 49, PwC 58, NTT DATA 30, JLL 15)")
     if sjc.emp_key("BSR &amp; Co") != sjc.emp_key("BSR & Co"):
         fail("(e) HTML-escaped names do not normalise like decoded names")
     else:
@@ -360,7 +360,7 @@ def main():
         ok(f"(f) rendered strip matches the static fallback "
            f"({len(rendered)} items, total {sum(s for _, s in rendered):,})")
     # modified snapshot: drop every Genpact job — the live script must hide
-    # Genpact instead of trusting the static "159 openings".
+    # Genpact instead of trusting the static "195 openings".
     tmp = tempfile.mkdtemp(prefix="ns-emp-render-")
     try:
         shutil.copy(os.path.join(SITE, "index.html"),
@@ -369,6 +369,15 @@ def main():
         with open(os.path.join(tmp, "jobs.json"), "w", encoding="utf-8") as f:
             json.dump({"total": len(mod), "fetched_at": d["fetched_at"],
                        "jobs": mod}, f)
+        # Live strip counts come from board-counts.json by_emp; the
+        # modified snapshot must drop Genpact there too.
+        with open(os.path.join(SITE, "board-counts.json"),
+                  encoding="utf-8") as f:
+            bc = json.load(f)
+        bc.get("by_emp", {}).pop("genpact", None)
+        with open(os.path.join(tmp, "board-counts.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(bc, f)
         try:
             rendered2, errors2 = render_strip(os.path.join(tmp, "index.html"))
         except Exception as exc:  # noqa: BLE001 - fail closed, with cause
@@ -380,8 +389,8 @@ def main():
             fail(f"(f) page errors in modified-snapshot render: {errors2[:3]}")
         elif [s for n, s in rendered2 if n == "Genpact"]:
             fail("(f) Genpact still visible after its jobs were removed from jobs.json")
-        elif sum(s for _, s in rendered2) != sum(s for _, s in items) - 159:
-            fail("(f) modified-snapshot rendered total did not drop by Genpact's 159")
+        elif sum(s for _, s in rendered2) != sum(s for _, s in items) - 195:
+            fail("(f) modified-snapshot rendered total did not drop by Genpact's 195")
         else:
             ok("(f) live script follows jobs.json: Genpact hidden once its jobs are gone")
     finally:
@@ -440,18 +449,18 @@ def main():
                     ok("(g) duration rescales with the item count (5 items -> 19s)")
     # the generator also corrects a hand-tampered count instead of passing it
     # (tamper both groups identically, the way a stale sync would leave them)
-    if html.count("159 openings") != 2:
-        fail(f"(g) expected Genpact '159 openings' twice in index.html, found {html.count('159 openings')}")
+    if html.count("195 openings") != 2:
+        fail(f"(g) expected Genpact '195 openings' twice in index.html, found {html.count('195 openings')}")
         tampered = html
     else:
-        tampered = html.replace("159 openings", "158 openings")
+        tampered = html.replace("195 openings", "194 openings")
     sjc.FAILURES.clear()
     fixed = sjc.sync_employer_strip(
         {"jobs": jobs, "fetched": "2026-11-30", "date": "30 November 2026"},
         tampered)
     if sjc.FAILURES:
         fail(f"(g) drift-correction sync failed: {sjc.FAILURES}")
-    elif "158 openings" in fixed or fixed == tampered:
+    elif "194 openings" in fixed or fixed == tampered:
         fail("(g) generator did not correct a tampered static count")
     elif strip_items(strip_groups(fixed)[0]) != items:
         fail("(g) drift-corrected strip != the known-good strip")

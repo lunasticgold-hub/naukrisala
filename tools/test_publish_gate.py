@@ -97,12 +97,12 @@ def main():
         build_copy(tmp)
         p = os.path.join(tmp, "index.html")
         text = open(p, encoding="utf-8").read()
-        m = re.search(r"<h3>([\d,]+) companies represented</h3>", text)
+        m = re.search(r"<h3>([\d,]+) employers represented</h3>", text)
         assert m, "no companies figure in index.html"
         tampered = int(m.group(1).replace(",", "")) - 18
         open(p, "w", encoding="utf-8").write(
             text.replace(m.group(0),
-                         f"<h3>{tampered:,} companies represented</h3>", 1))
+                         f"<h3>{tampered:,} employers represented</h3>", 1))
         rc, out = run_gate(tmp)
         if rc == 0:
             failures.append("TAMPERED COMPANIES FIGURE NOT CAUGHT: gate passed "
