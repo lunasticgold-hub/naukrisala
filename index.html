@@ -26,12 +26,12 @@
 <meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Merriweather:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero/poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css?v=20261218c">
 <link rel="stylesheet" href="contact-float.css?v=20261218c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
-<link rel="stylesheet" href="home.css?v=20261218e">
+<link rel="stylesheet" href="home.css?v=20261218g">
 <link rel="stylesheet" href="counselling.css?v=20261203a">
 <link rel="stylesheet" href="popup-leads.css?v=20261218b">
 
@@ -208,12 +208,7 @@
     </video>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-full-inner">
-      <h1 class="hero-h1">
-        <span class="hero-line1">Get placed first.</span>
-        <span class="hero-line2" aria-hidden="true"><span class="hero-rotator" id="heroRotator">AML &amp; KYC Analyst</span></span>
-        <span class="visually-hidden">Get placed first. Pay from your salary.</span>
-      </h1>
-      <p class="hero-sub">Pay &#8377;15,000 to start. The rest comes from your salary after you are placed.</p>
+      <h1 class="visually-hidden">Get placed first. Pay from your salary.</h1>
       <div class="hero-search-row">
         <form class="hero-search-wrap" id="heroSearchForm" action="courses" method="get" role="search">
           <label class="visually-hidden" for="heroSearchInput">Search courses by the job you want</label>
@@ -249,13 +244,14 @@
                  'Power BI Analyst', 'QA Tester', 'Full Stack Developer'];
     var SCENE = 4; /* existing montage: 6 scenes x 4s, cuts at 4/8/12/16/20 */
     var rotator = document.getElementById('heroRotator');
+    if (!rotator) { /* headline removed on owner's order 18 Dec 2026 */ }
     var video = document.getElementById('heroVideo');
     var pauseBtn = document.getElementById('heroPause');
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var saveData = !!(navigator.connection && navigator.connection.saveData);
     var current = 0, userPaused = false, timer = null, startedAt = Date.now();
 
-    function setWord(i) {
+    function setWord(i) { if (!rotator) return;
       if (!rotator || i === current) return;
       current = i;
       rotator.classList.add('is-out');

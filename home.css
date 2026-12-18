@@ -605,7 +605,7 @@ a.bar-row .bar-name{color:var(--brand-blue-text)}
 
 /* ============ full-bleed video hero (18 Dec 2026) ============ */
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.hero-full{position:relative;overflow:hidden;border-radius:0 0 32px 32px;margin-top:-88px;min-height:clamp(520px,62vh,640px);display:flex;flex-direction:column;background:#eef2f8;color:var(--ink)}
+.hero-full{position:relative;overflow:hidden;border-radius:0 0 32px 32px;margin-top:-88px;min-height:clamp(440px,54vh,560px);display:flex;flex-direction:column;background:#eef2f8;color:var(--ink)}
 .hero-poster,.hero-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .hero-bg-video{z-index:1}
 .hero-poster{z-index:0}
@@ -634,7 +634,7 @@ a.bar-row .bar-name{color:var(--brand-blue-text)}
 .hero-full a:focus-visible,.hero-full button:focus-visible,.hero-full input:focus-visible{outline:3px solid var(--brand-blue);outline-offset:2px}
 @media(max-width:1023px) and (min-width:768px){.hero-chips{max-width:760px}}
 @media(max-width:767px){
-  .hero-full{margin-top:-76px;border-radius:0 0 24px 24px;min-height:clamp(600px,80svh,760px)}
+  .hero-full{margin-top:-76px;border-radius:0 0 24px 24px;min-height:clamp(520px,72svh,640px)}
   .hero-poster,.hero-bg-video{object-position:50% 30%}
   .hero-full-inner{padding:104px 0 26px}
   .hero-h1,.hero-sub{padding:0 20px}
