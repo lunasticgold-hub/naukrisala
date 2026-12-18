@@ -26,11 +26,12 @@
 <meta name="twitter:image" content="https://naukrisala.in/assets/brand/ns-logo-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Merriweather:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero/poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css?v=20261218c">
 <link rel="stylesheet" href="contact-float.css?v=20261218c">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
-<link rel="stylesheet" href="home.css?v=20261218c">
+<link rel="stylesheet" href="home.css?v=20261218e">
 <link rel="stylesheet" href="counselling.css?v=20261203a">
 <link rel="stylesheet" href="popup-leads.css?v=20261218b">
 
@@ -197,46 +198,179 @@
 
 <main id="main">
 
-  <!-- HERO — split layout: copy on solid navy (left), 16:9 video card (right) -->
-  <section class="hero hero-video">
-    <div class="wrap hero-split">
-      <div class="hero-split-copy">
-        <h1>Get placed first.<br><em>Pay from your salary.</em></h1>
-        <div class="hero-cta-row">
-          <a class="btn btn-primary hero-demo-btn" href="#demo">Book free demo <span class="arr" aria-hidden="true">&rarr;</span></a>
-          <a class="hero-course-link" href="course-aml-kyc">See the AML &amp; KYC course</a>
-        </div>
-        <div class="hero-track-chips" aria-label="Popular courses">
-          <a href="course-aml-kyc">AML &amp; KYC</a>
-          <a href="course-data-science-ai">Data Science &amp; AI</a>
-          <a href="course-servicenow">ServiceNow</a>
-          <a href="course-stom">STOM</a>
-          <a href="course-full-stack-python">Full Stack Python</a>
-          <a href="course-power-bi">Power BI</a>
-          <a href="course-data-analyst">Data Analyst</a>
-          <a href="course-workday">Workday</a>
-          <a href="course-qa-testing">QA Testing</a>
-        </div>
+  <!-- HERO: full-bleed looping video, floating nav pill over it,
+       rotating role line synced to the video scenes (18 Dec 2026). -->
+  <section class="hero-full" aria-label="NaukriSala placement training">
+    <img class="hero-poster" src="assets/hero/poster.webp" alt="" fetchpriority="high" decoding="async">
+    <video class="hero-bg-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero/poster.webp" aria-hidden="true" tabindex="-1">
+      <source src="assets/naukrisala-hero-montage-v6.mp4" type="video/mp4">
+      <source src="assets/naukrisala-hero-montage-v6.webm" type="video/webm">
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-full-inner">
+      <h1 class="hero-h1">
+        <span class="hero-line1">Get placed first.</span>
+        <span class="hero-line2" aria-hidden="true"><span class="hero-rotator" id="heroRotator">AML &amp; KYC Analyst</span></span>
+        <span class="visually-hidden">Get placed first. Pay from your salary.</span>
+      </h1>
+      <p class="hero-sub">Pay &#8377;15,000 to start. The rest comes from your salary after you are placed.</p>
+      <div class="hero-search-row">
+        <form class="hero-search-wrap" id="heroSearchForm" action="courses" method="get" role="search">
+          <label class="visually-hidden" for="heroSearchInput">Search courses by the job you want</label>
+          <div class="hero-search">
+            <svg class="hero-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="heroSearchInput" name="q" type="text" placeholder="Tell us the job you want..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="heroSearchList" aria-autocomplete="list">
+            <button class="hero-search-go" type="submit" aria-label="Search courses"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="hero-search-results" id="heroSearchList" role="listbox" aria-label="Course suggestions" hidden></div>
+        </form>
+        <a class="btn btn-primary hero-demo-btn" href="#demo">Book free demo <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="hero-video-card">
-        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/poster-montage-v6.jpg" aria-hidden="true" tabindex="-1">
-          <source src="assets/naukrisala-hero-montage-v6.webm" type="video/webm">
-          <source src="assets/naukrisala-hero-montage-v6.mp4" type="video/mp4">
-        </video>
-      </div>
+      <nav class="hero-chips" aria-label="Popular courses">
+        <a href="course-aml-kyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>AML &amp; KYC</a>
+        <a href="course-data-science-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 10 10M17.5 7.5 14 10M6.5 16.5 10 14M17.5 16.5 14 14"/></svg>Data Science &amp; AI</a>
+        <a href="course-servicenow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>ServiceNow</a>
+        <a href="course-stom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>STOM</a>
+        <a href="course-full-stack-python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>Full Stack Python</a>
+        <a href="course-power-bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Power BI</a>
+        <a href="course-data-analyst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg>Data Analyst</a>
+        <a href="course-workday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Workday</a>
+        <a href="course-qa-testing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>QA Testing</a>
+      </nav>
     </div>
+    <button type="button" class="hero-pause" id="heroPause" aria-label="Pause background video"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
   </section>
 
   <script>
-  /* Reduced motion: pause the hero video, poster shows instead. */
+  /* Full-bleed hero: rotating role line synced to video scenes,
+     course search type-ahead, pause control (18 Dec 2026). */
   (function () {
-    var video = document.getElementById("heroVideo");
-    if (video && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.removeAttribute("autoplay");
-      video.pause();
+    var WORDS = ['AML & KYC Analyst', 'Data Analyst', 'ServiceNow Developer',
+                 'Power BI Analyst', 'QA Tester', 'Full Stack Developer'];
+    var SCENE = 4; /* existing montage: 6 scenes x 4s, cuts at 4/8/12/16/20 */
+    var rotator = document.getElementById('heroRotator');
+    var video = document.getElementById('heroVideo');
+    var pauseBtn = document.getElementById('heroPause');
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var current = 0, userPaused = false, timer = null, startedAt = Date.now();
+
+    function setWord(i) {
+      if (!rotator || i === current) return;
+      current = i;
+      rotator.classList.add('is-out');
+      setTimeout(function () {
+        rotator.textContent = WORDS[i];
+        rotator.classList.remove('is-out');
+        rotator.classList.remove('is-in');
+        void rotator.offsetWidth;
+        rotator.classList.add('is-in');
+      }, 350);
     }
+    function tick() {
+      if (userPaused || reduced) return;
+      var idx;
+      if (video && !video.paused && video.readyState >= 2 && isFinite(video.currentTime)) {
+        idx = Math.floor(video.currentTime / SCENE) % 6;
+      } else {
+        idx = Math.floor((Date.now() - startedAt) / (SCENE * 1000)) % 6;
+      }
+      setWord(idx);
+    }
+    if (reduced || saveData) {
+      if (video) { video.removeAttribute('autoplay'); video.pause(); video.style.display = 'none'; }
+      if (pauseBtn) pauseBtn.style.display = 'none';
+    } else {
+      if (video) {
+        var play = video.play();
+        if (play && play.catch) play.catch(function () { /* poster + timer fallback */ });
+      }
+      timer = setInterval(tick, 120);
+    }
+    if (pauseBtn && video) {
+      pauseBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        if (userPaused) {
+          video.pause();
+          pauseBtn.setAttribute('aria-label', 'Play background video');
+          pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+        } else {
+          startedAt = Date.now() - current * SCENE * 1000;
+          var p = video.play(); if (p && p.catch) p.catch(function () {});
+          pauseBtn.setAttribute('aria-label', 'Pause background video');
+          pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+        }
+      });
+    }
+
+    /* Course search: type-ahead over the 15 tracks. */
+    var COURSES = [
+      ['AML & KYC Analyst', 'course-aml-kyc', 'aml kyc compliance sanctions screening transaction monitoring banking'],
+      ['Investment Banking Operations', 'course-ib-operations', 'investment banking operations trade settlement'],
+      ['SAP FICO (S/4HANA Finance)', 'course-sap-fico', 'sap fico finance accounting erp'],
+      ['Data Science & AI Engineering', 'course-data-science-ai', 'data science ai machine learning python'],
+      ['Power BI Developer', 'course-power-bi', 'power bi dashboard dax reporting'],
+      ['Data Analyst', 'course-data-analyst', 'data analyst excel sql analytics'],
+      ['Database & Business Intelligence', 'course-dbi', 'database sql business intelligence bi'],
+      ['ServiceNow Developer', 'course-servicenow', 'servicenow itsm workflow'],
+      ['STOM: Service Transition & Ops', 'course-stom', 'stom service transition operations'],
+      ['Workday Consultant', 'course-workday', 'workday hcm hr'],
+      ['Full Stack Python', 'course-full-stack-python', 'full stack python developer web django'],
+      ['Full Stack Java Developer', 'course-java-fullstack', 'full stack java developer spring'],
+      ['Software Testing (QA)', 'course-qa-testing', 'qa testing software tester automation selenium'],
+      ['Web Development', 'course-web-development', 'web development html css javascript frontend'],
+      ['.NET Developer', 'course-dotnet', 'dotnet .net c# developer']
+    ];
+    var form = document.getElementById('heroSearchForm');
+    var input = document.getElementById('heroSearchInput');
+    var list = document.getElementById('heroSearchList');
+    if (!form || !input || !list) return;
+    var matches = [], active = -1;
+    function find(q) {
+      q = q.trim().toLowerCase();
+      if (!q) return [];
+      return COURSES.filter(function (c) {
+        return c[0].toLowerCase().indexOf(q) !== -1 || c[2].indexOf(q) !== -1;
+      }).slice(0, 6);
+    }
+    function render() {
+      if (!matches.length) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+      list.innerHTML = matches.map(function (c, i) {
+        return '<a class="hs-item' + (i === active ? ' hs-active' : '') + '" role="option" id="hs-opt-' + i +
+          '" aria-selected="' + (i === active) + '" href="' + c[1] + '"><span class="hs-name">' + c[0] + '</span></a>';
+      }).join('');
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      if (active >= 0) input.setAttribute('aria-activedescendant', 'hs-opt-' + active);
+      else input.removeAttribute('aria-activedescendant');
+    }
+    input.addEventListener('input', function () { matches = find(input.value); active = -1; render(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!matches.length) return;
+        e.preventDefault();
+        active = e.key === 'ArrowDown' ? Math.min(active + 1, matches.length - 1) : Math.max(active - 1, -1);
+        render();
+      } else if (e.key === 'Escape') {
+        matches = []; active = -1; render();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!form.contains(e.target)) { matches = []; active = -1; render(); }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = input.value.trim();
+      if (!q) { input.focus(); return; }
+      var m = find(q);
+      if (active >= 0 && matches[active]) { window.location.href = matches[active][1]; return; }
+      if (m.length) { window.location.href = m[0][1]; return; }
+      var demo = document.querySelector('.hero-demo-btn');
+      if (demo) demo.click();
+    });
   })();
   </script>
+
   <!-- ROLE PICKER -->
   <section class="section" id="roles">
     <div class="wrap">
