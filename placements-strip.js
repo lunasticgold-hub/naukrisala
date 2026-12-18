@@ -147,7 +147,6 @@
       var speed = parseFloat(section.getAttribute('data-speed')) || 40; // px/s; homepage strip sets data-speed="30"
 
       var paused = reduceMotion;
-      var userPaused = false; // pause button: no self-healing resume
       var resumeTimer = null;
       var timer = null;
       var last = 0;
@@ -163,7 +162,7 @@
       // drift alive everywhere; movement is time-based, so a throttled
       // interval just takes bigger steps instead of stalling.
       function tick() {
-        if (paused || userPaused || reduceMotion) return;
+        if (paused || reduceMotion) return;
         var now = performance.now();
         if (!last) last = now;
         var dt = now - last; last = now;
@@ -174,7 +173,7 @@
         track.scrollLeft = pos;
       }
       function start() {
-        if (reduceMotion || userPaused || timer) return;
+        if (reduceMotion || timer) return;
         last = 0;
         pos = track.scrollLeft;
         timer = setInterval(tick, 25);
@@ -186,10 +185,8 @@
         if (!reduceMotion) {
           // Self-healing: even a pause with no resume (lost pointerup,
           // touchstart without touchend, tab hidden) restarts on its own.
-          // A deliberate pause-button press (userPaused) is never undone.
           resumeTimer = setTimeout(function () {
-            if (userPaused) return;
-            paused = false; start();
+              paused = false; start();
           }, ms || 8000);
         }
       }
@@ -236,17 +233,15 @@
         if (document.hidden) pause(0); else pause(1500);
       });
 
-      // Previous / pause / next controls (audit fix 17, 18 Dec 2026).
-      // 44px targets; arrows move one card; pause stops auto-scroll
-      // until play is pressed.
+      // Previous / next controls (audit fix 17, 18 Dec 2026; pause
+      // button removed 18 Dec 2026 on the owner's order).
+      // 44px targets; arrows move one card.
       var controls = document.createElement('div');
       controls.className = 'pl-controls';
       controls.innerHTML =
         '<button type="button" class="pl-arrow pl-prev" aria-label="Previous placements">&larr;</button>' +
-        '<button type="button" class="pl-arrow pl-pause" aria-label="Pause placements auto-scroll" aria-pressed="false">Pause</button>' +
         '<button type="button" class="pl-arrow pl-next" aria-label="Next placements">&rarr;</button>';
       track.parentNode.insertBefore(controls, track.nextSibling);
-      var pauseBtn = controls.querySelector('.pl-pause');
       function step(dir) {
         var card = track.querySelector('.pl-card');
         var w = card ? card.offsetWidth + 16 : 276;
@@ -256,20 +251,6 @@
       }
       controls.querySelector('.pl-prev').addEventListener('click', function () { step(-1); });
       controls.querySelector('.pl-next').addEventListener('click', function () { step(1); });
-      pauseBtn.addEventListener('click', function () {
-        userPaused = !userPaused;
-        pauseBtn.textContent = userPaused ? 'Play' : 'Pause';
-        pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-        pauseBtn.setAttribute('aria-label', userPaused
-          ? 'Play placements auto-scroll' : 'Pause placements auto-scroll');
-        if (userPaused) {
-          if (timer) { clearInterval(timer); timer = null; }
-          if (resumeTimer) clearTimeout(resumeTimer);
-        } else {
-          paused = false;
-          start();
-        }
-      });
 
       start();
     });
