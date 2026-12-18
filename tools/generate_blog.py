@@ -1410,7 +1410,7 @@ for p in POSTS:
                 og_type='article',
                 og_image=f"{BASE_URL}/{img['large']}",
                 og_width=img["width"], og_height=img["height"],
-                extra_css=("counselling.css?v=20261203a",)) + nav2 + f"""
+                extra_css=("counselling.css?v=20261218f",)) + nav2 + f"""
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-fill"></div></div>
 <main id="main">
   <section class="section">
@@ -1452,7 +1452,7 @@ for p in POSTS:
 </main>
 
 """ + foot2 + f"""
-<script src="../counselling.js?v=20261203a"></script>
+<script src="../counselling.js?v=20261218f"></script>
 <script>{ARTICLE_JS}</script>
 </body>
 </html>

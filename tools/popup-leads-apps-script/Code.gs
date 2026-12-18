@@ -70,7 +70,7 @@ var TITLES = {
 };
 
 var SOURCES = ['chat button: call back', 'chat button: chat',
-               'book demo button', 'contact page'];
+               'book demo button', 'contact page', 'counselling form'];
 var PREFERENCES = ['', 'Phone call', 'WhatsApp'];
 
 // Graduation year is a free-text answer since 2026-12-08 (the
@@ -98,8 +98,10 @@ function validate(data) {
   if (typeof data.email === 'string' && (data.email || '').trim() &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((data.email || '').trim()))
     return 'A valid email address is required.';
+  // Indian numbers keep the strict 6-9 rule; the counselling form
+  // also accepts international country codes.
   if (typeof data.phone !== 'string' ||
-      !/^\+91 [6-9]\d{9}$/.test(data.phone.trim()))
+      !(/^(\+91 [6-9]\d{9}|\+(?!91 )\d{1,3} \d{7,15})$/.test(data.phone.trim())))
     return 'A valid phone number is required.';
   // Removed from the form 2026-12-18; optional if a client sends them.
   var optional = ['jobTitle', 'gradYear', 'workExperience', 'currentProfile'];

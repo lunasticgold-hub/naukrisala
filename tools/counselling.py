@@ -27,7 +27,7 @@ import html
 # The Apps Script web app that creates a real Google Form response
 # server-side and returns JSON {ok:true} only after it is recorded.
 # Set by the wiring step (TEST first); empty until then.
-COUNSELLING_ENDPOINT = "https://script.google.com/macros/s/AKfycbyb2MOs0IO6QwlDb9fuvXXgRZ5c8TNL_Ac5kuh9sLWhXZzBCbq1bG1W1w2ns5pYjSrUCQ/exec"
+COUNSELLING_ENDPOINT = "https://script.google.com/macros/s/AKfycbxi_19gil99GmgX1uL3GlLpClVKBgzSP97sNABsPQd3GAXn-2F-HwrPcXOVV4ZbSTY2/exec"
 
 COUNSELLING_INTRO = ("Tell us about your goals and the course "
                      "you\u2019re considering.")
