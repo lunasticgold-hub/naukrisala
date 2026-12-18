@@ -13,8 +13,9 @@
  *   - Any "Book free demo" link (#demo) opens it in place, always,
  *     even after an earlier dismissal this session. Arrivals on the
  *     homepage via /#demo (from pages without the popup) open it too.
- *   - Auto-open at most once per session, never on a timer: desktop
- *     exit intent, or 60% scroll on touch devices. Dismissing it
+ *   - Auto-open at most once per session: after 15 seconds (timed
+ *     auto-open restored on owner's order 2026-12-18), or sooner on
+ *     desktop exit intent / 60% scroll on touch devices. Dismissing it
  *     (close button, click outside, Escape) stops any further
  *     auto-open this session.
  *
@@ -114,10 +115,14 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  // Auto-open, once per session, never after dismissal: exit intent
-  // on fine-pointer (desktop) devices, 60% scroll on touch devices.
-  // No timed auto-open.
+  // Auto-open, once per session, never after dismissal: timed
+  // auto-open after 15 seconds (restored on owner's order
+  // 2026-12-18), or sooner on exit intent (desktop) / 60% scroll
+  // (touch devices), whichever comes first.
   if (!seen()) {
+    setTimeout(function () {
+      if (!seen() && overlay.hidden) openPopup(null);
+    }, 15000);
     if (isTouch()) {
       var onScroll = function () {
         var doc = document.documentElement;
