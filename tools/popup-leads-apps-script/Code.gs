@@ -205,8 +205,12 @@ function doPost(e) {
     for (var oi = 0; oi < optionalAnswers.length; oi++) {
       var optItem = itemByTitle(form, optionalAnswers[oi][0]);
       if (optItem) {
-        response.withItemResponse(optItem.asTextItem().createResponse(
-          (optionalAnswers[oi][1] || '').trim()));
+        var optValue = (optionalAnswers[oi][1] || '').trim();
+        // Message is a paragraph-text question; the rest are text.
+        var optResponse = (optItem.getType() === FormApp.ItemType.PARAGRAPH_TEXT)
+          ? optItem.asParagraphTextItem().createResponse(optValue)
+          : optItem.asTextItem().createResponse(optValue);
+        response.withItemResponse(optResponse);
       }
     }
     response.submit();
