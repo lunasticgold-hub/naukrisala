@@ -1,7 +1,12 @@
 {
- "aml_total": 1839,
- "eligible": 485,
+ "aml_total": 1842,
+ "eligible": 467,
  "skipped": [
+  {
+   "id": "aml_5079912101",
+   "title": "Lead Professional Services Engineer, Actimize",
+   "reason": "missing city"
+  },
   {
    "id": "jb_6196392572375902251",
    "title": "Corporate Compliance Filings Associate",
@@ -481,6 +486,106 @@
    "id": "jb_977182197100238359",
    "title": "Financial Crime Risk Review Team (FCRT), AVP",
    "reason": "missing company"
+  },
+  {
+   "id": "jb_-6263798068169233082",
+   "title": "KYC Operations Senior Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-680176128902355918",
+   "title": "Compliance Auditing & Monitoring Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_cHpwN1E1VUtBbWlWMU4tZEFBQUFBQT09OkVzd0JD",
+   "title": "Transaction Monitoring – Analytics VP",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_eU9LRWFyMjlpa0hyR2FFZEFBQUFBQT09OkVzd0JD",
+   "title": "Senior Analyst, KYC",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-5431254653333776368",
+   "title": "Director of Cybersecurity Governance, Risk & Compliance (GRC)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_1797314582952834916",
+   "title": "Product Risk Manager",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_3088898388718957504",
+   "title": "Team Member-Transaction screening · Digital Banking Kotak",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_3369960984943072652",
+   "title": "Global Trade Compliance Analyst - India",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_4702116612454600187",
+   "title": "Financial Compliance Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_5701367658998042563",
+   "title": "Assistant Manager Finance Risk and Controls",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_8595430981544089668",
+   "title": "Operations Manager , Risk, Accts Payable, Financial Waste Program",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-5284847620009827559",
+   "title": "KYC Operations Senior Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-5741011380215541956",
+   "title": "Senior Financial Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-5963455191895580928",
+   "title": "Sr. Process Analyst Risk and Compliance - Know Your Customer",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-709253044109086361",
+   "title": "Process Analyst Risk and Compliance - Anti Money Laundering",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_1516735859912227571",
+   "title": "KGS - Senior -KYC AML",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_2216536702108437287",
+   "title": "Team Lead, Financial Crime Operations (SAR Reporting)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_4754101688139857564",
+   "title": "Senior Manager - AML Alert Remediation",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_5787711108428455120",
+   "title": "RC - Regulatory Compliance - Manager",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_6535062022023418557",
+   "title": "Senior Analyst - Risk Analytics",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_7072287364613395763",
