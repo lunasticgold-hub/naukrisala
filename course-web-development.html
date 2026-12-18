@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="contact-float.css?v=20261130a">
 <link rel="stylesheet" href="home.css?v=20261202a">
 <link rel="stylesheet" href="counselling.css?v=20261203a">
-<link rel="stylesheet" href="popup-leads.css?v=20261216b">
+<link rel="stylesheet" href="popup-leads.css?v=20261218b">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <style>
 /* Course page only: breadcrumb (same treatment as blog.css .crumbs),
@@ -590,19 +590,16 @@
   <div class="popup-leads-modal">
     <button type="button" class="popup-leads-close" id="popupLeadsClose" aria-label="Close">&times;</button>
     <div class="popup-leads-right">
-      <h2 class="popup-leads-heading" id="popupLeadsTitle">Find the Right Course for You</h2>
+      <h2 class="popup-leads-heading" id="popupLeadsTitle" tabindex="-1">Find the Right Course for You</h2>
       <h3 class="popup-leads-form-title">Talk to Our Advisor</h3>
       <p class="popup-leads-status" id="popupLeadsStatus" role="status" aria-live="polite" tabindex="-1" hidden></p>
       <form class="popup-leads-form" id="popupLeadsForm" novalidate>
-        <div class="field"><label for="pl-name">Name <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-name" name="name" type="text" required autocomplete="name" aria-describedby="pl-name-error" placeholder="Your full name"><p class="field-error" id="pl-name-error" hidden></p></div>
-        <div class="field"><label for="pl-email">Email <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-email" name="email" type="email" required autocomplete="email" aria-describedby="pl-email-error" placeholder="you@example.com"><p class="field-error" id="pl-email-error" hidden></p></div>
-        <div class="field"><label for="pl-phone">Phone number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><span class="phone-cc" aria-hidden="true">+91</span><input id="pl-phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="pl-phone-error" placeholder="98765 43210"></div><p class="field-error" id="pl-phone-error" hidden></p></div>
-        <div class="field"><label for="pl-job">Job title <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-job" name="jobTitle" type="text" required autocomplete="organization-title" aria-describedby="pl-job-error" placeholder="Your current job title"><p class="field-error" id="pl-job-error" hidden></p></div>
-        <div class="field"><label for="pl-gradyear">Graduation year <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-gradyear" name="gradYear" type="text" required aria-describedby="pl-gradyear-error" placeholder="e.g. 2024"><p class="field-error" id="pl-gradyear-error" hidden></p></div>
-        <div class="field"><label for="pl-workexp">Total work experience <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-workexp" name="workExperience" type="text" required aria-describedby="pl-workexp-error" placeholder="e.g. 2 years (or Fresher)"><p class="field-error" id="pl-workexp-error" hidden></p></div>
-        <div class="field"><label for="pl-profile">Current profile <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-profile" name="currentProfile" type="text" required aria-describedby="pl-profile-error" placeholder="e.g. KYC Analyst at HDFC Bank"><p class="field-error" id="pl-profile-error" hidden></p></div>
+        <div class="field"><label for="pl-name">Full name <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-name" name="name" type="text" required autocomplete="name" aria-describedby="pl-name-error" placeholder="Your full name"><p class="field-error" id="pl-name-error" hidden></p></div>
+        <div class="field"><label for="pl-phone">Mobile number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><span class="phone-cc" aria-hidden="true">+91</span><input id="pl-phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="pl-phone-error" placeholder="98765 43210"></div><p class="field-error" id="pl-phone-error" hidden></p></div>
+        <div class="field"><label for="pl-course">Course of interest <span class="required-mark" aria-hidden="true">*</span></label><select id="pl-course" name="course" required aria-describedby="pl-course-error"><option value="AML &amp; KYC Analyst" data-slug="aml-kyc">AML &amp; KYC Analyst</option><option value="ServiceNow Developer" data-slug="servicenow">ServiceNow Developer</option><option value="Data Science &amp; AI Engineering" data-slug="data-science-ai">Data Science &amp; AI Engineering</option><option value="STOM: Service Transition &amp; Ops" data-slug="stom">STOM: Service Transition &amp; Ops</option><option value="Power BI Developer" data-slug="power-bi">Power BI Developer</option><option value="Data Analyst" data-slug="data-analyst">Data Analyst</option><option value="Workday Consultant" data-slug="workday">Workday Consultant</option><option value="Full Stack Python" data-slug="python-fullstack">Full Stack Python</option><option value="Full Stack Java Developer" data-slug="java-fullstack">Full Stack Java Developer</option><option value="Software Testing (QA)" data-slug="qa-testing">Software Testing (QA)</option><option value="Investment Banking Operations" data-slug="ib-operations">Investment Banking Operations</option><option value="SAP FICO (S/4HANA Finance)" data-slug="sap-fico">SAP FICO (S/4HANA Finance)</option><option value="Web Development" data-slug="web-dev">Web Development</option><option value=".NET Developer" data-slug="dotnet">.NET Developer</option><option value="Database &amp; Business Intelligence" data-slug="dbi">Database &amp; Business Intelligence</option></select><p class="field-error" id="pl-course-error" hidden></p></div>
+        <div class="field"><label for="pl-email">Email (optional)</label><input id="pl-email" name="email" type="email" autocomplete="email" aria-describedby="pl-email-error" placeholder="you@example.com"><p class="field-error" id="pl-email-error" hidden></p></div>
+        <div class="field consent-field"><label class="consent-label" for="pl-consent"><input id="pl-consent" name="consent" type="checkbox" required aria-describedby="pl-consent-error"><span>I agree to be contacted by NaukriSala via call, email, WhatsApp or SMS, and I accept the <a href="terms">Terms of Service</a> and <a href="privacy">Privacy Policy</a>. <span class="required-mark" aria-hidden="true">*</span></span></label><p class="field-error" id="pl-consent-error" hidden></p></div>
         <button type="submit" class="btn btn-primary popup-leads-submit" id="popupLeadsSubmit">REQUEST A CALL <span class="arr" aria-hidden="true">&rarr;</span></button>
-        <p class="popup-leads-note">By submitting this form, you agree to our <a href="terms">Terms of Service</a> &amp; <a href="privacy">Privacy Policy</a> and to be contacted by us via Call/Email/WhatsApp/SMS.</p>
       </form>
       <div class="popup-leads-success" id="popupLeadsSuccess" hidden>
         <p class="popup-leads-success-title">Thanks, we will call you shortly.</p>
@@ -612,6 +609,6 @@
     </div>
   </div>
 </div>
-<script src="popup-leads.js?v=20261218a"></script>
+<script src="popup-leads.js?v=20261218b"></script>
 </body>
 </html>

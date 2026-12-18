@@ -2,9 +2,20 @@
 
 ONE component used by the course generator (tools/generate_courses.py),
 so the popup cannot drift between course pages. It shows a SINGLE
-white-panel modal, collects 7 fields, and posts them (plus the course
-name and page URL, auto-captured) to an Apps Script web app that
-creates exactly one Google Form response.
+white-panel modal and posts to an Apps Script web app that creates
+exactly one Google Form response.
+
+2026-12-18 (audit fix #5): the closing homepage demo form was
+removed, leaving this popup as the only demo-booking route, so the
+form was cut from 7 required fields to 3 (full name, mobile number,
+course of interest as a select with AML & KYC first) plus optional
+email and a required consent checkbox. The removed questions (job
+title, graduation year, total work experience, current profile) are
+sent empty; the Apps Script handler and the Google Form treat them
+(and email) as optional. Triggers (popup-leads.js): explicit
+"Book free demo" clicks always open it; auto-open is once per
+session on desktop exit intent or 60% scroll on mobile, never on a
+timer, and never again after dismissal in the same session.
 
 v4 (2026-12-05, user-approved): the left blue panel is GONE entirely
 (no dark-navy/blue panel, no Folded N logo, no pill, no subtext).
@@ -31,13 +42,9 @@ re-run the generator, hand-add the same markup to course-aml-kyc.html
 (it is hand-edited, never regenerated), deploy. Never put a
 formResponse/entry.* URL here.
 
-Triggers (popup-leads.js), once per session (sessionStorage), close
-button + click-outside + Escape to dismiss:
-  - course pages (default): ~4 seconds after the page opens.
-  - homepage (data-trigger="home"): 30 seconds on the page OR
-    scrolled past ~50%, whichever comes first.
 The popup markup is only included on course pages + the homepage,
-so it never appears elsewhere.
+so it never appears elsewhere. Other pages' "Book free demo" links
+point at /#demo, which opens this popup on arrival.
 """
 
 import html
@@ -56,9 +63,28 @@ POPUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxi_19gil99GmgX1uL3GlL
 POPUP_HEADING = "Find the Right Course for You"
 POPUP_FORM_TITLE = "Talk to Our Advisor"
 POPUP_SUBMIT = "REQUEST A CALL"
-POPUP_NOTE = ("By submitting this form, you agree to our Terms of "
-              "Service & Privacy Policy and to be contacted by us via "
-              "Call/Email/WhatsApp/SMS.")
+
+# Course-of-interest options (slug, display name), AML & KYC first.
+# Display names match tools/courses.json and the values already
+# recorded as the lead's Course; popup-leads.js preselects the
+# page's course from the overlay's data-course (slug or name).
+POPUP_COURSES = [
+    ("aml-kyc", "AML & KYC Analyst"),
+    ("servicenow", "ServiceNow Developer"),
+    ("data-science-ai", "Data Science & AI Engineering"),
+    ("stom", "STOM: Service Transition & Ops"),
+    ("power-bi", "Power BI Developer"),
+    ("data-analyst", "Data Analyst"),
+    ("workday", "Workday Consultant"),
+    ("python-fullstack", "Full Stack Python"),
+    ("java-fullstack", "Full Stack Java Developer"),
+    ("qa-testing", "Software Testing (QA)"),
+    ("ib-operations", "Investment Banking Operations"),
+    ("sap-fico", "SAP FICO (S/4HANA Finance)"),
+    ("web-dev", "Web Development"),
+    ("dotnet", ".NET Developer"),
+    ("dbi", "Database & Business Intelligence"),
+]
 
 
 def popup_html(course_name, trigger=None):
@@ -68,29 +94,32 @@ def popup_html(course_name, trigger=None):
       - auto-captured with every submission so each lead is tagged.
       The homepage uses "Homepage". The page URL is captured by
       popup-leads.js from location.href.
-    trigger: None for course pages (~4s trigger) or "home" for the
-      homepage (30s OR scrolled past ~50%).
+    trigger: None for course pages or "home" for the homepage
+      (arrivals via /#demo open the popup; auto-open rules are the
+      same everywhere since 2026-12-18).
     """
     course = html.escape(course_name, quote=True)
     endpoint = html.escape(POPUP_ENDPOINT, quote=True)
     trig = f' data-trigger="{html.escape(trigger, quote=True)}"' if trigger else ""
+    options = "".join(
+        f'<option value="{html.escape(name, quote=True)}" '
+        f'data-slug="{html.escape(slug, quote=True)}">'
+        f'{html.escape(name)}</option>'
+        for slug, name in POPUP_COURSES)
     return f"""<div class="popup-leads-overlay" id="popupLeads" hidden role="dialog" aria-modal="true" aria-labelledby="popupLeadsTitle" data-course="{course}" data-endpoint="{endpoint}"{trig}>
   <div class="popup-leads-modal">
     <button type="button" class="popup-leads-close" id="popupLeadsClose" aria-label="Close">&times;</button>
     <div class="popup-leads-right">
-      <h2 class="popup-leads-heading" id="popupLeadsTitle">{html.escape(POPUP_HEADING)}</h2>
+      <h2 class="popup-leads-heading" id="popupLeadsTitle" tabindex="-1">{html.escape(POPUP_HEADING)}</h2>
       <h3 class="popup-leads-form-title">{html.escape(POPUP_FORM_TITLE)}</h3>
       <p class="popup-leads-status" id="popupLeadsStatus" role="status" aria-live="polite" tabindex="-1" hidden></p>
       <form class="popup-leads-form" id="popupLeadsForm" novalidate>
-        <div class="field"><label for="pl-name">Name <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-name" name="name" type="text" required autocomplete="name" aria-describedby="pl-name-error" placeholder="Your full name"><p class="field-error" id="pl-name-error" hidden></p></div>
-        <div class="field"><label for="pl-email">Email <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-email" name="email" type="email" required autocomplete="email" aria-describedby="pl-email-error" placeholder="you@example.com"><p class="field-error" id="pl-email-error" hidden></p></div>
-        <div class="field"><label for="pl-phone">Phone number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><span class="phone-cc" aria-hidden="true">+91</span><input id="pl-phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="pl-phone-error" placeholder="98765 43210"></div><p class="field-error" id="pl-phone-error" hidden></p></div>
-        <div class="field"><label for="pl-job">Job title <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-job" name="jobTitle" type="text" required autocomplete="organization-title" aria-describedby="pl-job-error" placeholder="Your current job title"><p class="field-error" id="pl-job-error" hidden></p></div>
-        <div class="field"><label for="pl-gradyear">Graduation year <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-gradyear" name="gradYear" type="text" required aria-describedby="pl-gradyear-error" placeholder="e.g. 2024"><p class="field-error" id="pl-gradyear-error" hidden></p></div>
-        <div class="field"><label for="pl-workexp">Total work experience <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-workexp" name="workExperience" type="text" required aria-describedby="pl-workexp-error" placeholder="e.g. 2 years (or Fresher)"><p class="field-error" id="pl-workexp-error" hidden></p></div>
-        <div class="field"><label for="pl-profile">Current profile <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-profile" name="currentProfile" type="text" required aria-describedby="pl-profile-error" placeholder="e.g. KYC Analyst at HDFC Bank"><p class="field-error" id="pl-profile-error" hidden></p></div>
+        <div class="field"><label for="pl-name">Full name <span class="required-mark" aria-hidden="true">*</span></label><input id="pl-name" name="name" type="text" required autocomplete="name" aria-describedby="pl-name-error" placeholder="Your full name"><p class="field-error" id="pl-name-error" hidden></p></div>
+        <div class="field"><label for="pl-phone">Mobile number <span class="required-mark" aria-hidden="true">*</span></label><div class="phone-row"><span class="phone-cc" aria-hidden="true">+91</span><input id="pl-phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" aria-describedby="pl-phone-error" placeholder="98765 43210"></div><p class="field-error" id="pl-phone-error" hidden></p></div>
+        <div class="field"><label for="pl-course">Course of interest <span class="required-mark" aria-hidden="true">*</span></label><select id="pl-course" name="course" required aria-describedby="pl-course-error">{options}</select><p class="field-error" id="pl-course-error" hidden></p></div>
+        <div class="field"><label for="pl-email">Email (optional)</label><input id="pl-email" name="email" type="email" autocomplete="email" aria-describedby="pl-email-error" placeholder="you@example.com"><p class="field-error" id="pl-email-error" hidden></p></div>
+        <div class="field consent-field"><label class="consent-label" for="pl-consent"><input id="pl-consent" name="consent" type="checkbox" required aria-describedby="pl-consent-error"><span>I agree to be contacted by NaukriSala via call, email, WhatsApp or SMS, and I accept the <a href="terms">Terms of Service</a> and <a href="privacy">Privacy Policy</a>. <span class="required-mark" aria-hidden="true">*</span></span></label><p class="field-error" id="pl-consent-error" hidden></p></div>
         <button type="submit" class="btn btn-primary popup-leads-submit" id="popupLeadsSubmit">{html.escape(POPUP_SUBMIT)} <span class="arr" aria-hidden="true">&rarr;</span></button>
-        <p class="popup-leads-note">By submitting this form, you agree to our <a href="terms">Terms of Service</a> &amp; <a href="privacy">Privacy Policy</a> and to be contacted by us via Call/Email/WhatsApp/SMS.</p>
       </form>
       <div class="popup-leads-success" id="popupLeadsSuccess" hidden>
         <p class="popup-leads-success-title">Thanks, we will call you shortly.</p>

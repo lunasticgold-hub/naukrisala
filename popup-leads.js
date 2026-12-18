@@ -1,16 +1,28 @@
-/* Lead-capture popup (2026-12-04, v4 2026-12-05).
+/* Lead-capture popup (2026-12-04, v4 2026-12-05, short form 2026-12-18).
  *
- * Single white panel, 7 fields (2026-12-08: graduation year is now
- * a short answer the visitor types; "Total work experience" and
- * "Current profile" added as required short answers).
- * Triggers, once per session (sessionStorage):
- *   - course pages (default): ~4 seconds after the page opens.
- *   - homepage (data-trigger="home" on the overlay): 30 seconds on
- *     the page OR scrolled past ~50%, whichever comes first.
- * Close button, click-outside, and Escape dismiss. The markup is
- * only included on course pages + the homepage.
- * Explicit Book demo links (#demo) always open it, even if the
- * automatic popup was already seen or dismissed this session.
+ * Single white panel. Since the closing homepage demo form was
+ * removed (2026-12-18) this popup is the only demo-booking route,
+ * so the form asks three required fields (full name, mobile number,
+ * course of interest) plus optional email and a required consent
+ * checkbox. The questions removed from the form (job title,
+ * graduation year, total work experience, current profile) are sent
+ * empty; the Apps Script handler and Google Form treat them, and
+ * email, as optional. Field names and the endpoint are unchanged.
+ *
+ * Triggers:
+ *   - Any "Book free demo" link (#demo) opens it in place, always,
+ *     even after an earlier dismissal this session. Arrivals on the
+ *     homepage via /#demo (from pages without the popup) open it too.
+ *   - Auto-open at most once per session, never on a timer: desktop
+ *     exit intent, or 60% scroll on touch devices. Dismissing it
+ *     (close button, click outside, Escape) stops any further
+ *     auto-open this session.
+ *
+ * Dialog behaviour: role="dialog" aria-modal="true" labelled by the
+ * heading; Escape closes; Tab focus is trapped inside while open;
+ * closing returns focus to the element that opened it. Touch
+ * devices do not autofocus a field (no keyboard pop-up); focus goes
+ * to the heading instead.
  *
  * Submit flow: client validation -> POST JSON to the Apps Script web
  * app in data-endpoint (the single config point, set in
@@ -21,10 +33,7 @@
  * action) is re-enabled. Double-clicks are blocked by the `sending`
  * flag + a disabled button; retries after a lost response cannot
  * duplicate, because the Apps Script dedupes on submissionId.
- *
- * Course and page URL are auto-captured: course from the overlay's
- * data-course attribute (set per page by the generator; "Homepage"
- * on the homepage), page URL from location.href. No PII is ever put
+ * Page URL is auto-captured from location.href. No PII is ever put
  * in a URL, an analytics event, or a log.
  */
 (function () {
@@ -36,12 +45,12 @@
   var success = document.getElementById('popupLeadsSuccess');
   var closeBtn = document.getElementById('popupLeadsClose');
   var successClose = document.getElementById('popupLeadsSuccessClose');
+  var heading = document.getElementById('popupLeadsTitle');
+  var courseSelect = document.getElementById('pl-course');
   if (!form || !status || !submit || !closeBtn) return;
 
   var SESSION_KEY = 'ns-popup-leads';
-  var DELAY_MS = 4000;
-  var HOME_DELAY_MS = 30000;
-  var HOME_SCROLL_FRACTION = 0.5;
+  var MOBILE_SCROLL_FRACTION = 0.6;
   var sending = false;
   var lastFocus = null;
 
@@ -50,6 +59,22 @@
   }
   function markSeen() {
     try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+  }
+  function isTouch() {
+    return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  }
+
+  // Preselect the page's course: data-course is a display name on
+  // the homepage/AML page and a slug on other course pages.
+  if (courseSelect) {
+    var pageCourse = overlay.getAttribute('data-course') || '';
+    for (var i = 0; i < courseSelect.options.length; i++) {
+      var opt = courseSelect.options[i];
+      if (opt.value === pageCourse || opt.getAttribute('data-slug') === pageCourse) {
+        courseSelect.selectedIndex = i;
+        break;
+      }
+    }
   }
 
   function showStatus(msg, kind) {
@@ -70,50 +95,59 @@
     if (input) { input.removeAttribute('aria-invalid'); }
   }
 
-  function openPopup(force) {
-    if (!force && seen()) return;
-    lastFocus = document.activeElement;
+  function openPopup(opener) {
+    lastFocus = opener || document.activeElement;
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
     markSeen();
-    var first = document.getElementById('pl-name');
-    if (first) first.focus();
+    if (isTouch()) {
+      if (heading) heading.focus();
+    } else {
+      var first = document.getElementById('pl-name');
+      if (first) first.focus();
+    }
   }
   function closePopup() {
     overlay.hidden = true;
     document.body.style.overflow = '';
+    markSeen();
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  // Auto-open, once per session, never after dismissal: exit intent
+  // on fine-pointer (desktop) devices, 60% scroll on touch devices.
+  // No timed auto-open.
   if (!seen()) {
-    if (overlay.getAttribute('data-trigger') === 'home') {
-      // Homepage: 30s on the page OR scrolled past ~50%,
-      // whichever comes first. Either path cancels the other.
-      var homeTimer = setTimeout(openPopup, HOME_DELAY_MS);
-      var onHomeScroll = function () {
+    if (isTouch()) {
+      var onScroll = function () {
         var doc = document.documentElement;
         var past = (window.scrollY || window.pageYOffset || 0) + window.innerHeight;
-        if (past >= doc.scrollHeight * HOME_SCROLL_FRACTION) {
-          clearTimeout(homeTimer);
-          window.removeEventListener('scroll', onHomeScroll);
-          openPopup();
+        if (past >= doc.scrollHeight * MOBILE_SCROLL_FRACTION) {
+          window.removeEventListener('scroll', onScroll);
+          if (!seen() && overlay.hidden) openPopup(null);
         }
       };
-      window.addEventListener('scroll', onHomeScroll, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
     } else {
-      setTimeout(openPopup, DELAY_MS);
+      var onMouseOut = function (e) {
+        if (!e.relatedTarget && e.clientY <= 0) {
+          document.removeEventListener('mouseout', onMouseOut);
+          if (!seen() && overlay.hidden) openPopup(null);
+        }
+      };
+      document.addEventListener('mouseout', onMouseOut);
     }
   }
+
+  // Every "Book free demo" link opens the form in place, on the
+  // homepage and on course pages alike.
   document.addEventListener('click', function (e) {
     var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!link) return;
     var href = link.getAttribute('href') || '';
     if (href !== '#demo' && href !== './#demo' && href !== '/#demo') return;
-    // On course pages, let ./#demo navigate home; the homepage then
-    // opens the popup from the hash. On the homepage, open in place.
-    if (overlay.getAttribute('data-trigger') !== 'home') return;
     e.preventDefault();
-    openPopup(true);
+    openPopup(link);
   });
   function openFromDemoHash() {
     if (overlay.getAttribute('data-trigger') !== 'home') return;
@@ -121,17 +155,40 @@
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
-    openPopup(true);
+    openPopup(null);
   }
   window.addEventListener('hashchange', openFromDemoHash);
   openFromDemoHash();
+
   closeBtn.addEventListener('click', closePopup);
   if (successClose) successClose.addEventListener('click', closePopup);
   overlay.addEventListener('click', function (e) {
     if (e.target === overlay) closePopup();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !overlay.hidden) closePopup();
+    if (overlay.hidden) return;
+    if (e.key === 'Escape') { closePopup(); return; }
+    if (e.key !== 'Tab') return;
+    // Focus trap: keep Tab / Shift+Tab inside the dialog.
+    var focusables = overlay.querySelectorAll(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), ' +
+      'a[href], [tabindex="-1"]');
+    var visible = [];
+    for (var i = 0; i < focusables.length; i++) {
+      if (focusables[i].offsetParent !== null || focusables[i] === heading) {
+        visible.push(focusables[i]);
+      }
+    }
+    if (!visible.length) return;
+    var firstEl = visible[0];
+    var lastEl = visible[visible.length - 1];
+    if (e.shiftKey && document.activeElement === firstEl) {
+      e.preventDefault();
+      lastEl.focus();
+    } else if (!e.shiftKey && document.activeElement === lastEl) {
+      e.preventDefault();
+      firstEl.focus();
+    }
   });
 
   function val(id) {
@@ -142,21 +199,18 @@
   function validate() {
     var ok = true;
     var name = val('pl-name');
-    var email = val('pl-email');
     var phoneRaw = val('pl-phone').replace(/[^0-9]/g, '');
-    var job = val('pl-job');
-    var grad = val('pl-gradyear');
-    var workExp = val('pl-workexp');
-    var profile = val('pl-profile');
-    ['pl-name', 'pl-email', 'pl-phone', 'pl-job', 'pl-gradyear', 'pl-workexp', 'pl-profile'].forEach(clearError);
-    if (name.length < 2) { setError('pl-name', 'Please enter your name.'); ok = false; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('pl-email', 'Please enter a valid email address.'); ok = false; }
+    var course = courseSelect ? courseSelect.value : '';
+    var email = val('pl-email');
+    var consentEl = document.getElementById('pl-consent');
+    var consent = !!(consentEl && consentEl.checked);
+    ['pl-name', 'pl-phone', 'pl-course', 'pl-email', 'pl-consent'].forEach(clearError);
+    if (name.length < 2) { setError('pl-name', 'Please enter your full name.'); ok = false; }
     if (!/^[6-9]\d{9}$/.test(phoneRaw)) { setError('pl-phone', 'Please enter a valid 10-digit mobile number.'); ok = false; }
-    if (job.length < 2) { setError('pl-job', 'Please enter your job title.'); ok = false; }
-    if (grad.length < 2) { setError('pl-gradyear', 'Please enter your graduation year.'); ok = false; }
-    if (workExp.length < 2) { setError('pl-workexp', 'Please enter your total work experience.'); ok = false; }
-    if (profile.length < 2) { setError('pl-profile', 'Please enter your current profile.'); ok = false; }
-    return ok ? { name: name, email: email, phone: '+91 ' + phoneRaw, jobTitle: job, gradYear: grad, workExperience: workExp, currentProfile: profile } : null;
+    if (!course) { setError('pl-course', 'Please choose a course.'); ok = false; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('pl-email', 'Please enter a valid email address, or leave it blank.'); ok = false; }
+    if (!consent) { setError('pl-consent', 'Please tick the box so we can contact you.'); ok = false; }
+    return ok ? { name: name, phone: '+91 ' + phoneRaw, course: course, email: email } : null;
   }
 
   function submissionId() {
@@ -181,7 +235,6 @@
       showStatus('We could not reach the advisor service right now. Your details are still in the form. Please try again in a moment.', 'error');
       return;
     }
-    var course = overlay.getAttribute('data-course') || '';
     sending = true;
     submit.disabled = true;
     submit.textContent = 'Sending\u2026';
@@ -193,10 +246,9 @@
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         name: values.name, email: values.email, phone: values.phone,
-        jobTitle: values.jobTitle, gradYear: values.gradYear,
-        workExperience: values.workExperience,
-        currentProfile: values.currentProfile,
-        course: course,
+        jobTitle: '', gradYear: '', workExperience: '',
+        currentProfile: '',
+        course: values.course,
         pageUrl: window.location.href, submissionId: submissionId()
       })
     };

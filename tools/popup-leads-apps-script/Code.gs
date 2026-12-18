@@ -1,11 +1,19 @@
 /**
  * NaukriSala course-popup lead handler.
  *
- * Receives the course-page popup's JSON POST, validates all 7 fields
+ * Receives the course-page popup's JSON POST, validates it
  * server-side, and creates EXACTLY ONE response in the designated
  * Google Form via the Forms service (FormApp). Returns JSON
  * {ok:true} ONLY after the response is recorded. An opaque browser
  * response is never treated as success.
+ *
+ * 2026-12-18 (audit fix #5): the popup form was cut to full name,
+ * mobile number and course of interest, plus optional email and a
+ * consent checkbox. Email, job title, graduation year, total work
+ * experience and current profile are therefore OPTIONAL here (and
+ * optional questions in the form): absent/empty is recorded as an
+ * empty answer, a present email must still be well-formed. Name,
+ * phone, course and page URL remain required.
  *
  * Exactly-once safety: the client sends a UUID per submission attempt
  * (submissionId, NOT a form answer). This script checks Script
@@ -49,8 +57,7 @@ var TITLES = {
 
 // Graduation year is a free-text answer since 2026-12-08 (the
 // visitor types the year); it is no longer a dropdown, so there is
-// no accepted-values list. All popup questions are required text
-// questions in the form.
+// no accepted-values list.
 
 function jsonOut(obj) {
   return ContentService
@@ -67,24 +74,21 @@ function validate(data) {
   if (typeof data.name !== 'string' ||
       data.name.replace(/^\s+|\s+$/g, '').length < 2)
     return 'Name is required.';
-  if (typeof data.email !== 'string' ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()))
+  // Email is optional since 2026-12-18; if supplied it must be valid.
+  if (data.email != null && typeof data.email !== 'string')
+    return 'A valid email address is required.';
+  if (typeof data.email === 'string' && (data.email || '').trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((data.email || '').trim()))
     return 'A valid email address is required.';
   if (typeof data.phone !== 'string' ||
       !/^\+91 [6-9]\d{9}$/.test(data.phone.trim()))
     return 'A valid phone number is required.';
-  if (typeof data.jobTitle !== 'string' ||
-      data.jobTitle.replace(/^\s+|\s+$/g, '').length < 2)
-    return 'Job title is required.';
-  if (typeof data.gradYear !== 'string' ||
-      data.gradYear.replace(/^\s+|\s+$/g, '').length < 2)
-    return 'Graduation year is required.';
-  if (typeof data.workExperience !== 'string' ||
-      data.workExperience.replace(/^\s+|\s+$/g, '').length < 2)
-    return 'Total work experience is required.';
-  if (typeof data.currentProfile !== 'string' ||
-      data.currentProfile.replace(/^\s+|\s+$/g, '').length < 2)
-    return 'Current profile is required.';
+  // Removed from the form 2026-12-18; optional if a client sends them.
+  var optional = ['jobTitle', 'gradYear', 'workExperience', 'currentProfile'];
+  for (var i = 0; i < optional.length; i++) {
+    if (data[optional[i]] != null && typeof data[optional[i]] !== 'string')
+      return 'Invalid ' + optional[i] + '.';
+  }
   if (typeof data.course !== 'string' ||
       data.course.replace(/^\s+|\s+$/g, '').length < 2)
     return 'Course is required.';
@@ -142,17 +146,17 @@ function doPost(e) {
     response.withItemResponse(
       nameItem.asTextItem().createResponse(data.name.trim()));
     response.withItemResponse(
-      emailItem.asTextItem().createResponse(data.email.trim()));
+      emailItem.asTextItem().createResponse((data.email || '').trim()));
     response.withItemResponse(
       phoneItem.asTextItem().createResponse(data.phone.trim()));
     response.withItemResponse(
-      jobTitleItem.asTextItem().createResponse(data.jobTitle.trim()));
+      jobTitleItem.asTextItem().createResponse((data.jobTitle || '').trim()));
     response.withItemResponse(
-      gradYearItem.asTextItem().createResponse(data.gradYear.trim()));
+      gradYearItem.asTextItem().createResponse((data.gradYear || '').trim()));
     response.withItemResponse(
-      workExperienceItem.asTextItem().createResponse(data.workExperience.trim()));
+      workExperienceItem.asTextItem().createResponse((data.workExperience || '').trim()));
     response.withItemResponse(
-      currentProfileItem.asTextItem().createResponse(data.currentProfile.trim()));
+      currentProfileItem.asTextItem().createResponse((data.currentProfile || '').trim()));
     response.withItemResponse(
       courseItem.asTextItem().createResponse(data.course.trim()));
     response.withItemResponse(
