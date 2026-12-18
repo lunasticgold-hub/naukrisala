@@ -496,9 +496,13 @@ a.bar-row .bar-name{color:var(--brand-blue-text)}
 .hero-countdown .countdown-num{font-size:14px;color:var(--text-on-navy)}
 .hero-countdown .countdown-num b{font-family:var(--font-d);font-size:22px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 .hero-countdown .countdown-num[hidden]{display:none}
-/* Role picker. */
-.role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
-.role-card{display:block;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:24px 24px 20px;text-decoration:none;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}
+/* Role picker. Even grid: 8 cards, 4x2 on desktop, 2 columns below,
+   equal card heights with the footer link pinned to the bottom. */
+.role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1023px){.role-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.role-grid{grid-template-columns:1fr}}
+.role-card{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:24px 24px 20px;text-decoration:none;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}
+.role-card .role-go{margin-top:auto;padding-top:4px}
 .role-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .role-card h3{font-family:var(--font-d);font-size:18.5px;font-weight:800;letter-spacing:-.01em;color:var(--navy);margin-bottom:6px}
 .role-card p{font-size:14px;color:var(--ink2);line-height:1.55;margin-bottom:12px}

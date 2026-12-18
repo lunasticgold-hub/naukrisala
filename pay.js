@@ -86,6 +86,8 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMsg("Please enter a valid email address.", true);
     if (phone.replace(/\D/g, "").replace(/^91/, "").length !== 10) return showMsg("Please enter a valid 10-digit phone number.", true);
     if (!course) return showMsg("Please pick your course.", true);
+    var consent = document.getElementById("payConsent");
+    if (consent && !consent.checked) return showMsg("Please tick the consent box so we can contact you about your enrolment.", true);
     if (typeof Razorpay === "undefined") return showMsg("Payment window could not load. Check your connection and try again.", true);
 
     setBusy(true, "Creating your order…");

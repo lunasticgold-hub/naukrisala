@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261206a">
-<link rel="stylesheet" href="contact-float.css?v=20261130a">
-<link rel="stylesheet" href="home.css?v=20261202a">
+<link rel="stylesheet" href="styles.css?v=20261218c">
+<link rel="stylesheet" href="contact-float.css?v=20261218c">
+<link rel="stylesheet" href="home.css?v=20261218c">
 <link rel="stylesheet" href="counselling.css?v=20261203a">
 <link rel="stylesheet" href="popup-leads.css?v=20261218b">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
@@ -226,6 +226,7 @@
       <a href="ai-tools">AI Tools</a>
       <a href="faq">FAQ</a>
       <a href="blog">Blog</a>
+      <a class="nav-contact-menu" href="./contact">Contact</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-outline btn-sm nav-contact" href="./contact">Contact</a>
@@ -530,12 +531,13 @@
   <div class="foot-mark" aria-hidden="true">#GetPlaced</div>
   <div class="wrap foot-bar">
     <p>© 2026 NaukriSala. All rights reserved.</p>
+    <p>NaukriSala is operated by Abhigyan Rai (Udyam registration UDYAM-OD-19-0188512).</p>
   </div>
 </footer>
 
-<script src="script.js?v=20261202a"></script>
+<script src="script.js?v=20261218c"></script>
 <script src="counselling.js?v=20261203a"></script>
-<script src="contact-float.js?v=20261123c"></script>
+<script src="contact-float.js?v=20261218c"></script>
 <script>
 /* Course-page live openings: counted from board-counts.json on every load, same as the jobs board, so this page can never drift from the board again. The static number above is the 2026-12-18 fallback. */
 (function () {
@@ -579,12 +581,12 @@
 </script>
 
 <script src="placements.js?v=20261216b"></script>
-<script src="placements-strip.js?v=20261218a"></script>
+<script src="placements-strip.js?v=20261218c"></script>
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
   <p>Ready to get placed? <span class="sticky-cta-phone">Talk to us at <a href="tel:+918120694235">81206 94235</a> or </span><a class="sticky-cta-btn" href="./#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>
   <button type="button" class="sticky-cta-close" aria-label="Dismiss">&times;</button>
 </div>
-<script>(function(){var b=document.getElementById('stickyCta');if(!b)return;try{if(localStorage.getItem('ns-sticky-cta')==='0'){b.hidden=true;return;}}catch(e){}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('ns-sticky-cta','0');}catch(e){}});})();</script>
+<script>(function(){var b=document.getElementById('stickyCta');if(!b)return;try{if(sessionStorage.getItem('ns-sticky-cta')==='0'){b.hidden=true;return;}}catch(e){}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){b.hidden=true;try{sessionStorage.setItem('ns-sticky-cta','0');}catch(e){}});})();</script>
 
 <div class="popup-leads-overlay" id="popupLeads" hidden role="dialog" aria-modal="true" aria-labelledby="popupLeadsTitle" data-course=".NET Developer" data-endpoint="https://script.google.com/macros/s/AKfycbxi_19gil99GmgX1uL3GlLpClVKBgzSP97sNABsPQd3GAXn-2F-HwrPcXOVV4ZbSTY2/exec">
   <div class="popup-leads-modal">

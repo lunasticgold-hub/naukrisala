@@ -81,6 +81,12 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-b);line-hei
 .nav-cta .btn-outline{background:transparent;color:var(--navy);border-color:var(--navy);box-shadow:none}
 .nav-cta .btn-outline:hover{background:var(--brand-blue-light);color:var(--navy)}
 @media(max-width:1020px){.nav .nav-cta .nav-contact{display:none}}
+/* Contact inside the nav links: shown whenever the header Contact
+   button is hidden (pill header below 1400px, all headers in the
+   collapsed menu below 1020px), so Contact is reachable at every width. */
+.nav-links .nav-contact-menu{display:none}
+@media(max-width:1400px){.nav-pill .nav-links .nav-contact-menu{display:inline-block}}
+@media(max-width:1020px){.nav-links .nav-contact-menu{display:inline-block}}
 @media(max-width:360px){.nav-inner{padding-left:12px;padding-right:12px}.nav-cta{gap:8px}}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--navy);border-radius:8px;font-size:19px;padding:6px 12px;cursor:pointer}
 
@@ -245,6 +251,10 @@ h2{font-size:clamp(1.95rem,4vw,3.1rem);margin-bottom:14px}
 .field input,.field select{width:100%;font-family:var(--font-b);font-size:16px;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
 .field input:focus,.field select:focus{outline:2px solid var(--focus-color);outline-offset:2px;border-color:var(--brand-blue)}
 .field select option{background:#fff;color:var(--ink)}
+/* Consent checkbox row (fees pay form; same pattern as the popup). */
+.consent-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font:400 13.5px/1.55 var(--font-b);color:var(--ink2);margin:16px 0}
+.consent-label input[type="checkbox"]{width:20px;height:20px;flex:0 0 auto;margin:1px 0 0;accent-color:var(--brand-blue)}
+.consent-label a{color:var(--brand-blue-text);text-decoration:underline}
 .demo-form .fine{color:var(--muted)}
 
 /* ============ footer (light, Scaler-style) ============ */
@@ -294,12 +304,12 @@ body:has(.sticky-cta:not([hidden])){padding-bottom:64px}
   /* One line on phones: the phone number is hidden (still in the footer and
      on the contact page); the demo button is the primary action. */
   .sticky-cta-phone{display:none}
-  .sticky-cta{padding:10px 12px;gap:8px}
-  .sticky-cta p{font-size:14px;white-space:nowrap}
-  .sticky-cta-btn{margin-left:8px;padding:7px 12px;font-size:13px}
+  .sticky-cta{padding:7px 12px;gap:8px}
+  .sticky-cta p{font-size:13.5px;white-space:nowrap}
+  .sticky-cta-btn{margin-left:8px;padding:6px 12px;font-size:13px}
   .sticky-cta-close{font-size:20px;padding:4px}
-  body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:60px}
-  body:has(.sticky-cta:not([hidden])){padding-bottom:56px}
+  body:has(.sticky-cta:not([hidden])) .cf-cluster{bottom:52px}
+  body:has(.sticky-cta:not([hidden])){padding-bottom:48px}
 }
 @media (max-width:360px){
   .sticky-cta{padding:8px 10px;gap:6px}
@@ -316,9 +326,15 @@ body:has(.sticky-cta:not([hidden])){padding-bottom:64px}
 .wa-float{position:fixed;bottom:28px;right:28px;width:58px;height:58px;border-radius:50%;background:#1E9E4A;border:1px solid #1E9E4A;color:#fff;display:flex;align-items:center;justify-content:center;z-index:110;box-shadow:0 12px 28px rgba(11,21,41,.30);transition:transform .2s}
 .wa-float:hover{transform:scale(1.06)}
 
-/* reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
+/* reveal: text is full-contrast before, during and after the
+   animation (audit fix 13, 18 Dec 2026). Only a gentle rise is
+   animated, and only when scripting is enabled, so no-JS and
+   pre-animation states never show pale or hidden content. */
+.reveal{opacity:1}
+@media (scripting:enabled){
+  .reveal{transform:translateY(14px);transition:transform .6s ease}
+  .reveal.in{transform:none}
+}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
   .marquee-track{animation:none}
@@ -377,6 +393,7 @@ body:has(.sticky-cta:not([hidden])){padding-bottom:64px}
 .blog-card p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 14px}
 .blog-tag{display:inline-block;font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-blue-text);background:rgba(50,82,164,.1);border:1px solid rgba(50,82,164,.25);padding:5px 11px;border-radius:999px}
 .blog-read{font:600 13px var(--font-b);color:var(--muted)}
+.blog-meta{display:block;font:600 13px var(--font-b);color:var(--muted);margin-top:4px}
 .post-wrap{max-width:760px}
 .post-wrap h1{font-size:42px;line-height:1.15;margin:0 0 12px}
 .post-wrap .blog-read{display:block;margin-bottom:28px}
@@ -421,7 +438,7 @@ body:has(.sticky-cta:not([hidden])){padding-bottom:64px}
 
 /* Courses mega-dropdown (nav) — built by script.js initCoursesDropdown */
 .courses-drop{position:relative}
-.courses-toggle{background:none;border:0;padding:0;font:inherit;font-size:14.5px;font-weight:500;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.courses-toggle{background:none;border:0;padding:0;font:inherit;font-size:15px;font-weight:600;color:#111827;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .courses-toggle:hover{color:var(--navy)}
 .courses-toggle .chev{font-size:11px;transition:transform .2s}
 .courses-drop.open .courses-toggle .chev{transform:rotate(180deg)}
@@ -464,8 +481,12 @@ body:has(.sticky-cta:not([hidden])){padding-bottom:64px}
 .pl-section{padding-top:8px}
 .pl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .pl-arrows{display:flex;gap:8px;flex:0 0 auto;padding-bottom:6px}
-.pl-arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pl-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .pl-arrow:hover{border-color:var(--brand-blue);color:var(--brand-blue)}
+/* Carousel controls injected by placements-strip.js (audit fix 17). */
+.pl-controls{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.pl-controls .pl-arrow{flex:none}
+.pl-controls .pl-pause{width:auto;padding:0 18px;border-radius:999px;font-size:13px;font-weight:700}
 .pl-track{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-x}
 .pl-track::-webkit-scrollbar{display:none}
 .pl-track:active{cursor:grabbing}

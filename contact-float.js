@@ -20,4 +20,23 @@
   document.body.appendChild(wrap);
   wrap.querySelector('.cf-close').addEventListener('click', function () { wrap.classList.add('cf-collapsed'); });
   wrap.querySelector('.cf-reopen').addEventListener('click', function () { wrap.classList.remove('cf-collapsed'); });
+
+  /* Hide while scrolling down, return on scroll up or when scrolling
+     stops (audit fix 8, 18 Dec 2026): keeps the floating layers off
+     the reading area on phones. */
+  var lastY = window.scrollY || 0;
+  var stopTimer = null;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY || 0;
+    if (y > lastY + 4 && y > 120) {
+      wrap.classList.add('cf-scroll-hidden');
+    } else if (y < lastY - 4) {
+      wrap.classList.remove('cf-scroll-hidden');
+    }
+    lastY = y;
+    if (stopTimer) clearTimeout(stopTimer);
+    stopTimer = setTimeout(function () {
+      wrap.classList.remove('cf-scroll-hidden');
+    }, 900);
+  }, { passive: true });
 })();

@@ -243,10 +243,19 @@ function initCoursesDropdown() {
 // FAQ accordion
 function initFaq() {
   document.querySelectorAll(".faq-item").forEach(item => {
-    item.querySelector(".faq-q").addEventListener("click", () => {
+    const btn = item.querySelector(".faq-q");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
       const wasOpen = item.classList.contains("open");
-      document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
-      if (!wasOpen) item.classList.add("open");
+      document.querySelectorAll(".faq-item").forEach(i => {
+        i.classList.remove("open");
+        const b = i.querySelector(".faq-q");
+        if (b && b.hasAttribute("aria-expanded")) b.setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        item.classList.add("open");
+        if (btn.hasAttribute("aria-expanded")) btn.setAttribute("aria-expanded", "true");
+      }
     });
   });
 }
