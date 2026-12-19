@@ -1,6 +1,6 @@
 {
- "aml_total": 1837,
- "eligible": 463,
+ "aml_total": 1840,
+ "eligible": 454,
  "skipped": [
   {
    "id": "aml_5079912101",
@@ -493,9 +493,69 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_-184277773751207609",
+   "title": "Risk and Compliance Senior Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-6250497314315069505",
+   "title": "Risk and Compliance Senior Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-8132337072742476454",
+   "title": "Senior Executive - AML / KYC",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_4645895785211578684",
+   "title": "Investigations:Investigator - Bharat Banking and Retail Lending Investigation",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_5790990497920480020",
+   "title": "Head - Operational Risk",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1137479294571695539",
+   "title": "Compliance Auditing & Monitoring Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-5540532984328403264",
+   "title": "Financial Crime Operations Executive Manager",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-5703953155222395251",
+   "title": "Financial Crime Risk Review Team (FCRT), AVP",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_7925599044956487037",
+   "title": "General Compliance Testing Officer",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1296306264027177175",
+   "title": "Tactical Intelligence Manager, Compliance, Strategy and Risk Management, Data Centers",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-2218042424184436797",
+   "title": "KYC Analyst (03 Months Fixed Term Contract)",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_-4990820252068217258",
    "title": "Assurance Climate Risk Consultant",
    "reason": "missing city"
+  },
+  {
+   "id": "jb_3761804987870885178",
+   "title": "Analyst Risk and Compliance - Anti Money Laundering",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_977182197100238359",
@@ -3183,6 +3243,11 @@
    "reason": "validThrough already past"
   },
   {
+   "id": "ent_aml_2330050245",
+   "title": "Team Leader AML KYC",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_-478824314349955123",
    "title": "Risk and Compliance Specialist",
    "reason": "validThrough already past"
@@ -3285,11 +3350,6 @@
   {
    "id": "js_RENuTWdCYWVYYlNkNFBMckFBQUFBQT09OkVzd0JD",
    "title": "Inviting applications For KYC /Sanction / CPE / Fraud Analyst Role",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "ent_aml_2330050245",
-   "title": "Team Leader AML KYC",
    "reason": "validThrough already past"
   },
   {
@@ -6718,13 +6778,13 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_4399798625466907460",
-   "title": "Senior Analyst, GFCD Technology, Financial Crimes Innovation",
+   "id": "ent_aml_2310047772",
+   "title": "Senior Manager - Anti-Money Laundering (Compliance and Remediation)",
    "reason": "validThrough already past"
   },
   {
-   "id": "ent_aml_2310047772",
-   "title": "Senior Manager - Anti-Money Laundering (Compliance and Remediation)",
+   "id": "jb_4399798625466907460",
+   "title": "Senior Analyst, GFCD Technology, Financial Crimes Innovation",
    "reason": "validThrough already past"
   },
   {
@@ -6733,13 +6793,13 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_5910602446452177581",
-   "title": "Director - KYC AML",
+   "id": "ent_aml_2310047466",
+   "title": "Assistant Manager - Regulatory Compliance",
    "reason": "validThrough already past"
   },
   {
-   "id": "ent_aml_2310047466",
-   "title": "Assistant Manager - Regulatory Compliance",
+   "id": "jb_5910602446452177581",
+   "title": "Director - KYC AML",
    "reason": "validThrough already past"
   },
   {
