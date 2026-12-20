@@ -309,8 +309,8 @@
         <h1>Jobs matched to<br><em>your course.</em></h1>
         <p class="lede">Real openings across India, grouped by every NaukriSala track. Featured jobs link to employer career pages; other listings link to the posting source shown on the card.</p>
         <div class="jobs-stats">
-          <div class="js"><strong data-hero-total>10,811</strong><span>openings today</span></div>
-          <div class="js"><strong data-hero-aml>1,840</strong><span>AML &amp; KYC roles</span></div>
+          <div class="js"><strong data-hero-total>10,454</strong><span>openings today</span></div>
+          <div class="js"><strong data-hero-aml>1,784</strong><span>AML &amp; KYC roles</span></div>
           <div class="js"><strong>Daily</strong><span>board refresh</span></div>
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Counted on <span data-counted-date>19 December 2026</span> · refreshed every morning.</p>
@@ -319,12 +319,12 @@
         <div class="snap-card" role="img" aria-label="Snapshot of today's board: openings by course track">
           <div class="snap-head"><h2>Board snapshot</h2><span>Live · counted <span data-counted-date>19 December 2026</span></span></div>
           <div class="snap-bars">
-            <div class="snap-row" data-snap="aml-kyc"><span class="sn">AML &amp; KYC Analyst</span><span class="st"><span class="sf amber" style="width:100%"></span></span><span class="sv">1,840</span></div>
-            <div class="snap-row" data-snap="java-fullstack"><span class="sn">Full Stack Java</span><span class="st"><span class="sf" style="width:48%"></span></span><span class="sv">874</span></div>
-            <div class="snap-row" data-snap="qa-testing"><span class="sn">Software Testing (QA)</span><span class="st"><span class="sf" style="width:35%"></span></span><span class="sv">645</span></div>
-            <div class="snap-row" data-snap="data-science-ai"><span class="sn">Data Science &amp; AI</span><span class="st"><span class="sf" style="width:35%"></span></span><span class="sv">640</span></div>
-            <div class="snap-row" data-snap="python-fullstack"><span class="sn">Full Stack Python</span><span class="st"><span class="sf" style="width:32%"></span></span><span class="sv">580</span></div>
-            <div class="snap-row" data-snap="dbi"><span class="sn">Database &amp; BI</span><span class="st"><span class="sf" style="width:25%"></span></span><span class="sv">461</span></div>
+            <div class="snap-row" data-snap="aml-kyc"><span class="sn">AML &amp; KYC Analyst</span><span class="st"><span class="sf amber" style="width:100%"></span></span><span class="sv">1,784</span></div>
+            <div class="snap-row" data-snap="java-fullstack"><span class="sn">Full Stack Java</span><span class="st"><span class="sf" style="width:48%"></span></span><span class="sv">852</span></div>
+            <div class="snap-row" data-snap="data-science-ai"><span class="sn">Data Science &amp; AI</span><span class="st"><span class="sf" style="width:35%"></span></span><span class="sv">627</span></div>
+            <div class="snap-row" data-snap="qa-testing"><span class="sn">Software Testing (QA)</span><span class="st"><span class="sf" style="width:35%"></span></span><span class="sv">624</span></div>
+            <div class="snap-row" data-snap="python-fullstack"><span class="sn">Full Stack Python</span><span class="st"><span class="sf" style="width:31%"></span></span><span class="sv">556</span></div>
+            <div class="snap-row" data-snap="dbi"><span class="sn">Database &amp; BI</span><span class="st"><span class="sf" style="width:25%"></span></span><span class="sv">447</span></div>
           </div>
           <p class="snap-note">Openings by NaukriSala track, counted from the live board below. Filter by track to explore yours.</p>
           <p class="snap-note">Searching from Bhubaneswar? Filter by city below, or read how <a href="placement-courses-bhubaneswar">placement courses in Bhubaneswar</a> work: 100% online, no centre to travel to.</p>
@@ -371,8 +371,8 @@
           <span class="bc-title">NaukriSala Jobs Board</span>
           <span class="bc-live"><i></i>Live</span>
         </div>
-        <div class="bc-count"><strong data-live-total>10,811</strong><span>live openings<br>right now</span></div>
-        <p class="bc-sub"><strong data-live-aml>1,840</strong> of them are AML &amp; KYC roles: our flagship <a href="course-aml-kyc">KYC analyst course in India</a>.</p>
+        <div class="bc-count"><strong data-live-total>10,454</strong><span>live openings<br>right now</span></div>
+        <p class="bc-sub"><strong data-live-aml>1,784</strong> of them are AML &amp; KYC roles: our flagship <a href="course-aml-kyc">KYC analyst course in India</a>.</p>
         <div class="bc-jobs" id="bcJobs">
 
           <a class="bc-job" href="https://stripe.com/jobs/search?gh_jid=8102597" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/stripe.svg" width="40" height="40" alt="Stripe" loading="lazy" decoding="async"></span><span class="bc-job-text"><span class="bc-new">New</span><h3>Operations Associate, Financial Crimes EDD/PEP</h3><p><b>Stripe</b> · Bengaluru</p></span></a>
@@ -962,7 +962,7 @@ const board = document.getElementById('board');
    jobs.json fetch; nothing here issues a second request. */
 let LOGO_LOCAL = {};
 const logoManifestPromise = fetch('assets/logos/manifest.json?v=20261209a').then(r => r.ok ? r.json() : {}).catch(() => ({}));
-const jobsPromise = fetch('jobs.json?v=202612190306').then(r => { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); });
+const jobsPromise = fetch('jobs.json?v=202612200136').then(r => { if (!r.ok) throw new Error('jobs fetch failed'); return r.json(); });
 /* First render waits for the logo manifest too, so cards use local logos from the start. */
 const boardReady = Promise.all([jobsPromise, logoManifestPromise]).then(([d, man]) => { LOGO_LOCAL = man || {}; return d; });
 function openBoard() {
