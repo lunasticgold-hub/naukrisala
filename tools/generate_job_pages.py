@@ -367,7 +367,11 @@ def main():
                       "lastmod": lastmod})
         city_count += 1
 
-    # Remove stale generated pages, record removed URLs.
+    # Stale generated pages become expired-job stubs (noindex, canonical
+    # to /jobs) instead of 404s; see tools/seo_hygiene.py. Record removed
+    # URLs so stubs can be pruned after 90 days.
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import seo_hygiene
     current_urls = {p["url"] for p in pages}
     removed = []
     for url, entry in previous.items():
@@ -375,8 +379,10 @@ def main():
             removed.append({"url": url, "file": entry.get("file"),
                             "removed_on": today.isoformat()})
             full = os.path.join(ROOT, entry.get("file") or "")
-            if entry.get("file") and os.path.exists(full):
-                os.remove(full)
+            if entry.get("file"):
+                os.makedirs(os.path.dirname(full), exist_ok=True)
+                with open(full, "w", encoding="utf-8") as fh:
+                    fh.write(seo_hygiene.expired_stub_html(url))
     removed_path = os.path.join(ROOT, "jobs", "removed-urls.json")
     old_removed = []
     if os.path.exists(removed_path):

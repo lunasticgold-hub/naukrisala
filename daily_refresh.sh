@@ -117,6 +117,7 @@ rm -f "$ALERT_FILE"
 # previous pages/sitemaps and never stops the board refresh.
 python3 tools/generate_job_pages.py 2>&1 | tail -2 || echo "[warn] job page generation failed"
 python3 sitemap_gen.py 2>&1 | tail -2 || echo "[warn] sitemap generation failed"
+python3 tools/seo_hygiene.py 2>&1 | tail -3 || echo "[warn] SEO hygiene defects found, see output above"
 # 4. "(do not use)" feed-marker check (audit fix #1, 18 Dec 2026): the
 #    marker must not survive into the data or any rendered page. Hard
 #    gate like the count check: nothing is committed or pushed.
