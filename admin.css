@@ -60,7 +60,9 @@ button{font:inherit;cursor:pointer}
 
 /* main */
 .app-main{max-width:1060px;margin:0 auto;padding:16px 14px 48px}
-.tabpane[hidden]{display:none}
+/* hidden must always win: .login-wrap display:flex was overriding it,
+   so the login card stayed on screen above the dashboard after login. */
+[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}

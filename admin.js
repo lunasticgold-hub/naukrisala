@@ -162,6 +162,7 @@ async function init() {
 function showApp(user) {
   $("#view-login").hidden = true;
   $("#view-app").hidden = false;
+  window.scrollTo(0, 0);
   $("#headUser").textContent = user.email || "";
   loadOverview();
 }
