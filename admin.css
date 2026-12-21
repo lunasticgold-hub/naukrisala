@@ -102,3 +102,11 @@ ul.plain li{margin-bottom:8px}
    stylesheet, so the link needs its own copy to stay hidden until focus. */
 .skip-link{position:absolute;left:16px;top:-60px;z-index:200;background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .15s}
 .skip-link:focus{top:12px;color:#fff}
+
+/* Show/hide password toggle (21 Dec 2026) */
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-right:64px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:none;border:0;color:#3252A4;font-weight:700;font-size:13px;
+  cursor:pointer;padding:6px 8px;min-height:36px}
+.pw-toggle:focus-visible{outline:2px solid #3252A4;outline-offset:2px;border-radius:6px}

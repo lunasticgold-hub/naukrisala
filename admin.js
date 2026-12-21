@@ -10,6 +10,29 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[c]));
 
+/* Show/hide password: eye toggle on every password field. */
+document.querySelectorAll('input[type="password"]').forEach((input) => {
+  const wrap = document.createElement("span");
+  wrap.className = "pw-wrap";
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "pw-toggle";
+  btn.textContent = "Show";
+  btn.setAttribute("aria-label", "Show password");
+  btn.setAttribute("aria-pressed", "false");
+  btn.addEventListener("click", () => {
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    btn.textContent = show ? "Hide" : "Show";
+    btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    btn.setAttribute("aria-pressed", String(show));
+    input.focus();
+  });
+  wrap.appendChild(btn);
+});
+
 const state = { jobs: [], jobsMeta: {}, posts: [], flags: [], students: [], leads: [], drafts: [], placements: [] };
 const loaded = { jobs: false, posts: false, flags: false, students: false, leads: false, drafts: false, placements: false };
 
