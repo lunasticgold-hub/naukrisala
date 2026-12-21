@@ -801,6 +801,7 @@ function renderPlacements() {
         · order ${esc(p.sort_order)}
       </div>
       <div class="actions">
+        <button class="btn btn-ghost btn-sm" data-preview-placement="${esc(p.id)}" type="button">Preview</button>
         <button class="btn btn-ghost btn-sm" data-edit-placement="${esc(p.id)}" type="button">Edit</button>
         <button class="btn btn-ghost btn-sm" data-toggle-placement="${esc(p.id)}" type="button">${p.published ? "Unpublish" : "Publish"}</button>
         <button class="btn btn-danger btn-sm" data-del-placement="${esc(p.id)}" type="button">Delete</button>
@@ -809,6 +810,62 @@ function renderPlacements() {
 }
 
 $("#placementSearch").addEventListener("input", renderPlacements);
+
+/* Placement preview: both live looks, homepage strip card and track
+   record card, markup copied from placements-strip.js, proof rule applied. */
+function previewCompanyHTML(p, cls) {
+  const hasProof = !!(p.linkedin_url && String(p.linkedin_url).trim());
+  if (!p.company || !hasProof) return "";
+  const logo = p.company_logo
+    ? `<img class="${cls}-logo" src="${esc(p.company_logo.includes("/") ? p.company_logo : "assets/logos/" + p.company_logo)}" alt="" onerror="this.remove()">`
+    : "";
+  return `<p class="${cls}">${logo}<span>${esc(p.company)}</span></p>`;
+}
+function previewCardHTML(p) {
+  const strip = `<article class="pl-card">` +
+    `<img class="pl-photo" src="${esc(p.photo_url || "")}" width="96" height="96" alt="${esc(p.name || "")}">` +
+    `<h3 class="pl-name">${esc(p.name || "")}</h3>` +
+    (p.after_text ? `<p class="pl-after">${esc(p.after_text)}</p>` : "") +
+    `<p class="pl-meta">${esc([p.track, p.placed_text].filter(Boolean).join(" · "))}</p>` +
+    previewCompanyHTML(p, "pl-company") + `</article>`;
+  const fine = [p.track, p.placed_text].filter(Boolean).join(" · ");
+  const persona = `<div class="persona">` +
+    `<img class="persona-avatar" src="${esc(p.photo_url || "")}" width="56" height="56" alt="${esc(p.name || "")}">` +
+    `<h3>${esc(p.name || "")}</h3>` +
+    `<p class="fine" style="margin-bottom:10px">${esc(fine)}` +
+    (p.jump_text ? ` · <b>${esc(p.jump_text)}</b>` : "") + `</p>` +
+    previewCompanyHTML(p, "persona-company") +
+    (p.before_text || p.after_text
+      ? `<p>${p.before_text ? `<b>Before:</b> ${esc(p.before_text)}` : ""}` +
+        (p.before_text && p.after_text ? "<br>" : "") +
+        (p.after_text ? `<b>After:</b> ${esc(p.after_text)}` : "") + `</p>` : "") +
+    (p.quote ? `<p style="margin-top:12px"><em>&ldquo;${esc(p.quote)}&rdquo;</em></p>` : "") +
+    `</div>`;
+  return `<p class="preview-where">Homepage and course page strip</p>` +
+    `<div class="pv-strip">${strip}</div>` +
+    `<p class="preview-where">Track record page</p>${persona}`;
+}
+function openPreview(p) {
+  const hasProof = !!(p.linkedin_url && String(p.linkedin_url).trim());
+  $("#previewCard").innerHTML = previewCardHTML(p);
+  $("#previewNote").textContent = !p.published
+    ? "Unpublished: this card is not on the website."
+    : (p.company && !hasProof
+      ? "Company is hidden until a LinkedIn proof URL is saved."
+      : "");
+  $("#previewOverlay").hidden = false;
+  $("#previewClose").focus();
+}
+function closePreview() { $("#previewOverlay").hidden = true; }
+$("#previewClose").addEventListener("click", closePreview);
+$("#previewOverlay").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closePreview();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#previewOverlay").hidden) closePreview();
+});
+$("#placementPreviewBtn").addEventListener("click", () => openPreview(placementPayload()));
+
 
 function placementPayload() {
   return {
@@ -864,6 +921,12 @@ function resetPlacementForm() {
 $("#placementReset").addEventListener("click", resetPlacementForm);
 
 $("#placementList").addEventListener("click", async (e) => {
+  const previewBtn = e.target.closest("[data-preview-placement]");
+  if (previewBtn) {
+    const p = state.placements.find((x) => x.id === previewBtn.dataset.previewPlacement);
+    if (p) openPreview(p);
+    return;
+  }
   const editBtn = e.target.closest("[data-edit-placement]");
   const toggleBtn = e.target.closest("[data-toggle-placement]");
   const delBtn = e.target.closest("[data-del-placement]");
