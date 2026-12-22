@@ -1,6 +1,6 @@
 {
  "generated_from": "jobs.json",
- "fetched_at": "2026-12-21",
+ "fetched_at": "2026-12-22",
  "pages": [
   {
    "url": "/jobs/12th-dec-26-walk-in-drive-financial-crime-ana-aml-rightsource-noida-js-bm5mbff0tu1oz0p3umrzyufbqufbqt09okvzd0jd",
@@ -266,17 +266,17 @@
    "file": "jobs/aml-kyc/bengaluru.html",
    "type": "city",
    "city": "Bengaluru",
-   "live_jobs": 557,
-   "detailed_pages": 176,
-   "lastmod": "2026-12-20"
+   "live_jobs": 576,
+   "detailed_pages": 188,
+   "lastmod": "2026-12-22"
   },
   {
    "url": "/jobs/aml-kyc/chennai",
    "file": "jobs/aml-kyc/chennai.html",
    "type": "city",
    "city": "Chennai",
-   "live_jobs": 72,
-   "detailed_pages": 18,
+   "live_jobs": 74,
+   "detailed_pages": 20,
    "lastmod": "2026-12-19"
   },
   {
@@ -284,8 +284,8 @@
    "file": "jobs/aml-kyc/delhi.html",
    "type": "city",
    "city": "Delhi",
-   "live_jobs": 45,
-   "detailed_pages": 14,
+   "live_jobs": 46,
+   "detailed_pages": 13,
    "lastmod": "2026-12-12"
   },
   {
@@ -293,18 +293,18 @@
    "file": "jobs/aml-kyc/gurugram.html",
    "type": "city",
    "city": "Gurugram",
-   "live_jobs": 109,
+   "live_jobs": 110,
    "detailed_pages": 45,
-   "lastmod": "2026-12-19"
+   "lastmod": "2026-12-21"
   },
   {
    "url": "/jobs/aml-kyc/hyderabad",
    "file": "jobs/aml-kyc/hyderabad.html",
    "type": "city",
    "city": "Hyderabad",
-   "live_jobs": 160,
-   "detailed_pages": 50,
-   "lastmod": "2026-12-19"
+   "live_jobs": 165,
+   "detailed_pages": 54,
+   "lastmod": "2026-12-21"
   },
   {
    "url": "/jobs/aml-kyc/kochi",
@@ -329,8 +329,8 @@
    "file": "jobs/aml-kyc/mumbai.html",
    "type": "city",
    "city": "Mumbai",
-   "live_jobs": 317,
-   "detailed_pages": 95,
+   "live_jobs": 325,
+   "detailed_pages": 100,
    "lastmod": "2026-12-20"
   },
   {
@@ -338,17 +338,17 @@
    "file": "jobs/aml-kyc/noida.html",
    "type": "city",
    "city": "Noida",
-   "live_jobs": 65,
-   "detailed_pages": 18,
-   "lastmod": "2026-12-15"
+   "live_jobs": 67,
+   "detailed_pages": 19,
+   "lastmod": "2026-12-18"
   },
   {
    "url": "/jobs/aml-kyc/pune",
    "file": "jobs/aml-kyc/pune.html",
    "type": "city",
    "city": "Pune",
-   "live_jobs": 147,
-   "detailed_pages": 37,
+   "live_jobs": 151,
+   "detailed_pages": 41,
    "lastmod": "2026-12-19"
   },
   {
@@ -502,6 +502,16 @@
    "lastmod": "2026-12-11"
   },
   {
+   "url": "/jobs/aml-transaction-monitoring-quality-assurance-bluevine-india-bengaluru-jb-8213737888666346502",
+   "file": "jobs/aml-transaction-monitoring-quality-assurance-bluevine-india-bengaluru-jb-8213737888666346502.html",
+   "type": "job",
+   "job_id": "jb_-8213737888666346502",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-21",
+   "validThrough": "2027-01-20",
+   "lastmod": "2026-12-21"
+  },
+  {
    "url": "/jobs/amlkyc-risk-management-and-outsourcing-specia-northern-trust-bengaluru-jb-3450455972669388869",
    "file": "jobs/amlkyc-risk-management-and-outsourcing-specia-northern-trust-bengaluru-jb-3450455972669388869.html",
    "type": "job",
@@ -530,6 +540,16 @@
    "datePosted": "2026-11-30",
    "validThrough": "2026-12-30",
    "lastmod": "2026-11-30"
+  },
+  {
+   "url": "/jobs/analyst-business-consulting-risk-tmt-cns-risk-ernst-young-bengaluru-jb-443416267624309277",
+   "file": "jobs/analyst-business-consulting-risk-tmt-cns-risk-ernst-young-bengaluru-jb-443416267624309277.html",
+   "type": "job",
+   "job_id": "jb_443416267624309277",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-11",
+   "validThrough": "2027-01-10",
+   "lastmod": "2026-12-11"
   },
   {
    "url": "/jobs/analyst-compliance-financial-crimes-complianc-american-express-gurugram-jb-7481179070149433437",
@@ -752,6 +772,36 @@
    "lastmod": "2026-11-25"
   },
   {
+   "url": "/jobs/analyst-supply-chain-compliance-cummins-pune-jb-7716880847651219971",
+   "file": "jobs/analyst-supply-chain-compliance-cummins-pune-jb-7716880847651219971.html",
+   "type": "job",
+   "job_id": "jb_-7716880847651219971",
+   "city": "Pune",
+   "datePosted": "2026-12-01",
+   "validThrough": "2026-12-31",
+   "lastmod": "2026-12-01"
+  },
+  {
+   "url": "/jobs/analyst-tax-gir-compliance-paypal-chennai-jb-6636175037090728051",
+   "file": "jobs/analyst-tax-gir-compliance-paypal-chennai-jb-6636175037090728051.html",
+   "type": "job",
+   "job_id": "jb_-6636175037090728051",
+   "city": "Chennai",
+   "datePosted": "2026-11-24",
+   "validThrough": "2026-12-24",
+   "lastmod": "2026-11-24"
+  },
+  {
+   "url": "/jobs/analyst-tax-national-tax-gcr-global-complianc-ernst-young-pune-jb-8685804166310925794",
+   "file": "jobs/analyst-tax-national-tax-gcr-global-complianc-ernst-young-pune-jb-8685804166310925794.html",
+   "type": "job",
+   "job_id": "jb_8685804166310925794",
+   "city": "Pune",
+   "datePosted": "2026-12-05",
+   "validThrough": "2027-01-04",
+   "lastmod": "2026-12-05"
+  },
+  {
    "url": "/jobs/analyst-transaction-surveillance-legal-compli-dbs-mumbai-js-rgtxlxdaskpgwlv0ukfibufbqufbqt09okvzd0jd",
    "file": "jobs/analyst-transaction-surveillance-legal-compli-dbs-mumbai-js-rgtxlxdaskpgwlv0ukfibufbqufbqt09okvzd0jd.html",
    "type": "job",
@@ -860,6 +910,26 @@
    "datePosted": "2026-12-05",
    "validThrough": "2027-01-04",
    "lastmod": "2026-12-05"
+  },
+  {
+   "url": "/jobs/assistant-vice-president-global-financial-cri-mufg-bengaluru-ent-aml-3100816512",
+   "file": "jobs/assistant-vice-president-global-financial-cri-mufg-bengaluru-ent-aml-3100816512.html",
+   "type": "job",
+   "job_id": "ent_aml_3100816512",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-22",
+   "validThrough": "2027-01-21",
+   "lastmod": "2026-12-22"
+  },
+  {
+   "url": "/jobs/assistant-vice-president-global-financial-cri-mufg-bengaluru-jb-8731056621557251092",
+   "file": "jobs/assistant-vice-president-global-financial-cri-mufg-bengaluru-jb-8731056621557251092.html",
+   "type": "job",
+   "job_id": "jb_8731056621557251092",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-21",
+   "validThrough": "2027-01-20",
+   "lastmod": "2026-12-21"
   },
   {
    "url": "/jobs/assistant-vice-president-internal-audit-globa-mufg-bengaluru-ent-aml-3100812632",
@@ -1062,6 +1132,16 @@
    "lastmod": "2026-12-04"
   },
   {
+   "url": "/jobs/azets-bristol-compliance-specialist-talent-formula-hyderabad-jb-7578636307927136725",
+   "file": "jobs/azets-bristol-compliance-specialist-talent-formula-hyderabad-jb-7578636307927136725.html",
+   "type": "job",
+   "job_id": "jb_-7578636307927136725",
+   "city": "Hyderabad",
+   "datePosted": "2026-12-21",
+   "validThrough": "2027-01-20",
+   "lastmod": "2026-12-21"
+  },
+  {
    "url": "/jobs/ba-credit-risk-sql-capco-gurugram-jb-7983137128964706367",
    "file": "jobs/ba-credit-risk-sql-capco-gurugram-jb-7983137128964706367.html",
    "type": "job",
@@ -1070,6 +1150,16 @@
    "datePosted": "2026-12-01",
    "validThrough": "2026-12-31",
    "lastmod": "2026-12-01"
+  },
+  {
+   "url": "/jobs/ba-credit-risk-stress-testing-capco-hyderabad-jb-2708538705432409401",
+   "file": "jobs/ba-credit-risk-stress-testing-capco-hyderabad-jb-2708538705432409401.html",
+   "type": "job",
+   "job_id": "jb_2708538705432409401",
+   "city": "Hyderabad",
+   "datePosted": "2026-12-15",
+   "validThrough": "2027-01-14",
+   "lastmod": "2026-12-15"
   },
   {
    "url": "/jobs/barclays-is-hiring-kyc-analyst-chennai-full-t-barclays-chennai-js-dwjcrknkverlvtd6czfpuefbqufbqt09okvzd0jd",
@@ -1120,6 +1210,16 @@
    "datePosted": "2026-11-24",
    "validThrough": "2026-12-24",
    "lastmod": "2026-11-24"
+  },
+  {
+   "url": "/jobs/business-risk-specialist-4-u-s-bancorp-india-chennai-jb-6102723612729698217",
+   "file": "jobs/business-risk-specialist-4-u-s-bancorp-india-chennai-jb-6102723612729698217.html",
+   "type": "job",
+   "job_id": "jb_-6102723612729698217",
+   "city": "Chennai",
+   "datePosted": "2026-12-17",
+   "validThrough": "2027-01-16",
+   "lastmod": "2026-12-17"
   },
   {
    "url": "/jobs/business-risk-specialist-loss-mitigation-u-s-bank-chennai-jb-1691230540225174846",
@@ -1662,6 +1762,16 @@
    "lastmod": "2026-12-01"
   },
   {
+   "url": "/jobs/compliance-specialist-haleon-india-consumer-bengaluru-jb-3961167420180148147",
+   "file": "jobs/compliance-specialist-haleon-india-consumer-bengaluru-jb-3961167420180148147.html",
+   "type": "job",
+   "job_id": "jb_-3961167420180148147",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-17",
+   "validThrough": "2027-01-16",
+   "lastmod": "2026-12-17"
+  },
+  {
    "url": "/jobs/compliance-specialist-zinnia-pune-jb-1193796147760189021",
    "file": "jobs/compliance-specialist-zinnia-pune-jb-1193796147760189021.html",
    "type": "job",
@@ -1690,6 +1800,16 @@
    "datePosted": "2026-12-02",
    "validThrough": "2027-01-01",
    "lastmod": "2026-12-02"
+  },
+  {
+   "url": "/jobs/consultant-expert-risks-bangalore-india-soci-t-g-n-rale-bengaluru-jb-2055531083278749752",
+   "file": "jobs/consultant-expert-risks-bangalore-india-soci-t-g-n-rale-bengaluru-jb-2055531083278749752.html",
+   "type": "job",
+   "job_id": "jb_2055531083278749752",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-16",
+   "validThrough": "2027-01-15",
+   "lastmod": "2026-12-16"
   },
   {
    "url": "/jobs/consultant-financial-crimes-northern-trust-pune-jb-1362674987500492418",
@@ -1730,6 +1850,16 @@
    "datePosted": "2026-12-17",
    "validThrough": "2027-01-16",
    "lastmod": "2026-12-17"
+  },
+  {
+   "url": "/jobs/corporate-compliance-liaison-manager-india-mi-p26-ups-express-mumbai-jb-878659292552309291",
+   "file": "jobs/corporate-compliance-liaison-manager-india-mi-p26-ups-express-mumbai-jb-878659292552309291.html",
+   "type": "job",
+   "job_id": "jb_878659292552309291",
+   "city": "Mumbai",
+   "datePosted": "2026-12-18",
+   "validThrough": "2027-01-17",
+   "lastmod": "2026-12-18"
   },
   {
    "url": "/jobs/crowe-hiring-for-aml-analyst-us-transaction-m-crowe-advisory-service-pune-js-zurjmfhmmkzhwevbvgeynefbqufbqt09okvzd0jd",
@@ -2142,6 +2272,16 @@
    "lastmod": "2026-12-07"
   },
   {
+   "url": "/jobs/financial-crime-analyst-commercial-services-tide-hyderabad-jb-3174828839137832514",
+   "file": "jobs/financial-crime-analyst-commercial-services-tide-hyderabad-jb-3174828839137832514.html",
+   "type": "job",
+   "job_id": "jb_3174828839137832514",
+   "city": "Hyderabad",
+   "datePosted": "2026-12-17",
+   "validThrough": "2027-01-16",
+   "lastmod": "2026-12-17"
+  },
+  {
    "url": "/jobs/financial-crime-analyst-commercial-services-tide-hyderabad-jb-6744459216729375464",
    "file": "jobs/financial-crime-analyst-commercial-services-tide-hyderabad-jb-6744459216729375464.html",
    "type": "job",
@@ -2160,16 +2300,6 @@
    "datePosted": "2026-12-09",
    "validThrough": "2027-01-08",
    "lastmod": "2026-12-09"
-  },
-  {
-   "url": "/jobs/financial-crime-analyst-transaction-monitorin-modulr-mumbai-jb-1288603188257535279",
-   "file": "jobs/financial-crime-analyst-transaction-monitorin-modulr-mumbai-jb-1288603188257535279.html",
-   "type": "job",
-   "job_id": "jb_-1288603188257535279",
-   "city": "Mumbai",
-   "datePosted": "2026-11-22",
-   "validThrough": "2026-12-22",
-   "lastmod": "2026-11-22"
   },
   {
    "url": "/jobs/financial-crime-avp-ranchi-aviva-india-ranchi-js-smvsuxbfu21nnm81sm1fbufbqufbqt09okvzd0jd",
@@ -2292,6 +2422,16 @@
    "lastmod": "2026-12-09"
   },
   {
+   "url": "/jobs/fincrime-operations-senior-lead-aml-investiga-wise-hyderabad-jb-1297721388481429344",
+   "file": "jobs/fincrime-operations-senior-lead-aml-investiga-wise-hyderabad-jb-1297721388481429344.html",
+   "type": "job",
+   "job_id": "jb_1297721388481429344",
+   "city": "Hyderabad",
+   "datePosted": "2026-12-21",
+   "validThrough": "2027-01-20",
+   "lastmod": "2026-12-21"
+  },
+  {
    "url": "/jobs/fincrime-screening-data-scientist-avp-barclays-noida-jb-3043678717475902104",
    "file": "jobs/fincrime-screening-data-scientist-avp-barclays-noida-jb-3043678717475902104.html",
    "type": "job",
@@ -2300,6 +2440,16 @@
    "datePosted": "2026-12-07",
    "validThrough": "2027-01-06",
    "lastmod": "2026-12-07"
+  },
+  {
+   "url": "/jobs/forensic-services-fraud-investigations-and-re-pwc-bengaluru-jb-1523986653081576394",
+   "file": "jobs/forensic-services-fraud-investigations-and-re-pwc-bengaluru-jb-1523986653081576394.html",
+   "type": "job",
+   "job_id": "jb_1523986653081576394",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-15",
+   "validThrough": "2027-01-14",
+   "lastmod": "2026-12-15"
   },
   {
    "url": "/jobs/fsrc-r-and-ct-rct-actimize-and-java-senior-ey-bengaluru-jb-5313331324898930630",
@@ -2322,20 +2472,20 @@
    "lastmod": "2026-12-02"
   },
   {
+   "url": "/jobs/gfcc-detect-report-specialist-iii-aml-transac-j-p-morgan-hyderabad-ent-aml-1210811587",
+   "file": "jobs/gfcc-detect-report-specialist-iii-aml-transac-j-p-morgan-hyderabad-ent-aml-1210811587.html",
+   "type": "job",
+   "job_id": "ent_aml_1210811587",
+   "city": "Hyderabad",
+   "datePosted": "2026-12-21",
+   "validThrough": "2027-01-20",
+   "lastmod": "2026-12-21"
+  },
+  {
    "url": "/jobs/gfcc-detect-report-specialist-iv-aml-j-p-morgan-hyderabad-jb-2717139934478302793",
    "file": "jobs/gfcc-detect-report-specialist-iv-aml-j-p-morgan-hyderabad-jb-2717139934478302793.html",
    "type": "job",
    "job_id": "jb_2717139934478302793",
-   "city": "Hyderabad",
-   "datePosted": "2026-11-26",
-   "validThrough": "2026-12-26",
-   "lastmod": "2026-11-26"
-  },
-  {
-   "url": "/jobs/gfcc-detect-report-specialist-iv-aml-transact-j-p-morgan-hyderabad-ent-aml-1210811587",
-   "file": "jobs/gfcc-detect-report-specialist-iv-aml-transact-j-p-morgan-hyderabad-ent-aml-1210811587.html",
-   "type": "job",
-   "job_id": "ent_aml_1210811587",
    "city": "Hyderabad",
    "datePosted": "2026-11-26",
    "validThrough": "2026-12-26",
@@ -2382,6 +2532,16 @@
    "lastmod": "2026-11-26"
   },
   {
+   "url": "/jobs/global-compliance-monitoring-officer-riivipl-riiv-india-mumbai-jb-5277298340902274483",
+   "file": "jobs/global-compliance-monitoring-officer-riivipl-riiv-india-mumbai-jb-5277298340902274483.html",
+   "type": "job",
+   "job_id": "jb_5277298340902274483",
+   "city": "Mumbai",
+   "datePosted": "2026-12-15",
+   "validThrough": "2027-01-14",
+   "lastmod": "2026-12-15"
+  },
+  {
    "url": "/jobs/global-contract-compliance-lead-in05-business-services-mumbai-jb-5499661581430529634",
    "file": "jobs/global-contract-compliance-lead-in05-business-services-mumbai-jb-5499661581430529634.html",
    "type": "job",
@@ -2400,6 +2560,16 @@
    "datePosted": "2026-11-24",
    "validThrough": "2026-12-24",
    "lastmod": "2026-11-24"
+  },
+  {
+   "url": "/jobs/global-indirect-tax-compliance-analyst-cencora-business-servi-pune-jb-7222448204967124730",
+   "file": "jobs/global-indirect-tax-compliance-analyst-cencora-business-servi-pune-jb-7222448204967124730.html",
+   "type": "job",
+   "job_id": "jb_7222448204967124730",
+   "city": "Pune",
+   "datePosted": "2026-12-17",
+   "validThrough": "2027-01-16",
+   "lastmod": "2026-12-17"
   },
   {
    "url": "/jobs/global-indirect-tax-compliance-analyst-cencora-pune-jb-6028246182148410383",
@@ -2432,16 +2602,6 @@
    "lastmod": "2026-12-02"
   },
   {
-   "url": "/jobs/governance-risk-and-compliance-grc-junior-ana-worldwide-delhi-jb-2876557069120865291",
-   "file": "jobs/governance-risk-and-compliance-grc-junior-ana-worldwide-delhi-jb-2876557069120865291.html",
-   "type": "job",
-   "job_id": "jb_-2876557069120865291",
-   "city": "Delhi",
-   "datePosted": "2026-11-22",
-   "validThrough": "2026-12-22",
-   "lastmod": "2026-11-22"
-  },
-  {
    "url": "/jobs/group-compliance-specialist-vodafone-pune-jb-6824705018347134143",
    "file": "jobs/group-compliance-specialist-vodafone-pune-jb-6824705018347134143.html",
    "type": "job",
@@ -2460,16 +2620,6 @@
    "datePosted": "2026-12-02",
    "validThrough": "2027-01-01",
    "lastmod": "2026-12-02"
-  },
-  {
-   "url": "/jobs/happiest-minds-hiring-for-transaction-monitor-happiest-minds-gurugram-js-uwc0zdmzzdzpqjdjwhgtwkfbqufbqt09okvzd0jd",
-   "file": "jobs/happiest-minds-hiring-for-transaction-monitor-happiest-minds-gurugram-js-uwc0zdmzzdzpqjdjwhgtwkfbqufbqt09okvzd0jd.html",
-   "type": "job",
-   "job_id": "js_UWc0ZDMzZDZPQjdjWHgtWkFBQUFBQT09OkVzd0JD",
-   "city": "Gurugram",
-   "datePosted": "2026-11-22",
-   "validThrough": "2026-12-22",
-   "lastmod": "2026-11-22"
   },
   {
    "url": "/jobs/head-corp-and-risk-technology-india-u-s-bank-chennai-jb-7947464165127746866",
@@ -2562,6 +2712,16 @@
    "lastmod": "2026-12-13"
   },
   {
+   "url": "/jobs/int-controls-compliance-analyst-asol-gurgaon-5-sez-com-gurugram-jb-1770403689996230618",
+   "file": "jobs/int-controls-compliance-analyst-asol-gurgaon-5-sez-com-gurugram-jb-1770403689996230618.html",
+   "type": "job",
+   "job_id": "jb_-1770403689996230618",
+   "city": "Gurugram",
+   "datePosted": "2026-12-21",
+   "validThrough": "2027-01-20",
+   "lastmod": "2026-12-21"
+  },
+  {
    "url": "/jobs/integrity-compliance-analyst-linxon-india-chennai-jb-5311482651350355652",
    "file": "jobs/integrity-compliance-analyst-linxon-india-chennai-jb-5311482651350355652.html",
    "type": "job",
@@ -2580,6 +2740,16 @@
    "datePosted": "2026-12-01",
    "validThrough": "2026-12-31",
    "lastmod": "2026-12-01"
+  },
+  {
+   "url": "/jobs/international-trade-compliance-specialist-rar-scimplify-bengaluru-jb-1233025239522230219",
+   "file": "jobs/international-trade-compliance-specialist-rar-scimplify-bengaluru-jb-1233025239522230219.html",
+   "type": "job",
+   "job_id": "jb_1233025239522230219",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-10",
+   "validThrough": "2027-01-09",
+   "lastmod": "2026-12-10"
   },
   {
    "url": "/jobs/invesment-banking-division-associate-client-o-morgan-stanley-mumbai-jb-4423467233053168379",
@@ -3192,6 +3362,16 @@
    "lastmod": "2026-12-10"
   },
   {
+   "url": "/jobs/manager-risk-insights-and-reporting-m-g-global-services-mumbai-jb-3445965119505720377",
+   "file": "jobs/manager-risk-insights-and-reporting-m-g-global-services-mumbai-jb-3445965119505720377.html",
+   "type": "job",
+   "job_id": "jb_3445965119505720377",
+   "city": "Mumbai",
+   "datePosted": "2026-12-02",
+   "validThrough": "2027-01-01",
+   "lastmod": "2026-12-02"
+  },
+  {
    "url": "/jobs/manager-senior-manager-compliance-colliers-bengaluru-jb-1966224338678091464",
    "file": "jobs/manager-senior-manager-compliance-colliers-bengaluru-jb-1966224338678091464.html",
    "type": "job",
@@ -3370,16 +3550,6 @@
    "datePosted": "2026-12-13",
    "validThrough": "2027-01-12",
    "lastmod": "2026-12-13"
-  },
-  {
-   "url": "/jobs/process-executive-kyc-randstad-bengaluru-jb-3658356110871124088",
-   "file": "jobs/process-executive-kyc-randstad-bengaluru-jb-3658356110871124088.html",
-   "type": "job",
-   "job_id": "jb_3658356110871124088",
-   "city": "Bengaluru",
-   "datePosted": "2026-11-22",
-   "validThrough": "2026-12-22",
-   "lastmod": "2026-11-22"
   },
   {
    "url": "/jobs/product-compliance-specalist-i-thermo-fisher-scientif-bengaluru-jb-9206001082869796892",
@@ -3662,6 +3832,16 @@
    "lastmod": "2026-12-01"
   },
   {
+   "url": "/jobs/regulatory-compliance-executive-zf-friedrichshafen-coimbatore-jb-9026096354936605689",
+   "file": "jobs/regulatory-compliance-executive-zf-friedrichshafen-coimbatore-jb-9026096354936605689.html",
+   "type": "job",
+   "job_id": "jb_9026096354936605689",
+   "city": "Coimbatore",
+   "datePosted": "2026-12-08",
+   "validThrough": "2027-01-07",
+   "lastmod": "2026-12-08"
+  },
+  {
    "url": "/jobs/regulatory-compliance-new-associate-accenture-bengaluru-jb-1859967867070857527",
    "file": "jobs/regulatory-compliance-new-associate-accenture-bengaluru-jb-1859967867070857527.html",
    "type": "job",
@@ -3842,6 +4022,16 @@
    "lastmod": "2026-12-10"
   },
   {
+   "url": "/jobs/risk-manager-i-controls-center-of-excellence-amazon-bengaluru-jb-2128896579635380445",
+   "file": "jobs/risk-manager-i-controls-center-of-excellence-amazon-bengaluru-jb-2128896579635380445.html",
+   "type": "job",
+   "job_id": "jb_2128896579635380445",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-08",
+   "validThrough": "2027-01-07",
+   "lastmod": "2026-12-08"
+  },
+  {
    "url": "/jobs/risk-manager-ii-cs-compliance-amazon-noida-jb-3760239403616342881",
    "file": "jobs/risk-manager-ii-cs-compliance-amazon-noida-jb-3760239403616342881.html",
    "type": "job",
@@ -3870,16 +4060,6 @@
    "datePosted": "2026-12-03",
    "validThrough": "2027-01-02",
    "lastmod": "2026-12-03"
-  },
-  {
-   "url": "/jobs/risk-manager-jobbasket-noida-jb-804849382672500218",
-   "file": "jobs/risk-manager-jobbasket-noida-jb-804849382672500218.html",
-   "type": "job",
-   "job_id": "jb_804849382672500218",
-   "city": "Noida",
-   "datePosted": "2026-11-22",
-   "validThrough": "2026-12-22",
-   "lastmod": "2026-11-22"
   },
   {
    "url": "/jobs/risk-manager-training-basket-noida-jb-1844577972288235228",
@@ -3962,6 +4142,16 @@
    "lastmod": "2026-12-12"
   },
   {
+   "url": "/jobs/senior-analyst-aml-kyc-ameriprise-india-llp-noida-jb-5142627549901751335",
+   "file": "jobs/senior-analyst-aml-kyc-ameriprise-india-llp-noida-jb-5142627549901751335.html",
+   "type": "job",
+   "job_id": "jb_5142627549901751335",
+   "city": "Noida",
+   "datePosted": "2026-12-18",
+   "validThrough": "2027-01-17",
+   "lastmod": "2026-12-18"
+  },
+  {
    "url": "/jobs/senior-analyst-aml-northern-trust-bengaluru-brw-1156551",
    "file": "jobs/senior-analyst-aml-northern-trust-bengaluru-brw-1156551.html",
    "type": "job",
@@ -3970,6 +4160,16 @@
    "datePosted": "2026-12-19",
    "validThrough": "2027-01-18",
    "lastmod": "2026-12-19"
+  },
+  {
+   "url": "/jobs/senior-analyst-aml-northern-trust-bengaluru-jb-8077821799996482487",
+   "file": "jobs/senior-analyst-aml-northern-trust-bengaluru-jb-8077821799996482487.html",
+   "type": "job",
+   "job_id": "jb_-8077821799996482487",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-18",
+   "validThrough": "2027-01-17",
+   "lastmod": "2026-12-18"
   },
   {
    "url": "/jobs/senior-analyst-aml-ta-northern-trust-pune-jb-4196629760178112108",
@@ -4052,6 +4252,16 @@
    "lastmod": "2026-12-09"
   },
   {
+   "url": "/jobs/senior-associate-aml-cft-sanctions-compliance-baker-tilly-one-india-bengaluru-jb-8453474236630556295",
+   "file": "jobs/senior-associate-aml-cft-sanctions-compliance-baker-tilly-one-india-bengaluru-jb-8453474236630556295.html",
+   "type": "job",
+   "job_id": "jb_-8453474236630556295",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-15",
+   "validThrough": "2027-01-14",
+   "lastmod": "2026-12-15"
+  },
+  {
    "url": "/jobs/senior-associate-aml-cft-sanctions-compliance-baker-tilly-us-gurugram-js-ne5fzzcybhninguybkw3cufbqufbqt09okvzd0jd",
    "file": "jobs/senior-associate-aml-cft-sanctions-compliance-baker-tilly-us-gurugram-js-ne5fzzcybhninguybkw3cufbqufbqt09okvzd0jd.html",
    "type": "job",
@@ -4110,6 +4320,26 @@
    "datePosted": "2026-12-03",
    "validThrough": "2027-01-02",
    "lastmod": "2026-12-03"
+  },
+  {
+   "url": "/jobs/senior-director-analytics-risk-compliance-nium-bengaluru-jb-2199926585485432756",
+   "file": "jobs/senior-director-analytics-risk-compliance-nium-bengaluru-jb-2199926585485432756.html",
+   "type": "job",
+   "job_id": "jb_2199926585485432756",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-21",
+   "validThrough": "2027-01-20",
+   "lastmod": "2026-12-21"
+  },
+  {
+   "url": "/jobs/senior-executive-quality-compliance-analyst-exl-talent-acquisition-pune-jb-4276792596054295028",
+   "file": "jobs/senior-executive-quality-compliance-analyst-exl-talent-acquisition-pune-jb-4276792596054295028.html",
+   "type": "job",
+   "job_id": "jb_-4276792596054295028",
+   "city": "Pune",
+   "datePosted": "2026-12-18",
+   "validThrough": "2027-01-17",
+   "lastmod": "2026-12-18"
   },
   {
    "url": "/jobs/senior-fi-risk-analyst-idfc-first-bank-mumbai-jb-8185541852337500547",
@@ -4172,14 +4402,14 @@
    "lastmod": "2026-12-09"
   },
   {
-   "url": "/jobs/senior-manager-compliance-pms-groww-bengaluru-ats-aml-5000618101",
-   "file": "jobs/senior-manager-compliance-pms-groww-bengaluru-ats-aml-5000618101.html",
+   "url": "/jobs/senior-manager-consumer-payments-compliance-phonepe-bengaluru-jb-3764637910600516834",
+   "file": "jobs/senior-manager-consumer-payments-compliance-phonepe-bengaluru-jb-3764637910600516834.html",
    "type": "job",
-   "job_id": "ats_aml_5000618101",
+   "job_id": "jb_-3764637910600516834",
    "city": "Bengaluru",
-   "datePosted": "2026-11-22",
-   "validThrough": "2026-12-22",
-   "lastmod": "2026-11-22"
+   "datePosted": "2026-12-11",
+   "validThrough": "2027-01-10",
+   "lastmod": "2026-12-11"
   },
   {
    "url": "/jobs/senior-manager-financial-crime-strategy-nium-bengaluru-jb-4420409214627929164",
@@ -4342,6 +4572,16 @@
    "lastmod": "2026-12-16"
   },
   {
+   "url": "/jobs/senior-screening-analyst-m-g-mumbai-jb-230151739146287455",
+   "file": "jobs/senior-screening-analyst-m-g-mumbai-jb-230151739146287455.html",
+   "type": "job",
+   "job_id": "jb_230151739146287455",
+   "city": "Mumbai",
+   "datePosted": "2026-12-15",
+   "validThrough": "2027-01-14",
+   "lastmod": "2026-12-15"
+  },
+  {
    "url": "/jobs/senior-software-engineer-actimize-java-aws-nice-actimize-pune-aml-5072037101",
    "file": "jobs/senior-software-engineer-actimize-java-aws-nice-actimize-pune-aml-5072037101.html",
    "type": "job",
@@ -4452,6 +4692,16 @@
    "lastmod": "2026-11-30"
   },
   {
+   "url": "/jobs/sr-analyst-ii-audit-compliance-xch-tech-svcs-bengaluru-jb-5730770022442083961",
+   "file": "jobs/sr-analyst-ii-audit-compliance-xch-tech-svcs-bengaluru-jb-5730770022442083961.html",
+   "type": "job",
+   "job_id": "jb_5730770022442083961",
+   "city": "Bengaluru",
+   "datePosted": "2026-12-04",
+   "validThrough": "2027-01-03",
+   "lastmod": "2026-12-04"
+  },
+  {
    "url": "/jobs/sr-analyst-sanction-screening-nr-consulting-hyderabad-jb-6980454006504791667",
    "file": "jobs/sr-analyst-sanction-screening-nr-consulting-hyderabad-jb-6980454006504791667.html",
    "type": "job",
@@ -4540,6 +4790,16 @@
    "datePosted": "2026-12-19",
    "validThrough": "2027-01-18",
    "lastmod": "2026-12-19"
+  },
+  {
+   "url": "/jobs/strategic-planning-manager-risk-mumbai-csb-mumbai-jb-3929794039888219609",
+   "file": "jobs/strategic-planning-manager-risk-mumbai-csb-mumbai-jb-3929794039888219609.html",
+   "type": "job",
+   "job_id": "jb_-3929794039888219609",
+   "city": "Mumbai",
+   "datePosted": "2026-12-15",
+   "validThrough": "2027-01-14",
+   "lastmod": "2026-12-15"
   },
   {
    "url": "/jobs/symphonyai-functional-consultant-financial-cr-symphonyincubator-busi-bengaluru-jb-8394692096383501215",
@@ -4802,6 +5062,16 @@
    "lastmod": "2026-12-15"
   },
   {
+   "url": "/jobs/vendor-risk-analyst-ameriprise-india-llp-noida-jb-1340572121551025666",
+   "file": "jobs/vendor-risk-analyst-ameriprise-india-llp-noida-jb-1340572121551025666.html",
+   "type": "job",
+   "job_id": "jb_-1340572121551025666",
+   "city": "Noida",
+   "datePosted": "2026-12-18",
+   "validThrough": "2027-01-17",
+   "lastmod": "2026-12-18"
+  },
+  {
    "url": "/jobs/vendor-risk-analyst-ameriprise-india-noida-jb-8261069150507636882",
    "file": "jobs/vendor-risk-analyst-ameriprise-india-noida-jb-8261069150507636882.html",
    "type": "job",
@@ -4856,6 +5126,16 @@
    "file": "jobs/vp-in-business-risk-1lod-lead-analyst-sanctio-citigroup-citi-mumbai-jb-4654263565506049829.html",
    "type": "job",
    "job_id": "jb_-4654263565506049829",
+   "city": "Mumbai",
+   "datePosted": "2026-12-04",
+   "validThrough": "2027-01-03",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/jobs/vp-in-business-risk-1lod-lead-analyst-sanctio-citigroup-citi-mumbai-jb-4720306463743327121",
+   "file": "jobs/vp-in-business-risk-1lod-lead-analyst-sanctio-citigroup-citi-mumbai-jb-4720306463743327121.html",
+   "type": "job",
+   "job_id": "jb_4720306463743327121",
    "city": "Mumbai",
    "datePosted": "2026-12-04",
    "validThrough": "2027-01-03",
