@@ -487,6 +487,11 @@ def clean_snippet(s):
     # Leading "< Back" is feed UI chrome (a back-button label), not job text
     # and not a tag — drop it so no snippet starts with a stray "<".
     s = re.sub(r"^<\s*Back\s+", "", s)
+    # Unknown entity-like text unescape cannot decode (e.g. feed text
+    # "O&M; assets" — not an entity at all): drop the stray semicolon so
+    # the raw-entity validation gate does not reject the whole board.
+    s = re.sub(r"&([a-zA-Z][a-zA-Z0-9]*);", r"&\1", s)
+    s = re.sub(r"&#\d+;", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s[:280]
 
