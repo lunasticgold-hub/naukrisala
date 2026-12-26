@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+from urllib.parse import quote
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
@@ -235,7 +236,8 @@ def job_page(job, skills, canonical_path):
 <div class="job-facts">{''.join(f'<span>{esc(f)}</span>' for f in facts if f)}</div>
 <p>{esc(text)}</p>
 {skills_html}
-<p><a class="job-cta" href="{esc(apply_url)}" target="_blank" rel="noopener nofollow">Apply on employer site</a></p>
+<p><a class="job-cta" href="/apply?job={quote(str(job['id']), safe='')}" rel="nofollow">Apply</a></p>
+<p>Apply opens our free resume tool with this job loaded. Prefer to skip it? <a href="{esc(apply_url)}" target="_blank" rel="noopener nofollow">Go straight to the employer site</a>.</p>
 <div data-job-alerts data-track="aml-kyc"></div>
 <p>Preparing for roles like this? See the <a href="/course-aml-kyc">AML and KYC course in India</a> or browse more openings on the <a href="/jobs">jobs board</a>.</p>
 </article>
@@ -303,7 +305,7 @@ def static_first_page(all_jobs, eligible_paths):
 <p class="job-co">{esc(' · '.join(x for x in [(job.get('company') or '').strip(), job.get('location') or ''] if x))}</p>
 {detail}
 <div class="job-foot"><span class="job-date">{pd.strftime('%d %b %Y') if pd else ''}{' · ' + esc(job['contract']) if job.get('contract') else ''}</span>
-<a class="job-apply" href="{esc(job.get('direct_url') or job.get('url') or '#')}" target="_blank" rel="noopener nofollow">Apply →</a></div>
+<a class="job-apply" href="apply?job={quote(str(job['id']), safe='')}" rel="nofollow">Apply →</a></div>
 </article>""")
     return ("<!-- NS-STATIC-FIRST-PAGE-START -->\n" + "\n".join(cards)
             + "\n<!-- NS-STATIC-FIRST-PAGE-END -->")

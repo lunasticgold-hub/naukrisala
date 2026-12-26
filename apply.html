@@ -32,6 +32,15 @@
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <style>
 main{background:var(--bg2);padding-bottom:70px}
+.applying{background:var(--navy);color:#fff}
+.applying .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.applying p{margin:0;font-size:15px;line-height:1.5}
+.applying .ap-job{font-weight:700;font-size:18px}
+.applying .ap-btns{display:flex;gap:10px;flex-wrap:wrap}
+.applying a{display:inline-block;border-radius:8px;padding:12px 18px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid #fff;color:#fff}
+.applying a.ap-main{background:#fff;color:var(--navy)}
+.applying a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#profileSec{scroll-margin-top:90px}
 .aa-hero{background:radial-gradient(680px 380px at 90% -10%,rgba(50,82,164,.12),rgba(50,82,164,0) 62%),var(--paper-2);color:var(--ink);padding:64px 0 54px;margin-bottom:34px;border-bottom:1px solid var(--line-soft)}
 .aa-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .aa-hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);margin-bottom:16px;color:var(--navy)}
@@ -66,6 +75,8 @@ main{background:var(--bg2);padding-bottom:70px}
 .exp-block .mono{display:block;margin-bottom:14px;color:var(--brand-blue-text)}
 .saved-note{font:500 13.5px var(--font-b);color:var(--good);min-height:20px;margin-top:12px}
 .jobpick{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.jobpick>*,.applying .wrap>*{min-width:0;overflow-wrap:anywhere}
+.ats-check li>span{min-width:0;overflow-wrap:anywhere}
 .jobpick select{width:100%;font-family:var(--font-b);font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .jobpick select option{background:#fff;color:var(--ink);padding:6px 8px}
 .job-card-view{border:1.5px solid var(--brand-blue-border);border-radius:12px;padding:22px;background:var(--brand-blue-subtle);min-width:0}
@@ -333,6 +344,7 @@ main{background:var(--bg2);padding-bottom:70px}
 </header>
 
 <main id="main">
+  <section class="applying no-print" id="applying" aria-live="polite" hidden></section>
   <section class="aa-hero">
     <div class="wrap aa-hero-grid">
       <div>
@@ -587,6 +599,8 @@ function cleanSnip(s){
 }
 const siteUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 const $ = id => document.getElementById(id);
+/* Declared first: the profile section below already reads these while the page loads. */
+let JOBS = [], job = null, ticked = new Set(), analysis = null, shortlisted = new Set();
 
 /* ---------- keyword dictionary ---------- */
 const KEYWORDS = [
@@ -754,7 +768,6 @@ document.querySelectorAll('#profileSec input, #profileSec textarea, #profileSec 
   .forEach(el => el.addEventListener('input', () => { clearTimeout(saveT); saveT = setTimeout(analyse, 350); }));
 
 /* ---------- job picker ---------- */
-let JOBS = [], job = null, ticked = new Set(), analysis = null, shortlisted = new Set();
 const MAX_OPTS = 250;
 
 function jobLabel(j) { return j.title + ' · ' + [j.company, j.city].filter(Boolean).join(', '); }
@@ -800,6 +813,16 @@ $('clearShortlistBtn').addEventListener('click', () => {
   renderJobOptions(); $('batchBody').innerHTML = ''; renderQueue();
 });
 
+/* Arrived from an Apply button: say which job this is, and always offer the direct way out. */
+function showApplying(j) {
+  const box = $('applying'), url = j && siteUrl(j.direct_url || j.url);
+  box.innerHTML = j
+    ? `<div class="wrap"><div><p>You're applying for</p><p class="ap-job">${esc([roleTitleFor(j), j.company].filter(Boolean).join(' · '))}</p><p>Tailor your resume first. It's free and stays in your browser.</p></div>
+      <div class="ap-btns"><a class="ap-main" href="#profileSec">Tailor my resume</a>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener nofollow">Skip, apply on employer site →</a>` : ''}</div></div>`
+    : `<div class="wrap"><p>This opening is no longer on our board, so it may be closed. Pick another job below.</p><div class="ap-btns"><a class="ap-main" href="jobs">Back to jobs</a></div></div>`;
+  box.hidden = false;
+}
+
 function selectJob(id) {
   const j = JOBS.find(x => x.id === id);
   if (!j) return;
@@ -824,6 +847,7 @@ fetch('jobs.json?v=202611111225').then(r => r.json()).then(d => {
   renderQueue();
   const want = new URLSearchParams(location.search).get('job');
   const pre = want && JOBS.find(j => j.id === want);
+  if (want) showApplying(pre);
   if (pre) { selectJob(pre.id); }
   else if (JOBS.length) { $('jobView').innerHTML = '<p class="empty-note" style="border:none;padding:8px">Select a job from the list to begin.</p>'; }
 }).catch(() => { $('jobView').innerHTML = '<p class="empty-note" style="border:none;padding:8px">Could not load jobs right now. Please open the <a href="jobs" style="color:var(--brand-blue)">jobs board</a> instead.</p>'; });
