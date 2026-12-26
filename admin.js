@@ -770,7 +770,7 @@ $("#leadList").addEventListener("click", async (e) => {
 });
 
 /* ---------- placements ---------- */
-/* Photo upload: the chosen image is cropped to a square JPEG in the browser
+/* Photo upload: the chosen image is cropped to a small square in the browser
    (which also strips location data), stored in the public "site-photos"
    bucket on save, and its URL is saved on the placement. */
 const PHOTO_BUCKET = "site-photos";
@@ -794,13 +794,34 @@ function clearPickedPhoto() {
   $("#pPhotoFile").value = "";
   $("#pPhotoHint").textContent = PHOTO_HINT;
 }
-async function squareJpeg(file) {
+/* iPhone HEIC photos open natively in Safari only; elsewhere a converter
+   is loaded the first time one is chosen. */
+const HEIC_LIB = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+function loadHeicLib() {
+  if (window.heic2any) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = HEIC_LIB;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("converter unavailable"));
+    document.head.appendChild(s);
+  });
+}
+async function preparePhoto(file) {
+  try { return await squarePhoto(file); } catch (err) {
+    await loadHeicLib();
+    const out = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
+    return squarePhoto(Array.isArray(out) ? out[0] : out);
+  }
+}
+async function squarePhoto(file) {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
     const side = Math.min(img.naturalWidth, img.naturalHeight);
+    if (!side) throw new Error("no image");
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = PHOTO_SIZE;
     const ctx = canvas.getContext("2d");
@@ -829,7 +850,7 @@ $("#pPhotoFile").addEventListener("change", async (e) => {
   photoBlob = null;
   $("#pPhotoHint").textContent = "Preparing photo…";
   try {
-    const blob = await squareJpeg(file);
+    const blob = await preparePhoto(file);
     if (pick !== photoPick) return;
     if (photoBlobUrl) URL.revokeObjectURL(photoBlobUrl);
     photoBlob = blob;
@@ -840,7 +861,7 @@ $("#pPhotoFile").addEventListener("change", async (e) => {
     if (pick !== photoPick) return;
     clearPickedPhoto();
     showPhoto($("#pPhoto").value);
-    $("#pPhotoHint").textContent = "That file could not be opened as a photo. Please choose a JPG or PNG.";
+    $("#pPhotoHint").textContent = "That file could not be opened as a photo. It may be damaged, so please try another.";
   }
 });
 
@@ -982,9 +1003,13 @@ $("#placementForm").addEventListener("submit", async (e) => {
     if (photoBlob) {
       msg.hidden = false;
       msg.textContent = "Uploading photo…";
-      path = `placements/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.jpg`;
+      // Some phones return PNG even when JPEG is asked for, so go by the
+      // type actually produced.
+      const type = photoBlob.type || "image/jpeg";
+      const ext = { "image/png": "png", "image/webp": "webp" }[type] || "jpg";
+      path = `placements/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
       const up = await sb.storage.from(PHOTO_BUCKET)
-        .upload(path, photoBlob, { contentType: "image/jpeg", cacheControl: "31536000" });
+        .upload(path, photoBlob, { contentType: type, cacheControl: "31536000" });
       if (up.error) { msg.textContent = "Could not upload the photo: " + up.error.message; return; }
       payload.photo_url = PHOTO_URL_PREFIX + path;
     }
