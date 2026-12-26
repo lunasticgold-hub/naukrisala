@@ -31,16 +31,19 @@
   // Logo is optional and hides
   // itself if the file is missing, so a bad filename never breaks a card.
   function companyHTML(p, cls) {
-    if (!p.company) return '';
+    if (!p.company && !p.company_logo) return '';
     var logo = '';
-    if (p.company_logo && /^[a-z0-9._\/-]+$/i.test(p.company_logo)) {
+    // A file in assets/logos, or a logo uploaded from the admin panel.
+    var uploaded = SUPABASE_URL + '/storage/v1/object/public/site-photos/';
+    if (p.company_logo && (p.company_logo.indexOf(uploaded) === 0 ||
+        /^[a-z0-9._\/-]+$/i.test(p.company_logo))) {
       var src = p.company_logo.indexOf('/') !== -1
         ? p.company_logo : 'assets/logos/' + p.company_logo;
       logo = '<img class="' + cls + '-logo" src="' + esc(src) + '" alt="" ' +
         'loading="lazy" decoding="async" draggable="false" onerror="this.remove()">';
     }
     return '<p class="' + cls + '">' + logo +
-      '<span>' + esc(p.company) + '</span></p>';
+      (p.company ? '<span>' + esc(p.company) + '</span>' : '') + '</p>';
   }
 
   // Whole-card link, only for real linkedin.com addresses.

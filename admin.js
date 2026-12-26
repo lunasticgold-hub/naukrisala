@@ -807,11 +807,11 @@ function loadHeicLib() {
     document.head.appendChild(s);
   });
 }
-async function preparePhoto(file) {
-  try { return await squarePhoto(file); } catch (err) {
+async function preparePhoto(file, render = squarePhoto) {
+  try { return await render(file); } catch (err) {
     await loadHeicLib();
     const out = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
-    return squarePhoto(Array.isArray(out) ? out[0] : out);
+    return render(Array.isArray(out) ? out[0] : out);
   }
 }
 async function squarePhoto(file) {
@@ -839,8 +839,10 @@ async function squarePhoto(file) {
    with the site (assets/reviews/...) are never touched. */
 async function removeUnusedPhoto(url) {
   if (!url || !url.startsWith(PHOTO_URL_PREFIX)) return;
-  const { data, error } = await sb.from("ns_placements").select("id").eq("photo_url", url).limit(1);
-  if (error || data.length) return;
+  for (const col of ["photo_url", "company_logo"]) {
+    const { data, error } = await sb.from("ns_placements").select("id").eq(col, url).limit(1);
+    if (error || data.length) return;
+  }
   await sb.storage.from(PHOTO_BUCKET).remove([url.slice(PHOTO_URL_PREFIX.length)]);
 }
 $("#pPhotoFile").addEventListener("change", async (e) => {
@@ -864,6 +866,85 @@ $("#pPhotoFile").addEventListener("change", async (e) => {
     $("#pPhotoHint").textContent = "That file could not be opened as a photo. It may be damaged, so please try another.";
   }
 });
+
+/* Company logo upload: same storage, but the whole logo is kept (never
+   cropped) and saved as PNG so a transparent background stays transparent. */
+const LOGO_HINT = $("#pLogoHint").textContent;
+let logoBlob = null;
+let logoBlobUrl = "";
+let logoPick = 0;
+const logoSrc = (v) => (!v || v.includes("/") ? v || "" : "assets/logos/" + v);
+
+function showLogo(src) {
+  const img = $("#pLogoThumb");
+  img.hidden = !src;
+  if (src) img.src = src; else img.removeAttribute("src");
+  $("#pLogoRemove").hidden = !src;
+}
+function clearPickedLogo() {
+  logoPick++;
+  logoBlob = null;
+  if (logoBlobUrl) URL.revokeObjectURL(logoBlobUrl);
+  logoBlobUrl = "";
+  $("#pLogoFile").value = "";
+  $("#pLogoHint").textContent = LOGO_HINT;
+}
+async function fitLogo(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    if (!img.naturalWidth || !img.naturalHeight) throw new Error("no image");
+    const scale = Math.min(1, 480 / img.naturalWidth, 200 / img.naturalHeight);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((done) => canvas.toBlob(done, "image/png"));
+    if (!blob) throw new Error("no image");
+    return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+$("#pLogoFile").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) { clearPickedLogo(); showLogo(logoSrc($("#pLogo").value)); return; }
+  const pick = ++logoPick;
+  logoBlob = null;
+  $("#pLogoHint").textContent = "Preparing logo…";
+  try {
+    const blob = await preparePhoto(file, fitLogo);
+    if (pick !== logoPick) return;
+    if (logoBlobUrl) URL.revokeObjectURL(logoBlobUrl);
+    logoBlob = blob;
+    logoBlobUrl = URL.createObjectURL(blob);
+    showLogo(logoBlobUrl);
+    $("#pLogoHint").textContent = "Logo ready. It uploads when you save the placement.";
+  } catch (err) {
+    if (pick !== logoPick) return;
+    clearPickedLogo();
+    showLogo(logoSrc($("#pLogo").value));
+    $("#pLogoHint").textContent = "That file could not be opened as an image. It may be damaged, so please try another.";
+  }
+});
+$("#pLogoRemove").addEventListener("click", () => {
+  clearPickedLogo();
+  $("#pLogo").value = "";
+  showLogo("");
+});
+
+/* Uploads one prepared image; returns its storage path or throws. */
+async function uploadImage(blob, folder) {
+  // Some phones return PNG even when JPEG is asked for, so go by the
+  // type actually produced.
+  const type = blob.type || "image/jpeg";
+  const ext = { "image/png": "png", "image/webp": "webp" }[type] || "jpg";
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
+  const { error } = await sb.storage.from(PHOTO_BUCKET)
+    .upload(path, blob, { contentType: type, cacheControl: "31536000" });
+  if (error) throw error;
+  return path;
+}
 
 async function loadPlacements() {
   const { data, error } = await sb.from("ns_placements").select("*")
@@ -906,11 +987,11 @@ $("#placementSearch").addEventListener("input", renderPlacements);
 /* Placement preview: both live looks, homepage strip card and track
    record card, markup copied from placements-strip.js. */
 function previewCompanyHTML(p, cls) {
-  if (!p.company) return "";
+  if (!p.company && !p.company_logo) return "";
   const logo = p.company_logo
-    ? `<img class="${cls}-logo" src="${esc(p.company_logo.includes("/") ? p.company_logo : "assets/logos/" + p.company_logo)}" alt="" onerror="this.remove()">`
+    ? `<img class="${cls}-logo" src="${esc(logoSrc(p.company_logo))}" alt="" onerror="this.remove()">`
     : "";
-  return `<p class="${cls}">${logo}<span>${esc(p.company)}</span></p>`;
+  return `<p class="${cls}">${logo}${p.company ? `<span>${esc(p.company)}</span>` : ""}</p>`;
 }
 function previewCardHTML(p) {
   const strip = `<article class="pl-card">` +
@@ -952,7 +1033,7 @@ $("#previewOverlay").addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !$("#previewOverlay").hidden) closePreview();
 });
-$("#placementPreviewBtn").addEventListener("click", () => openPreview({ ...placementPayload(), photo_url: photoBlobUrl || $("#pPhoto").value }));
+$("#placementPreviewBtn").addEventListener("click", () => openPreview({ ...placementPayload(), photo_url: photoBlobUrl || $("#pPhoto").value, company_logo: logoBlobUrl || $("#pLogo").value }));
 
 
 function placementPayload() {
@@ -989,40 +1070,49 @@ $("#placementForm").addEventListener("submit", async (e) => {
     msg.textContent = "The photo is still being prepared. Try again in a moment.";
     return;
   }
+  if ($("#pLogoFile").files.length && !logoBlob) {
+    msg.hidden = false;
+    msg.textContent = "The logo is still being prepared. Try again in a moment.";
+    return;
+  }
   if (payload.published && !photoBlob && !payload.photo_url) {
     msg.hidden = false;
     msg.textContent = "Add a photo before publishing, or untick Published to save it for later.";
     return;
   }
   const id = $("#pId").value;
-  const oldPhoto = payload.photo_url;
+  const old = id ? state.placements.find((x) => x.id === id) : null;
   const saveBtn = e.target.querySelector('button[type="submit"]');
   saveBtn.disabled = true;
   try {
-    let path = "";
-    if (photoBlob) {
-      msg.hidden = false;
-      msg.textContent = "Uploading photo…";
-      // Some phones return PNG even when JPEG is asked for, so go by the
-      // type actually produced.
-      const type = photoBlob.type || "image/jpeg";
-      const ext = { "image/png": "png", "image/webp": "webp" }[type] || "jpg";
-      path = `placements/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
-      const up = await sb.storage.from(PHOTO_BUCKET)
-        .upload(path, photoBlob, { contentType: type, cacheControl: "31536000" });
-      if (up.error) { msg.textContent = "Could not upload the photo: " + up.error.message; return; }
-      payload.photo_url = PHOTO_URL_PREFIX + path;
+    const paths = [];
+    const undo = () => (paths.length ? sb.storage.from(PHOTO_BUCKET).remove(paths) : null);
+    if (photoBlob || logoBlob) { msg.hidden = false; msg.textContent = "Uploading…"; }
+    try {
+      if (photoBlob) {
+        paths.push(await uploadImage(photoBlob, "placements"));
+        payload.photo_url = PHOTO_URL_PREFIX + paths[paths.length - 1];
+      }
+      if (logoBlob) {
+        paths.push(await uploadImage(logoBlob, "placements/logos"));
+        payload.company_logo = PHOTO_URL_PREFIX + paths[paths.length - 1];
+      }
+    } catch (err) {
+      await undo();
+      msg.textContent = "Could not upload the image: " + err.message;
+      return;
     }
     const { error } = id
       ? await sb.from("ns_placements").update(payload).eq("id", id)
       : await sb.from("ns_placements").insert(payload);
     if (error) {
-      if (path) await sb.storage.from(PHOTO_BUCKET).remove([path]);
+      await undo();
       msg.hidden = false;
       msg.textContent = "Could not save: " + error.message;
       return;
     }
-    if (path) await removeUnusedPhoto(oldPhoto);
+    if (old && old.photo_url !== payload.photo_url) await removeUnusedPhoto(old.photo_url);
+    if (old && old.company_logo !== payload.company_logo) await removeUnusedPhoto(old.company_logo);
   } finally { saveBtn.disabled = false; }
   msg.hidden = false;
   msg.textContent = payload.published
@@ -1037,6 +1127,9 @@ function resetPlacementForm() {
   $("#pPhoto").value = "";
   clearPickedPhoto();
   showPhoto("");
+  $("#pLogo").value = "";
+  clearPickedLogo();
+  showLogo("");
   $("#pId").value = "";
   $("#pPublished").checked = true;
   $("#placementFormTitle").textContent = "Add placement";
@@ -1069,7 +1162,9 @@ $("#placementList").addEventListener("click", async (e) => {
     $("#pAfter").value = p.after_text || "";
     $("#pQuote").value = p.quote || "";
     $("#pCompany").value = p.company || "";
+    clearPickedLogo();
     $("#pLogo").value = p.company_logo || "";
+    showLogo(logoSrc(p.company_logo));
     $("#pLinkedin").value = p.linkedin_url || "";
     $("#pSort").value = p.sort_order ?? "";
     $("#pPublished").checked = !!p.published;
@@ -1089,7 +1184,10 @@ $("#placementList").addEventListener("click", async (e) => {
     const gone = state.placements.find((x) => x.id === delBtn.dataset.delPlacement);
     const { error } = await sb.from("ns_placements").delete().eq("id", delBtn.dataset.delPlacement);
     if (error) { alert("Could not delete: " + error.message); return; }
-    if (gone) await removeUnusedPhoto(gone.photo_url);
+    if (gone) {
+      await removeUnusedPhoto(gone.photo_url);
+      await removeUnusedPhoto(gone.company_logo);
+    }
     loadPlacements();
   }
 });

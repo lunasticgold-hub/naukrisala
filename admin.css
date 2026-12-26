@@ -155,3 +155,6 @@ ul.plain li{margin-bottom:8px}
 .photo-pick input[type=file]{flex:1;min-width:0}
 .photo-thumb{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:#e9e9e6}
 .photo-hint{display:block;margin-top:6px;font-size:13px;font-weight:400;color:var(--muted)}
+.logo-thumb{height:44px;width:auto;max-width:110px;object-fit:contain;flex:none}
+.logo-field{margin-bottom:14px}
+.logo-field label{margin-bottom:6px}

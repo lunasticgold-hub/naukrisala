@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261226c">
+<link rel="stylesheet" href="admin.css?v=20261226e">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -300,7 +300,17 @@
             <label>Before<input type="text" id="pBefore" placeholder="e.g. ₹3.2 LPA as HR Executive"></label>
             <label>After<input type="text" id="pAfter" placeholder="e.g. ₹7.7 LPA as Payroll Specialist"></label>
             <label>Company (optional)<input type="text" id="pCompany" placeholder="Company name"></label>
-            <label>Company logo file (in assets/logos)<input type="text" id="pLogo" placeholder="e.g. accenture.svg"></label>
+            <div class="logo-field">
+              <label>Company logo (optional)
+                <input type="hidden" id="pLogo">
+                <span class="photo-pick">
+                  <img id="pLogoThumb" class="logo-thumb" alt="Selected logo" hidden>
+                  <input type="file" id="pLogoFile" accept="image/*">
+                </span>
+                <span class="photo-hint" id="pLogoHint">Upload the logo image. It shows next to the company name.</span>
+              </label>
+              <button class="btn btn-ghost btn-sm" type="button" id="pLogoRemove" hidden>Remove logo</button>
+            </div>
             <label>LinkedIn URL (optional, opens when visitors click the card)<input type="url" id="pLinkedin" placeholder="https://www.linkedin.com/in/..."></label>
             <label>Sort order (lower shows first)<input type="number" id="pSort" step="1" placeholder="e.g. 46"></label>
           </div>
@@ -337,6 +347,6 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261226d"></script>
+<script src="admin.js?v=20261226e"></script>
 </body>
 </html>
