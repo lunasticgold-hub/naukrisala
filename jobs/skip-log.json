@@ -1,6 +1,6 @@
 {
  "aml_total": 1992,
- "eligible": 515,
+ "eligible": 471,
  "skipped": [
   {
    "id": "jb_-5698294980902140936",
@@ -448,14 +448,39 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_6219165785016657887",
+   "title": "US KYC - New Onboarding Analyst",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_772269497211085858",
    "title": "Urgent Hiring| Compliance Executive| WFO| Ahmedabad| 1-5 years",
    "reason": "missing city"
   },
   {
+   "id": "jb_-4818024472127721238",
+   "title": "Culinary Compliance Coordinator",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_ZVJoRE80c3hadk9FeEx6aUFBQUFBQT09OkVzd0JD",
    "title": "12th Dec'26 || Walk-in Drive - Financial Crime Analyst (Noida)",
    "reason": "missing city"
+  },
+  {
+   "id": "js_d2p6X1p6ZEppanVYMFZpUkFBQUFBQT09OkVzd0JD",
+   "title": "Transaction Monitoring( SAR Drafting )",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_Rm9Tcjk5eUFybkhqRDVCZEFBQUFBQT09OkVzd0JD",
+   "title": "Financial Crime Compliance Transaction Monitoring Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_c2a9ffdba3d9",
+   "title": "Business Analyst – Financial Crime Compliance (CDD/KYC & Screening)",
+   "reason": "validThrough already past"
   },
   {
    "id": "js_dllqR19Nc0RhOEZ1ajFJT0FBQUFBQT09OkVzd0JD",
@@ -468,6 +493,46 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_-8358158007857858850",
+   "title": "Lead - Outsourcing Compliance/Senior Lead",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-8362321120652120931",
+   "title": "Senior Product Owner (KYC/AML)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_8550084846112123826",
+   "title": "Risk and Control Enablement Manager Line 1",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_8948625002555762271",
+   "title": "Risk and Fraud Investigator",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-8093046617469166644",
+   "title": "Compliance Manager",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_NERfbWo1NEVLMDhxUTJuY0FBQUFBQT09OkVzd0JD",
+   "title": "Lead Risk & Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_OVNwY1lXWV9PNExCdG9YakFBQUFBQT09OkVzd0JD",
+   "title": "Risk and Compliance - Regulatory Risk Compliance - Specialist 3 - CS - G",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_SzM5YjlKWWVPSl95RG95N0FBQUFBQT09OkVzd0JD",
+   "title": "Risk & Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_b01va2lmN25BX002d0pGd0FBQUFBQT09OkVzd0JD",
    "title": "US End-End KYC Analyst (5-9)",
    "reason": "missing city"
@@ -478,9 +543,134 @@
    "reason": "missing city"
   },
   {
+   "id": "js_NnBuV1d5dkhqbXAzdkJkWEFBQUFBQT09OkVzd0JD",
+   "title": "Lead Risk & Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_RnpJbkJlSHFVYkNsWWN5SkFBQUFBQT09OkVzd0JD",
+   "title": "Senior Risk & Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_SW5OVjB2dWpueV9FdnpSdkFBQUFBQT09OkVzd0JD",
+   "title": "KYC Analyst / KYC Investigator",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_UWlhQUw2eFpiOTFJREhka0FBQUFBQT09OkVzd0JD",
+   "title": "12th Dec'26 Walk-in Drive - Financial Crime Analyst Noida",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_UkxySWJsQlBNWDVmY1RxQUFBQUFBQT09OkVzc0JD",
+   "title": "Team Lead- KYC/ AML, Fraud ,Trust and Safety and",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_WF9oYzNydUFfN0Z4TWRVLUFBQUFBQT09OkVzd0JD",
+   "title": "AML Operations Analyst - AML Quality Control (AML QC)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_WkZuLU1UQU1FMllDU2RFeEFBQUFBQT09OkVzd0JD",
+   "title": "Financial Crime Compliance Analyst - Kolkata",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_X05zQU9xMTVXVXZHZHFuWEFBQUFBQT09OkVzc0JD",
+   "title": "KYC Analyst - Anti Money Laundering Compliance",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_ZHk0Z0tKM0FLM1Fva0V1NUFBQUFBQT09OkVzd0JD",
+   "title": "Experienced Risk & Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_ZURJMFhMMkZhWEVBVGEyNEFBQUFBQT09OkVzd0JD",
+   "title": "Crowe Hiring for AML Analyst  US Transaction Monitoring  Pune",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1375926829654042374",
+   "title": "Software Development Manager, Tax and Account Compliance",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-6883710513840277253",
+   "title": "GFCC Detect/Report Specialist - IV (AML - Transaction Monitoring)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_1252045722086470248",
+   "title": "Business Risk Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_1277645340393515276",
+   "title": "Private Equity Compliance Associate Manager",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_1586541324223111165",
+   "title": "Risk Specialist, AS",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_174165552563538813",
+   "title": "Learning & Development and Quality & Compliance Director",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_2376771617344055782",
+   "title": "Team Member-Transaction screening · Credit Card",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_2717139934478302793",
+   "title": "GFCC Detect/Report Specialist - IV (AML",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_3287054430759416918",
+   "title": "GFCC Detect/Report Specialist - IV (Transaction Monitoring)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_3760239403616342881",
+   "title": "Risk Manager II, CS Compliance",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_4899757431201596663",
+   "title": "Tax Risk Manager, Tax Risk Management",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-8073915463765016093",
+   "title": "Financial Crime Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_6561162245858197545",
+   "title": "Senior Analyst - Financial Crime Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "ent_aml_1210811140",
+   "title": "GFCC Detect/Report Specialist - IV (Transaction Monitoring)",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_-2646724114884817169",
    "title": "Domain Head - FCC (Financial Crime Compliance)",
    "reason": "missing city"
+  },
+  {
+   "id": "jb_-399805405004627864",
+   "title": "Risk Consulting Associate-MAI",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_-4436600534452350704",
@@ -498,6 +688,26 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_-7434715184772319693",
+   "title": "Analyst - AML & Sanctions Screening",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-7932203082988244069",
+   "title": "EDD Reviewer, 1L Financial Crimes Risk, Analyst, Wealth Management",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-7946837204581937408",
+   "title": "Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-8394692096383501215",
+   "title": "SymphonyAI - Functional Consultant - Financial Crime Compliance",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_-8677636756234557329",
    "title": "CLRA Compliance Executive",
    "reason": "missing city"
@@ -513,6 +723,11 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_4423467233053168379",
+   "title": "Invesment Banking Division - Associate, Client Onboarding (Mumbai)",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_7421817509126553413",
    "title": "Analyst I Audit & Compliance",
    "reason": "missing city"
@@ -521,6 +736,11 @@
    "id": "jb_8156659317016641023",
    "title": "Director - India Risk and Compliance Operations",
    "reason": "missing city"
+  },
+  {
+   "id": "ats_aml_0592011662",
+   "title": "Product Management – Risk Product",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_-4143348670667210396",
