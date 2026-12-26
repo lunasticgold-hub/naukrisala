@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261226b">
+<link rel="stylesheet" href="admin.css?v=20261226c">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -261,7 +261,7 @@
     <section id="tab-placements" class="tabpane" hidden>
       <div class="card">
         <h2 id="placementFormTitle">Add placement</h2>
-        <p class="muted">Published placements go live on the homepage strip, the matching course page and the track record page straight away. Company name, logo and LinkedIn URL are all optional. If you add a company, it shows on the card.</p>
+        <p class="muted">Published placements go live on the homepage strip, the matching course page and the track record page straight away. Company name, logo and LinkedIn URL are all optional. If you add a company, it shows on the card. If you add a LinkedIn URL, clicking the card opens it.</p>
         <form id="placementForm">
           <input type="hidden" id="pId">
           <div class="grid2">
@@ -301,7 +301,7 @@
             <label>After<input type="text" id="pAfter" placeholder="e.g. ₹7.7 LPA as Payroll Specialist"></label>
             <label>Company (optional)<input type="text" id="pCompany" placeholder="Company name"></label>
             <label>Company logo file (in assets/logos)<input type="text" id="pLogo" placeholder="e.g. accenture.svg"></label>
-            <label>LinkedIn URL (optional, never shown publicly)<input type="url" id="pLinkedin" placeholder="https://www.linkedin.com/in/..."></label>
+            <label>LinkedIn URL (optional, opens when visitors click the card)<input type="url" id="pLinkedin" placeholder="https://www.linkedin.com/in/..."></label>
             <label>Sort order (lower shows first)<input type="number" id="pSort" step="1" placeholder="e.g. 46"></label>
           </div>
           <label>Quote<textarea id="pQuote" rows="3" placeholder="The learner's own words"></textarea></label>
@@ -337,6 +337,6 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261226b"></script>
+<script src="admin.js?v=20261226c"></script>
 </body>
 </html>

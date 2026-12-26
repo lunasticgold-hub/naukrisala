@@ -5,7 +5,7 @@
    built by tools/build_placements.py from track-record.html) so the
    strip never breaks.
    A company name/logo renders whenever one is saved. The LinkedIn URL is
-   optional and is never sent to visitors (column is not anon-readable).
+   optional; when saved, clicking the card opens it in a new tab.
    Strip behaviour: auto-scrolls left on its own AND stays manually
    scrollable (drag / swipe / keyboard). Auto-scroll pauses only while
    the user is actively dragging or right after an arrow tap, then
@@ -16,7 +16,7 @@
   // company/company_logo are aliased from the public generated columns.
   var COLS = "name,photo_url,track,course,placed_text,jump_text,before_text," +
     "after_text,quote,company:company_public,company_logo:company_logo_public," +
-    "sort_order";
+    "linkedin_url,sort_order";
 
   var sections = document.querySelectorAll('.pl-strip');
   var storiesGrid = document.getElementById('storiesGrid');
@@ -43,11 +43,23 @@
       '<span>' + esc(p.company) + '</span></p>';
   }
 
+  // Whole-card link, only for real linkedin.com addresses.
+  function linkHTML(p) {
+    var u = String(p.linkedin || '').trim();
+    if (!/^https?:\/\/([a-z0-9-]+\.)*linkedin\.com\//i.test(u)) return '';
+    return '<a class="pl-link" href="' + esc(u) + '" target="_blank" ' +
+      'rel="noopener nofollow" draggable="false" aria-label="' +
+      esc(p.name) + ' on LinkedIn (opens in a new tab)"></a>';
+  }
+
   function injectCSS() {
     if (document.getElementById('pl-company-css')) return;
     var st = document.createElement('style');
     st.id = 'pl-company-css';
     st.textContent =
+      '.pl-card,.persona{position:relative}' +
+      '.pl-link{position:absolute;inset:0;border-radius:inherit;z-index:1}' +
+      '.pl-link:focus-visible{outline:3px solid #3252A4;outline-offset:-3px}' +
       '.pl-company{display:flex;align-items:center;justify-content:center;gap:8px;' +
       'margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--ink2,#333)}' +
       '.pl-company-logo{height:20px;width:auto;max-width:90px;object-fit:contain}' +
@@ -63,7 +75,7 @@
         name: r.name, photo: r.photo_url, track: r.track, course: r.course,
         placed: r.placed_text, jump: r.jump_text, before: r.before_text,
         after: r.after_text, quote: r.quote, company: r.company,
-        company_logo: r.company_logo
+        company_logo: r.company_logo, linkedin: r.linkedin_url
       };
     });
   }
@@ -96,7 +108,7 @@
       '<h3 class="pl-name">' + esc(p.name) + '</h3>' +
       (p.after ? '<p class="pl-after">' + esc(p.after) + '</p>' : '') +
       '<p class="pl-meta">' + esc([p.track, p.placed].filter(Boolean).join(' · ')) + '</p>' +
-      companyHTML(p, 'pl-company') +
+      companyHTML(p, 'pl-company') + linkHTML(p) +
       '</article>';
   }
 
@@ -114,7 +126,7 @@
           (p.before && p.after ? '<br>' : '') +
           (p.after ? '<b>After:</b> ' + esc(p.after) : '') + '</p>' : '') +
       (p.quote
-        ? '<p style="margin-top:12px"><em>&ldquo;' + esc(p.quote) + '&rdquo;</em></p>' : '') +
+        ? '<p style="margin-top:12px"><em>&ldquo;' + esc(p.quote) + '&rdquo;</em></p>' : '') + linkHTML(p) +
       '</div>';
   }
 
@@ -205,12 +217,17 @@
         if (e.pointerType === 'touch') { pause(0); return; }
         dragging = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft;
         pause(0);
-        try { track.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
       });
       track.addEventListener('pointermove', function (e) {
         if (!dragging) return;
+        if (!e.buttons) { endDrag(); return; }
         var dx = e.clientX - startX;
         moved = Math.max(moved, Math.abs(dx));
+        // Capture only once it is a drag: capturing on press would send the
+        // click to the track instead of the card link.
+        if (moved > 6 && !track.hasPointerCapture(e.pointerId)) {
+          try { track.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        }
         track.scrollLeft = startLeft - dx;
       });
       function endDrag() {

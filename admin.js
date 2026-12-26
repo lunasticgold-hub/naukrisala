@@ -960,7 +960,7 @@ $("#placementForm").addEventListener("submit", async (e) => {
   const payload = placementPayload();
   if (payload.linkedin_url && !/^https?:\/\/([a-z]+\.)?linkedin\.com\//i.test(payload.linkedin_url)) {
     msg.hidden = false;
-    msg.textContent = "The LinkedIn link must be a LinkedIn URL (linkedin.com). Fix it or clear the field.";
+    msg.textContent = "The LinkedIn link must be a full LinkedIn URL, e.g. https://www.linkedin.com/in/name. Fix it or clear the field.";
     return;
   }
   if ($("#pPhotoFile").files.length && !photoBlob) {
