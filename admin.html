@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261221c">
+<link rel="stylesheet" href="admin.css?v=20261226a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -266,7 +266,14 @@
           <input type="hidden" id="pId">
           <div class="grid2">
             <label>Name<input type="text" id="pName" required placeholder="e.g. Priya S."></label>
-            <label>Photo path or URL<input type="text" id="pPhoto" placeholder="assets/reviews/priya.jpg"></label>
+            <label>Photo
+              <input type="hidden" id="pPhoto">
+              <span class="photo-pick">
+                <img id="pPhotoThumb" class="photo-thumb" alt="Selected photo" hidden>
+                <input type="file" id="pPhotoFile" accept="image/*">
+              </span>
+              <span class="photo-hint" id="pPhotoHint">Upload a photo from your phone or computer. It is cropped to a square.</span>
+            </label>
             <label>Track label<input type="text" id="pTrack" placeholder="e.g. AML &amp; KYC"></label>
             <label>Course page
               <select id="pCourse">
@@ -330,6 +337,6 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261221c"></script>
+<script src="admin.js?v=20261226a"></script>
 </body>
 </html>

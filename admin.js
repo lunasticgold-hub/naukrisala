@@ -770,6 +770,80 @@ $("#leadList").addEventListener("click", async (e) => {
 });
 
 /* ---------- placements ---------- */
+/* Photo upload: the chosen image is cropped to a square JPEG in the browser
+   (which also strips location data), stored in the public "site-photos"
+   bucket on save, and its URL is saved on the placement. */
+const PHOTO_BUCKET = "site-photos";
+const PHOTO_URL_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/`;
+const PHOTO_SIZE = 480;
+const PHOTO_HINT = $("#pPhotoHint").textContent;
+let photoBlob = null;
+let photoBlobUrl = "";
+let photoPick = 0;
+
+function showPhoto(src) {
+  const img = $("#pPhotoThumb");
+  img.hidden = !src;
+  if (src) img.src = src; else img.removeAttribute("src");
+}
+function clearPickedPhoto() {
+  photoPick++;
+  photoBlob = null;
+  if (photoBlobUrl) URL.revokeObjectURL(photoBlobUrl);
+  photoBlobUrl = "";
+  $("#pPhotoFile").value = "";
+  $("#pPhotoHint").textContent = PHOTO_HINT;
+}
+async function squareJpeg(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = PHOTO_SIZE;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, PHOTO_SIZE, PHOTO_SIZE);
+    // Portrait photos: crop from nearer the top so faces are not cut off.
+    ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 4,
+      side, side, 0, 0, PHOTO_SIZE, PHOTO_SIZE);
+    const blob = await new Promise((done) => canvas.toBlob(done, "image/jpeg", 0.88));
+    if (!blob) throw new Error("no image");
+    return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+/* Removes an uploaded photo no placement uses any more. Photos that ship
+   with the site (assets/reviews/...) are never touched. */
+async function removeUnusedPhoto(url) {
+  if (!url || !url.startsWith(PHOTO_URL_PREFIX)) return;
+  const { data, error } = await sb.from("ns_placements").select("id").eq("photo_url", url).limit(1);
+  if (error || data.length) return;
+  await sb.storage.from(PHOTO_BUCKET).remove([url.slice(PHOTO_URL_PREFIX.length)]);
+}
+$("#pPhotoFile").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) { clearPickedPhoto(); showPhoto($("#pPhoto").value); return; }
+  const pick = ++photoPick;
+  photoBlob = null;
+  $("#pPhotoHint").textContent = "Preparing photo…";
+  try {
+    const blob = await squareJpeg(file);
+    if (pick !== photoPick) return;
+    if (photoBlobUrl) URL.revokeObjectURL(photoBlobUrl);
+    photoBlob = blob;
+    photoBlobUrl = URL.createObjectURL(blob);
+    showPhoto(photoBlobUrl);
+    $("#pPhotoHint").textContent = "Photo ready. It uploads when you save the placement.";
+  } catch (err) {
+    if (pick !== photoPick) return;
+    clearPickedPhoto();
+    showPhoto($("#pPhoto").value);
+    $("#pPhotoHint").textContent = "That file could not be opened as a photo. Please choose a JPG or PNG.";
+  }
+});
+
 async function loadPlacements() {
   const { data, error } = await sb.from("ns_placements").select("*")
     .order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(300);
@@ -864,7 +938,7 @@ $("#previewOverlay").addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !$("#previewOverlay").hidden) closePreview();
 });
-$("#placementPreviewBtn").addEventListener("click", () => openPreview(placementPayload()));
+$("#placementPreviewBtn").addEventListener("click", () => openPreview({ ...placementPayload(), photo_url: photoBlobUrl || $("#pPhoto").value }));
 
 
 function placementPayload() {
@@ -896,11 +970,42 @@ $("#placementForm").addEventListener("submit", async (e) => {
     msg.textContent = "The proof link must be a LinkedIn URL (linkedin.com). Fix it or clear the field.";
     return;
   }
+  if ($("#pPhotoFile").files.length && !photoBlob) {
+    msg.hidden = false;
+    msg.textContent = "The photo is still being prepared. Try again in a moment.";
+    return;
+  }
+  if (payload.published && !photoBlob && !payload.photo_url) {
+    msg.hidden = false;
+    msg.textContent = "Add a photo before publishing, or untick Published to save it for later.";
+    return;
+  }
   const id = $("#pId").value;
-  const { error } = id
-    ? await sb.from("ns_placements").update(payload).eq("id", id)
-    : await sb.from("ns_placements").insert(payload);
-  if (error) { msg.hidden = false; msg.textContent = "Could not save: " + error.message; return; }
+  const oldPhoto = payload.photo_url;
+  const saveBtn = e.target.querySelector('button[type="submit"]');
+  saveBtn.disabled = true;
+  try {
+    let path = "";
+    if (photoBlob) {
+      msg.hidden = false;
+      msg.textContent = "Uploading photo…";
+      path = `placements/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.jpg`;
+      const up = await sb.storage.from(PHOTO_BUCKET)
+        .upload(path, photoBlob, { contentType: "image/jpeg", cacheControl: "31536000" });
+      if (up.error) { msg.textContent = "Could not upload the photo: " + up.error.message; return; }
+      payload.photo_url = PHOTO_URL_PREFIX + path;
+    }
+    const { error } = id
+      ? await sb.from("ns_placements").update(payload).eq("id", id)
+      : await sb.from("ns_placements").insert(payload);
+    if (error) {
+      if (path) await sb.storage.from(PHOTO_BUCKET).remove([path]);
+      msg.hidden = false;
+      msg.textContent = "Could not save: " + error.message;
+      return;
+    }
+    if (path) await removeUnusedPhoto(oldPhoto);
+  } finally { saveBtn.disabled = false; }
   msg.hidden = false;
   msg.textContent = payload.published
     ? "Placement saved and live on the website."
@@ -914,6 +1019,9 @@ $("#placementForm").addEventListener("submit", async (e) => {
 
 function resetPlacementForm() {
   $("#placementForm").reset();
+  $("#pPhoto").value = "";
+  clearPickedPhoto();
+  showPhoto("");
   $("#pId").value = "";
   $("#pPublished").checked = true;
   $("#placementFormTitle").textContent = "Add placement";
@@ -935,7 +1043,9 @@ $("#placementList").addEventListener("click", async (e) => {
     if (!p) return;
     $("#pId").value = p.id;
     $("#pName").value = p.name || "";
+    clearPickedPhoto();
     $("#pPhoto").value = p.photo_url || "";
+    showPhoto(p.photo_url);
     $("#pTrack").value = p.track || "";
     $("#pCourse").value = p.course || "";
     $("#pPlaced").value = p.placed_text || "";
@@ -961,8 +1071,10 @@ $("#placementList").addEventListener("click", async (e) => {
   }
   if (delBtn) {
     if (!confirm("Delete this placement? It will come off the website. This cannot be undone.")) return;
+    const gone = state.placements.find((x) => x.id === delBtn.dataset.delPlacement);
     const { error } = await sb.from("ns_placements").delete().eq("id", delBtn.dataset.delPlacement);
     if (error) { alert("Could not delete: " + error.message); return; }
+    if (gone) await removeUnusedPhoto(gone.photo_url);
     loadPlacements();
   }
 });

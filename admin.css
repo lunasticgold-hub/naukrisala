@@ -149,3 +149,9 @@ ul.plain li{margin-bottom:8px}
 .persona-company{display:flex;align-items:center;gap:8px;margin:0 0 10px;
   font-size:14px;font-weight:600;color:#333}
 .persona-company-logo{height:22px;width:auto;max-width:110px;object-fit:contain}
+
+/* Placement photo upload (26 Dec 2026) */
+.photo-pick{display:flex;align-items:center;gap:12px}
+.photo-pick input[type=file]{flex:1;min-width:0}
+.photo-thumb{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:#e9e9e6}
+.photo-hint{display:block;margin-top:6px;font-size:13px;font-weight:400;color:var(--muted)}
