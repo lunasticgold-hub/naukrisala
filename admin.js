@@ -860,11 +860,8 @@ function renderPlacements() {
   const live = state.placements.filter((p) => p.published).length;
   $("#placementCount").textContent = `${rows.length} placements (${live} published)`;
   $("#placementList").innerHTML = rows.map((p) => {
-    const hasProof = !!(p.linkedin_url && p.linkedin_url.trim());
     const companyNote = p.company
-      ? (hasProof
-        ? `<span class="pill green">Company live: ${esc(p.company)}</span>`
-        : `<span class="pill amber">Company hidden (no LinkedIn proof): ${esc(p.company)}</span>`)
+      ? `<span class="pill green">Company: ${esc(p.company)}</span>`
       : `<span class="pill">No company</span>`;
     return `<div class="row"><h3>${esc(p.name)}</h3>
       <p>${esc(p.track || "")} · ${esc(p.placed_text || "")} · ${esc(p.after_text || "")}</p>
@@ -886,10 +883,9 @@ function renderPlacements() {
 $("#placementSearch").addEventListener("input", renderPlacements);
 
 /* Placement preview: both live looks, homepage strip card and track
-   record card, markup copied from placements-strip.js, proof rule applied. */
+   record card, markup copied from placements-strip.js. */
 function previewCompanyHTML(p, cls) {
-  const hasProof = !!(p.linkedin_url && String(p.linkedin_url).trim());
-  if (!p.company || !hasProof) return "";
+  if (!p.company) return "";
   const logo = p.company_logo
     ? `<img class="${cls}-logo" src="${esc(p.company_logo.includes("/") ? p.company_logo : "assets/logos/" + p.company_logo)}" alt="" onerror="this.remove()">`
     : "";
@@ -920,13 +916,10 @@ function previewCardHTML(p) {
     `<p class="preview-where">Track record page</p>${persona}`;
 }
 function openPreview(p) {
-  const hasProof = !!(p.linkedin_url && String(p.linkedin_url).trim());
   $("#previewCard").innerHTML = previewCardHTML(p);
   $("#previewNote").textContent = !p.published
     ? "Unpublished: this card is not on the website."
-    : (p.company && !hasProof
-      ? "Company is hidden until a LinkedIn proof URL is saved."
-      : "");
+    : "";
   $("#previewOverlay").hidden = false;
   $("#previewClose").focus();
 }
@@ -967,7 +960,7 @@ $("#placementForm").addEventListener("submit", async (e) => {
   const payload = placementPayload();
   if (payload.linkedin_url && !/^https?:\/\/([a-z]+\.)?linkedin\.com\//i.test(payload.linkedin_url)) {
     msg.hidden = false;
-    msg.textContent = "The proof link must be a LinkedIn URL (linkedin.com). Fix it or clear the field.";
+    msg.textContent = "The LinkedIn link must be a LinkedIn URL (linkedin.com). Fix it or clear the field.";
     return;
   }
   if ($("#pPhotoFile").files.length && !photoBlob) {
@@ -1010,9 +1003,6 @@ $("#placementForm").addEventListener("submit", async (e) => {
   msg.textContent = payload.published
     ? "Placement saved and live on the website."
     : "Placement saved as unpublished (not on the website).";
-  if (payload.company && !payload.linkedin_url) {
-    msg.textContent += " Company is hidden until a LinkedIn proof URL is added.";
-  }
   resetPlacementForm();
   loadPlacements();
 });

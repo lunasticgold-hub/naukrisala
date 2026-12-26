@@ -4,9 +4,8 @@
    rows, rendering falls back to window.NS_PLACEMENTS (placements.js,
    built by tools/build_placements.py from track-record.html) so the
    strip never breaks.
-   PROOF RULE: a company name/logo renders ONLY when the entry also has
-   a LinkedIn proof URL stored (has_linkedin_proof). The proof URL itself
-   is never sent to anonymous visitors (column is not anon-readable).
+   A company name/logo renders whenever one is saved. The LinkedIn URL is
+   optional and is never sent to visitors (column is not anon-readable).
    Strip behaviour: auto-scrolls left on its own AND stays manually
    scrollable (drag / swipe / keyboard). Auto-scroll pauses only while
    the user is actively dragging or right after an arrow tap, then
@@ -14,12 +13,10 @@
 (function () {
   var SUPABASE_URL = "https://ccibsfsnnyqdazomwrbw.supabase.co";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNjaWJzZnNubnlxZGF6b213cmJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzM3NzYsImV4cCI6MjExMDQwOTc3Nn0.bvVwkLeM6lIVLRfmjSeQ6qPY3SBo5mvMOVV7H1KAzvg";
-  // company/company_logo are aliased from proof-gated generated columns:
-  // the database itself returns NULL for them unless a LinkedIn proof
-  // URL is stored, so an unproven company never reaches the browser.
+  // company/company_logo are aliased from the public generated columns.
   var COLS = "name,photo_url,track,course,placed_text,jump_text,before_text," +
     "after_text,quote,company:company_public,company_logo:company_logo_public," +
-    "has_linkedin_proof,sort_order";
+    "sort_order";
 
   var sections = document.querySelectorAll('.pl-strip');
   var storiesGrid = document.getElementById('storiesGrid');
@@ -31,10 +28,10 @@
     });
   }
 
-  // Company block renders only with proof. Logo is optional and hides
+  // Logo is optional and hides
   // itself if the file is missing, so a bad filename never breaks a card.
   function companyHTML(p, cls) {
-    if (!p.company || !p.hasProof) return '';
+    if (!p.company) return '';
     var logo = '';
     if (p.company_logo && /^[a-z0-9._\/-]+$/i.test(p.company_logo)) {
       var src = p.company_logo.indexOf('/') !== -1
@@ -66,7 +63,7 @@
         name: r.name, photo: r.photo_url, track: r.track, course: r.course,
         placed: r.placed_text, jump: r.jump_text, before: r.before_text,
         after: r.after_text, quote: r.quote, company: r.company,
-        company_logo: r.company_logo, hasProof: r.has_linkedin_proof === true
+        company_logo: r.company_logo
       };
     });
   }
