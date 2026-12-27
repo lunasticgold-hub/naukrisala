@@ -1,6 +1,6 @@
 {
- "aml_total": 1992,
- "eligible": 471,
+ "aml_total": 1956,
+ "eligible": 458,
  "skipped": [
   {
    "id": "jb_-5698294980902140936",
@@ -433,9 +433,49 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_6551777210889546766",
+   "title": "US KYC - New Onboarding Analyst",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_YzgzdXd6R2VNeXBaTWMzZEFBQUFBQT09OkVzd0JD",
    "title": "Trade & Compliance Analyst II",
    "reason": "missing city"
+  },
+  {
+   "id": "js_RHI1ME4wYkE5VmFTakJaNkFBQUFBQT09OkVzd0JD",
+   "title": "Financial Crime Compliance, Manager - Gurgaon, India | Gurgaon, IN",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_3626292962283427365",
+   "title": "ET Risk and Compliance - Policy and Standards Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_5501792241595620479",
+   "title": "Manager CDD/ Commercial Due Diligence",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_4951107797077902933",
+   "title": "US KYC - New Onboarding Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_R2dET0xSQ2p0cEFqVXlYSkFBQUFBQT09OkVzc0JD",
+   "title": "GFCC Detect/Report Specialist - IV (AML - Transaction Monitoring)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_U01RX1lweHBMQ1JzdXV2eEFBQUFBQT09OkVzd0JD",
+   "title": "Financial Crime Intelligence: DTM Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_ZWxGRmVaVU95RERPR3hidkFBQUFBQT09OkVzd0JD",
+   "title": "Analyst-Compliance | Gurgaon, IN",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_-1543552881148774975",
@@ -443,9 +483,29 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_-8249961788679734267",
+   "title": "Ops Risk and Control Analyst - Associate",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_4878231376974695861",
+   "title": "Compliance/MLRO Specialist India",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_-5789340115456745796",
    "title": "AML Analyst| Thrissur",
    "reason": "missing city"
+  },
+  {
+   "id": "brw_0425227253",
+   "title": "Compliance Officer Governance",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "brw_2277355",
+   "title": "Onboarding Officer - Video KYC_Digital Banking Kotak 811-VKYC_Noida",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_6219165785016657887",
@@ -475,11 +535,6 @@
   {
    "id": "js_Rm9Tcjk5eUFybkhqRDVCZEFBQUFBQT09OkVzd0JD",
    "title": "Financial Crime Compliance Transaction Monitoring Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_c2a9ffdba3d9",
-   "title": "Business Analyst – Financial Crime Compliance (CDD/KYC & Screening)",
    "reason": "validThrough already past"
   },
   {
@@ -560,11 +615,6 @@
   {
    "id": "js_UWlhQUw2eFpiOTFJREhka0FBQUFBQT09OkVzd0JD",
    "title": "12th Dec'26 Walk-in Drive - Financial Crime Analyst Noida",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_UkxySWJsQlBNWDVmY1RxQUFBQUFBQT09OkVzc0JD",
-   "title": "Team Lead- KYC/ AML, Fraud ,Trust and Safety and",
    "reason": "validThrough already past"
   },
   {
@@ -868,19 +918,9 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_TGxjaDFwWTBvWFZXTXdWZ0FBQUFBQT09OkVzd0JD",
-   "title": "Assistant Vice President - KYC Client Support Group",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_XzNTbEI1WnA5NnY3YXg2QkFBQUFBQT09OkVzd0JD",
    "title": "Compliance Analyst and KYC/AML Specialist",
    "reason": "missing city"
-  },
-  {
-   "id": "js_bUxwd2hFVE5GSkV0MDlzdUFBQUFBQT09OkVzd0JD",
-   "title": "Associate Director / Director – Financial Crime Compliance -Gurgaon/Bangalore/Pune/Mumbai",
-   "reason": "validThrough already past"
   },
   {
    "id": "jb_-1551482817074581142",
@@ -905,11 +945,6 @@
   {
    "id": "jb_4530407885036871235",
    "title": "Associate Compliance Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_S1N5RmdGM2ZsM0wzQW93VkFBQUFBQT09OkVzd0JD",
-   "title": "Analyst - Ethics & Independence - Risk & Compliance",
    "reason": "validThrough already past"
   },
   {
@@ -1045,11 +1080,6 @@
   {
    "id": "jb_-9069122081304867905",
    "title": "Compliance Manager",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_OWpnRGNlQld1LXExSi1aTEFBQUFBQT09OkVzd0JD",
-   "title": "Transaction Monitoring Analyst - TBML",
    "reason": "validThrough already past"
   },
   {
@@ -2418,11 +2448,6 @@
    "reason": "missing city"
   },
   {
-   "id": "js_VmlBUDFhVXpZYnFidzdiY0FBQUFBQT09OkVzd0JD",
-   "title": "AI Risk & Compliance Specialist",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_WTZFZzRsUU5NdG9VNUdkVUFBQUFBQT09OkVzd0JD",
    "title": "Risk Testing Analyst",
    "reason": "missing company"
@@ -3068,11 +3093,6 @@
    "reason": "missing city"
   },
   {
-   "id": "sp_5e08f3a02d59",
-   "title": "Transaction Monitoring Analyst",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "sp_ae3244e4a252",
    "title": "Financial Crime and Risk Analyst",
    "reason": "validThrough already past"
@@ -3085,11 +3105,6 @@
   {
    "id": "sp_d6afeb2e568a",
    "title": "Financial Crime Risk Management Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "sp_eyJqb2JfdGl0bGUiOiJDb21wbGlhbmNlLUh5ZGVy",
-   "title": "Compliance-Hyderabad-Analyst-Financial Crime Controls",
    "reason": "validThrough already past"
   },
   {
@@ -3898,11 +3913,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_UXM3NkVWY2tPb3VNT01NcUFBQUFBQT09OkVzc0JD",
-   "title": "Associate- New role- Lending Compliance",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_WUV0ZUJKSGh5bkQwc0ZjV0FBQUFBQT09OkVzd0JD",
    "title": "Senior Transaction Monitoring Analyst",
    "reason": "validThrough already past"
@@ -4130,11 +4140,6 @@
   {
    "id": "jb_9021295689809249018",
    "title": "Stay in Compliance Lead-GCS",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_M3E3OFFMYnJqZmF0RGtzRUFBQUFBQT09OkVzd0JD",
-   "title": "Legal & Compliance (AML/KYC) | 6-11 Years PQE | Mumbai",
    "reason": "validThrough already past"
   },
   {
@@ -4798,21 +4803,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "sp_eyJqb2JfdGl0bGUiOiJBTUwgfHwgVHJhbnNhY3Rp",
-   "title": "AML || Transaction Monitoring || 3-8 Years || Chennai & Hyderabad",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_ZVJwaFZTamx5Ml8xcjROaEFBQUFBQT09OkVzd0JD",
-   "title": "Senior Risk and Compliance Specialist - FRTB (Mumbai)",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_dXEyMy1DREk4RGU1TjU1NUFBQUFBQT09OkVzd0JD",
-   "title": "Financial Crime, AML & KYC Analyst (Pune - Work Onsite)",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_MF9yM204OHgtT0t2M0wwSkFBQUFBQT09OkVzd0JD",
    "title": "Associate KYC Analyst Lucknow Gomti Nagar",
    "reason": "validThrough already past"
@@ -5063,54 +5053,14 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_MFlWY1lrMHBJV1A2U21zOEFBQUFBQT09OkVzd0JD",
-   "title": "KYC Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_SVp4M3U2U1dzR1BkN1lPRUFBQUFBQT09OkVzd0JD",
-   "title": "KYC and Credit/Business Support Analyst",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_WnhaNURKUkN1NWFTUWZKdUFBQUFBQT09OkVzd0JD",
    "title": "Legal & Compliance Specialist",
    "reason": "missing city"
   },
   {
-   "id": "js_X1pEMEs3NnM5VXNoWEdscUFBQUFBQT09OkVzd0JD",
-   "title": "Kyc Analyst",
-   "reason": "missing city"
-  },
-  {
-   "id": "js_a1FSQ1N1Z0RvWWtYTlJqeEFBQUFBQT09OkVzd0JD",
-   "title": "Senior Consultant- Risk KYC, CLM (India)",
-   "reason": "missing city"
-  },
-  {
-   "id": "js_alNGOUZEOURSMTRhanZLeUFBQUFBQT09OkVzd0JD",
-   "title": "Fund Services Kyc/aml Senior Analyst Ahmedabad",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_dldhYl8xeWVSNl80N092bEFBQUFBQT09OkVzd0JD",
-   "title": "Import Trade Compliance Analyst (Virtual, Texas, United States)",
-   "reason": "missing company"
-  },
-  {
-   "id": "js_SFdIWXF6RjNjU2RabHp5VkFBQUFBQT09OkVzd0JD",
-   "title": "KYC on boarding",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "brw_2217361",
    "title": "Team Member - AML-SUPPORT SERVICES-Compliance",
    "reason": "validThrough already past"
-  },
-  {
-   "id": "js_cnVOdDlPVTU1ODJhUWdaSUFBQUFBQT09OkVzd0JD",
-   "title": "Compliance Analyst, License Management (Regulatory Applications & Renewals)",
-   "reason": "missing company"
   },
   {
    "id": "brw_2271753",
@@ -5218,11 +5168,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_RFN1T09mMHc3Z3k0cGNLS0FBQUFBQT09OkVzc0JD",
-   "title": "Financial Analyst ( Compliance Testing ) (Chennai)",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_VEtjNkxIekE1OS1ERGsyRkFBQUFBQT09OkVzd0JD",
    "title": "Anti Money Laundering",
    "reason": "validThrough already past"
@@ -5288,44 +5233,14 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_N1ZCV1BENmhxN3F0ZWRyY0FBQUFBQT09OkVzd0JD",
-   "title": "reputed company CONTROLS AND COMPLIANCE ANALYST-(REMOTE)",
-   "reason": "missing company"
-  },
-  {
    "id": "js_YWZFTVBVZkNsOFluSlkwZEFBQUFBQT09OkVzd0JD",
    "title": "Specialist - AML/KYC - GIFT City",
    "reason": "validThrough already past"
   },
   {
-   "id": "js_ajFMT0d0RWZPSEVWRWlxWUFBQUFBQT09OkVzd0JD",
-   "title": "Specialist II – Finance Controls, Compliance & Risk (Business Process)",
-   "reason": "missing city"
-  },
-  {
    "id": "js_b1BsbjlIWnh4T01SaGtyRUFBQUFBQT09OkVzd0JD",
    "title": "FCI : Digital Transaction Monitoring Analyst",
    "reason": "validThrough already past"
-  },
-  {
-   "id": "js_dWJXOU1lWE0tRHJrNTZCMEFBQUFBQT09OkVzd0JD",
-   "title": "IN Transaction Monitoring Analyst",
-   "reason": "missing city"
-  },
-  {
-   "id": "js_d2Z2MHdHSVlPY1hjeVZfcUFBQUFBQT09OkVzd0JD",
-   "title": "Analyst-Risk Management (KYC Operations-Quality Assurance) (Gurugram)",
-   "reason": "missing city"
-  },
-  {
-   "id": "js_dS1MeXNNamFmR0ZJUTdZekFBQUFBQT09OkVzd0JD",
-   "title": "Compliance Analyst(German Speaking) (Pune)",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_e754279e90ca",
-   "title": "IN Transaction Monitoring Analyst",
-   "reason": "missing city"
   },
   {
    "id": "brw_2270808",
@@ -5388,16 +5303,6 @@
    "reason": "missing city"
   },
   {
-   "id": "js_LURRcGFnWEhiNHd2Q0pJVEFBQUFBQT09OkVzd0JD",
-   "title": "Opening For  AML/KYC (Hyderabad)",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_M0xPWjFfUVJRUncwcmFfWEFBQUFBQT09OkVzd0JD",
-   "title": "Jr Regulatory Compliance Analyst (Chennai)",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_bEw2aGdYWHpaMnd4OUpobkFBQUFBQT09OkVzd0JD",
    "title": "AML Compliance Analyst",
    "reason": "validThrough already past"
@@ -5451,11 +5356,6 @@
    "id": "jb_2355846480823960200",
    "title": "Senior Manager - GL Risk",
    "reason": "missing city"
-  },
-  {
-   "id": "js_REp6UXpvSTR2MlRKTU9ZekFBQUFBQT09OkVzd0JD",
-   "title": "AML Transaction Monitoring Analyst  L1/L2",
-   "reason": "validThrough already past"
   },
   {
    "id": "js_VEFpUl9HNnh0MlZVOEpGSUFBQUFBQT09OkVzd0JD",
@@ -5740,11 +5640,6 @@
   {
    "id": "ent_aml_3100801221",
    "title": "Senior Analyst- Financial Crime Training",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "ats_aml_3310562555",
-   "title": "Product Manager (Transaction Monitoring)",
    "reason": "validThrough already past"
   },
   {
@@ -7063,11 +6958,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_RmwwZWUzZWQ2TWJ0X2M5a0FBQUFBQT09OkVzd0JD",
-   "title": "KYC Manager",
-   "reason": "missing city"
-  },
-  {
    "id": "js_U2RlcUJfUXFFWlJyLXEzTUFBQUFBQT09OkVzd0JD",
    "title": "KYC Analyst (Transaction Due Diligence), NCT",
    "reason": "missing city"
@@ -7111,11 +7001,6 @@
    "id": "jb_2194013633180780972",
    "title": "Manager - Financial Controllership & Compliance",
    "reason": "validThrough already past"
-  },
-  {
-   "id": "sp_eyJqb2JfdGl0bGUiOiJBbmFseXN0IEN1c3RvbWVy",
-   "title": "Analyst Customer Alert/Enhanced Due Diligence",
-   "reason": "missing city"
   },
   {
    "id": "jb_-1356413640232013894",
