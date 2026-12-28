@@ -1,6 +1,6 @@
 {
  "aml_total": 1956,
- "eligible": 458,
+ "eligible": 447,
  "skipped": [
   {
    "id": "jb_-5698294980902140936",
@@ -423,14 +423,69 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_-5003981390237966043",
+   "title": "Lennox - Analyst - IT Risk & Compliance",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1542101622627029505",
+   "title": "Compliance Analyst - Cybersecurity GRC",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-3250284592622549037",
+   "title": "Manager · Loan IQ · Compliance Operations & Controls Business Analysis",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_Njd2NWhYemVLNGtFWm9UZ0FBQUFBQT09OkVzd0JD",
+   "title": "Financial Crime Compliance Specialist - Transaction Monitoring",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_RGtXLXdaSkpGWlV0UkFibUFBQUFBQT09OkVzd0JD",
+   "title": "Analyst, Transaction Surveillance, Legal Compliance And Secretariat",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_dWFsRXk1NmxEM2VrbXpRNkFBQUFBQT09OkVzd0JD",
    "title": "KYC Operations Analyst 1",
    "reason": "missing city"
   },
   {
+   "id": "js_b94466afadce",
+   "title": "Specialist/Senior Specialist – KYC – Legal & Compliance",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_eGc2ZzlYcXBFbDVKRktnUkFBQUFBQT09OkVzd0JD",
+   "title": "Transaction Monitoring,",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-2854562283729903767",
+   "title": "Analyst, Compliance (Resolutions)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_Q2s2RzY3VDl1MVhlSWRuVUFBQUFBQT09OkVzd0JD",
+   "title": "Business Analyst Financial Crime Compliance (CDD/KYC & Screening)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_VjJteWlZS2dJMHh5MkJCbEFBQUFBQT09OkVzd0JD",
+   "title": "Assistant Manager- KYC Due Diligence Trainer",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_Y0lxUk5wcm45UUt4TlcxaEFBQUFBQT09OkVzd0JD",
    "title": "Team Lead- KYC/ AML, Fraud ,Trust and Safety and",
    "reason": "missing city"
+  },
+  {
+   "id": "js_eC1fR0ZsaFhaRWhDV1VDS0FBQUFBQT09OkVzd0JD",
+   "title": "Hiring Analyst For KYC/AML",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_6551777210889546766",
