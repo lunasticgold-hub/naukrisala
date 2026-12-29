@@ -1,6 +1,6 @@
 {
- "aml_total": 1956,
- "eligible": 447,
+ "aml_total": 1957,
+ "eligible": 443,
  "skipped": [
   {
    "id": "jb_-5698294980902140936",
@@ -421,6 +421,31 @@
    "id": "jb_7858962735008337617",
    "title": "Senior Executive - Quality Compliance Analyst",
    "reason": "missing city"
+  },
+  {
+   "id": "js_NkdfdGNMMWdlTUpiVzBkRUFBQUFBQT09OkVzd0JD",
+   "title": "PARTNER CONSULTANT - AML / KYC Operations",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_SHhCZEpBS0RVVkZqc1l0T0FBQUFBQT09OkVzd0JD",
+   "title": "KYC Corporate Onboarding Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_M2RCX3pqSndoN3VCTTQxNkFBQUFBQT09OkVzd0JD",
+   "title": "Aml And Kyc Analyst (Navi Mumbai)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_Qlh2bmFRTkFqX1pWNk5NakFBQUFBQT09OkVzd0JD",
+   "title": "Governance Analyst / Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_eTFVclIwY1VlRXc1OGVDaEFBQUFBQT09OkVzd0JD",
+   "title": "FCC Compliance Analyst (Navi Mumbai)",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_-5003981390237966043",
