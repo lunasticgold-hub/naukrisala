@@ -1194,6 +1194,7 @@ $("#placementList").addEventListener("click", async (e) => {
 
 /* ---------- links ---------- */
 const LINKS = [
+  ["Publisher sample guide", "PDF guide", "https://naukrisala.in/guides/naukrisala-publisher-sample-guide.pdf"],
   ["Content calendar (60-post plan)", "Google Sheet", "https://docs.google.com/spreadsheets/d/1HhZbQz_-6Zk4Ayura7CByiXC93aNw9DBz7lN5J_GDWk"],
   ["SEO tracker", "Google Sheet", "https://docs.google.com/spreadsheets/d/1a_0aVufzUa50ionxYshEoKNDGgKYV-u5GXwyWYlmsdI"],
   ["Search Console", "naukrisala.in property", "https://search.google.com/search-console"],
