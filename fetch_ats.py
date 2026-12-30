@@ -54,7 +54,7 @@ TRACK_FILTERS = {
 TRACK_LABELS = {
     "aml-kyc": "AML & KYC Analyst", "servicenow": "ServiceNow Developer",
     "data-science-ai": "Data Science & AI Engineering",
-    "stom": "STOM — Service Transition & Ops", "power-bi": "Power BI Developer",
+    "stom": "STOM: Service Transition & Ops", "power-bi": "Power BI Developer",
     "data-analyst": "Data Analyst", "workday": "Workday Consultant",
     "python-fullstack": "Full Stack Python",
     "java-fullstack": "Full Stack Java Developer",

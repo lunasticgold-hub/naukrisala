@@ -16,7 +16,7 @@ COURSES = [
     ("aml-kyc", "AML & KYC Analyst", "AML KYC analyst"),
     ("servicenow", "ServiceNow Developer", "ServiceNow developer"),
     ("data-science-ai", "Data Science & AI Engineering", "data scientist machine learning"),
-    ("stom", "STOM — Service Transition & Ops", "IT service management"),
+    ("stom", "STOM: Service Transition & Ops", "IT service management"),
     ("power-bi", "Power BI Developer", "Power BI developer"),
     ("data-analyst", "Data Analyst", "data analyst"),
     ("workday", "Workday Consultant", "Workday consultant"),

@@ -37,7 +37,7 @@ TRACKS = [
             "due diligence", "cdd", "edd", "sanctions", "fraud"]),
     ("servicenow", "ServiceNow Developer", ["ServiceNow developer jobs in India"], 1, None),
     ("data-science-ai", "Data Science & AI Engineering", ["data scientist machine learning jobs in India"], 1, None),
-    ("stom", "STOM — Service Transition & Ops", ["IT service management jobs in India"], 1, None),
+    ("stom", "STOM: Service Transition & Ops", ["IT service management jobs in India"], 1, None),
     ("power-bi", "Power BI Developer", ["Power BI developer jobs in India"], 1, None),
     ("data-analyst", "Data Analyst", ["data analyst jobs in India"], 1, None),
     ("workday", "Workday Consultant", ["Workday consultant jobs in India"], 1, None),

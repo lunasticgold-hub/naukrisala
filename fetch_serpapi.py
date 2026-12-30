@@ -29,7 +29,7 @@ TRACKS = [
             "due diligence", "sanctions", "fraud"]),
     ("servicenow", "ServiceNow Developer", ["ServiceNow developer"], 5, None),
     ("data-science-ai", "Data Science & AI Engineering", ["data scientist machine learning"], 5, None),
-    ("stom", "STOM — Service Transition & Ops", ["IT service management"], 5, None),
+    ("stom", "STOM: Service Transition & Ops", ["IT service management"], 5, None),
     ("power-bi", "Power BI Developer", ["Power BI developer"], 5, None),
     ("data-analyst", "Data Analyst", ["data analyst"], 5, None),
     ("workday", "Workday Consultant", ["Workday consultant"], 5, None),

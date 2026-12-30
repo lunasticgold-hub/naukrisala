@@ -24,7 +24,7 @@ TRACKS = [
     ("data-science-ai", "Data Science & AI Engineering",
      ['"data scientist"', '"machine learning"'], ["it"],
      ["data scientist", "machine learning", "ml engineer", "ai engineer", "deep learning"]),
-    ("stom", "STOM — Service Transition & Ops", ['"service management"'], ["it"],
+    ("stom", "STOM: Service Transition & Ops", ['"service management"'], ["it"],
      ["service management", "itsm", "itil", "service transition"]),
     ("power-bi", "Power BI Developer", ['"Power BI"'], ["it"], ["power bi", "powerbi"]),
     ("data-analyst", "Data Analyst", ['"data analyst"'], ["it"],
