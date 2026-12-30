@@ -1,0 +1,7 @@
+# NaukriSala website Supabase project config (Part 1 addition).
+# The publisher function does its OWN API-key check, so Supabase's built-in
+# JWT/login check must be OFF for this function only. Without this, CRM and
+# builder calls (which send a publisher key, not a user login token) would
+# be rejected before the function runs. All other functions keep defaults.
+[functions.publisher]
+verify_jwt = false

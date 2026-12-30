@@ -225,6 +225,7 @@ $("#tabs").addEventListener("click", (e) => {
   if (btn.dataset.tab === "placements") loadPlacements();
   if (btn.dataset.tab === "students") loadStudents();
   if (btn.dataset.tab === "leads") loadLeads();
+  if (btn.dataset.tab === "apikeys") loadApiKeys();
 });
 
 /* ---------- overview ---------- */
@@ -1207,3 +1208,65 @@ $("#linkList").innerHTML = LINKS.map(([t, s, u]) =>
   `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span>${esc(s)} ↗</span></a>`).join("");
 
 init();
+
+/* ---------- publisher API keys ---------- */
+/* The full key exists only in this browser tab, once, at creation.
+   The database stores only its SHA-256 hash and last four characters. */
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function newApiKey(prefix) {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const body = btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return prefix + body;
+}
+async function loadApiKeys() {
+  const { data, error } = await sb.from("ns_api_keys")
+    .select("id,key_type,label,last_four,expires_at,cancelled_at,last_used_at,created_at")
+    .order("created_at", { ascending: false });
+  const list = $("#apiKeyList");
+  if (error) { list.innerHTML = '<p class="empty">Could not load API keys. Are you listed as an admin?</p>'; return; }
+  $("#apiKeyCount").textContent = (data || []).length + " keys";
+  list.innerHTML = (data || []).map((k) => `
+    <div class="row"><h3>${esc(k.key_type === "crm" ? "CRM key" : "Blog builder key")}
+      ····${esc(k.last_four)}</h3>
+      <p>${esc(k.label || "")}</p>
+      <div class="meta">Expires ${esc(String(k.expires_at).slice(0, 10))} ·
+        Last used ${k.last_used_at ? esc(String(k.last_used_at).slice(0, 10)) : "never"} ·
+        ${k.cancelled_at ? "Cancelled" : "Active"}</div>
+      ${k.cancelled_at ? "" : `<div class="actions">
+        <button class="btn btn-ghost btn-sm" data-cancel-key="${esc(k.id)}" type="button">Cancel key</button></div>`}
+    </div>`).join("") || '<p class="empty">No API keys yet.</p>';
+}
+$("#apiKeyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const type = $("#akType").value;
+  const key = newApiKey(type === "crm" ? "nspub_" : "nsbld_");
+  const msg = $("#apiKeyMsg"); msg.hidden = true;
+  const { data: userData } = await sb.auth.getUser();
+  const { error } = await sb.from("ns_api_keys").insert({
+    key_type: type, label: $("#akLabel").value.trim() || null,
+    key_hash: await sha256Hex(key), last_four: key.slice(-4),
+    created_by: userData?.user?.id || null,
+  });
+  if (error) { msg.hidden = false; msg.textContent = "Could not create key: " + error.message; return; }
+  $("#apiKeyOnce").hidden = false;
+  $("#apiKeyOnceValue").value = key;
+  e.target.reset();
+  loadApiKeys();
+});
+$("#apiKeyCopy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText($("#apiKeyOnceValue").value);
+  $("#apiKeyMsg").hidden = false;
+  $("#apiKeyMsg").textContent = "Copied. Paste it into Vercel or GitHub secrets now.";
+});
+$("#apiKeyList").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-cancel-key]");
+  if (!btn || !confirm("Cancel this key? It stops working at once.")) return;
+  const { error } = await sb.from("ns_api_keys")
+    .update({ cancelled_at: new Date().toISOString() }).eq("id", btn.dataset.cancelKey);
+  if (error) { alert("Could not cancel: " + error.message); return; }
+  loadApiKeys();
+});

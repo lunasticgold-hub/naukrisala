@@ -67,6 +67,7 @@
     <button data-tab="students" type="button">Students</button>
     <button data-tab="leads" type="button">Leads</button>
     <button data-tab="links" type="button">Links</button>
+    <button data-tab="apikeys" type="button">API keys</button>
   </nav>
 
   <main class="app-main" id="main">
@@ -329,6 +330,37 @@
       <div id="placementList" class="list"></div>
     </section>
 
+    <!-- API KEYS -->
+    <section id="tab-apikeys" class="tabpane" hidden>
+      <div class="card">
+        <h2>Publisher API keys</h2>
+        <p class="muted">Keys let the CRM and blog builder publish to this website.
+        A new key is shown once. Copy it straight into Vercel or GitHub secrets.
+        Never send it in chat, WhatsApp or email. Only a hash is stored here.</p>
+        <form id="apiKeyForm">
+          <label>Key type
+            <select id="akType">
+              <option value="crm">CRM publishing key (nspub_)</option>
+              <option value="builder">Blog builder key (nsbld_)</option>
+            </select>
+          </label>
+          <label>Label <input id="akLabel" maxlength="60" placeholder="e.g. CRM production"></label>
+          <button class="btn btn-primary" type="submit">Create key</button>
+          <p id="apiKeyMsg" class="muted" hidden></p>
+        </form>
+        <div id="apiKeyOnce" hidden>
+          <p><b>Copy this key now. It will not be shown again.</b></p>
+          <input id="apiKeyOnceValue" readonly style="width:100%">
+          <button class="btn btn-ghost" type="button" id="apiKeyCopy">Copy</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Existing keys</h2>
+        <p class="muted" id="apiKeyCount"></p>
+        <div id="apiKeyList" class="list"></div>
+      </div>
+    </section>
+
     <!-- LINKS -->
     <section id="tab-links" class="tabpane" hidden>
       <div class="card">
@@ -347,6 +379,6 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261230a"></script>
+<script src="admin.js?v=20261230b"></script>
 </body>
 </html>
