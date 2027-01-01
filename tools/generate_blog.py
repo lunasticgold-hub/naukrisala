@@ -788,8 +788,8 @@ def chrome(prefix):
 </footer>
 
 
-<script src="{prefix}script.js"></script>
-<script src="{prefix}contact-float.js?v=20261218e"></script>
+<script src="{prefix}script.js?v=20270101a"></script>
+<script src="{prefix}contact-float.js?v=20270101a"></script>
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
   <p>Ready to get placed? Talk to us at <a href="tel:+918120694235">81206 94235</a> or <a class="sticky-cta-btn" href="{home}#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>
   <button type="button" class="sticky-cta-close" aria-label="Dismiss">&times;</button>
@@ -836,10 +836,10 @@ def head(title, desc, canon, prefix, og_type="website", og_image=None,
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}styles.css?v=20261130h">
+<link rel="stylesheet" href="{prefix}styles.css?v=20270101a">
 <link rel="stylesheet" href="{prefix}home.css?v=20261202a">
 <link rel="stylesheet" href="{prefix}blog.css?v=20261202e">{extra_links}
-<link rel="stylesheet" href="{prefix}contact-float.css?v=20261218e">
+<link rel="stylesheet" href="{prefix}contact-float.css?v=20270101a">
 <link rel="icon" type="image/png" href="{prefix}assets/brand/ns-logo-blue.png">
 </head>
 <body>
@@ -987,13 +987,19 @@ AUTHOR_LIB_JS = """
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.author-filter'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.author-lib-grid .author-lib-card'));
   var count = document.getElementById('authorLibCount');
+  var moreBtn = document.getElementById('authorMore');
+  var limit = 12, currentTrack = 'all';
   function applyFilter(track){
-    var shown = 0;
+    currentTrack = track;
+    var shown = 0, visible = 0;
     cards.forEach(function(c){
       var match = track === 'all' || c.getAttribute('data-track') === track;
-      c.classList.toggle('is-hidden', !match);
       if(match) shown += 1;
+      var show = match && visible < limit;
+      if(show) visible += 1;
+      c.classList.toggle('is-hidden', !show);
     });
+    if(moreBtn){ moreBtn.hidden = shown <= limit; }
     buttons.forEach(function(b){
       var active = b.getAttribute('data-track') === track;
       b.classList.toggle('active', active);
@@ -1002,8 +1008,9 @@ AUTHOR_LIB_JS = """
     if(count){ count.textContent = shown + (shown === 1 ? ' article' : ' articles'); }
   }
   buttons.forEach(function(b){
-    b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-track')); });
+    b.addEventListener('click', function(){ limit = 12; applyFilter(b.getAttribute('data-track')); });
   });
+  if(moreBtn){ moreBtn.addEventListener('click', function(){ limit += 12; applyFilter(currentTrack); }); }
   applyFilter('all');
 })();
 """
@@ -1207,6 +1214,7 @@ def render_author_page():
         <div class="blog-grid author-lib-grid">
 {lib_cards}
         </div>
+        <button type="button" class="btn btn-outline author-more" id="authorMore">Load more articles</button>
       </section>
       <div class="post-cta">
         <p><strong>Your next step.</strong> Want structured training for your next move? Browse all 15 NaukriSala programmes and pick the track that fits.</p>
@@ -1411,7 +1419,7 @@ for p in POSTS:
                 og_type='article',
                 og_image=f"{BASE_URL}/{img['large']}",
                 og_width=img["width"], og_height=img["height"],
-                extra_css=("counselling.css?v=20261218f",)) + nav2 + f"""
+                extra_css=("counselling.css?v=20270101a",)) + nav2 + f"""
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-fill"></div></div>
 <main id="main">
   <section class="section">
@@ -1453,7 +1461,7 @@ for p in POSTS:
 </main>
 
 """ + foot2 + f"""
-<script src="../counselling.js?v=20261218f"></script>
+<script src="../counselling.js?v=20270101a"></script>
 <script>{ARTICLE_JS}</script>
 </body>
 </html>

@@ -536,8 +536,7 @@ main p+h2,main ul+h2,main ol+h2{margin-top:40px}
 .partner-strip:not(.partner-expanded) span:nth-child(n+13){display:none}
 .partner-more{margin-top:18px}
 .partner-strip img{object-fit:contain}
-/* Author library load-more: cards beyond first 12 hidden until expanded (all links stay in DOM) */
-.author-lib-grid:not(.author-expanded) .author-lib-card:nth-child(n+13){display:none}
+/* Author library: JS shows 12 at a time, Load more reveals the rest (all links stay in DOM) */
 .author-more{margin-top:22px}
 /* Read article tap area */
 .blog-more{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px}

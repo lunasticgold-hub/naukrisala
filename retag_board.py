@@ -24,7 +24,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fetch_ats import TRACK_LABELS
+from fetch_ats import TRACK_LABELS, aml_gate
 from fetch_browser_boards import classify
 
 SITE = os.path.dirname(os.path.abspath(__file__))
@@ -46,7 +46,15 @@ def main():
     for j in jobs:
         old = j.get("course")
         before[old] += 1
-        if j.get("source") in EXEMPT_SOURCES:
+        # Exempt sources keep their tags, except hard-excluded titles
+        # (DevOps/sales/trade-compliance etc., audit 1 Jan 2027) which
+        # aml_gate now rejects outright even for exempt sources.
+        if j.get("source") in EXEMPT_SOURCES and not (
+                old == "aml-kyc" and not aml_gate(j.get("title"),
+                                                  j.get("snippet") or "")
+                and any(w in (j.get("title") or "").lower() for w in
+                        ["devops", "sales", "medical device",
+                         "trade compliance", "customs", "export control"])):
             after[old] += 1
             exempt.append(j)
             continue

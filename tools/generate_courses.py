@@ -155,7 +155,7 @@ def render_body(course, content, count):
     <p class="lede-sm">{esc(content["intro"])}</p>
     <p class="course-hero-meta">{esc(hero_meta)}</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="contact?course={slug}">Enquire about this course <span class="arr">→</span></a>
+      <a class="link-arrow" href="contact?course={slug}">Enquire about this course <span class="arr">→</span></a>
       <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
       <a class="link-arrow" href="jobs?track={slug}">See live {esc(short)} openings <span class="arr">→</span></a>
       <a class="link-arrow" href="courses">All courses <span class="arr">→</span></a>

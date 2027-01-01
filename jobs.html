@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261218c">
-<link rel="stylesheet" href="contact-float.css?v=20261218e">
+<link rel="stylesheet" href="styles.css?v=20270101a">
+<link rel="stylesheet" href="contact-float.css?v=20270101a">
 <link rel="stylesheet" href="popup-leads.css?v=20261218e">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 
@@ -99,13 +99,13 @@
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .ctl{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 16px;height:50px;cursor:pointer}
 .ctl>span{font:700 11px var(--font-b);letter-spacing:.07em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
-.ctl select{background:none;border:none;outline:none;color:var(--ink);font:600 16px var(--font-b);cursor:pointer;max-width:190px}
+.ctl select{background:none;border:none;outline:none;color:var(--ink);font:600 16px var(--font-b);cursor:pointer;max-width:190px;min-width:0;flex:1}
 .ctl select option{background:#fff;color:var(--ink)}
 .frow{display:flex;gap:28px;flex-wrap:wrap;margin-top:12px}
 .fgroup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .fgroup .chips{margin-top:0}
 .flabel{font:700 11px var(--font-b);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
-@media(max-width:680px){.ctl{flex:1;min-width:calc(50% - 6px)}.ctl select{max-width:100%}}
+@media(max-width:680px){.ctl{flex:1 1 140px;min-width:0}.ctl select{max-width:100%;min-width:0;width:100%}}
 .chip{font:600 12.5px var(--font-b);color:var(--ink2);border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;transition:.2s}
 .chip:hover{border-color:var(--navy);color:var(--ink)}
 .chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -119,7 +119,7 @@
 .pager span{font:600 13.5px var(--font-b);color:var(--ink2)}
 .job-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .22s ease,box-shadow .22s ease}
 .job-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-.job-tag{align-self:flex-start;font:700 10.5px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-blue-text);background:rgba(50,82,164,.14);border:1px solid rgba(50,82,164,.35);border-radius:999px;padding:5px 11px}
+.job-tag{align-self:flex-start;font:700 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-blue-text);background:rgba(50,82,164,.14);border:1px solid rgba(50,82,164,.35);border-radius:999px;padding:5px 11px}
 .job-card h3{font:700 19.5px/1.28 var(--font-d);letter-spacing:-.015em;overflow-wrap:break-word}
 .job-co{flex:1;min-width:0;font:500 13.5px var(--font-b);color:var(--ink2);overflow-wrap:break-word}
 .job-co-row{display:flex;align-items:center;gap:12px;min-width:0}
@@ -312,7 +312,7 @@
         <p class="lede">Real openings across India, grouped by every NaukriSala track. Featured jobs link to employer career pages; other listings link to the posting source shown on the card.</p>
         <div class="jobs-stats">
           <div class="js"><strong data-hero-total>12,134</strong><span>openings today</span></div>
-          <div class="js"><strong data-hero-aml>2,189</strong><span>AML &amp; KYC roles</span></div>
+          <div class="js"><strong data-hero-aml>2,154</strong><span>AML &amp; KYC roles</span></div>
           <div class="js"><strong>Daily</strong><span>board refresh</span></div>
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Counted on <span data-counted-date>1 January 2027</span> · refreshed every morning.</p>
@@ -321,8 +321,8 @@
         <div class="snap-card" role="img" aria-label="Snapshot of today's board: openings by course track">
           <div class="snap-head"><h2>Board snapshot</h2><span>Live · counted <span data-counted-date>1 January 2027</span></span></div>
           <div class="snap-bars">
-            <div class="snap-row" data-snap="aml-kyc"><span class="sn">AML &amp; KYC Analyst</span><span class="st"><span class="sf amber" style="width:100%"></span></span><span class="sv">2,189</span></div>
-            <div class="snap-row" data-snap="java-fullstack"><span class="sn">Full Stack Java</span><span class="st"><span class="sf" style="width:44%"></span></span><span class="sv">970</span></div>
+            <div class="snap-row" data-snap="aml-kyc"><span class="sn">AML &amp; KYC Analyst</span><span class="st"><span class="sf amber" style="width:100%"></span></span><span class="sv">2,154</span></div>
+            <div class="snap-row" data-snap="java-fullstack"><span class="sn">Full Stack Java</span><span class="st"><span class="sf" style="width:45%"></span></span><span class="sv">970</span></div>
             <div class="snap-row" data-snap="qa-testing"><span class="sn">Software Testing (QA)</span><span class="st"><span class="sf" style="width:34%"></span></span><span class="sv">742</span></div>
             <div class="snap-row" data-snap="data-science-ai"><span class="sn">Data Science &amp; AI</span><span class="st"><span class="sf" style="width:33%"></span></span><span class="sv">714</span></div>
             <div class="snap-row" data-snap="python-fullstack"><span class="sn">Full Stack Python</span><span class="st"><span class="sf" style="width:29%"></span></span><span class="sv">634</span></div>
@@ -374,7 +374,7 @@
           <span class="bc-live"><i></i>Live</span>
         </div>
         <div class="bc-count"><strong data-live-total>12,134</strong><span>live openings<br>right now</span></div>
-        <p class="bc-sub"><strong data-live-aml>2,189</strong> of them are AML &amp; KYC roles: our flagship <a href="course-aml-kyc">KYC analyst course in India</a>.</p>
+        <p class="bc-sub"><strong data-live-aml>2,154</strong> of them are AML &amp; KYC roles: our flagship <a href="course-aml-kyc">KYC analyst course in India</a>.</p>
         <div class="bc-jobs" id="bcJobs">
 
           <a class="bc-job" href="https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/job/Gurugram-DLF-Downtown/KYC-High-Risk-Refresh_JR-0000136854" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/logos/barclays.png" width="40" height="40" alt="Barclays" loading="lazy" decoding="async"></span><span class="bc-job-text"><span class="bc-new">New</span><h3>KYC High Risk Refresh</h3><p><b>Barclays</b> · Gurugram</p></span></a>
@@ -1207,6 +1207,9 @@ function decodeEnt(s){
 function cleanSnip(s){
   s = decodeEnt(decodeEnt(String(s || ''))).replace(/\s+/g, ' ').trim();
   if(!s) return s;
+  // Reference-number-only descriptions (e.g. "JR-0000143739") carry no
+  // information for the reader; hide them (audit 1 Jan 2027).
+  if(/^[A-Za-z]{1,4}-?\d[\w-]*\.{0,3}$/.test(s)) return '';
   if(/[.!?\u2026:][)\"']?$/.test(s)) return s;
   var i = s.lastIndexOf(' ');
   if(i > 0) s = s.slice(0, i);
@@ -1437,8 +1440,15 @@ document.getElementById('navToggle').addEventListener('click', function () {
   boardReady.then(function (d) {
     var jobs = d.jobs || [];
     if (!jobs.length) return;
-    var total = d.total || jobs.length, aml = 0;
-    jobs.forEach(function (j) { if (j.course === 'aml-kyc') aml++; });
+    // One source for both numbers on this page (audit 1 Jan 2027): the
+    // hero/snapshot counts use the same India-visible set the listing
+    // shows by default, so they can never disagree with the list count.
+    var NON_INDIA_RE = /canada|united states|\busa\b|united kingdom|\buk\b|london|dubai|\buae\b|singapore|australia|germany|ireland|netherlands|toronto|new york|atlanta|austin|boston|chicago|seattle|san francisco|los angeles|hong kong|budapest|portugal|malaysia|philippines|thailand|bellevue|el segundo|palo alto|redmond/i;
+    var visible = jobs.filter(function (j) {
+      return !(!j.city && !/india/i.test(j.location || '') && NON_INDIA_RE.test(j.location || ''));
+    });
+    var total = visible.length, aml = 0;
+    visible.forEach(function (j) { if (j.course === 'aml-kyc') aml++; });
     document.querySelectorAll('#boardCard [data-live-total]').forEach(function (el) { el.textContent = fmt(total); });
     document.querySelectorAll('#boardCard [data-live-aml]').forEach(function (el) { el.textContent = fmt(aml); });
     /* Hero stats + Board snapshot bars: same live counts, so they can never drift from the card again. */
@@ -1447,7 +1457,7 @@ document.getElementById('navToggle').addEventListener('click', function () {
     var dFmt = d.fetched_at ? new Date(d.fetched_at + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
     if (dFmt) document.querySelectorAll('[data-counted-date]').forEach(function (el) { el.textContent = dFmt; });
     var trackCounts = {};
-    jobs.forEach(function (j) { trackCounts[j.course] = (trackCounts[j.course] || 0) + 1; });
+    visible.forEach(function (j) { trackCounts[j.course] = (trackCounts[j.course] || 0) + 1; });
     document.querySelectorAll('[data-snap]').forEach(function (row) {
       var n = trackCounts[row.getAttribute('data-snap')] || 0;
       var v = row.querySelector('.sv'); if (v) v.textContent = fmt(n);
@@ -1508,7 +1518,7 @@ document.getElementById('navToggle').addEventListener('click', function () {
   }).catch(function () { /* static fallback stays */ });
 })();
 </script>
-<script src="contact-float.js?v=20261218e"></script>
+<script src="contact-float.js?v=20270101a"></script>
 
 <script>
 /* Info-page FAQ: answers are visible in the HTML with no JavaScript.
@@ -1575,6 +1585,6 @@ document.getElementById('navToggle').addEventListener('click', function () {
 <script>(function(){var b=document.getElementById('stickyCta');if(!b)return;try{if(localStorage.getItem('ns-sticky-cta')==='0'){b.hidden=true;return;}}catch(e){}var x=b.querySelector('.sticky-cta-close');if(x)x.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('ns-sticky-cta','0');}catch(e){}});})();</script>
 <script src="job-alerts-config.js?v=20261216a"></script>
 <script src="job-alerts.js?v=20261218c"></script>
-<script src="popup-leads.js?v=20261218e"></script>
+<script src="popup-leads.js?v=20270101a"></script>
 </body>
 </html>

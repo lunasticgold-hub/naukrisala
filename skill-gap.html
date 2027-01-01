@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261218c">
-<link rel="stylesheet" href="contact-float.css?v=20261218e">
+<link rel="stylesheet" href="styles.css?v=20270101a">
+<link rel="stylesheet" href="contact-float.css?v=20270101a">
 <link rel="icon" type="image/png" href="assets/brand/ns-logo-blue.png">
 <link rel="stylesheet" href="tools.css?v=20261202a">
 
@@ -355,7 +355,7 @@ const $ = id => document.getElementById(id);
 
 /* Static fallback, counted from jobs.json on 2026-11-29 (same job.course basis
    as the live refresh below); refreshed live below. */
-const OPENINGS = { 'aml-kyc': 2189, 'servicenow': 391, 'data-science-ai': 714, 'stom': 184, 'power-bi': 247, 'data-analyst': 472, 'workday': 338, 'python-fullstack': 634, 'java-fullstack': 970, 'qa-testing': 742, 'ib-operations': 271, 'sap-fico': 249, 'web-dev': 471, 'dotnet': 371, 'dbi': 498 };
+const OPENINGS = { 'aml-kyc': 2154, 'servicenow': 392, 'data-science-ai': 714, 'stom': 184, 'power-bi': 247, 'data-analyst': 472, 'workday': 338, 'python-fullstack': 634, 'java-fullstack': 970, 'qa-testing': 742, 'ib-operations': 271, 'sap-fico': 249, 'web-dev': 471, 'dotnet': 371, 'dbi': 498 };
 let liveOpenings = null;
 
 $('sgTrack').innerHTML = TRACKS.map(t => `<option value="${t.slug}">${esc(t.label)}</option>`).join('');
@@ -418,7 +418,7 @@ function updateResult() {
     </div>
     <div class="btn-row">
       <a class="btn btn-primary" href="./#demo">Book free demo <span class="arr">→</span></a>
-      <a class="btn btn-ghost" href="courses">Course details</a>
+      <a class="btn btn-outline" href="courses">Course details</a>
     </div>`;
 }
 
@@ -464,7 +464,7 @@ document.getElementById('navToggle').addEventListener('click', function () {
   });
 })();
 </script>
-<script src="contact-float.js?v=20261218e"></script>
+<script src="contact-float.js?v=20270101a"></script>
 
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Get placed">
   <p>Ready to get placed? <span class="sticky-cta-phone">Talk to us at <a href="tel:+918120694235">81206 94235</a> or </span><a class="sticky-cta-btn" href="./#demo">Book a free demo <span aria-hidden="true">&rarr;</span></a></p>

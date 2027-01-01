@@ -251,6 +251,15 @@ def aml_gate(title, desc):
     rule is "don't add a job if it's not relevant".
     """
     t, d = norm(title), norm(desc)
+    # Hard exclusions (audit 1 Jan 2027): clearly non-AML/KYC functions
+    # never pass on an anchor word alone ("DevOps Engineer, Actimize",
+    # "Enterprise Sales ... Financial Crime", customs "Trade Compliance",
+    # "Medical Device Safety"). An explicit AML/KYC title still passes.
+    if not re.search(r"\baml\b|\bkyc\b", t) and any(
+            re.search(p, t) for p in [
+                r"\bdevops\b", r"\bsales\b", r"medical device",
+                r"trade compliance", r"\bcustoms\b", r"export control"]):
+        return False
     if _has_any(t, AML_STRONG):
         return True
     # Industry acronyms that only mean AML work as whole words in a title

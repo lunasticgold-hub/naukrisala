@@ -72,7 +72,7 @@ document.addEventListener("click", function (e) {
   try { sessionStorage.setItem("ns_course", a.getAttribute("data-course")); } catch (err) { /* private mode */ }
 });
 const COURSE_OPENINGS = {
-  "aml-kyc": 2189, "servicenow": 391, "data-science-ai": 714, "stom": 184,
+  "aml-kyc": 2154, "servicenow": 392, "data-science-ai": 714, "stom": 184,
   "power-bi": 247, "data-analyst": 472, "workday": 338, "python-fullstack": 634,
   "java-fullstack": 970, "qa-testing": 742, "ib-operations": 271,
   "sap-fico": 249, "web-dev": 471, "dotnet": 371, "dbi": 498
