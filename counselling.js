@@ -42,11 +42,11 @@
       '<label class="pref-label" for="cf-pref-whatsapp">' +
       '<input id="cf-pref-whatsapp" name="preferredContact" type="radio" value="WhatsApp"> WhatsApp</label>' +
       '</div>';
-    var consentField = form.querySelector('.consent-field') ||
-      document.getElementById('cf-consent');
-    if (consentField && consentField.parentNode === form) {
-      form.insertBefore(pref, consentField);
-    } else if (consentField) {
+    // Course pages wrap consent in .field-consent inside the grid;
+    // blog forms use .consent-field. Insert BEFORE the wrapper, never
+    // inside it (audit 1 Jan 2027: checkbox sat beside the pref legend).
+    var consentField = form.querySelector('.consent-field, .field-consent');
+    if (consentField && consentField.parentNode) {
       consentField.parentNode.insertBefore(pref, consentField);
     } else {
       form.insertBefore(pref, submit);

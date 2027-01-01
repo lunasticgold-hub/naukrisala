@@ -22,3 +22,9 @@
   .cf-label{font-size:13px;padding:10px 12px}
   .cf-btn{width:52px;height:52px}
 }
+
+/* Mobile remediation: chat button sits in the bottom-bar zone on phones */
+@media(max-width:680px){
+  body:has(.sticky-cta.ns-bar-show:not([hidden])) .cf-cluster{bottom:56px}
+  .cf-close{min-width:44px;min-height:44px}
+}

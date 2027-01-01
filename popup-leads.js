@@ -66,6 +66,12 @@
 
   var MODES = {
     demo: {
+      heading: 'Book your free demo, 7\u201311 Jan',
+      submit: 'Book my demo',
+      source: 'book demo button',
+      preference: ''
+    },
+    generic: {
       heading: null, // keep the markup heading
       submit: 'REQUEST A CALL',
       source: 'book demo button',
@@ -270,7 +276,7 @@
     var cfg = MODES[currentMode];
     if (heading) heading.textContent = cfg.heading || defaultHeading;
     submit.innerHTML = cfg.submit +
-      (currentMode === 'demo'
+      (currentMode === 'demo' || currentMode === 'generic'
         ? ' <span class="arr" aria-hidden="true">&rarr;</span>' : '');
     submit.disabled = false;
     setPreference(cfg.preference);
@@ -312,7 +318,7 @@
   // whichever comes first. Auto-open is demo mode.
   if (staticMarkup && !seen()) {
     setTimeout(function () {
-      if (!seen() && overlay.hidden) openPopup(null, 'demo');
+      if (!seen() && overlay.hidden) openPopup(null, 'generic');
     }, 15000);
     if (isTouch()) {
       var onScroll = function () {
@@ -320,7 +326,7 @@
         var past = (window.scrollY || window.pageYOffset || 0) + window.innerHeight;
         if (past >= doc.scrollHeight * MOBILE_SCROLL_FRACTION) {
           window.removeEventListener('scroll', onScroll);
-          if (!seen() && overlay.hidden) openPopup(null, 'demo');
+          if (!seen() && overlay.hidden) openPopup(null, 'generic');
         }
       };
       window.addEventListener('scroll', onScroll, { passive: true });
@@ -328,7 +334,7 @@
       var onMouseOut = function (e) {
         if (!e.relatedTarget && e.clientY <= 0) {
           document.removeEventListener('mouseout', onMouseOut);
-          if (!seen() && overlay.hidden) openPopup(null, 'demo');
+          if (!seen() && overlay.hidden) openPopup(null, 'generic');
         }
       };
       document.addEventListener('mouseout', onMouseOut);

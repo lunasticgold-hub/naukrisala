@@ -338,7 +338,7 @@ main{background:var(--bg2);padding-bottom:70px}
     <div class="nav-cta">
       <a class="btn btn-outline btn-sm nav-contact" href="./contact">Contact</a>
       <a class="btn btn-primary btn-sm" href="./#demo">Book free demo <span class="arr">→</span></a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
 </header>
@@ -852,8 +852,10 @@ fetch('jobs.json?v=202611111225').then(r => r.json()).then(d => {
   else if (JOBS.length) { $('jobView').innerHTML = '<p class="empty-note" style="border:none;padding:8px">Select a job from the list to begin.</p>'; }
 }).catch(() => { $('jobView').innerHTML = '<p class="empty-note" style="border:none;padding:8px">Could not load jobs right now. Please open the <a href="jobs" style="color:var(--brand-blue)">jobs board</a> instead.</p>'; });
 
-document.getElementById('navToggle').addEventListener('click', () =>
-  document.getElementById('navLinks').classList.toggle('open'));
+document.getElementById('navToggle').addEventListener('click', function () {
+  var open = document.getElementById('navLinks').classList.toggle('open');
+  this.setAttribute('aria-expanded', String(open));
+});
 
 /* ---------- analysis ---------- */
 /* Board titles carry "Company - Role" (e.g. "InfoBeans - ServiceNow SPM

@@ -24,7 +24,7 @@
 .field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .field label{font:600 12px var(--font-b);color:var(--ink2);text-transform:uppercase;letter-spacing:.07em}
 .required-mark{color:var(--bad)}
-.field input,.field select{font:500 15px var(--font-b);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 14px;width:100%}
+.field input,.field select{font:500 16px var(--font-b);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 14px;width:100%}
 .field input:focus,.field select:focus{border-color:var(--brand-blue);outline:2px solid var(--focus-color);outline-offset:1px}
 .field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--bad)}
 .field-error{font-size:13.5px;color:var(--bad);margin:0}

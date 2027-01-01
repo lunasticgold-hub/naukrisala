@@ -291,11 +291,13 @@
       <a href="ai-tools">AI Tools</a>
       <a href="./#why-naukrisala">Why NaukriSala</a>
       <a href="blog">Blog</a>
+      <a class="nav-contact-menu" href="fees">Fees</a>
+      <a class="nav-contact-menu" href="contact">Contact</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-outline btn-sm nav-contact" href="./contact">Contact</a>
       <a class="btn btn-primary btn-sm" href="./#demo">Book free demo <span class="arr">→</span></a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
 </header>
@@ -1417,8 +1419,10 @@ function setControlsCollapsed(collapsed) {
 if (filterToggle && controlsBar) filterToggle.addEventListener('click', () => {
   setControlsCollapsed(!controlsBar.classList.contains('collapsed'));
 });
-document.getElementById('navToggle').addEventListener('click', () =>
-  document.getElementById('navLinks').classList.toggle('open'));
+document.getElementById('navToggle').addEventListener('click', function () {
+  var open = document.getElementById('navLinks').classList.toggle('open');
+  this.setAttribute('aria-expanded', String(open));
+});
 </script>
 <script>
 /* Jobs-page board card: live totals + freshest AML/KYC openings (same logic as the home card had). */

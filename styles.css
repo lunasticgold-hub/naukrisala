@@ -502,3 +502,42 @@ body:has(.sticky-cta:not([hidden])){padding-bottom:64px}
   .pl-head{align-items:flex-start}
   .pl-arrows{padding-bottom:0}
 }
+
+/* ============ mobile remediation (1 Jan 2027 audit) ============ */
+/* Header CTA never wraps; wordmark hides on phones like Home pill */
+.nav-cta .btn{white-space:nowrap}
+@media(max-width:640px){
+  .nav .brand-word{display:none}
+  .nav-cta{gap:8px}
+  .nav-toggle{min-width:44px;min-height:44px}
+}
+/* Brand-blue paragraph/list links inside main (dark sections keep light blue) */
+main p a,main li a{color:var(--brand-blue)}
+.on-navy p a,.on-navy li a,.demo-sec p a,.demo-sec li a,.hero p a{color:var(--brand-blue-on-dark)}
+main p a.btn,main li a.btn{color:#fff}
+main p a.btn-outline,main li a.btn-outline{color:var(--ink)}
+/* Heading breathing room after body copy */
+main p+h2,main ul+h2,main ol+h2{margin-top:40px}
+.sec-head p+h2{margin-top:0}
+/* Footer mark fits the screen */
+.foot-mark{font-size:clamp(56px,13.5vw,210px);overflow:hidden;max-width:100%}
+/* Course card badges readable */
+.course-status,.course-flag{font-size:12px;letter-spacing:.06em}
+/* Sticky bar: hidden until scrolled past first screen on phones (JS adds .ns-bar-show) */
+@media(max-width:680px){
+  .sticky-cta{transform:translateY(110%);transition:transform .3s ease}
+  .sticky-cta.ns-bar-show{transform:none}
+  .sticky-cta-close{min-width:44px;min-height:44px;padding:10px}
+  body:has(.sticky-cta:not([hidden])){padding-bottom:0}
+  body:has(.sticky-cta.ns-bar-show:not([hidden])){padding-bottom:48px}
+}
+@media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+/* Partner logos: first 12, rest behind See all (JS toggles .partner-expanded) */
+.partner-strip:not(.partner-expanded) span:nth-child(n+13){display:none}
+.partner-more{margin-top:18px}
+.partner-strip img{object-fit:contain}
+/* Author library load-more: cards beyond first 12 hidden until expanded (all links stay in DOM) */
+.author-lib-grid:not(.author-expanded) .author-lib-card:nth-child(n+13){display:none}
+.author-more{margin-top:22px}
+/* Read article tap area */
+.blog-more{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px}

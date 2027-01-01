@@ -2,7 +2,7 @@
 const WHATSAPP_NUMBER = "918120694235"; // NaukriSala demo bookings (confirmed by Abhigyan 2026-10-14)
 
 const COURSES = [
-  { name: "AML & KYC Analyst", tag: "Financial crime compliance · any graduate", dur: "45 days", pay: "TBA", flagship: true,  status: "Batch 9 · Begins 10 Jan", img: "assets/courses/aml-kyc.jpg", w: 800, h: 533 },
+  { name: "AML & KYC Analyst", tag: "Financial crime compliance · any graduate", dur: "45 days", pay: "TBA", flagship: true,  status: "Batch 9 · Begins 14 Jan", img: "assets/courses/aml-kyc.jpg", w: 800, h: 533 },
   { name: "ServiceNow Developer", tag: "Best for freshers & IT support", dur: "3 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/servicenow.jpg", w: 500, h: 647 },
   { name: "Data Science & AI Engineering", tag: "Python, ML, GenAI, LLMs, MLOps", dur: "4 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/data-science-ai.jpg", w: 500, h: 750 },
   { name: "STOM: Service Transition & Ops", tag: "Best for non-coders & career switchers", dur: "2 months", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/stom.jpg", w: 500, h: 333 },
@@ -265,8 +265,16 @@ function initNav() {
   const toggle = document.getElementById("navToggle");
   const links = document.getElementById("navLinks");
   if (!toggle || !links) return;
-  toggle.addEventListener("click", () => links.classList.toggle("open"));
-  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "navLinks");
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    links.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  }));
 }
 
 // Scroll reveal

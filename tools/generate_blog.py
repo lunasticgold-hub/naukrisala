@@ -721,11 +721,12 @@ def chrome(prefix):
       <a href="{prefix}ai-tools">AI Tools</a>
       <a href="{prefix}faq">FAQ</a>
       <a href="{prefix}blog" style="color:var(--brand-blue-text);font-weight:700">Blog</a>
+      <a class="nav-contact-menu" href="{prefix}contact">Contact</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-outline btn-sm nav-contact" href="{home}contact">Contact</a>
       <a class="btn btn-primary btn-sm" href="{home}#demo">Book free demo <span class="arr">→</span></a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
 </header>"""
