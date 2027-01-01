@@ -1,7 +1,62 @@
 {
- "aml_total": 2082,
- "eligible": 495,
+ "aml_total": 2189,
+ "eligible": 551,
  "skipped": [
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJBTUwgQW5hbHlzdCIsImNv",
+   "title": "AML Analyst",
+   "reason": "missing city"
+  },
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJBbmFseXN0XyBBTUwiLCJj",
+   "title": "Analyst_ AML",
+   "reason": "missing city"
+  },
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJDb21wbGlhbmNlIC0gQW5h",
+   "title": "Compliance - Analyst/ Sr. Analyst/ Team Lead",
+   "reason": "missing city"
+  },
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJGaW5jcmltZSBBbmFseXN0",
+   "title": "Fincrime Analyst - Transaction Monitoring",
+   "reason": "missing city"
+  },
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJJTi1Bc3NvY2lhdGXigJNL",
+   "title": "IN-Associate–KYC&AML --FinCrime Coe- Advisory– Bangalore",
+   "reason": "missing city"
+  },
+  {
+   "id": "wj_234011348",
+   "title": "Actimize Developer",
+   "reason": "missing company"
+  },
+  {
+   "id": "js_cGhwOHhuUkZtajJMTXBXMUFBQUFBQT09OkVzd0JD",
+   "title": "Senior - Privacy Compliance",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_eUpzMnFnYzV6WW1RaDNMR0FBQUFBQT09OkVzd0JD",
+   "title": "KYC Operations Team Lead",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_Njg5NGhYdlFQU0VQekNNbUFBQUFBQT09OkVzd0JD",
+   "title": "Compliance Analyst - Personal Account Dealing",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_RFdOZ2Utb0l3cTItYWdzbEFBQUFBQT09OkVzd0JD",
+   "title": "Team Lead - AML and Financial Crime Compliance Operations",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_eklPSFlYdUlYMUpGTmxwSUFBQUFBQT09OkVzd0JD",
+   "title": "HR Compliance Specialist - Statutory Compliance, Industrial Practices, Payroll",
+   "reason": "missing city"
+  },
   {
    "id": "jb_-3772672661098035492",
    "title": "Compliance Officer",
@@ -13,13 +68,48 @@
    "reason": "missing city"
   },
   {
+   "id": "js_M29CSG1Lb1JzVHNXQVg1bkFBQUFBQT09OkVzd0JD",
+   "title": "Remote Global AML & Financial Crime Risk Analyst",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_eGdBa3hBc2V2bWJUeElmekFBQUFBQT09OkVzd0JD",
+   "title": "Aml/kyc Analyst Banking, International Banking, Voice Process",
+   "reason": "missing city"
+  },
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJBc3NvY2lhdGUgUHJvY2Vz",
+   "title": "Associate Process Manager - KYC",
+   "reason": "missing city"
+  },
+  {
    "id": "ent_aml_1210819763",
    "title": "Payment Lifecycle Analyst - Sanctions Team Lead",
    "reason": "thin: no usable snippet or skills"
   },
   {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJBTUwgLyBLWUMgQW5hbHlz",
+   "title": "AML / KYC Analyst / International Banking & Sanctions Screening",
+   "reason": "missing city"
+  },
+  {
    "id": "jb_-5698294980902140936",
    "title": "Risk and Compliance Officer",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_UzRwNTB0UlMwLUUtYjBsLUFBQUFBQT09OkVzd0JD",
+   "title": "AI Policy, Ethics & Compliance Analyst",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_cndxYVp2U2E5M2JOTFduSkFBQUFBQT09OkVzd0JD",
+   "title": "KYC Operations Analyst",
+   "reason": "missing city"
+  },
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJDb21wbGlhbmNlIEFuYWx5",
+   "title": "Compliance Analyst - Compliance Assurance, Compliance Testing, Compliance Review",
    "reason": "missing city"
   },
   {
@@ -35,6 +125,21 @@
   {
    "id": "jb_3811111047882501394",
    "title": "Senior Audit & Compliance Analyst, ITC",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_M0pCRW9abHZIV3FCSkh4WkFBQUFBQT09OkVzc0JD",
+   "title": "AML Investigation | Bank of America",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_XzFnZjBneEJKaUl3NUJNdkFBQUFBQT09OkVzd0JD",
+   "title": "Risk & Compliance Analyst- Internal Risk Management (Gurugram)",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_azNnVTRaaGxYV2RnNWR6Z0FBQUFBQT09OkVzd0JD",
+   "title": "KYC/AML Analyst - CDD, EDD, Anti Money Laundering",
    "reason": "missing city"
   },
   {
@@ -73,6 +178,11 @@
    "reason": "missing company"
   },
   {
+   "id": "js_aDVsWUl4ajQ4UWhLT2ZGT0FBQUFBQT09OkVzd0JD",
+   "title": "Team Lead - KYC and AML - CDD, Anti Money Laundering, DUE Diligence",
+   "reason": "missing city"
+  },
+  {
    "id": "jb_8728010916910721752",
    "title": "Supplier Compliance Risk Program Analyst",
    "reason": "missing company"
@@ -98,6 +208,21 @@
    "reason": "missing city"
   },
   {
+   "id": "js_VXVsZVlHaG1qQlhNemRROUFBQUFBQT09OkVzc0JD",
+   "title": "Compliance Analyst, Anti-Money Laundering",
+   "reason": "missing city"
+  },
+  {
+   "id": "sp_443836149e3b",
+   "title": "Compliance Analyst (AML, KYB, KYC)",
+   "reason": "missing city"
+  },
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJBc3NvY2lhdGUgLyBTZW5p",
+   "title": "Associate / Senior Associate - KYC & Onboarding",
+   "reason": "missing city"
+  },
+  {
    "id": "jb_-8744530715550580552",
    "title": "Know Your Client (KYC) Analyst, NCT",
    "reason": "missing company"
@@ -108,9 +233,19 @@
    "reason": "missing city"
   },
   {
+   "id": "js_UmhPMF8xTVR6cUZrYVRSUEFBQUFBQT09OkVzd0JD",
+   "title": "Specialist/Associate | Transaction monitoring | Weekend Drive",
+   "reason": "missing city"
+  },
+  {
    "id": "jb_-571795671808243133",
    "title": "Global Banking & Markets - Loan Management & Due Diligence - Associate - Bengaluru",
    "reason": "missing company"
+  },
+  {
+   "id": "js_S3l6NXRwaklhNTdjM05US0FBQUFBQT09OkVzd0JD",
+   "title": "KYC and AML Compliance Specialist",
+   "reason": "missing city"
   },
   {
    "id": "jb_2308580025279525742",
@@ -153,6 +288,11 @@
    "reason": "missing city"
   },
   {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJBc3NvY2lhdGUgLSBLWUMv",
+   "title": "Associate - KYC/AML - FinCrime Managed Services (COE & KYC) - Advisory - Bangalore",
+   "reason": "missing city"
+  },
+  {
    "id": "jb_-4287946394942768483",
    "title": "Lead Risk Management - Non-financial risk manager",
    "reason": "missing city"
@@ -171,6 +311,11 @@
    "id": "js_S1J2SDJWdWR3bGtjLUt5LUFBQUFBQT09OkVzd0JD",
    "title": "Team Leader - Financial Crime Operations - AML, KYC, KYB",
    "reason": "missing company"
+  },
+  {
+   "id": "sp_eyJqb2JfdGl0bGUiOiJBbmFseXN0IEN1c3RvbWVy",
+   "title": "Analyst Customer Alert/Enhanced Due Diligence",
+   "reason": "missing city"
   },
   {
    "id": "js_TW5CWlRxTmhSc0d1ZXJHSkFBQUFBQT09OkVzd0JD",
@@ -323,6 +468,11 @@
    "reason": "missing city"
   },
   {
+   "id": "js_OHMtNmpQcS1JWWt0aWxXNUFBQUFBQT09OkVzd0JD",
+   "title": "Security Analyst - Risk and Policy Governance| Thane",
+   "reason": "missing city"
+  },
+  {
    "id": "jb_-1415007144105324035",
    "title": "Analyst - SAP Compliance",
    "reason": "missing city"
@@ -338,13 +488,13 @@
    "reason": "missing city"
   },
   {
-   "id": "jb_-534481575142985555",
-   "title": "GFCC Detect/Report Specialist - IV (AML",
+   "id": "js_LXZSdmRjMXVsMmswbVU1Q0FBQUFBQT09OkVzd0JD",
+   "title": "KYC Client Onboarding Analyst",
    "reason": "missing city"
   },
   {
-   "id": "js_LXZSdmRjMXVsMmswbVU1Q0FBQUFBQT09OkVzc0JD",
-   "title": "KYC Client Onboarding Analyst",
+   "id": "jb_-534481575142985555",
+   "title": "GFCC Detect/Report Specialist - IV (AML",
    "reason": "missing city"
   },
   {
@@ -363,14 +513,84 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_2238593032458746919",
+   "title": "Trade Compliance Analyst III",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_-4393252888477519363",
    "title": "Associate, Financial Crime & Security Services (FCSS)",
    "reason": "missing city"
   },
   {
+   "id": "jb_-8616667148839617859",
+   "title": "Consultant - Business Consulting Risk - National - CNS - Risk - Risk Management - Noida",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-4687685597021807710",
+   "title": "Business Risk Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_3445965119505720377",
+   "title": "Manager - Risk Insights and Reporting",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-13488155028042858",
+   "title": "Governance, Risk and Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1841540083068850934",
+   "title": "Group Compliance Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1848657666704921938",
+   "title": "Customer Due Diligence Executive",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-2460791254665043306",
+   "title": "GFC Transaction Monitoring, Vice President, Oversight, Monitoring and Testing",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-769835050547936595",
+   "title": "Consultant - Enterprise Risk Advisory 4B",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-8659794375530281875",
+   "title": "LMS Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_2557988161014093578",
+   "title": "Client Onboarding & Maintenance, Senior Associate",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_3900243133117891317",
    "title": "Compliance- Business Unit Compliance - Analyst - Bengaluru",
    "reason": "missing company"
+  },
+  {
+   "id": "jb_4560944141615027153",
+   "title": "Compliance Executive",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_5477481618269972851",
+   "title": "Analyst, Compliance (Screening)",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_6619954202658431309",
+   "title": "Operational Resilience, Third Party Risk and Cyber Resilience - Principal Consultant",
+   "reason": "validThrough already past"
   },
   {
    "id": "js_NXNVRjFMREQwNThnamtFYUFBQUFBQT09OkVzd0JD",
@@ -383,14 +603,49 @@
    "reason": "missing city"
   },
   {
+   "id": "js_WmJKMUdQV0hNRmlJeFg2UEFBQUFBQT09OkVzd0JD",
+   "title": "License Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "ent_aml_0433388633",
+   "title": "Financial Crime Compliance (FCC) Delivery Leader",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_MzZFTHNDWUN1WXpMQTVHY0FBQUFBQT09OkVzd0JD",
+   "title": "Specialist, Alert Review, AML, UK/EU",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_OVV0NVJoOHlIS1VUcjVuQ0FBQUFBQT09OkVzc0JD",
+   "title": "KYC - Manager",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_TGh1N3M0Ymhqdy0tVzU5aUFBQUFBQT09OkVzd0JD",
    "title": "AM/ Senior Consultant- AML Transaction Monitoring (India)",
    "reason": "missing city"
   },
   {
+   "id": "js_UzRYLTFra2JmUE90d0Y5d0FBQUFBQT09OkVzd0JD",
+   "title": "Compliance Control Testing Analyst",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_Y3FpbXBYMDZ5eElxU2I2ZEFBQUFBQT09OkVzd0JD",
    "title": "IT-Compliance Specialist",
    "reason": "missing city"
+  },
+  {
+   "id": "js_dWJCRkNKVERLVTd6czFpUEFBQUFBQT09OkVzd0JD",
+   "title": "Barclays is Hiring KYC Analyst (Chennai) | Full Time",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "aml_0000129708",
+   "title": "Head of Financial Crime BBPLC India & MLRO (Mumbai branch)",
+   "reason": "validThrough already past"
   },
   {
    "id": "aml_390994",
@@ -406,6 +661,11 @@
    "id": "aml_5842385791",
    "title": "Anti-Money Laundering (AML) Data Researcher ",
    "reason": "missing city"
+  },
+  {
+   "id": "jb_3910283510201574404",
+   "title": "Compliance Analyst",
+   "reason": "validThrough already past"
   },
   {
    "id": "wj_246214898",
@@ -533,13 +793,13 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_-1500333591959225999",
-   "title": "Know Your Customer (KYC) Analyst",
+   "id": "jb_-5311482651350355652",
+   "title": "Integrity & Compliance Analyst",
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_-5311482651350355652",
-   "title": "Integrity & Compliance Analyst",
+   "id": "jb_-1500333591959225999",
+   "title": "Know Your Customer (KYC) Analyst",
    "reason": "validThrough already past"
   },
   {
@@ -743,11 +1003,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_RGtXLXdaSkpGWlV0UkFibUFBQUFBQT09OkVzd0JD",
-   "title": "Analyst, Transaction Surveillance, Legal Compliance And Secretariat",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_dWFsRXk1NmxEM2VrbXpRNkFBQUFBQT09OkVzd0JD",
    "title": "KYC Operations Analyst 1",
    "reason": "missing city"
@@ -868,13 +1123,18 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_4360135475612524148",
-   "title": "Compliance Manager",
+   "id": "jb_5568617979332350654",
+   "title": "Financial Crime Compliance, Manager - Gurgaon",
    "reason": "validThrough already past"
   },
   {
    "id": "jb_6219165785016657887",
    "title": "US KYC - New Onboarding Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_4360135475612524148",
+   "title": "Compliance Manager",
    "reason": "validThrough already past"
   },
   {
@@ -3548,6 +3808,11 @@
    "reason": "validThrough already past"
   },
   {
+   "id": "sp_e6cb7a22a9f2",
+   "title": "Risk and Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "sp_eyJqb2JfdGl0bGUiOiJLWUMgQU1MIFNjcmVlbmlu",
    "title": "KYC AML Screening - Analyst",
    "reason": "missing city"
@@ -3576,11 +3841,6 @@
    "id": "sp_eyJqb2JfdGl0bGUiOiJSZW1vdGUgQ29tcGxpYW5j",
    "title": "Remote Compliance Analyst: reputed company Complaints (Mortgage)",
    "reason": "missing company"
-  },
-  {
-   "id": "sp_eyJqb2JfdGl0bGUiOiJSaXNrIGFuZCBDb21wbGlh",
-   "title": "Risk and Compliance Analyst",
-   "reason": "validThrough already past"
   },
   {
    "id": "jb_7148047543348331183",
@@ -3778,7 +4038,7 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "sp_eyJqb2JfdGl0bGUiOiJDb21wbGlhbmNlIEFuYWx5",
+   "id": "sp_31f4cd6efc13",
    "title": "Compliance Analyst",
    "reason": "missing city"
   },
@@ -3883,13 +4143,13 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_2671925895122467923",
-   "title": "Risk and Compliance Senior Analyst",
+   "id": "jb_787584968067216859",
+   "title": "Analyst/Senior Analyst- Actimize AML",
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_787584968067216859",
-   "title": "Analyst/Senior Analyst- Actimize AML",
+   "id": "jb_2671925895122467923",
+   "title": "Risk and Compliance Senior Analyst",
    "reason": "validThrough already past"
   },
   {
@@ -6218,6 +6478,11 @@
    "reason": "validThrough already past"
   },
   {
+   "id": "jb_7956872147908439801",
+   "title": "Analyst, Proactive Investigations, FIR, UK (6 month contract)",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_2521908708012979221",
    "title": "Analyst, Enforcement and Reporting (Fraud Reporting) - 6 month contract",
    "reason": "validThrough already past"
@@ -6553,11 +6818,6 @@
    "reason": "missing city"
   },
   {
-   "id": "js_N2pJNHJOUHdtYVppZjJKeUFBQUFBQT09OkVzd0JD",
-   "title": "Risk & Reg - Transaction Monitoring - Crypto - Senior Associate",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "sp_eyJqb2JfdGl0bGUiOiJGaW5DcmltZSBJbnZlc3Rp",
    "title": "FinCrime Investigator - AML Investigations",
    "reason": "validThrough already past"
@@ -6875,11 +7135,6 @@
   {
    "id": "ent_aml_310079701",
    "title": "Senior Analyst - Checker APAC HK KYC",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_MjFhNVl6TVJQY2w4ejJ5VkFBQUFBQT09OkVzd0JD",
-   "title": "IN-Associate–KYC&AML --FinCrime Coe- Advisory– Bangalore",
    "reason": "validThrough already past"
   },
   {
@@ -7368,6 +7623,11 @@
    "reason": "validThrough already past"
   },
   {
+   "id": "js_90c0ee16230d",
+   "title": "Financial Crime Compliance Analyst",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_QWFFYV9hdlhLVW9nVjNHU0FBQUFBQT09OkVzd0JD",
    "title": "Risk and Compliance Analyst",
    "reason": "validThrough already past"
@@ -7376,11 +7636,6 @@
    "id": "js_T1pTdUt6SnEyazlPOVBWRUFBQUFBQT09OkVzd0JD",
    "title": "KYC Analyst",
    "reason": "missing city"
-  },
-  {
-   "id": "js_YjB6M3JOcF9sRVdSemNOc0FBQUFBQT09OkVzd0JD",
-   "title": "Financial Crime Compliance Analyst",
-   "reason": "validThrough already past"
   },
   {
    "id": "brw_213158",
