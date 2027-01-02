@@ -1,7 +1,37 @@
 {
- "aml_total": 2189,
- "eligible": 551,
+ "aml_total": 2199,
+ "eligible": 543,
  "skipped": [
+  {
+   "id": "wj_248833321",
+   "title": "Senior Analyst- Financial Crime Training",
+   "reason": "missing company"
+  },
+  {
+   "id": "wj_249071579",
+   "title": "Walkin Drive For Entity- KYC / AML Transaction Monitoring on 7th January at Bangalore",
+   "reason": "missing company"
+  },
+  {
+   "id": "wj_249199766",
+   "title": "Compliance & AML",
+   "reason": "missing company"
+  },
+  {
+   "id": "wj_249230980",
+   "title": "Anti-Money Laundering Analyst",
+   "reason": "missing company"
+  },
+  {
+   "id": "wj_249233407",
+   "title": "AVP - Anti Money Laundering",
+   "reason": "missing company"
+  },
+  {
+   "id": "js_N2plNXBGV1B6VXhwOFdCWkFBQUFBQT09OkVzd0JD",
+   "title": "Junior Compliance Officer / Anti-Fraud Analyst",
+   "reason": "missing city"
+  },
   {
    "id": "sp_eyJqb2JfdGl0bGUiOiJBTUwgQW5hbHlzdCIsImNv",
    "title": "AML Analyst",
@@ -31,6 +61,16 @@
    "id": "wj_234011348",
    "title": "Actimize Developer",
    "reason": "missing company"
+  },
+  {
+   "id": "brw_1119369",
+   "title": "Fund Services. KYC/AML - Supervisor",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_eGhXZHFaUEhUZmNrVWhGcEFBQUFBQT09OkVzd0JD",
+   "title": "Cdd Analyst - EDD",
+   "reason": "missing city"
   },
   {
    "id": "js_cGhwOHhuUkZtajJMTXBXMUFBQUFBQT09OkVzd0JD",
@@ -128,6 +168,11 @@
    "reason": "missing city"
   },
   {
+   "id": "js_ZGI0MnVWRjA2MmVqR2d4dUFBQUFBQT09OkVzd0JD",
+   "title": "Sr Compliance Analyst (Hybrid)",
+   "reason": "missing city"
+  },
+  {
    "id": "js_M0pCRW9abHZIV3FCSkh4WkFBQUFBQT09OkVzc0JD",
    "title": "AML Investigation | Bank of America",
    "reason": "missing city"
@@ -153,6 +198,11 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_6671941251201666163",
+   "title": "Enhanced Due Diligence Associate",
+   "reason": "missing city"
+  },
+  {
    "id": "jb_9050856674450712297",
    "title": "Senior Manager - Compliance Head",
    "reason": "missing city"
@@ -165,6 +215,11 @@
   {
    "id": "jb_-4244958029310477163",
    "title": "5Exceptions - IT Risk & Compliance Analyst",
+   "reason": "missing city"
+  },
+  {
+   "id": "js_ZnNPNHYwa1QxWHJMWUFUbUFBQUFBQT09OkVzc0JD",
+   "title": "Manager - AML, Client Onboarding (Mumbai)",
    "reason": "missing city"
   },
   {
@@ -243,6 +298,11 @@
    "reason": "missing company"
   },
   {
+   "id": "jb_2985593599518591438",
+   "title": "Compliance Senior Associate",
+   "reason": "missing city"
+  },
+  {
    "id": "js_S3l6NXRwaklhNTdjM05US0FBQUFBQT09OkVzd0JD",
    "title": "KYC and AML Compliance Specialist",
    "reason": "missing city"
@@ -266,6 +326,11 @@
    "id": "brw_1465748933",
    "title": "Associate-FinCrime-Sanctions",
    "reason": "thin: no usable snippet or skills"
+  },
+  {
+   "id": "js_eUlveXJGSW5tbE9CS3pEc0FBQUFBQT09OkVzd0JD",
+   "title": "Analyst Customer Alert/Enhanced Due Diligence-7",
+   "reason": "missing city"
   },
   {
    "id": "brw_2280272",
@@ -403,11 +468,6 @@
    "reason": "missing city"
   },
   {
-   "id": "aml_5058579101",
-   "title": "Portfolio Pre-Sales Engineer, Actimize",
-   "reason": "missing city"
-  },
-  {
    "id": "brw_1261013534",
    "title": "VP-In-Business Risk 1LOD Lead Analyst – Sanctions",
    "reason": "thin: no usable snippet or skills"
@@ -416,6 +476,11 @@
    "id": "ent_aml_1800020",
    "title": "Anti-Money Laundering - Senior Manager",
    "reason": "thin: no usable snippet or skills"
+  },
+  {
+   "id": "jb_-3508915424887874839",
+   "title": "North American BSA/AML Officer",
+   "reason": "missing city"
   },
   {
    "id": "js_dEwtVHRrLS16eFpwd1p5RkFBQUFBQT09OkVzd0JD",
@@ -443,6 +508,11 @@
    "reason": "thin: no usable snippet or skills"
   },
   {
+   "id": "js_SFpNRHFCOEFCZ2FiTFJpTEFBQUFBQT09OkVzd0JD",
+   "title": "GFCC Detect/Report Specialist - IV (AML - Transaction Monitoring)",
+   "reason": "missing city"
+  },
+  {
    "id": "jb_-1988026833441767155",
    "title": "Principal Officer- AML/CFT",
    "reason": "missing city"
@@ -465,6 +535,11 @@
   {
    "id": "js_dFFpb2RLQ0FmRklFaGlzN0FBQUFBQT09OkVzd0JD",
    "title": "AML-Transaction Monitoring",
+   "reason": "missing city"
+  },
+  {
+   "id": "jb_-6851829114402406846",
+   "title": "Compliance Lead, Customer Onboarding",
    "reason": "missing city"
   },
   {
@@ -498,9 +573,69 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_6349291643631916568",
+   "title": "Operational Resilience, Third Party Risk and Cyber Resilience - Senior Consultant",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1446192273083931690",
+   "title": "Legal Compliance Lead Analyst - Cigna Healthcare",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-7512463674105479584",
+   "title": "L1 Transaction Monitoring, AML FCO APAC, AVP",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_cDVmTTVxTGU0T2dfZ1d0akFBQUFBQT09OkVzd0JD",
+   "title": "AML Analyst (Anti Money Laundering) Analyst -4C",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "js_LVNNM3pUWm1FYTlhZEJQcEFBQUFBQT09OkVzd0JD",
+   "title": "Senior KYC Training Subject Matter Expert - Vice President - Core Services",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-104127999330115698",
+   "title": "Associate, Legal & Compliance - Brio India",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1297134904471057378",
+   "title": "KYC / AML Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-1499239539845951642",
+   "title": "Business Risk Specialist",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-2051351788090469253",
+   "title": "wNy - Senior Governance Risk & Compliance Analyst - Cyber Security",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-2309302063993264601",
+   "title": "IT Compliance Lead",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-5064465153983586071",
+   "title": "Risk Manager III, REs-Q",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "jb_-8265472282408235507",
    "title": "Compliance executive",
    "reason": "missing city"
+  },
+  {
+   "id": "jb_1625038788166717589",
+   "title": "Director - Legal, Risk and Compliance",
+   "reason": "validThrough already past"
   },
   {
    "id": "jb_3927716088561574795",
@@ -508,13 +643,73 @@
    "reason": "missing city"
   },
   {
+   "id": "jb_4734287464907133777",
+   "title": "Transaction Monitoring Analytics VP",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_5101226372649305300",
+   "title": "Compliance- Business Unit Compliance - Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_8379784345528403089",
+   "title": "Senior Analyst-Risk Management",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_886233510922140561",
+   "title": "IT Compliance Lead",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-3419669376391533034",
+   "title": "KYC Senior Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-6183623843756459195",
+   "title": "KYC Operations Senior Analyst - Deactivations",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-742357369264482375",
+   "title": "KYC Operations Senior Analyst",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_1775079436554139079",
+   "title": "Trade & Compliance Analyst II",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-6181686707552138124",
+   "title": "Compliance Manager",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_7523039632715696219",
+   "title": "Risk and Compliance Senior Analyst",
+   "reason": "validThrough already past"
+  },
+  {
    "id": "js_ZVdmaFNLa3lpcE5oMWlkREFBQUFBQT09OkVzd0JD",
    "title": "GFCC Detect/Report Specialist - IV (AML - Transaction Monitoring)",
    "reason": "missing city"
   },
   {
-   "id": "jb_2238593032458746919",
-   "title": "Trade Compliance Analyst III",
+   "id": "brw_1454678133",
+   "title": "RC-REGULATORY COMPLIANCE-COE-Senior",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "brw_1458417033",
+   "title": "RC - Regulatory Compliance - Manager",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "brw_1460155433",
+   "title": "Senior Consultant-Business Consulting Risk-National-CNS-Risk-Regulatory Compliance-New Delhi",
    "reason": "validThrough already past"
   },
   {
@@ -671,6 +866,11 @@
    "id": "wj_246214898",
    "title": "CRO - Credit Risk Officer-(Wealth Management) - Associate",
    "reason": "missing company"
+  },
+  {
+   "id": "jb_3210599153818507498",
+   "title": "Sr. AML Compliance Associate",
+   "reason": "missing city"
   },
   {
    "id": "jb_4314237349710896498",
@@ -2153,11 +2353,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_3369960984943072652",
-   "title": "Global Trade Compliance Analyst - India",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "jb_4702116612454600187",
    "title": "Financial Compliance Specialist",
    "reason": "validThrough already past"
@@ -2650,11 +2845,6 @@
   {
    "id": "jb_2072558653753402803",
    "title": "GBG Competence Center Accounting Compliance Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_2306523976086901195",
-   "title": "Trade Compliance Manager",
    "reason": "validThrough already past"
   },
   {
@@ -3373,11 +3563,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_QWJteUdfV3gwS214R01kYkFBQUFBQT09OkVzc0JD",
-   "title": "Global Trade Compliance Analyst",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_UFlXdXNlZmFzSnJEYmVzakFBQUFBQT09OkVzd0JD",
    "title": "HR Compliance Analyst",
    "reason": "missing city"
@@ -3590,6 +3775,11 @@
   {
    "id": "ent_aml_30026284",
    "title": "AML/KYC Senior",
+   "reason": "validThrough already past"
+  },
+  {
+   "id": "jb_-8552718171308479974",
+   "title": "SAR Analyst, Fincrime Intelligence and Reporting, Ongoing Monitoring",
    "reason": "validThrough already past"
   },
   {
@@ -3893,11 +4083,6 @@
    "reason": "missing city"
   },
   {
-   "id": "jb_-8254446435183412023",
-   "title": "Global Trade Compliance Analyst",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "jb_4703031208366675848",
    "title": "Manager Legal & Compliance",
    "reason": "validThrough already past"
@@ -3935,11 +4120,6 @@
   {
    "id": "jb_4083112589932066398",
    "title": "1st Line of defence Financial Crime Data and Analytics Manager",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_5240419402054032874",
-   "title": "Compliance Specialist, Tax & Trade Compliance Ops",
    "reason": "validThrough already past"
   },
   {
@@ -4083,11 +4263,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "aml_5015552101",
-   "title": "Senior DevOps Engineer, Actimize (BFSI Domain,AWS)",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "aml_5020473101",
    "title": "Specialist Data Scientist , Actimize",
    "reason": "validThrough already past"
@@ -4223,11 +4398,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "js_M2RtbDhqTFZkdlVyZDBwSkFBQUFBQT09OkVzd0JD",
-   "title": "Sr Trade Compliance Analyst",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_bGF4cVBPNEM4MDFOVmxTbkFBQUFBQT09OkVzd0JD",
    "title": "Senior Manager, Transaction Monitoring & Investigations Specialist",
    "reason": "validThrough already past"
@@ -4353,11 +4523,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_-8330292355994013631",
-   "title": "Global Trade Compliance Analyst",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "jb_4421300125921930572",
    "title": "Transaction monitoring specialist - Payments Fintech",
    "reason": "validThrough already past"
@@ -4448,11 +4613,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_-515087959778917631",
-   "title": "Trade Compliance analyst",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "jb_-6299701381633717430",
    "title": "Compliance Monitoring & Testing L4",
    "reason": "validThrough already past"
@@ -4465,11 +4625,6 @@
   {
    "id": "jb_1756791457751347717",
    "title": "KYC Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_3490611099269599290",
-   "title": "Global Trade Compliance Analyst",
    "reason": "validThrough already past"
   },
   {
@@ -4558,11 +4713,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_4373181970211977050",
-   "title": "Trade Compliance Specialist",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "jb_4407066968516536260",
    "title": "Compliance Analyst",
    "reason": "validThrough already past"
@@ -4570,11 +4720,6 @@
   {
    "id": "jb_5197562251544307077",
    "title": "Compliance Specialist",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_5253235450040507113",
-   "title": "Foreign Trade Compliance Executive",
    "reason": "validThrough already past"
   },
   {
@@ -4700,11 +4845,6 @@
   {
    "id": "js_bHN1NTROMjJTdW81eEdwMUFBQUFBQT09OkVzd0JD",
    "title": "AML Monitoring Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "js_bjdwTndKUVY0SVJTOEdPZ0FBQUFBQT09OkVzd0JD",
-   "title": "Manager | Enterprise Sales | Mumbai | Forensic & Financial Crime",
    "reason": "validThrough already past"
   },
   {
@@ -4985,11 +5125,6 @@
   {
    "id": "jb_8593352345770431874",
    "title": "Accounts And Compliance Executive",
-   "reason": "missing city"
-  },
-  {
-   "id": "js_N2NKdUN5OTYwNVUzWVUtdUFBQUFBQT09OkVzd0JD",
-   "title": "Trade Compliance analyst",
    "reason": "missing city"
   },
   {
@@ -5333,11 +5468,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "aml_4784801101",
-   "title": "Solutions Sales Executive, Actimize",
-   "reason": "missing city"
-  },
-  {
    "id": "aml_4955436101",
    "title": "Account Executive, Actimize",
    "reason": "missing city"
@@ -5378,11 +5508,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "aml_4981944101",
-   "title": "Senior Director, Partner Sales, Actimize",
-   "reason": "missing city"
-  },
-  {
    "id": "aml_4982277101",
    "title": "Professional Services Engineer, Actimize",
    "reason": "validThrough already past"
@@ -5390,11 +5515,6 @@
   {
    "id": "aml_4988812101",
    "title": "Portfolio Solution Engineer, Actimize",
-   "reason": "missing city"
-  },
-  {
-   "id": "aml_4997916101",
-   "title": "Partner Sales Manager, Actimize",
    "reason": "missing city"
   },
   {
@@ -5435,16 +5555,6 @@
   {
    "id": "aml_5014667101",
    "title": "Senior Technical Writer, Actimize",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_-5422668027982976705",
-   "title": "Sr Trade Compliance Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_-7911268936912806825",
-   "title": "Sr Trade Compliance Analyst",
    "reason": "validThrough already past"
   },
   {
@@ -6148,11 +6258,6 @@
    "reason": "validThrough already past"
   },
   {
-   "id": "jb_-5305825896600656058",
-   "title": "Analyst, Global Trade Compliance",
-   "reason": "validThrough already past"
-  },
-  {
    "id": "js_c2N4bFV4c0pqOFo2N2xyNEFBQUFBQT09OkVzd0JD",
    "title": "Senior Customer Service and Operations Analyst - Anti-Money Laundering",
    "reason": "validThrough already past"
@@ -6180,16 +6285,6 @@
   {
    "id": "ent_aml_310080210",
    "title": "Analyst - APAC India KYC",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_8677565815037216241",
-   "title": "Global Trade Compliance Analyst",
-   "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_-8035975981061165045",
-   "title": "Analyst, Global Trade Compliance",
    "reason": "validThrough already past"
   },
   {
@@ -6556,11 +6651,6 @@
    "id": "jb_4731297618749746128",
    "title": "Environment Manager - Risk Management and GCO",
    "reason": "validThrough already past"
-  },
-  {
-   "id": "jb_6693731699195885053",
-   "title": "Trade Compliance Manager",
-   "reason": "missing city"
   },
   {
    "id": "jb_7368148025200609840",

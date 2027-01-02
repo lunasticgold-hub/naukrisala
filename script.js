@@ -19,7 +19,7 @@ const COURSES = [
   { name: "Database & Business Intelligence", tag: "SQL + BI tools", dur: "TBA", pay: "TBA", flagship: false, status: "Open for enquiries", img: "assets/courses/dbi.jpg", w: 500, h: 334 },
 ];
 
-/* Per-track live-openings counts, counted from jobs.json on 2027-01-01.
+/* Per-track live-openings counts, counted from jobs.json on 2027-01-02.
    The homepage, courses page and course pages refresh them from
    board-counts.json on every load — these values are the static fallback.
    Keys are jobs.json course slugs. */
@@ -72,10 +72,10 @@ document.addEventListener("click", function (e) {
   try { sessionStorage.setItem("ns_course", a.getAttribute("data-course")); } catch (err) { /* private mode */ }
 });
 const COURSE_OPENINGS = {
-  "aml-kyc": 2154, "servicenow": 392, "data-science-ai": 714, "stom": 184,
-  "power-bi": 247, "data-analyst": 472, "workday": 338, "python-fullstack": 634,
-  "java-fullstack": 970, "qa-testing": 742, "ib-operations": 271,
-  "sap-fico": 249, "web-dev": 471, "dotnet": 371, "dbi": 498
+  "aml-kyc": 2199, "servicenow": 398, "data-science-ai": 734, "stom": 188,
+  "power-bi": 255, "data-analyst": 485, "workday": 344, "python-fullstack": 644,
+  "java-fullstack": 978, "qa-testing": 750, "ib-operations": 274,
+  "sap-fico": 254, "web-dev": 479, "dotnet": 376, "dbi": 513
 };
 
 /* Course-card "N live openings" links (jobs-links.js is the canonical
