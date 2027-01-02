@@ -782,9 +782,6 @@ def chrome(prefix):
     </div>
   </div>
   <div class="foot-mark" aria-hidden="true">#GetPlaced</div>
-  <div class="wrap foot-bar">
-    <p>© 2026 NaukriSala. All rights reserved.</p>
-  </div>
 </footer>
 
 
